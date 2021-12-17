@@ -1,0 +1,94 @@
+package com.jdkukarf.presenter;
+
+import android.text.TextUtils;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.model.api.ApiServer;
+import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.model.util.okgohttp.BaseObserver;
+import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.view.ICancelLoadVehicleView;
+
+import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_LOAD_VEHICLE;
+import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_PALLET;
+
+public class CancelLoadVehiclePresenter extends BasePresenter {
+
+    private ICancelLoadVehicleView iCancelLoadVehicleView;
+
+    public CancelLoadVehiclePresenter(ICancelLoadVehicleView iCancelLoadVehicleView) {
+        this.iCancelLoadVehicleView = iCancelLoadVehicleView;
+    }
+
+    public void queryTraying(boolean isSerialNo) {
+        String title = iCancelLoadVehicleView.getName();
+        String url = "";
+        switch (title) {
+            case CANCEL_LOAD_VEHICLE:
+                url = ApiServer.WMSRF_TL_queryDetailStock;
+                break;
+            case CANCEL_PALLET:
+                url = ApiServer.WMSRF_TL_queryDetailTrayingStock;
+                break;
+        }
+
+        String serialNo = iCancelLoadVehicleView.getSerialNo();
+        String palletCode = iCancelLoadVehicleView.getPalletCode();
+        if (TextUtils.isEmpty(serialNo) && isSerialNo) {
+            iCancelLoadVehicleView.showMsg("您扫描的识别托盘有误！");
+            return;
+        }
+
+        if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
+            iCancelLoadVehicleView.showMsg("您扫描的托盘号有误！");
+            return;
+        }
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("serialNo", isSerialNo ? serialNo : "");
+        jsonObject.put("trayCode", isSerialNo ? "" : palletCode);
+        HttpRequest.postString(url, jsonObject)
+                .subscribe(new BaseObserver<String>(iCancelLoadVehicleView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        if (isSerialNo) {
+                            iCancelLoadVehicleView.setPalletCode(JSON.parseObject(body).getString("trayCode"));
+                        } else {
+                            iCancelLoadVehicleView.setSerialNo("");
+                        }
+
+                        if (TextUtils.isEmpty(JSON.parseObject(body).getString("trayCode"))) {
+                            iCancelLoadVehicleView.showMsg("托盘号不能为空！");
+                            return;
+                        }
+
+                        JSONArray jsonArray = JSON.parseObject(body).getJSONArray("invLotLocStockDetail");
+                        judgeSuccess(JSON.parseObject(body), jsonArray);
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        if (isSerialNo) {
+                            iCancelLoadVehicleView.setPalletCode("");
+                        }else{
+                            iCancelLoadVehicleView.setSerialNo("");
+                        }
+                    }
+                });
+
+    }
+
+    private void judgeSuccess(JSONObject jsonObject, JSONArray jsonArray) {
+        if (null == jsonArray || jsonArray.size() == 0) {
+            iCancelLoadVehicleView.showMsg(jsonObject.getString("returnMessage"));
+            return;
+        }
+        iCancelLoadVehicleView.goToDetail(jsonObject);
+
+    }
+
+}

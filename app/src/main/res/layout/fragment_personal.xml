@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical" >
+
+		<androidx.appcompat.widget.Toolbar
+			android:id="@+id/tool_bar"
+			android:layout_width="match_parent"
+			android:layout_height="45dp"
+			android:minHeight="?attr/actionBarSize"
+			android:background="?attr/colorPrimary"
+			app:theme="@style/AppTheme">
+
+			<TextView
+				android:id="@+id/tool_bar_title"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:textSize="20sp"
+				android:text="@string/my"
+				android:layout_gravity="center"
+				android:textColor="@color/toolbar_text_normal"
+				android:ellipsize="end"
+				android:maxLines="1"
+				style="@style/TextAppearance.AppCompat.Widget.ActionBar.Title"/>
+
+
+		</androidx.appcompat.widget.Toolbar>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:padding="10dp"
+			android:text="个人资料"
+			android:textColor="@color/text_color_blue" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@android:color/white"
+			android:orientation="vertical">
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="40dp"
+				android:background="@drawable/select"
+				android:gravity="center_vertical"
+				android:paddingLeft="10dp"
+				android:paddingRight="10dp"
+				android:orientation="horizontal" >
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="用户名"
+					android:textColor="@color/text_color_hint"
+					android:textSize="15sp" />
+
+				<TextView
+					android:id="@+id/lblName"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_alignParentTop="true"
+					android:layout_marginLeft="5dp"
+					android:layout_marginRight="5dp"
+					android:gravity="right"
+					android:singleLine="true"
+					android:textColor="@color/text_color"
+					android:textSize="15sp" />
+			</LinearLayout>
+
+			<include layout="@layout/layout_line" />
+
+			<LinearLayout
+				android:id="@+id/ll_warehouse"
+				android:layout_width="match_parent"
+				android:layout_height="40dp"
+				android:background="@drawable/select"
+				android:gravity="center_vertical"
+				android:paddingLeft="10dp"
+				android:paddingRight="10dp"
+				android:orientation="horizontal" >
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="仓库名称"
+					android:textColor="@color/text_color_hint"
+					android:textSize="15sp" />
+
+				<TextView
+					android:id="@+id/tv_warehouse_code"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_weight="1"
+					android:layout_marginLeft="5dp"
+					android:layout_marginRight="5dp"
+					android:gravity="right"
+					android:singleLine="true"
+					android:textColor="@color/text_color"
+					android:textSize="15sp" />
+
+				<ImageView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginRight="6dp"
+					android:contentDescription="@null"
+					android:src="@mipmap/icon_right" />
+			</LinearLayout>
+
+			<include layout="@layout/layout_line"
+				android:visibility="gone"/>
+
+			<RelativeLayout
+				android:id="@+id/layPassword"
+				android:layout_width="fill_parent"
+				android:layout_height="40dp"
+				android:paddingLeft="10dp"
+				android:paddingRight="10dp"
+				android:visibility="gone">
+
+				<TextView
+					android:layout_width="fill_parent"
+					android:layout_height="fill_parent"
+					android:layout_marginLeft="5dp"
+					android:gravity="center_vertical"
+					android:text="修改密码"
+					android:textColor="@color/text_color_hint"
+					android:textSize="15sp" />
+
+				<ImageView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_alignParentRight="true"
+					android:layout_centerVertical="true"
+					android:layout_marginRight="6dp"
+					android:contentDescription="@null"
+					android:src="@mipmap/icon_right" />
+			</RelativeLayout>
+
+		</LinearLayout>
+
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:padding="10dp"
+			android:text="关于系统"
+			android:textColor="@color/text_color_blue" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@android:color/white"
+			android:orientation="vertical">
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="40dp"
+				android:background="@drawable/select"
+				android:gravity="center_vertical"
+				android:paddingLeft="10dp"
+				android:paddingRight="10dp"
+				android:orientation="horizontal" >
+
+				<TextView
+					android:id="@+id/textView5"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="系统名称"
+					android:textColor="@color/text_color_hint"
+					android:textSize="15sp" />
+
+				<TextView
+					android:id="@+id/lblAppName"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="5dp"
+					android:layout_marginRight="5dp"
+					android:gravity="right"
+					android:singleLine="true"
+					android:text="仓储管理系统"
+					android:textColor="@color/text_color"
+					android:textSize="15sp" />
+			</LinearLayout>
+
+			<include layout="@layout/layout_line" />
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="40dp"
+				android:background="@drawable/select"
+				android:gravity="center_vertical"
+				android:paddingLeft="10dp"
+				android:paddingRight="10dp"
+				android:orientation="horizontal" >
+
+				<TextView
+					android:id="@+id/textView6"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="当前版本"
+					android:textColor="@color/text_color_hint"
+					android:textSize="15sp" />
+
+				<TextView
+					android:id="@+id/lblVer"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="5dp"
+					android:layout_marginRight="5dp"
+					android:gravity="right"
+					android:singleLine="true"
+					android:textColor="@color/text_color"
+					android:textSize="15sp" />
+			</LinearLayout>
+
+			<include layout="@layout/layout_line" />
+
+			<RelativeLayout
+				android:id="@+id/layUpdate"
+				android:layout_width="fill_parent"
+				android:layout_height="40dp"
+				android:paddingLeft="10dp"
+				android:paddingRight="10dp"
+				android:background="@drawable/select">
+
+				<TextView
+					android:layout_width="fill_parent"
+					android:layout_height="fill_parent"
+					android:gravity="center_vertical"
+					android:text="检查更新"
+					android:textColor="@color/text_color_hint"
+					android:textSize="15sp" />
+
+				<ImageView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_alignParentRight="true"
+					android:layout_centerVertical="true"
+					android:layout_marginRight="6dp"
+					android:contentDescription="@null"
+					android:src="@mipmap/icon_right" />
+			</RelativeLayout>
+
+		</LinearLayout>
+
+		<Button
+			android:id="@+id/btnExit"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_margin="10dp"
+			android:background="@drawable/btn_selector_orange"
+			android:textColor="@android:color/white"
+			android:text="退出登录"
+			android:textSize="16sp" />
+	</LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.activity.workbench.quality.QcQualityTestingActivity">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/dp_10">
+
+        <!--发生仓库-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="@string/generation_warehouse"
+                android:textColor="@color/text_color_hint"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tv_generationWarehouse"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/ed_select_line"
+                android:drawablePadding="10dp"
+                android:drawableRight="@mipmap/icon_bottom"
+                android:padding="5dp"
+                android:text="@string/selectPlease"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                android:gravity="right"/>
+        </LinearLayout>
+
+        <!--序列号-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/serialNo"
+                android:textColor="@color/text_color_hint"
+                android:textSize="18sp" />
+
+            <com.jdkukarf.widget.CleanEditText
+                android:id="@+id/serialNumber"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/ed_select_line"
+                android:hint="@string/hint_scan_input"
+                android:imeOptions="actionDone"
+                android:padding="5dp"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:textColor="@color/text_color"
+                android:textColorHint="@color/text_color_hint" />
+
+                <Button
+                    android:id="@+id/query"
+                    android:layout_width="60dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/btn_selector_blue"
+                    android:fitsSystemWindows="true"
+                    android:text="@string/toView"
+                    android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <!--扫描数量-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/scan_num"
+                android:textColor="@color/text_color_hint"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tv_serialNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/ed_select_line"
+                android:text="@string/zero"
+                android:enabled="false"
+                android:padding="5dp"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                android:gravity="right"/>
+        </LinearLayout>
+
+        <!--质检类型-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="@string/quality_testing_type"
+                android:textColor="@color/text_color_hint"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tv_qualityTestingType"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/ed_select_line"
+                android:drawablePadding="10dp"
+                android:drawableRight="@mipmap/icon_bottom"
+                android:padding="5dp"
+                android:text="@string/selectPlease"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                android:gravity="right"/>
+        </LinearLayout>
+
+        <!--缺陷代码-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="@string/wrong_code"
+                android:textColor="@color/text_color_hint"
+                android:textSize="18sp" />
+
+            <com.jdkukarf.widget.CleanEditText
+                android:id="@+id/wrong_code"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/ed_select_line"
+                android:hint="@string/hint_scan_input"
+                android:imeOptions="actionDone"
+                android:nextClusterForward="@id/wrong_code"
+                android:nextFocusDown="@id/wrong_code"
+                android:nextFocusForward="@id/wrong_code"
+                android:nextFocusLeft="@id/wrong_code"
+                android:nextFocusRight="@id/wrong_code"
+                android:nextFocusUp="@id/wrong_code"
+                android:padding="5dp"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:textColor="@color/text_color"
+                android:textColorHint="@color/text_color_hint" />
+
+            <Button
+                    android:id="@+id/select"
+                    android:layout_width="60dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/btn_selector_blue"
+                    android:fitsSystemWindows="true"
+                    android:text="@string/select"
+                    android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <!--质检细则-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="@string/quality_testing_rules"
+                android:textColor="@color/text_color_hint"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tv_qualityTestingRules"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/ed_select_line"
+                android:drawablePadding="10dp"
+                android:padding="5dp"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                tools:text="包装材料脏污" />
+        </LinearLayout>
+
+        <!--质检结果-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="@string/quality_testing_result"
+                android:textColor="@color/text_color_hint"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tv_qualityTestingResult"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/ed_select_line"
+                android:drawablePadding="10dp"
+                android:drawableRight="@mipmap/icon_bottom"
+                android:padding="5dp"
+                android:text="@string/selectPlease"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                android:gravity="right"/>
+        </LinearLayout>
+
+        <!--不良责任方-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="@string/bad_party"
+                android:textColor="@color/text_color_hint"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tv_badParty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/ed_select_line"
+                android:drawablePadding="10dp"
+                android:drawableRight="@mipmap/icon_bottom"
+                android:padding="5dp"
+                android:text="@string/selectPlease"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                android:gravity="right"/>
+        </LinearLayout>
+
+        <!--装车口-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/loadingPort"
+                android:textColor="@color/text_color_hint"
+                android:textSize="18sp" />
+
+
+
+            <com.jdkukarf.widget.CleanEditText
+                android:id="@+id/loadingPort"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/ed_select_line"
+                android:hint="@string/hint_scan_input"
+                android:imeOptions="actionDone"
+                android:padding="5dp"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:textColor="@color/text_color"
+                android:textColorHint="@color/text_color_hint" />
+
+        </LinearLayout>
+
+
+        <Button
+            android:id="@+id/btn_confirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:background="@drawable/btn_selector_blue"
+            android:text="@string/quality_testing_confirm"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

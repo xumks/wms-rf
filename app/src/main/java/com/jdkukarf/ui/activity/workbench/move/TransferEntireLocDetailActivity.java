@@ -1,0 +1,98 @@
+package com.jdkukarf.ui.activity.workbench.move;
+
+import android.content.DialogInterface;
+import android.view.View;
+
+import com.alibaba.fastjson.JSON;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.jdkukarf.R;
+import com.jdkukarf.global.Constants;
+import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.entity.TransferDetailEntity;
+import com.jdkukarf.ui.adapter.Adapter_Move;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import butterknife.BindView;
+
+/**
+ * Author: Jimmy Zhou
+ * Date:   2019/01/07
+ * Description:库存查询
+ */
+public class TransferEntireLocDetailActivity extends BaseActivity {
+
+    @BindView(R.id.recyclerview)
+    RecyclerView mRecyclerView;
+
+    private List<Object> dataList = new ArrayList<>();
+    private Adapter_Move adapter_move;
+    private GridLayoutManager layoutManager;
+
+    @Override
+    protected int initContentView() {
+        return R.layout.activity_transfer_entire_loc_detail;
+    }
+
+    @Override
+    protected void initView() {
+        setToolBarTitle("库存查询");
+
+        adapter_move = new Adapter_Move(R.layout.activity_transfer_entire_loc_detail_item,
+                this, Constants.TRANSFERENTIRELOC);
+        mRecyclerView.setAdapter(adapter_move);
+        layoutManager = new GridLayoutManager(this, 1);
+//        layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);//设置左右划
+        mRecyclerView.setLayoutManager(layoutManager);
+    }
+
+    @Override
+    protected void initData() {
+        String data = getIntent().getStringExtra("data");
+        if (!data.isEmpty()) {
+            dataList.addAll(JSON.parseArray(data, TransferDetailEntity.class));
+            adapter_move.setNewData(dataList);
+        }
+    }
+
+    @Override
+    protected void setListener() {
+        adapter_move.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
+            @Override
+            public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
+                TransferDetailEntity entity = (TransferDetailEntity) dataList.get(position);
+                String[] strArray = new String[]{
+                        "番  号：" + entity.getLotAtt05(),
+                        "批  号：" + entity.getLotNum(),
+                        "冻结数：" + entity.getQtyHold(),
+                        "分配数：" + entity.getQtyAlloc(),
+                        "拣货数：" + entity.getQtyPk(),
+                        "上架待出数：" + entity.getQtyPaOut(),
+                        "待质检数：" + entity.getQtyQc(),
+                        "调整待减数：" + entity.getQtyAdOut(),
+                        "补货待出数：" + entity.getQtyRpOut(),
+                        "移动待出数：" + entity.getQtyMvOut()
+                };
+                new AlertDialog.Builder(TransferEntireLocDetailActivity.this)
+                        .setTitle("更多信息")
+                        .setItems(strArray, new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+
+                            }
+                        })
+//                    .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+//                        @Override
+//                        public void onClick(DialogInterface dialog, int which) {
+//                        }
+//                    })
+                        .show();
+            }
+        });
+    }
+
+}

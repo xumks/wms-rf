@@ -1,0 +1,130 @@
+package com.jdkukarf.presenter;
+
+import android.text.TextUtils;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.model.api.ApiServer;
+import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.model.util.okgohttp.BaseObserver;
+import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
+import com.jdkukarf.view.ISerialSapBlindReceiptDetailView;
+
+/**
+ * Created by 89005386 on 2019/1/7.
+ */
+
+public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
+
+    private ISerialSapBlindReceiptDetailView iSerialSapBlindReceiptDetailView;
+    private String traceId;                 //源跟踪号
+
+    public SerialSapBlindReceiptDetailPresent(ISerialSapBlindReceiptDetailView iSerialBlindReceiptDetailView) {
+        this.iSerialSapBlindReceiptDetailView = iSerialBlindReceiptDetailView;
+    }
+
+    //扫描序列号带出货主信息并且将数据添加至适配器
+    public void getWMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo() {
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("serialNo", Utils.getSerialNum(iSerialSapBlindReceiptDetailView.getSerialNumber()));                                                     //序列号
+        jsonObject.put("workNo", Utils.getWorkCode(iSerialSapBlindReceiptDetailView.getSerialNumber()));                                                        //工单号
+        HttpRequest.postString(ApiServer.WMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo, jsonObject)
+                .subscribe(new BaseObserver<String>(iSerialSapBlindReceiptDetailView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+
+                        JSONObject resultJsonObject = JSON.parseObject(body);
+
+                        if ("MES".equals(resultJsonObject.getString("sourceSystem"))){
+
+                            if(TextUtils.isEmpty(resultJsonObject.getString("purchaseOrder")) &&
+                                    "MIPI".equals(iSerialSapBlindReceiptDetailView.getOrderType())){
+
+                                iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【SAP完工入库】功能收货");
+                                iSerialSapBlindReceiptDetailView.playErrorSoundPool();
+                                return;
+
+                            }else if(!TextUtils.isEmpty(resultJsonObject.getString("purchaseOrder")) &&
+                                    "MISAP".equals(iSerialSapBlindReceiptDetailView.getOrderType())){
+                                iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【外协入库】功能收货");
+                                iSerialSapBlindReceiptDetailView.playErrorSoundPool();
+                                return;
+                            }else{
+                                iSerialSapBlindReceiptDetailView.addAdapterData(resultJsonObject.getString("ownerCode"),
+                                        resultJsonObject.getString("ownerName"));
+                            }
+
+
+                        }else{
+                            iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【序列号盲收】功能收货");
+                            iSerialSapBlindReceiptDetailView.playErrorSoundPool();
+                            return;
+                        }
+
+
+                    }
+
+                });
+    }
+
+    //确认接口
+    public void comfire() {
+        if (iSerialSapBlindReceiptDetailView.getAdapterData().size() == 0) {
+            iSerialSapBlindReceiptDetailView.showMsg("序列号列表不能为空");
+            return;
+        }
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("floor", iSerialSapBlindReceiptDetailView.getFloor());//上架区域
+        jsonObject.put("serialsDetails", iSerialSapBlindReceiptDetailView.getAdapterData());//序列号集合
+        jsonObject.put("orderType", iSerialSapBlindReceiptDetailView.getOrderType());
+        HttpRequest.postString(ApiServer.WMSRF_RC_SAP_RecevingBySerials, jsonObject)
+                .subscribe(new BaseObserver<String>(iSerialSapBlindReceiptDetailView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        JSONObject jsonObject = JSONObject.parseObject(body);
+                        traceId = jsonObject.getString("traceId");                 //源跟踪号
+                        iSerialSapBlindReceiptDetailView.setLocation(jsonObject.getString("locCode"));//推荐库位
+                        iSerialSapBlindReceiptDetailView.showMsg("提交成功");
+                        iSerialSapBlindReceiptDetailView.setViewEnabled(false);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iSerialSapBlindReceiptDetailView.playErrorSoundPool();
+                    }
+                });
+
+    }
+
+    //上架确认
+    public void putawayConfirm() {
+        if (TextUtils.isEmpty(iSerialSapBlindReceiptDetailView.getGrounding())) {
+            iSerialSapBlindReceiptDetailView.showMsg("上架库位不能为空");
+            return;
+        }
+        if (TextUtils.isEmpty(traceId)) {
+            iSerialSapBlindReceiptDetailView.showMsg("源跟踪号不能为空");
+            return;
+        }
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("locCode", iSerialSapBlindReceiptDetailView.getGrounding());     //上架库位
+        jsonObject.put("traceId", traceId);                                         //源跟踪号
+//        jsonObject.put("orderType", "MISAP");
+        HttpRequest.postString(ApiServer.RfExecPaTaskByTraceID, jsonObject)
+                .subscribe(new BaseObserver<String>(iSerialSapBlindReceiptDetailView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iSerialSapBlindReceiptDetailView.showMsg(JSON.parseObject(body).getString("returnMessage"));
+                        iSerialSapBlindReceiptDetailView.cleanData();
+                    }
+
+                });
+    }
+
+}

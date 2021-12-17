@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="tool_bar_height">40dp</dimen>
+    <dimen name="toolbar_minHeight">45dp</dimen>
+    <dimen name="layout_top_height">52dp</dimen>
+    <dimen name="layout_top_fontSize">16dp</dimen>
+    <dimen name="btnpadding">10dp</dimen>
+    <dimen name="margintopedit">18dp</dimen>
+    <dimen name="dialog_width">280dp</dimen>
+    <dimen name="main_view_home_advertisement_height">100dp</dimen>
+    <dimen name="main_view_home_advertisement_circle_margin">3dp</dimen>
+    <dimen name="main_view_home_advertisement_circle_size">8dp</dimen>
+    <dimen name="slidingmenu_offset">100dp</dimen>
+    <dimen name="shadow_width">15.0dip</dimen>
+    <dimen name="mneu_left_margin">80dip</dimen>
+    <dimen name="iconpad">5dp</dimen>
+    <dimen name="activity_margin">6dp</dimen>
+    <dimen name="edittexttop">4dp</dimen>
+    <dimen name="splitheight">25dp</dimen>
+    <dimen name="tabpad">10dp</dimen>
+    <dimen name="indicator_right_padding">10dp</dimen>
+    <dimen name="indicator_corner_radius">12dp</dimen>
+    <dimen name="indicator_internal_padding">4dp</dimen>
+    <dimen name="header_footer_left_right_padding">24dp</dimen>
+    <dimen name="header_footer_top_bottom_padding">12dp</dimen>
+    <dimen name="sticky_item_horizontalSpacing">2dp</dimen>
+
+    <!-- 编辑框的高度 -->
+
+    <dimen name="font_size_12sp">12sp</dimen>
+    <dimen name="font_size_14sp">14sp</dimen>
+    <!-- 编辑框的高度 -->
+
+    <dimen name="layout_edittext_forworker_height">40dp</dimen>
+    <dimen name="layout_edittext_forworker_marginTop">3dp</dimen>
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+    <dimen name="textsize14">14dp</dimen>
+
+
+    <!-- pickerview -->
+    <!-- 顶部按钮栏高度 -->
+    <dimen name="pickerview_topbar_height">44dp</dimen>
+
+    <!-- 顶部按钮padding -->
+    <dimen name="pickerview_topbar_padding">20dp</dimen>
+
+    <!-- 顶部按钮文字大小 -->
+    <dimen name="pickerview_topbar_btn_textsize">17sp</dimen>
+    <dimen name="pickerview_topbar_title_textsize">18sp</dimen>
+    <!-- 选项文字大小 -->
+    <dimen name="pickerview_textsize">20sp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+
+    <dimen name="textsize17">17sp</dimen>
+    <dimen name="fontsize_large">25sp</dimen>
+</resources>

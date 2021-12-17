@@ -1,0 +1,8 @@
+<resources>
+
+    <style name="activityFinish" parent="AppTheme">
+        <!--右滑关闭页面设置-->
+        <item name="android:windowIsTranslucent">false</item>
+    </style>
+
+</resources>

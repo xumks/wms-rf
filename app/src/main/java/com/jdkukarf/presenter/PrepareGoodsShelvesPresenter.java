@@ -1,0 +1,102 @@
+package com.jdkukarf.presenter;
+
+import android.text.TextUtils;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.model.api.ApiServer;
+import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
+import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.model.util.okgohttp.BaseObserver;
+import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
+import com.jdkukarf.view.IPrepareGoodsShelvesView;
+
+public class PrepareGoodsShelvesPresenter extends BasePresenter {
+
+    private IPrepareGoodsShelvesView iPrepareGoodsShelvesView;
+    private String tracyCodeByRequest;
+
+    public PrepareGoodsShelvesPresenter(IPrepareGoodsShelvesView iPrepareGoodsShelvesView) {
+        this.iPrepareGoodsShelvesView = iPrepareGoodsShelvesView;
+        this.tracyCodeByRequest = "";
+    }
+
+    public void updateLocStock() {
+        if (TextUtils.isEmpty(iPrepareGoodsShelvesView.getPalletCode())) {
+            iPrepareGoodsShelvesView.showMsg("未查询到对应的托盘码！");
+            return;
+        }
+
+        if (!TextUtils.equals(tracyCodeByRequest,iPrepareGoodsShelvesView.getPalletCode())) {
+            iPrepareGoodsShelvesView.showMsg("请输入或扫描识别托盘与托盘码有误！");
+            return;
+        }
+
+        if (TextUtils.isEmpty(iPrepareGoodsShelvesView.getPrepareGoodsLocation())) {
+            iPrepareGoodsShelvesView.showMsg("请输入或扫描备货库位！");
+            return;
+        }
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("serailNo", iPrepareGoodsShelvesView.getSerialNo());
+        jsonObject.put("trayCode", iPrepareGoodsShelvesView.getPalletCode());
+        jsonObject.put("locCode", iPrepareGoodsShelvesView.getPrepareGoodsLocation());
+        HttpRequest.postString(ApiServer.WMSRF_PA_updateLocStock, jsonObject)
+                .subscribe(new BaseObserver<String>(iPrepareGoodsShelvesView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iPrepareGoodsShelvesView.cleanData();
+                        iPrepareGoodsShelvesView.requestFocus();
+                        iPrepareGoodsShelvesView.showMsg("上架成功！");
+                    }
+
+                });
+
+    }
+
+    public void queryTraying(boolean isQuerySerialNo) {
+        String serialNo = iPrepareGoodsShelvesView.getSerialNo();
+        String trayCode = iPrepareGoodsShelvesView.getPalletCode();
+        if (TextUtils.isEmpty(serialNo) && isQuerySerialNo) {
+            iPrepareGoodsShelvesView.showMsg("您扫描的识别托盘有误！");
+            return;
+        }
+        if (TextUtils.isEmpty(trayCode) && !isQuerySerialNo) {
+            iPrepareGoodsShelvesView.showMsg("您扫描的托盘码有误！");
+            return;
+        }
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("serailNo", isQuerySerialNo ? serialNo : "");
+        jsonObject.put("trayCode", isQuerySerialNo ? "" : trayCode);
+        HttpRequest.postString(ApiServer.WMSRF_PA_QueryTraying, jsonObject)
+                .subscribe(new BaseObserver<String>(iPrepareGoodsShelvesView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        if (!isQuerySerialNo) {
+                            iPrepareGoodsShelvesView.setSerialNo("");
+                        }
+
+                        tracyCodeByRequest = JSON.parseObject(body).getString("trayCode");
+                        iPrepareGoodsShelvesView.setPalletCode(tracyCodeByRequest);
+
+                        if (TextUtils.isEmpty(tracyCodeByRequest)) {
+                            iPrepareGoodsShelvesView.showList(null);
+                            iPrepareGoodsShelvesView.showMsg("托盘码不能为空！");
+                            return;
+                        }
+
+                        iPrepareGoodsShelvesView.showList(JSON.parseObject(body, QueryTrayingResponseEntity.class));
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iPrepareGoodsShelvesView.showList(null);
+                    }
+                });
+    }
+}

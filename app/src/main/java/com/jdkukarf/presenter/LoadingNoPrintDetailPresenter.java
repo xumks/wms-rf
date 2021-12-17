@@ -1,0 +1,51 @@
+package com.jdkukarf.presenter;
+
+import android.text.TextUtils;
+
+import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.model.api.ApiServer;
+import com.jdkukarf.model.entity.RfPrintLabelScanSerialNumberEntity;
+import com.jdkukarf.model.util.okgohttp.BaseObserver;
+import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
+import com.jdkukarf.view.ILoadingNoPrintDetailView;
+
+public class LoadingNoPrintDetailPresenter extends BasePresenter {
+    private ILoadingNoPrintDetailView iLoadingNoPrintDetailView;
+
+    public LoadingNoPrintDetailPresenter(ILoadingNoPrintDetailView iLoadingNoPrintDetailView){
+        this.iLoadingNoPrintDetailView = iLoadingNoPrintDetailView;
+    }
+
+    public void RfPrintLabelScanSerialNumber(){
+        if (TextUtils.isEmpty(iLoadingNoPrintDetailView.getBarcode())){
+            iLoadingNoPrintDetailView.showMsg("请扫描或输入条码！");
+            return;
+        }
+
+        JSONObject params = new JSONObject();
+        params.put("logisticNo", iLoadingNoPrintDetailView.getLoadingNo());
+        params.put("serialNumber", iLoadingNoPrintDetailView.getBarcode());
+
+        HttpRequest.postString(ApiServer.RfPrintLabelScanSerialNumber, params)
+                .subscribe(new BaseObserver<String>(iLoadingNoPrintDetailView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iLoadingNoPrintDetailView.scan(true,body);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iLoadingNoPrintDetailView.scan(false,null);
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iLoadingNoPrintDetailView.scan(false,null);
+                    }
+                });
+    }
+}

@@ -1,0 +1,182 @@
+package com.jdkukarf.presenter;
+
+import android.text.TextUtils;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.TypeReference;
+import com.jdkukarf.model.api.ApiServer;
+import com.jdkukarf.model.entity.CodeMaster;
+import com.jdkukarf.model.entity.ItemEntity;
+import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.NormalObserver;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
+import com.jdkukarf.view.IDeliverSapBlindView;
+import com.lzy.okgo.model.HttpParams;
+
+import java.util.ArrayList;
+
+/**
+ * Created by Jimmy on 2019/3/28.
+ */
+
+public class DeliverSapBlindPresenter extends BasePresenter {
+
+    private IDeliverSapBlindView iDeliverSapBlindView;
+
+    public DeliverSapBlindPresenter(IDeliverSapBlindView iDeliverBlindView) {
+        this.iDeliverSapBlindView = iDeliverBlindView;
+    }
+
+    public void getRfCreateBlindShips() {
+
+        if(TextUtils.isEmpty(iDeliverSapBlindView.getSoType())){
+            iDeliverSapBlindView.showMsg("请先选择订单类型");
+            iDeliverSapBlindView.playErrorSoundPool();
+            return;
+        }
+        if(TextUtils.isEmpty(iDeliverSapBlindView.getSubOrderType())){
+            iDeliverSapBlindView.showMsg("请先选择子单类型");
+            iDeliverSapBlindView.playErrorSoundPool();
+            return;
+        }
+
+//        if("AO".equals(iDeliverSapBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverSapBlindView.getDef1())){
+//            iDeliverSapBlindView.showMsg("调拨出库必须选择调入仓库");
+//            iDeliverSapBlindView.playErrorSoundPool();
+//            return;
+//        }
+//
+//        if("AO".equals(iDeliverSapBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverSapBlindView.getDefCombobox1())){
+//            iDeliverSapBlindView.showMsg("调拨出库必须选择单据类型");
+//            iDeliverSapBlindView.playErrorSoundPool();
+//            return;
+//        }
+//
+//        if("OO".equals(iDeliverSapBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverSapBlindView.getDefCombobox2())){
+//            iDeliverSapBlindView.showMsg("调拨出库必须选择经手部门");
+//            iDeliverSapBlindView.playErrorSoundPool();
+//            return;
+//        }
+//
+//        if("OO".equals(iDeliverSapBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverSapBlindView.getDefCombobox1())){
+//            iDeliverSapBlindView.showMsg("调拨出库必须选择单据类型");
+//            iDeliverSapBlindView.playErrorSoundPool();
+//            return;
+//        }
+
+//        if ("OO".equals(iDeliverSapBlindView.getSoType())){
+//
+////            if(TextUtils.isEmpty(iDeliverSapBlindView.getMoveOutWhCode())){
+////                iDeliverSapBlindView.showMsg("请选择调出仓库");
+////            }
+//
+//            if(TextUtils.isEmpty(iDeliverSapBlindView.getMoveInWhCode())){
+//                iDeliverSapBlindView.showMsg("请选择调入仓库");
+//                return;
+//            }
+//        }
+
+        //库间调拨
+        if ("AO_TRAN_SAP".equals(iDeliverSapBlindView.getSubOrderType())){
+            if(TextUtils.isEmpty(iDeliverSapBlindView.getMoveInWhCode())){
+                iDeliverSapBlindView.showMsg("请选择调入仓库");
+                return;
+            }
+        }
+
+        //杂发
+        if("OO".equals(iDeliverSapBlindView.getSoType()) && TextUtils.isEmpty(iDeliverSapBlindView.getCostCenter())){
+            iDeliverSapBlindView.showMsg("请选择成本中心");
+            return;
+        }
+
+        //返工、报废
+        if ("OO_FG_SAP".equals(iDeliverSapBlindView.getSubOrderType()) || "OO_BF_SAP".equals(iDeliverSapBlindView.getSubOrderType())){
+            if (TextUtils.isEmpty(iDeliverSapBlindView.getMoveType())){
+                iDeliverSapBlindView.showMsg("请填写移动原因");
+                return;
+            }
+        }
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("soType", iDeliverSapBlindView.getSubOrderType()); //订单类型
+        jsonObject.put("def3", ""); //调入货主
+        jsonObject.put("def1", iDeliverSapBlindView.getMoveInWhCode()); //调入仓库
+        jsonObject.put("vehicleNo", iDeliverSapBlindView.getVehicleNo()); //车牌号
+        jsonObject.put("defCombobox1", iDeliverSapBlindView.getDefCombobox1().split("/")[0]); //单据类型
+        jsonObject.put("defCombobox2", iDeliverSapBlindView.getDefCombobox2().split("/")[0]); //经手部门
+        jsonObject.put("defCombobox3", iDeliverSapBlindView.getDefCombobox3().split("/")[0]); //项目
+        jsonObject.put("subOrderType",iDeliverSapBlindView.getSubOrderType());
+        jsonObject.put("costCenterCode",iDeliverSapBlindView.getCostCenter());
+        jsonObject.put("mobileReason",iDeliverSapBlindView.getMoveType());
+        jsonObject.put("transferredWh",iDeliverSapBlindView.getMoveOutWhCode());//  调出仓库
+
+        iDeliverSapBlindView.startDeliverBlindDetail(jsonObject.toJSONString().trim());
+    }
+
+
+
+    public void getSysDicInfo(String cfgKey){
+
+        HttpParams params = new HttpParams();
+        params.put("cfgKey", cfgKey);
+
+        HttpRequest.getString(ApiServer.SYS_CODE_MATER_URL, params)
+                .subscribe(new NormalObserver<String>(iDeliverSapBlindView) {
+
+                    @Override
+                    protected void onSuccees(String body) {
+
+                        ArrayList<CodeMaster> codeMasterList = JSON.parseObject(body,new TypeReference<ArrayList<CodeMaster>>(){});
+
+                        iDeliverSapBlindView.initSelectData(cfgKey, tranJsonToItemEntityList(codeMasterList));
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iDeliverSapBlindView.playErrorSoundPool();
+                    }
+                });
+
+    }
+
+    public ArrayList<ItemEntity> filterItemEntityList(ArrayList<ItemEntity> origItemEntityList, String prefix){
+
+        if (!TextUtils.isEmpty(prefix) && origItemEntityList.size() > 0){
+
+            ArrayList<ItemEntity> filterItemEntityList = new ArrayList<>();
+
+            for (ItemEntity codeMaster: origItemEntityList) {
+
+                if (codeMaster.getCode().indexOf(prefix) != -1){
+                    filterItemEntityList.add(codeMaster);
+                }
+
+            }
+
+            return filterItemEntityList;
+        }else
+            return origItemEntityList;
+
+    }
+
+    private ArrayList<ItemEntity> tranJsonToItemEntityList(ArrayList<CodeMaster> codeMasterList){
+
+        ArrayList<ItemEntity> itemEntityList = new ArrayList<>();
+
+        if (codeMasterList.size() > 0){
+
+            for (CodeMaster codeMaster: codeMasterList) {
+                itemEntityList.add(new ItemEntity(codeMaster.getName(), codeMaster.getCode()));
+            }
+        }
+
+        return itemEntityList;
+
+    }
+
+
+
+}

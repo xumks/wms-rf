@@ -1,0 +1,210 @@
+package com.jdkukarf.ui.activity.workbench.move;
+
+import android.content.Intent;
+import android.view.View;
+import android.widget.Button;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
+import com.jdkukarf.global.Constants;
+import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.entity.OwnerDetailResponseEntity;
+import com.jdkukarf.model.entity.TransferDetailEntity;
+import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.presenter.TransferStandardPresenter;
+import com.jdkukarf.ui.activity.workbench.goods.NoSingleBlindSelectActivity;
+import com.jdkukarf.view.ITransferStandardView;
+import com.jdkukarf.widget.CleanEditText;
+
+import org.apache.http.message.BasicNameValuePair;
+
+import java.util.List;
+
+import butterknife.BindView;
+import butterknife.OnClick;
+
+/**
+ * Author: Jimmy Zhou
+ * Date:   2019/01/08
+ * Description:标准移库
+ */
+public class TransferStandardActivity extends BaseActivity implements ITransferStandardView {
+
+    @BindView(R.id.btn_skuName)
+    Button btn_skuName;//商品选择-按钮
+    @BindView(R.id.btn_ebcuNameCn)
+    Button btn_ebcuNameCn;//货主选择-按钮
+    @BindView(R.id.btn_confirm)
+    Button btn_confirm;//确认移动-按钮
+    @BindView(R.id.fmLoc)
+    CleanEditText fmLoc;//源库位
+    @BindView(R.id.skuName)
+    CleanEditText skuName;//商品名称
+    @BindView(R.id.ebcuNameCn)
+    CleanEditText ebcuNameCn;//货主
+    @BindView(R.id.toQtyUom)
+    CleanEditText toQtyUom;//移动数
+    @BindView(R.id.toLoc)
+    CleanEditText toLoc;//目标库位
+
+    private TransferStandardPresenter transferStandardPresenter;
+    private TransferDetailEntity returnDetailEntity;
+    private OwnerDetailResponseEntity shipper;
+
+    @Override
+    protected int initContentView() {
+        return R.layout.activity_transfer_standard;
+    }
+
+    @Override
+    protected void initView() {
+        setToolBarTitle("标准移库");
+    }
+
+    @Override
+    protected void initData() {
+        transferStandardPresenter = new TransferStandardPresenter(this);
+    }
+
+    @Override
+    protected void setListener() {
+    }
+
+    @OnClick({R.id.btn_skuName, R.id.btn_ebcuNameCn, R.id.btn_confirm,})
+    void onClick(View v) {
+        switch (v.getId()) {
+            case R.id.btn_skuName://根据商品名称查询
+                if (getFmLoc().isEmpty()) {
+                    showMsg("请输入源库位！");
+                    return;
+                }
+                //跳转SKU查询页面
+                transferStandardPresenter.getProductList(getFmLoc().trim());
+                break;
+            case R.id.btn_ebcuNameCn://货主选择
+                Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.SHIPPER_CODE,
+                        new BasicNameValuePair("title", "选择货主"));
+                break;
+            case R.id.btn_confirm://确认移动
+                if (getToLoc().isEmpty()) {
+                    showMsg("请输入目标库位！");
+                    return;
+                }
+                if (null == returnDetailEntity) {
+                    showMsg("未查询到源库位信息！");
+                    return;
+                }
+                if (getToQtyUom().isEmpty()) {
+                    showMsg("请输入移动数！");
+                    return;
+                }
+                if (Double.parseDouble(getToQtyUom()) > returnDetailEntity.getQtyAvailable()) {
+                    showMsg("移动数不能大于可用数！请重新输入移动数！");
+                    return;
+                }
+                transferStandardPresenter.saveMovement(returnDetailEntity);
+                break;
+        }
+    }
+
+    /**
+     * 跳转商品详情页面
+     */
+    @Override
+    public void goToSkuActivity(List<TransferDetailEntity> productList) {
+        Utils.start_ActivityForResult(this, TransferStandardSkuActivity.class, 101,
+                new BasicNameValuePair("data", JSONObject.toJSONString(productList)));
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (data != null) {
+            switch (requestCode) {
+                case Constants.SHIPPER_CODE:
+                    shipper = (OwnerDetailResponseEntity) data.getSerializableExtra("ownerDetail");
+                    ebcuNameCn.setText(shipper.getEbcuNameCn());
+                    break;
+                case 101:
+                    try {
+                        returnDetailEntity = JSON.parseObject(data.getExtras().getString("result"), TransferDetailEntity.class);
+                        setReturnInfo(returnDetailEntity);
+                    } catch (Exception e) {
+                    }
+                    break;
+
+            }
+        }
+    }
+
+    //设置页面回返数据
+    public void setReturnInfo(TransferDetailEntity entity) {
+        fmLoc.setText(entity.getLocCode());
+//        fmTraceId.setText(entity.getLocCode());//源跟踪号
+        skuName.setText(entity.getSkuName());
+        ebcuNameCn.setText(entity.getOwnerName());
+        toQtyUom.setText(entity.getQtyUom().toString().trim());//移动数
+    }
+
+    @Override
+    public void cleanData() {
+        fmLoc.setText("");
+        skuName.setText("");
+        ebcuNameCn.setText("");
+        toQtyUom.setText("");
+        toLoc.setText("");
+        returnDetailEntity = null;
+    }
+
+    public void requestFocus() {
+        fmLoc.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                fmLoc.clearFocus();
+                fmLoc.requestFocus();
+            }
+        }, 100);
+    }
+
+    @Override
+    public String getToLoc() {
+        return toLoc.getText().toString().trim();
+    }
+
+    @Override
+    public String getFmLoc() {
+        return fmLoc.getText().toString().trim();
+    }
+
+    @Override
+    public String getSkuName() {
+        return skuName.getText().toString().trim();
+    }
+
+    @Override
+    public String getEbcuNameCn() {
+        return ebcuNameCn.getText().toString().trim();
+    }
+
+    @Override
+    public String getToQtyUom() {
+        return toQtyUom.getText().toString().trim();
+    }
+
+    @Override
+    public String getOwnerCode() {
+        if (shipper == null) {
+            return returnDetailEntity.getOwnerCode();
+        } else {
+            if (shipper.getEbcuNameCn().equals(getEbcuNameCn())) {
+                return shipper.getPmCode();
+            } else {
+                showMsg("您输入的货主与选择的货主不一致！请重新选择！");
+                return "";
+            }
+        }
+    }
+
+}
+

@@ -1,0 +1,18 @@
+package com.jdkukarf.view;
+
+public interface IBaseNetView {
+
+    void showProgress();
+
+    void hideProgress();
+
+    void showMsg(String msg);
+
+    void showMsgCode(int msg);
+
+    String getHostUrl();
+
+    boolean getIsNet();
+
+    void toLogin(String msg);
+}
