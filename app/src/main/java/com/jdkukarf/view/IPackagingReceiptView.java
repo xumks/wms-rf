@@ -1,0 +1,18 @@
+package com.jdkukarf.view;
+
+/**
+ * 拣货回单
+ */
+public interface IPackagingReceiptView extends IBaseNetView {
+    // 获取出库单号
+    public String getOutBillNo();
+
+    // 设置页面数据
+    public void setViewData(String body);
+
+    // 校验页面数据是否符合要求
+    public String validViewData();
+
+    // 清除页面数据
+    void cleanView();
+}

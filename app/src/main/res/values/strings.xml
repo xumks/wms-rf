@@ -220,4 +220,9 @@
     <string name="already_receive">已收：</string>
     <string name="not_receive">未收：</string>
 
+    <string name="packaging_dispatch">拣货派单</string>
+    <string name="packaging_receipt">拣货回单</string>
+    <string name="employee_no">工&#8195;&#8195;号：</string>
+    <string name="start_package">开始拣货</string>
+    <string name="end_package">结束拣货</string>
 </resources>
