@@ -57,7 +57,7 @@ public class PackagingReceiptPresenter extends BasePresenter {
         jsonObject.put("soNo", iPackagingReceiptView.getOutBillNo());
         jsonObject.put("logisticNo", iPackagingReceiptView.getLoadingNo());
 
-        HttpRequest.postString(ApiServer.rfPkDistribute, jsonObject)
+        HttpRequest.postString(ApiServer.rfPkReceipt, jsonObject)
                 .subscribe(new BaseObserver<String>(iPackagingReceiptView) {
                     @Override
                     protected void onSucceesBaseBean(String response) {
