@@ -24,8 +24,14 @@ public class PackagingDispatchPresenter extends BasePresenter {
 
     // 通过出库单号获取装载号
     public void getRfScanOutBillNo() {
+        String outBillNo = iPackagingDispatchView.getOutBillNo();
+        if (TextUtils.isEmpty(outBillNo)) {
+            iPackagingDispatchView.showMsg("出库单号不能为空！");
+            return;
+        }
+
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("soNo", iPackagingDispatchView.getOutBillNo());//预约单号
+        jsonObject.put("soNo", outBillNo);//预约单号
 
         HttpRequest.postString(ApiServer.rfPkScanSoNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iPackagingDispatchView) {
@@ -33,13 +39,15 @@ public class PackagingDispatchPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         System.out.println(body);
                         iPackagingDispatchView.setViewData(body);
+                        iPackagingDispatchView.enableConfirmBtn();
                     }
                 });
     }
 
     // 开始拣货,调用后台接口
     public void getRFLoadConfirm() {
-        iPackagingDispatchView.cleanView();
+        iPackagingDispatchView.disableConfirmBtn();
+
         // 校验前段数据是否符合要求
         String errMeg = iPackagingDispatchView.validViewData();
         if (!TextUtils.isEmpty(errMeg)) {
@@ -50,18 +58,13 @@ public class PackagingDispatchPresenter extends BasePresenter {
         // 提交
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("soNo", iPackagingDispatchView.getOutBillNo());
-        jsonObject.put("jobNo", iPackagingDispatchView.getEmployeeNo());
+        jsonObject.put("logisticNo", iPackagingDispatchView.getLoadingNo());
+        jsonObject.put("pickOp", iPackagingDispatchView.getEmployeeNo());
 
         HttpRequest.postString(ApiServer.rfPkDistribute, jsonObject)
                 .subscribe(new BaseObserver<String>(iPackagingDispatchView) {
                     @Override
                     protected void onSucceesBaseBean(String response) {
-                        Boolean isSuccess = CommonResponseEntity.getResponseJson(response);
-                        if(!isSuccess){
-                            iPackagingDispatchView.showMsg("拣货派单失败！");
-                            return;
-                        }
-
                         iPackagingDispatchView.showMsg("拣货派单成功！");
                         iPackagingDispatchView.cleanView();
                     }
@@ -69,9 +72,9 @@ public class PackagingDispatchPresenter extends BasePresenter {
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {
                         super.onCodeError(t);
-                        iPackagingDispatchView.showMsg("拣货派单失败！");
-                        Log.d(TAG, "调用接口失败");
-
+                        iPackagingDispatchView.showMsg("拣货派单失败:"+t.getReturnMessage());
+                        Log.d(TAG, "调用接口失败" + t.getReturnMessage());
+                        iPackagingDispatchView.enableConfirmBtn();
                     }
                 });
     }

@@ -50,7 +50,7 @@ public class CommonResponseEntity extends BaseEntity {
     }
 
     // 解析后端返回结果，是否成功
-    public static Boolean getResponseJson(String responseJsonStr) {
+    public static Boolean checkResponseIsSuccess(String responseJsonStr) {
         CommonResponseEntity responseEntity = JSON.parseObject(responseJsonStr, CommonResponseEntity.class);
         int returnCode = responseEntity.getReturnCode();
 

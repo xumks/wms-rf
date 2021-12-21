@@ -83,7 +83,7 @@
                 android:layout_margin="5dp"
                 android:layout_weight="1"
                 android:background="@drawable/btn_selector_blue"
-                android:enabled="true"
+                android:enabled="false"
                 android:text="@string/end_package"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />

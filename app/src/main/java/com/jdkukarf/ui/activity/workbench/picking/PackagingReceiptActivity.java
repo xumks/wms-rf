@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.jakewharton.rxbinding2.view.RxView;
 import com.jdkukarf.R;
 import com.jdkukarf.model.base.BaseActivity;
@@ -97,12 +98,23 @@ public class PackagingReceiptActivity extends BaseActivity implements IPackaging
         return pdr_outBill.getText().toString().trim();
     }
 
+    // 获取装载号
+    @Override
+    public String getLoadingNo() {
+        return pdr_loadingNo.getText().toString().trim();
+    }
+
     // 将装载号填充到页面上
     @Override
     public void setViewData(String body) {
         responseEntity = JSON.parseObject(body, CommonResponseEntity.class);
 
         Object returnData = responseEntity.getReturnData();
+        if (returnData != null) {
+            JSONObject jsonObject = JSON.parseObject(returnData.toString());
+            String logisticNo = jsonObject.getString("logisticNo");
+            pdr_loadingNo.setText(logisticNo);
+        }
     }
 
     // 校验页面数据
@@ -114,12 +126,32 @@ public class PackagingReceiptActivity extends BaseActivity implements IPackaging
             return "出库单号不能为空";
         }
 
+        // 校验装载号不能为空
+        String loadingNo = this.getLoadingNo();
+        if (TextUtils.isEmpty(loadingNo)) {
+            return "装载号不能为空";
+        }
+
         return "";
     }
 
     // 清除页面数据
     @Override
     public void cleanView() {
+        pdr_outBill.setText("");
+        pdr_loadingNo.setText("");
+        requestFocus();
+    }
 
+    // 禁用开始拣货按钮
+    @Override
+    public void disableConfirmBtn() {
+        pdr_pk_receipt.setEnabled(false);
+    }
+
+    // 开启开始拣货按钮
+    @Override
+    public void enableConfirmBtn() {
+        pdr_pk_receipt.setEnabled(true);
     }
 }

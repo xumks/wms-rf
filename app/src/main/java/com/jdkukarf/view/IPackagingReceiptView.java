@@ -7,6 +7,9 @@ public interface IPackagingReceiptView extends IBaseNetView {
     // 获取出库单号
     public String getOutBillNo();
 
+    // 获取装载号
+    public String getLoadingNo();
+
     // 设置页面数据
     public void setViewData(String body);
 
@@ -15,4 +18,10 @@ public interface IPackagingReceiptView extends IBaseNetView {
 
     // 清除页面数据
     void cleanView();
+
+    // 禁用开始拣货按钮
+    void disableConfirmBtn();
+
+    // 开启开始拣货按钮
+    public void enableConfirmBtn();
 }
