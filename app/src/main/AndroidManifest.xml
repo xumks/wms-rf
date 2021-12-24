@@ -642,6 +642,22 @@
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
 
+        <!-- 拣货派单 -->
+        <activity
+            android:name=".ui.activity.workbench.picking.PackagingDispatchActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 拣货回单 -->
+        <activity
+            android:name=".ui.activity.workbench.picking.PackagingReceiptActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileProvider"

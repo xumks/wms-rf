@@ -356,4 +356,16 @@ public class ApiServer {
     public static String RfWaveAllocNext = "rfweb/rfController/RfWaveAllocNext.shtml";
     // 订单波次分配--确认分配
     public static String RfWaveNoAllocConfirm = "rfweb/rfController/RfWaveNoAllocConfirm.shtml";
+
+    /**
+     * 拣货派单
+     * @Auth: yuxueqing
+     * @Date: 2021-12-17 9:32
+     */
+    //通过出库单号获取装载号
+    public static String rfPkScanSoNo = "rfweb/rfController/rfPkScanSoNo.shtml";
+    //拣货派单
+    public static String rfPkDistribute = "rfweb/rfController/rfPkDistribute.shtml";
+    //拣货回单
+    public static String rfPkReceipt = "rfweb/rfController/rfPkReceipt.shtml";
 }

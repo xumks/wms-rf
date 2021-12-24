@@ -53,6 +53,8 @@ import com.jdkukarf.ui.activity.workbench.picking.FirstPackActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingRecordActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingActivity;
+import com.jdkukarf.ui.activity.workbench.picking.PackagingDispatchActivity;
+import com.jdkukarf.ui.activity.workbench.picking.PackagingReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.quality.QcQualityTestingActivity;
 import com.jdkukarf.ui.activity.workbench.shelves.ShelvesBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PalletChangeActivity;
@@ -326,6 +328,12 @@ public class MainFragment extends BaseFragment {
                 break;
             case "5950302":
                 entitys.add(new ItemEntity("订单波次分配", WaveNoAllocationActivity.class));
+                break;
+            case "595037":
+                entitys.add(new ItemEntity("拣货派单", PackagingDispatchActivity.class));
+                break;
+            case "595038":
+                entitys.add(new ItemEntity("拣货回单", PackagingReceiptActivity.class));
                 break;
         }
     }
