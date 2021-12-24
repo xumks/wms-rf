@@ -5,19 +5,19 @@ package com.jdkukarf.view;
  */
 public interface IPackagingDispatchView extends IBaseNetView {
     // 获取出库单号
-    public String getOutBillNo();
+    String getOutBillNo();
 
     // 获取工号
-    public String getEmployeeNo();
+    String getEmployeeNo();
 
     // 获取装载号
-    public String getLoadingNo();
+    String getLoadingNo();
 
     // 设置页面数据
-    public void setViewData(String body);
+    void setViewData(String body);
 
     // 校验页面数据是否符合要求
-    public String validViewData();
+    String validViewData();
 
     // 清除页面数据
     void cleanView();
@@ -26,6 +26,6 @@ public interface IPackagingDispatchView extends IBaseNetView {
     void disableConfirmBtn();
 
     // 开启开始拣货按钮
-    public void enableConfirmBtn();
+    void enableConfirmBtn();
 
 }
