@@ -138,11 +138,12 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         serialNumber.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+                requestFocus();
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
                         || i == EditorInfo.IME_ACTION_DONE) {
                     time = new Date().getTime();
                     startTime = new Date().getTime();
-                    serialNumber.setEnabled(false);
+//                    serialNumber.setEnabled(false);
                     numberPickingComfirePresent.getWMSRF_PK_CheckSerialNo();
                 }
                 return true;
@@ -416,7 +417,6 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         Log.d(TAG, "整个序列号拣货操作时间：" + (new Date().getTime() - startTime));
     }
 
-
     @Override
     public void numberPickingSuccessfully() {
         Bundle bundle = new Bundle();
@@ -446,4 +446,13 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         return "";
     }
 
+    public void requestFocus() {
+        serialNumber.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                serialNumber.clearFocus();
+                serialNumber.requestFocus();
+            }
+        }, 200);
+    }
 }

@@ -130,6 +130,18 @@ public class DeliverSapBlindPresenter extends BasePresenter {
 
                         ArrayList<CodeMaster> codeMasterList = JSON.parseObject(body,new TypeReference<ArrayList<CodeMaster>>(){});
 
+                        // 2021-12-31 yuxueqing
+                        // 去除'跨组织调出'选项     -------start
+                        if("SYS_WM_SO_TYPE".equals(cfgKey)){
+                            for (int i = 0; i < codeMasterList.size(); i++) {
+                                if(!TextUtils.isEmpty(codeMasterList.get(i).getCode())
+                                        && "AO_KZZCK_SAP".equals(codeMasterList.get(i).getCode())){
+                                    codeMasterList.remove(i);
+                                }
+                            }
+                        }
+                        // 去除'跨组织调出'选项     -------end
+
                         iDeliverSapBlindView.initSelectData(cfgKey, tranJsonToItemEntityList(codeMasterList));
                     }
 
