@@ -82,7 +82,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
     @Override
     protected void onStart() {
         super.onStart();
-//        requestPermission(null);
+        requestPermission(null);
         getOriginalData(filePath);
     }
 
@@ -126,8 +126,8 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
                     playErrorSoundPool();
                 } else {
                     getInventoryExcelEntity(date);
-//                    requestPermission(getInventoryExcelEntity(date));
-                    scanOperate(getInventoryExcelEntity(date));
+                    requestPermission(getInventoryExcelEntity(date));
+//                    scanOperate(getInventoryExcelEntity(date));
 //                    scanOperate(filePath,getInventoryExcelEntity(date));
                 }
                 return false;
