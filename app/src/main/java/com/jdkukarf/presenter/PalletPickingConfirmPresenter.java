@@ -50,7 +50,8 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         Log.d(TAG,"调用WMSRF_PK_CheckSerialNo接口（成功）："+iPalletPickingConfirmView.getTime());
-                        iPalletPickingConfirmView.scanSerialDetail( JSON.parseObject(body).getString("skuCode"));
+//                        iPalletPickingConfirmView.scanSerialDetail( JSON.parseObject(body).getString("skuCode"));
+                        iPalletPickingConfirmView.scanSerialDetailAll(body);
                     }
 
                     @Override

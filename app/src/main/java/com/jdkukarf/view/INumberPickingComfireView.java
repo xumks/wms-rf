@@ -35,4 +35,6 @@ public interface INumberPickingComfireView extends IBaseNetView {
     void setTime(long time);
 
     String getTrayCode();
+
+    void requestFocus();
 }
