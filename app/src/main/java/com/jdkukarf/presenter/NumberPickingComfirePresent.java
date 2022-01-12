@@ -102,6 +102,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         item.setDef5(JSON.parseObject(body).getString("def5"));
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
+                        iNumberPickingComfireView.requestFocus();
                     }
 
                     @Override
@@ -142,6 +143,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         iNumberPickingComfireView.showMsg("拣货成功！");
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
+                        iNumberPickingComfireView.requestFocus();
                     }
 
                     @Override

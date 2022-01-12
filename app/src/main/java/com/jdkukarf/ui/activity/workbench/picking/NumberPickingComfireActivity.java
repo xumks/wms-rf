@@ -85,8 +85,13 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
     @Override
     public void initView() {
         serialNumber.setEnabled(true);
-        serialNumber.clearFocus();
-        serialNumber.requestFocus();
+
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                serialNumber.clearFocus();
+                serialNumber.requestFocus();
+            }
+        });
         setToolBarTitle(getResources().getString(R.string.number_picking_comfire));
         storehouse.setEnabled(false);
         norms.setEnabled(false);
@@ -138,12 +143,11 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         serialNumber.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-                requestFocus();
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
                         || i == EditorInfo.IME_ACTION_DONE) {
                     time = new Date().getTime();
                     startTime = new Date().getTime();
-//                    serialNumber.setEnabled(false);
+                    serialNumber.setEnabled(false);
                     numberPickingComfirePresent.getWMSRF_PK_CheckSerialNo();
                 }
                 return true;
@@ -209,6 +213,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
             seriallList.add(currentSerialNumber);
             seriallMap.put(currentSerialNumber, currentSerialNumber);
             serialNumber.setEnabled(true);
+            requestFocus();
         }
     }
 
@@ -446,7 +451,9 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         return "";
     }
 
+    @Override
     public void requestFocus() {
+        serialNumber.setEnabled(true);
         serialNumber.postDelayed(new Runnable() {
             @Override
             public void run() {
