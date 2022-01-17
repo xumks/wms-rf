@@ -102,6 +102,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                         iPalletPickingConfirmView.setViewData(item);
                         iPalletPickingConfirmView.setCounts(item);
                         iPalletPickingConfirmView.setPallets(JSON.parseObject(body).getString("qtypkPl"));
+                        iPalletPickingConfirmView.requestFocus();
                     }
 
                     @Override
@@ -142,6 +143,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                         iPalletPickingConfirmView.showMsg("拣货成功！");
                         iPalletPickingConfirmView.setViewData(item);
                         iPalletPickingConfirmView.setCounts(item);
+                        iPalletPickingConfirmView.requestFocus();
                     }
 
                     @Override

@@ -87,8 +87,13 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
     @Override
     public void initView() {
         serialNumber.setEnabled(true);
-        serialNumber.clearFocus();
-        serialNumber.requestFocus();
+
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                serialNumber.clearFocus();
+                serialNumber.requestFocus();
+            }
+        });
         setToolBarTitle(getResources().getString(R.string.pallet_picking_comfire));
         storehouse.setEnabled(false);
         norms.setEnabled(false);
@@ -490,6 +495,18 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
                 }
             }, 100);
         }
+    }
+
+    @Override
+    public void requestFocus() {
+        serialNumber.setEnabled(true);
+        serialNumber.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                serialNumber.clearFocus();
+                serialNumber.requestFocus();
+            }
+        }, 200);
     }
 
 }
