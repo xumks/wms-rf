@@ -19,7 +19,8 @@ import com.jdkukarf.ui.activity.workbench.delivery.DeliverBlindActivity;
 import com.jdkukarf.ui.activity.workbench.delivery.DeliverGoodsActivity;
 import com.jdkukarf.ui.activity.workbench.delivery.DeliverSapBlindActivity;
 import com.jdkukarf.ui.activity.workbench.delivery.TransferAllocationActivity;
-import com.jdkukarf.ui.activity.workbench.goods.CompleteOrderMoveActivity;
+import com.jdkukarf.ui.activity.workbench.goods.CompleteLoadingActivity;
+import com.jdkukarf.ui.activity.workbench.goods.CompleteMoveActivity;
 import com.jdkukarf.ui.activity.workbench.goods.DevelopmentPartActivity;
 import com.jdkukarf.ui.activity.workbench.goods.DevelopmentSerialActivity;
 import com.jdkukarf.ui.activity.workbench.goods.LoadingGoodsActivity;
@@ -337,10 +338,10 @@ public class MainFragment extends BaseFragment {
                 entitys.add(new ItemEntity("拣货回单", PackagingReceiptActivity.class));
                 break;
             case "595401":
-                entitys.add(new ItemEntity("完工移动", CompleteOrderMoveActivity.class));
+                entitys.add(new ItemEntity("完工移动", CompleteMoveActivity.class));
                 break;
             case "595402":
-                entitys.add(new ItemEntity("完工装车", PackagingReceiptActivity.class));
+                entitys.add(new ItemEntity("完工装车", CompleteLoadingActivity.class));
                 break;
         }
     }

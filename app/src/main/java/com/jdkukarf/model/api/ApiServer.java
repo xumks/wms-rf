@@ -368,4 +368,16 @@ public class ApiServer {
     public static String rfPkDistribute = "rfweb/rfController/rfPkDistribute.shtml";
     //拣货回单
     public static String rfPkReceipt = "rfweb/rfController/rfPkReceipt.shtml";
+
+    /**
+     *
+     * @Auth: yuxueqing
+     * @Date: 2022-12-18 9:50
+     */
+    //非园区仓完工-完工移动-检查序列号
+    public static String ciMoveCheckSerial = "rfweb/rfController/notBaseCompleteController/move/checkAndSaveSerialNo.shtml";
+    //非园区仓完工-完工移动-移除序列号
+    public static String removeMoveSerialByPk = "rfweb/rfController/notBaseCompleteController/move/removeMoveSerialByPk.shtml";
+    //非园区仓完工-完工装车-下一步
+    public static String completeLoadNextStep = "rfweb/rfController/notBaseCompleteController/loading/nextStep.shtml";
 }

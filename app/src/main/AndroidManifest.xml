@@ -660,7 +660,7 @@
 
         <!-- 完工移动 -->
         <activity
-            android:name=".ui.activity.workbench.goods.CompleteOrderMoveActivity"
+            android:name=".ui.activity.workbench.goods.CompleteMoveActivity"
             android:configChanges="orientation|keyboardHidden"
             android:screenOrientation="portrait"
             android:theme="@style/activityFinish"
@@ -668,7 +668,15 @@
 
         <!-- 完工装车 -->
         <activity
-            android:name=".ui.activity.workbench.goods.CompleteOrderLoadingActivity"
+            android:name=".ui.activity.workbench.goods.CompleteLoadingActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 完工装车确认 -->
+        <activity
+            android:name=".ui.activity.workbench.goods.CompleteLoadingConfirmActivity"
             android:configChanges="orientation|keyboardHidden"
             android:screenOrientation="portrait"
             android:theme="@style/activityFinish"

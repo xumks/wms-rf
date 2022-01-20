@@ -225,4 +225,6 @@
     <string name="employee_no">工&#8195;&#8195;号：</string>
     <string name="start_package">开始拣货</string>
     <string name="end_package">结束拣货</string>
+
+
 </resources>

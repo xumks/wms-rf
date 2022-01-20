@@ -13,14 +13,21 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jdkukarf.R;
 import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.entity.CompleteLoadingEntity;
+import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.ui.adapter.Adapter_ReceiveGood_Add;
-import com.jdkukarf.view.ICompleteOrderMoveActivity;
+import com.jdkukarf.view.ICompleteLoadConfirmView;
 import com.jdkukarf.widget.CleanEditText;
 
 import butterknife.BindView;
 import butterknife.OnClick;
 
-public class CompleteOrderLoadingActivity extends BaseActivity implements ICompleteOrderMoveActivity {
+/**
+ * 完工装车确认
+ *
+ * @author yuxueqing
+ */
+public class CompleteLoadingConfirmActivity extends BaseActivity implements ICompleteLoadConfirmView {
     //序列号
     @BindView(R.id.serialNumber)
     CleanEditText serialNumber;
@@ -39,6 +46,9 @@ public class CompleteOrderLoadingActivity extends BaseActivity implements ICompl
 
     private Adapter_ReceiveGood_Add adapter;
     private LinearLayoutManager layoutManager;
+
+    private String carNo = "";
+    private String moveInWhCode = "";
 
     @Override
     protected int initContentView() {
@@ -60,6 +70,13 @@ public class CompleteOrderLoadingActivity extends BaseActivity implements ICompl
     @Override
     protected void initData() {
         setToolBarTitle("完工装车");
+
+        // 获取上个页面传过来的参数，并提取车牌号和调入仓库等信息
+        CompleteLoadingEntity inParam = (CompleteLoadingEntity) getIntent().getSerializableExtra("inParam");
+        if (inParam != null) {
+            carNo = inParam.getCarNo();
+            moveInWhCode = inParam.getMoveInWhCode();
+        }
     }
 
     @Override
@@ -101,7 +118,7 @@ public class CompleteOrderLoadingActivity extends BaseActivity implements ICompl
     }
 
     @Override
-    public void requestSerialNumFocus(){
+    public void requestSerialNumFocus() {
         serialNumber.setEnabled(true);
         getWindow().getDecorView().post(new Runnable() {
             public void run() {

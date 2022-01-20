@@ -77,58 +77,6 @@
                     android:text="@string/zero"
                     android:textSize="18sp" />
             </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/serial_sap_order_no_label"
-                    android:textSize="18sp" />
-
-                <com.jdkukarf.widget.CleanEditText
-                    android:id="@+id/serial_sap_order_no"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/hint_scan_input"
-                    android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/serial_sap_order_line_no_label"
-                    android:textSize="18sp" />
-
-                <com.jdkukarf.widget.CleanEditText
-                    android:id="@+id/serial_sap_order_line_no"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/hint_scan_input"
-                    android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint" />
-            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
@@ -145,7 +93,7 @@
                 android:layout_margin="5dp"
                 android:layout_weight="1"
                 android:background="@drawable/btn_selector_blue"
-                android:text="@string/comfire_receive"
+                android:text="@string/comfire"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />
         </LinearLayout>
