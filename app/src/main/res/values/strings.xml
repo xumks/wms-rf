@@ -226,5 +226,8 @@
     <string name="start_package">开始拣货</string>
     <string name="end_package">结束拣货</string>
 
+    <string name="load_no">装车号：</string>
+    <string name="load_confirm">装车确认</string>
+
 
 </resources>

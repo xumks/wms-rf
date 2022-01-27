@@ -76,6 +76,7 @@ public class CompleteLoadingPresenter extends BasePresenter {
 
     }
 
+    //下一步，保存完工装车头信息
     public void nextStep() {
         JSONObject jsonObject = new JSONObject();
         String carNo = iCompleteLoadView.getCarNo();//车牌号
@@ -88,7 +89,8 @@ public class CompleteLoadingPresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iCompleteLoadView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        CompleteLoadingEntity completeLoadingEntity = JSON.parseObject(body, CompleteLoadingEntity.class);
+                        String resultData = ResultUtils.getResultData(body);
+                        CompleteLoadingEntity completeLoadingEntity = JSON.parseObject(resultData, CompleteLoadingEntity.class);
                         if(completeLoadingEntity==null || TextUtils.isEmpty(completeLoadingEntity.getLoadNo())){
                             iCompleteLoadView.showMsg("生成装车单号失败，请重试！");
                             return;

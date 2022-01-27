@@ -49,8 +49,8 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
     private CompleteLoadingPresenter completeLoadingPresenter;
     private List<ItemEntity> moveInWhList = new ArrayList<ItemEntity>();
     private String moveInWhCode = "";
-    private CompleteLoadingEntity completeLoadingEntity;
-    private String loadNo;
+    private CompleteLoadingEntity completeLoadingEntity = new CompleteLoadingEntity();
+    private String loadNo = "";
 
     private BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver() {
         @Override
@@ -142,8 +142,7 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
 
     @Override
     public void openConfirmActivity() {
-        completeLoadingEntity.setCarNo(getCarNo());
-        completeLoadingEntity.setMoveInWhCode(moveInWhCode);
+        completeLoadingEntity.setLoadNo(this.getLoadNo());
 
         Utils.start_Activity(CompleteLoadingActivity.this, CompleteLoadingConfirmActivity.class, "inParam", completeLoadingEntity);
     }

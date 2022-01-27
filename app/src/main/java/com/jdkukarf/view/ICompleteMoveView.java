@@ -1,7 +1,8 @@
 package com.jdkukarf.view;
 
-import com.jdkukarf.model.entity.SerialDetailEntity;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
+
+import java.util.List;
 
 public interface ICompleteMoveView extends IBaseNetView {
 
@@ -17,6 +18,7 @@ public interface ICompleteMoveView extends IBaseNetView {
     // 获取序列号
     String getSerialNumber();
 
+    // 向适配器中添加数据
     void addAdapterData(SerialDetailNewEntity entity);
 
     // 删除适配器中数据
@@ -24,5 +26,9 @@ public interface ICompleteMoveView extends IBaseNetView {
 
     void setMoveNo(String moveNo);
 
+    // 给移动单号赋值
     String getMoveNo();
+
+    // 获取适配器数据
+    List<Object> getAdapterData();
 }

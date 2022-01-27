@@ -3,7 +3,6 @@ package com.jdkukarf.presenter;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
-import com.jdkukarf.model.entity.SerialDetailEntity;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 import com.jdkukarf.model.util.ResultUtils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -22,26 +21,6 @@ public class CompleteMovePresenter extends BasePresenter {
         this.iCompleteMoveView = iCompleteMoveView;
     }
 
-    // 调入仓库 下拉框
-    public void getSelectBox() {
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("type", "SYS_WM_LOAD_PORT");
-
-        HttpRequest.postString(ApiServer.WMSRF_RC_QuerySelectBox, jsonObject)
-                .subscribe(new BaseObserver<String>(iCompleteMoveView) {
-
-                    @Override
-                    protected void onSucceesBaseBean(String body) {
-
-                    }
-                });
-    }
-
-    // 点击下一步方法
-    public void getWMSRF_PK_GetPick() {
-
-    }
-
     // 检查序列号,扫描数量不能超过序列号档案的完工数
     public void checkSerialNo() {
         JSONObject jsonObject = new JSONObject();
@@ -56,6 +35,7 @@ public class CompleteMovePresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         String resultData = ResultUtils.getResultData(body);
                         SerialDetailNewEntity serialDetailEntity = JSON.parseObject(resultData, SerialDetailNewEntity.class);
+                        serialDetailEntity.setQrCode(serialNumber);
                         iCompleteMoveView.addAdapterData(serialDetailEntity);
                         iCompleteMoveView.setMoveNo(serialDetailEntity.getMoveNo());
                     }
@@ -75,9 +55,9 @@ public class CompleteMovePresenter extends BasePresenter {
     }
 
     // 通过主键删除移动序列号表数据
-    public void removeMoveSerialByPk(Long jobId,int position) {
+    public void removeMoveSerialByPk(Long jobId, int position) {
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("jobId",jobId);
+        jsonObject.put("jobId", jobId);
 
         HttpRequest.postString(ApiServer.removeMoveSerialByPk, jsonObject)
                 .subscribe(new BaseObserver<String>(iCompleteMoveView) {

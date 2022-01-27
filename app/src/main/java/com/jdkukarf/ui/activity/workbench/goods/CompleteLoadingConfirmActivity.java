@@ -1,5 +1,6 @@
 package com.jdkukarf.ui.activity.workbench.goods;
 
+import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -13,9 +14,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jdkukarf.R;
 import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.entity.AsnHeardResponseEntity;
 import com.jdkukarf.model.entity.CompleteLoadingEntity;
-import com.jdkukarf.model.entity.ItemEntity;
-import com.jdkukarf.ui.adapter.Adapter_ReceiveGood_Add;
+import com.jdkukarf.model.entity.SerialDetailNewEntity;
+import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.presenter.CompleteLoadingConfirmPresenter;
+import com.jdkukarf.ui.adapter.Adapter_CompleteLoad_Add;
+import com.jdkukarf.ui.adapter.Adapter_CompleteMove_Add;
 import com.jdkukarf.view.ICompleteLoadConfirmView;
 import com.jdkukarf.widget.CleanEditText;
 
@@ -31,52 +36,68 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
     //序列号
     @BindView(R.id.serialNumber)
     CleanEditText serialNumber;
+    //序列号
+    @BindView(R.id.ed_loadNo)
+    CleanEditText edLoadNo;
     //已扫数据显示区
     @BindView(R.id.recycleView)
     RecyclerView mRecyclerView;
     //件数
     @BindView(R.id.numberCounts)
     TextView numberCounts;
-    //确认收货
+    //装车确认
     @BindView(R.id.comfireReceive)
     Button comfireReceive;
     //序列号添加按钮
     @BindView(R.id.add)
     Button add;
 
-    private Adapter_ReceiveGood_Add adapter;
+    private CompleteLoadingConfirmPresenter completeLoadingConfirmPresenter;
+    private Adapter_CompleteLoad_Add adapter;
     private LinearLayoutManager layoutManager;
-
-    private String carNo = "";
-    private String moveInWhCode = "";
+    private String loadNo = "";
 
     @Override
     protected int initContentView() {
-        return R.layout.complete_order_loading;
+        return R.layout.complete_order_loading_confirm;
     }
 
     @Override
-    protected void initView() {
-        //使序列号启用并聚焦
-        requestSerialNumFocus();
-        adapter = new Adapter_ReceiveGood_Add(this);
+    public void initView() {
+        // 序列号框获取焦点
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                serialNumber.clearFocus();
+                serialNumber.requestFocus();
+            }
+        });
+
+        adapter = new Adapter_CompleteLoad_Add(this);
         layoutManager = new LinearLayoutManager(this);
         layoutManager.setOrientation(RecyclerView.VERTICAL);
         mRecyclerView.setItemAnimator(new DefaultItemAnimator());
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setAdapter(adapter);
+
+        serialNumber.setText("");
+        numberCounts.setText("0");
+        loadNo = "";
     }
 
     @Override
-    protected void initData() {
+    public void initData() {
         setToolBarTitle("完工装车");
 
-        // 获取上个页面传过来的参数，并提取车牌号和调入仓库等信息
-        CompleteLoadingEntity inParam = (CompleteLoadingEntity) getIntent().getSerializableExtra("inParam");
-        if (inParam != null) {
-            carNo = inParam.getCarNo();
-            moveInWhCode = inParam.getMoveInWhCode();
+        completeLoadingConfirmPresenter = new CompleteLoadingConfirmPresenter(this);
+
+        CompleteLoadingEntity completeLoadingEntity = (CompleteLoadingEntity) getIntent().getSerializableExtra("inParam");
+        if (completeLoadingEntity == null) {
+            showMsg("获取数据异常！");
+            return;
         }
+
+        edLoadNo.setText(completeLoadingEntity.getLoadNo());
+        loadNo = completeLoadingEntity.getLoadNo();
     }
 
     @Override
@@ -84,9 +105,8 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
         serialNumber.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-                if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
-                        || i == EditorInfo.IME_ACTION_DONE) {
-                    // todo 扫描序列号后逻辑
+                if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP)) || i == EditorInfo.IME_ACTION_DONE) {
+                    setAdapterData();
                 }
                 return false;
             }
@@ -94,8 +114,10 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
         adapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
-                adapter.remove(position);
-                numberCounts.setText("" + adapter.getData().size());
+                //删除后台数据
+                SerialDetailNewEntity data = (SerialDetailNewEntity) adapter.getData().get(position);
+                long jobId = data.getJobId();
+                completeLoadingConfirmPresenter.removeMoveSerialByPk(jobId, position);
             }
         });
     }
@@ -103,13 +125,22 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
     @OnClick({R.id.add, R.id.comfireReceive})
     void onClick(View v) {
         switch (v.getId()) {
-            case R.id.add: {//序列号加入
+            case R.id.add: {// 序列号加入
+                setAdapterData();
                 break;
             }
-            case R.id.comfireReceive: {//确认
+            case R.id.comfireReceive: {// 确认
+                initView();
+                //回到完工装车确认前页面
+                Utils.start_Activity(this, CompleteLoadingActivity.class);
                 break;
             }
         }
+    }
+
+    @Override
+    public String getSerialNumber() {
+        return serialNumber.getText().toString().trim();
     }
 
     @Override
@@ -126,5 +157,54 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
                 serialNumber.requestFocus();
             }
         });
+    }
+
+    private void setAdapterData() {
+        requestSerialNumFocus();
+        if (TextUtils.isEmpty(getSerialNumber())) {
+            showMsg("请先扫描或输入序列号！");
+            playErrorSoundPool();
+            return;
+        }
+        if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
+            showMsg("您输入的序列号有误！");
+            playErrorSoundPool();
+            return;
+        }
+        for (Object item : adapter.getData()) {
+            if (item instanceof SerialDetailNewEntity) {
+                if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailNewEntity) item).getSerialNo())) {
+                    showMsg("该序列号已存在列表！");
+                    playErrorSoundPool();
+                    return;
+                }
+            }
+        }
+        // 检查序列号
+        completeLoadingConfirmPresenter.checkSerialNo();
+    }
+
+    @Override
+    public void addAdapterData(SerialDetailNewEntity entity) {
+        entity.setSerialNo(Utils.getSerialNum(getSerialNumber()));//序列号
+        adapter.addData(entity);
+        numberCounts.setText("" + adapter.getData().size());
+    }
+
+    // 删除适配器中数据
+    @Override
+    public void removeAdaptData(int position) {
+        adapter.remove(position);
+        numberCounts.setText("" + adapter.getData().size());
+    }
+
+    @Override
+    public void setLoadNo(String moveNo) {
+        this.loadNo = moveNo;
+    }
+
+    @Override
+    public String getLoadNo() {
+        return this.loadNo;
     }
 }

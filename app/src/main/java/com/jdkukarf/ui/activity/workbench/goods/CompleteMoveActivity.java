@@ -21,6 +21,9 @@ import com.jdkukarf.ui.adapter.Adapter_CompleteMove_Add;
 import com.jdkukarf.view.ICompleteMoveView;
 import com.jdkukarf.widget.CleanEditText;
 
+import java.util.List;
+import java.util.Map;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 
@@ -44,7 +47,7 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
     private CompleteMovePresenter completeMovePresenter;
     private Adapter_CompleteMove_Add adapter;
     private LinearLayoutManager layoutManager;
-    private String moveNo="";
+    private String moveNo = "";
 
     @Override
     protected int initContentView() {
@@ -69,6 +72,8 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
         mRecyclerView.setAdapter(adapter);
 
         serialNumber.setText("");
+        numberCounts.setText("0");
+        moveNo="";
     }
 
     @Override
@@ -93,9 +98,11 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
             @Override
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
                 //删除后台数据
+//                showMsg("序列号移除成功");
+//                removeAdaptData(position);
                 SerialDetailNewEntity data = (SerialDetailNewEntity) adapter.getData().get(position);
                 long jobId = data.getJobId();
-                completeMovePresenter.removeMoveSerialByPk(jobId,position);
+                completeMovePresenter.removeMoveSerialByPk(jobId, position);
             }
         });
     }
@@ -162,25 +169,46 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
 
     @Override
     public void addAdapterData(SerialDetailNewEntity entity) {
+        String workCode = Utils.getWorkCode(getSerialNumber());
+        String modelNo = Utils.getModelNo(getSerialNumber());
+        String lotNum = Utils.getLotNum(getSerialNumber());
+
         entity.setSerialNo(Utils.getSerialNum(getSerialNumber()));//序列号
+        //工单号
+        if (!TextUtils.isEmpty(workCode)) {
+            entity.setWorkNo(workCode);
+        }
+        //番号
+        if (!TextUtils.isEmpty(modelNo)) {
+            entity.setModelNo(modelNo);
+        }
+        //批次号
+        if (!TextUtils.isEmpty(lotNum)) {
+            entity.setLotNum(lotNum);
+        }
         adapter.addData(entity);
         numberCounts.setText("" + adapter.getData().size());
     }
 
     // 删除适配器中数据
     @Override
-    public void removeAdaptData(int position){
+    public void removeAdaptData(int position) {
         adapter.remove(position);
         numberCounts.setText("" + adapter.getData().size());
     }
 
     @Override
-    public void setMoveNo(String moveNo){
-        this.moveNo=moveNo;
+    public void setMoveNo(String moveNo) {
+        this.moveNo = moveNo;
     }
 
     @Override
-    public String getMoveNo(){
+    public String getMoveNo() {
         return this.moveNo;
+    }
+
+    @Override
+    public List<Object> getAdapterData() {
+        return adapter.getData();
     }
 }

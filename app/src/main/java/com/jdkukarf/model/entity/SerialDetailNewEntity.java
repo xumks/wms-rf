@@ -24,6 +24,17 @@ public class SerialDetailNewEntity extends BaseEntity {
     private String sourceSystem;//  来源系统
     private String purchaseOrder;// 采购单号
 
+    private String loadNo;//完工装车单号
+
+    private String qrCode;
+
+    public String getQrCode() {
+        return qrCode;
+    }
+
+    public void setQrCode(String qrCode) {
+        this.qrCode = qrCode;
+    }
 
     public long getJobId() {
         return jobId;
@@ -183,5 +194,13 @@ public class SerialDetailNewEntity extends BaseEntity {
 
     public void setPurchaseOrder(String purchaseOrder) {
         this.purchaseOrder = purchaseOrder;
+    }
+
+    public String getLoadNo() {
+        return loadNo;
+    }
+
+    public void setLoadNo(String loadNo) {
+        this.loadNo = loadNo;
     }
 }
