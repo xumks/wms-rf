@@ -160,9 +160,9 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
         }
     }
 
-    // 选择装车口
+    // 选择调入仓库
     public void showListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择装车口", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入仓库", itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
