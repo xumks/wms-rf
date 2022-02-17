@@ -682,6 +682,22 @@
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
 
+        <!-- 调拨装车 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.TransferLoadActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 调拨装车确认 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.TransferLoadConfirmActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileProvider"

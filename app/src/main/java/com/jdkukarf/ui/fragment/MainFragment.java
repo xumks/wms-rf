@@ -45,6 +45,7 @@ import com.jdkukarf.ui.activity.workbench.inventory.InventorySearchActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryTrackingBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.ReturnLocationPalletActivity;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferByVirtualSerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferEntireLocActivity;
@@ -76,6 +77,7 @@ import java.util.List;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import butterknife.BindView;
 
 import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_LOAD_VEHICLE;
@@ -342,6 +344,9 @@ public class MainFragment extends BaseFragment {
                 break;
             case "595402":
                 entitys.add(new ItemEntity("完工装车", CompleteLoadingActivity.class));
+                break;
+            case "595097":
+                entitys.add(new ItemEntity("调拨装车", TransferLoadActivity.class));
                 break;
         }
     }

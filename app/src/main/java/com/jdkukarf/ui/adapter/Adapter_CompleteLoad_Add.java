@@ -5,6 +5,7 @@ import android.content.Context;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.jdkukarf.R;
+import com.jdkukarf.model.entity.QueryOwnerSkuDetailsEntity;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 
 /**
@@ -36,6 +37,12 @@ public class Adapter_CompleteLoad_Add extends BaseQuickAdapter<Object, BaseViewH
 
             helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
             helper.setText(R.id.serialNumber, ((SerialDetailNewEntity) item).getSerialNo());   //序号的值
+            helper.getView(R.id.remove).setEnabled(isRemove);
+        } else if (item instanceof QueryOwnerSkuDetailsEntity) {
+            helper.setGone(R.id.tv_serialTitle, false);
+            helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
+            helper.setText(R.id.serialNumber, "工单：" + ((QueryOwnerSkuDetailsEntity) item).getWorkNo() +
+                    "，数量：" + ((QueryOwnerSkuDetailsEntity) item).getQty());
             helper.getView(R.id.remove).setEnabled(isRemove);
         } else {
             helper.setGone(R.id.tv_serialTitle, true);

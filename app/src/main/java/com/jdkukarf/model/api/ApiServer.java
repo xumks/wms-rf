@@ -385,4 +385,11 @@ public class ApiServer {
     public static String ciLoadCheckSerial = "rfweb/rfController/notBaseCompleteController/loading/checkAndSaveSerialNo.shtml";
     //非园区仓完工-完工装车-移除序列号
     public static String removeLoadSerialByPk = "rfweb/rfController/notBaseCompleteController/loading/removeLoadSerialNoByPk.shtml";
+
+    //调拨装车-下一步
+    public static String transferLoadNextStep = "rfweb/rfController/transferLoadController/nextStep.shtml";
+    //调拨装车-检查序列号
+    public static String transferLoadCheckSerial = "rfweb/rfController/transferLoadController/checkAndSaveSerialNo.shtml";
+    //调拨装车-移除序列号
+    public static String removeTransferLoadSerialByPk = "rfweb/rfController/transferLoadController/removeLoadSerialNoByPk.shtml";
 }

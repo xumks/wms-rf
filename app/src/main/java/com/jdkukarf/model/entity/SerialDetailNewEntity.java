@@ -28,6 +28,16 @@ public class SerialDetailNewEntity extends BaseEntity {
 
     private String qrCode;
 
+    private boolean isSerial;
+
+    public boolean isSerial() {
+        return isSerial;
+    }
+
+    public void setSerial(boolean serial) {
+        isSerial = serial;
+    }
+
     public String getQrCode() {
         return qrCode;
     }

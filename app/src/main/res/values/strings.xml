@@ -29,6 +29,7 @@
     <string name="my">我的</string>
 
     <string name="zero">0</string>
+    <string name="one">1</string>
 
     <string name="sourceLocation">源&#8194;库&#8194;位：</string>
     <string name="totalNumber">总&#8194;数&#8194;量：</string>
@@ -45,6 +46,7 @@
     <string name="model">型&#8195;&#8195;号：</string>
     <string name="carNo">车&#8194;牌&#8194;号：</string>
     <string name="loadingNo">装&#8194;载&#8194;号：</string>
+    <string name="transferLoadNo">装载号：</string>
     <string name="loadingPort">装&#8194;车&#8194;口：</string>
     <string name="warehouseBill">入库单号：</string>
     <string name="num_add">序列号加入</string>
@@ -149,6 +151,7 @@
     <string name="hint_transferredWarehouse">请选择调入仓库</string>
     <string name="hint_carNo">请输入车牌号</string>
     <string name="hint_scan_input">请扫描或输入</string>
+    <string name="hint_scan_qty">数量</string>
     <string name="hint_scan_select">请扫描或选择</string>
     <string name="hint_input">请输入</string>
     <string name="hint_warehouseBill">请扫描或输入入库单号</string>
