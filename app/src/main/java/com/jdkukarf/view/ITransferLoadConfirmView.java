@@ -34,4 +34,17 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
     void disableQtyAndConfirm();
 
     void enableQtyAndConfirm();
+
+    public SerialDetailNewEntity getSerialDetailEntity();
+
+    public void setSerialDetailEntity(SerialDetailNewEntity serialDetailEntity);
+
+    // 非序列号管理产品，手动向适配器加入数据
+    void addAdapterDataManual(SerialDetailNewEntity serialDetailEntity,Boolean addFlag);
+
+    // 获取数量
+    public Integer getQty();
+
+    // 跳转到上个页面
+    void toLastPage();
 }

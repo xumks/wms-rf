@@ -1,5 +1,7 @@
 package com.jdkukarf.ui.activity.workbench.goods;
 
+import android.content.Intent;
+import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.View;
@@ -11,14 +13,17 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.alibaba.fastjson.JSON;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jdkukarf.R;
+import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.AsnHeardResponseEntity;
 import com.jdkukarf.model.entity.CompleteLoadingEntity;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.CompleteLoadingConfirmPresenter;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadActivity;
 import com.jdkukarf.ui.adapter.Adapter_CompleteLoad_Add;
 import com.jdkukarf.ui.adapter.Adapter_CompleteMove_Add;
 import com.jdkukarf.view.ICompleteLoadConfirmView;
@@ -90,7 +95,8 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
 
         completeLoadingConfirmPresenter = new CompleteLoadingConfirmPresenter(this);
 
-        CompleteLoadingEntity completeLoadingEntity = (CompleteLoadingEntity) getIntent().getSerializableExtra("inParam");
+//        CompleteLoadingEntity completeLoadingEntity = (CompleteLoadingEntity) getIntent().getSerializableExtra("inParam");
+        CompleteLoadingEntity completeLoadingEntity = JSON.parseObject(getIntent().getStringExtra("inParam"), CompleteLoadingEntity.class);
         if (completeLoadingEntity == null) {
             showMsg("获取数据异常！");
             return;
@@ -130,8 +136,15 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
                 break;
             }
             case R.id.comfireReceive: {// 确认
-                initView();
+//                initView();
                 //回到完工装车确认前页面
+//                Utils.start_Activity(this, CompleteLoadingActivity.class);
+                //回到调拨装车确认前页面
+                Bundle bundle = new Bundle();
+                bundle.putString(Constants.BROADCAST_CODE, "clean");
+                Intent i = new Intent(Constants.BROADCAST_ACTION);
+                i.putExtras(bundle);
+                sendBroadcast(i);
                 Utils.start_Activity(this, CompleteLoadingActivity.class);
                 break;
             }

@@ -13,6 +13,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.TextView;
 
+import com.alibaba.fastjson.JSON;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jakewharton.rxbinding2.view.RxView;
 import com.jdkukarf.R;
@@ -26,6 +27,8 @@ import com.jdkukarf.ui.activity.workbench.delivery.DeliverSapBlindActivity;
 import com.jdkukarf.view.ICompleteLoadView;
 import com.jdkukarf.widget.CleanEditText;
 import com.jdkukarf.widget.ListSelectDialog;
+
+import org.apache.http.message.BasicNameValuePair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +64,7 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
                 if (extras != null) {
                     String message = extras.getString(Constants.BROADCAST_CODE);
                     if (message.contains("clean")) {
+                        cleanData();
                     }
                 }
             }
@@ -96,6 +100,7 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
         completeLoadingPresenter = new CompleteLoadingPresenter(this);
         // 获取调入仓库下拉框数据
         completeLoadingPresenter.getSelectBox();
+
         registerBoradcastReceiver();
     }
 
@@ -144,7 +149,7 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
     public void openConfirmActivity() {
         completeLoadingEntity.setLoadNo(this.getLoadNo());
 
-        Utils.start_Activity(CompleteLoadingActivity.this, CompleteLoadingConfirmActivity.class, "inParam", completeLoadingEntity);
+        Utils.start_Activity(this, CompleteLoadingConfirmActivity.class, new BasicNameValuePair("inParam", JSON.toJSONString(completeLoadingEntity)));
     }
 
     @Override
@@ -210,5 +215,21 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
     @Override
     public String getLoadNo() {
         return this.loadNo;
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mBroadcastReceiver != null) {
+            unregisterReceiver(mBroadcastReceiver);
+        }
+    }
+
+    public void cleanData() {
+        moveInWhCode = "";
+        completeLoadingEntity = new CompleteLoadingEntity();
+        loadNo = "";
+        tv_trwh.setText("");
+        ed_carNo.setText("");
     }
 }

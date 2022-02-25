@@ -19,11 +19,16 @@ import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 import com.jdkukarf.model.entity.TransferLoadEntity;
+import com.jdkukarf.model.util.ArithUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.TransferLoadConfirmPresenter;
 import com.jdkukarf.ui.adapter.Adapter_CompleteLoad_Add;
+import com.jdkukarf.ui.adapter.Adapter_TransferLoad_Add;
 import com.jdkukarf.view.ITransferLoadConfirmView;
 import com.jdkukarf.widget.CleanEditText;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -61,9 +66,10 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     Button add;
 
     private TransferLoadConfirmPresenter transferLoadConfirmPresenter;
-    private Adapter_CompleteLoad_Add adapter;
+    private Adapter_TransferLoad_Add adapter;
     private LinearLayoutManager layoutManager;
     private String ldNo = "";
+    private SerialDetailNewEntity serialDetailEntity = null;// 当非序列号管理产品时，校验后的数据保存到这里
 
     @Override
     protected int initContentView() {
@@ -80,7 +86,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             }
         });
 
-        adapter = new Adapter_CompleteLoad_Add(this);
+        adapter = new Adapter_TransferLoad_Add(this);
         layoutManager = new LinearLayoutManager(this);
         layoutManager.setOrientation(RecyclerView.VERTICAL);
         mRecyclerView.setItemAnimator(new DefaultItemAnimator());
@@ -142,21 +148,29 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     @OnClick({R.id.add, R.id.comfireReceive})
     void onClick(View v) {
         switch (v.getId()) {
-            case R.id.add: {// 序列号加入
+            case R.id.add: {// 确认
+                //
                 setAdapterData(true);
                 break;
             }
-            case R.id.comfireReceive: {// 确认
-                initView();
-                //回到调拨装车确认前页面
-                Bundle bundle = new Bundle();
-                bundle.putString(Constants.BROADCAST_CODE, "clean");
-                Intent i = new Intent(Constants.BROADCAST_ACTION);
-                i.putExtras(bundle);
-                sendBroadcast(i);
-                Utils.start_Activity(this, TransferLoadActivity.class);
+            case R.id.comfireReceive: {// 确认装车
+                transferLoadConfirmPresenter.confirmLd();
                 break;
             }
+        }
+    }
+
+    // 非序列号管理产品，手动向适配器加入数据
+    @Override
+    public void addAdapterDataManual(SerialDetailNewEntity serialDetailEntity, Boolean addFlag) {
+        this.enableQtyAndConfirm();
+        this.setSerialDetailEntity(serialDetailEntity);
+        this.setQty(1);
+
+        if (addFlag) {
+            addAdapterData(serialDetailEntity);
+            this.disableQtyAndConfirm();
+            this.setQty(1);
         }
     }
 
@@ -181,6 +195,15 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         });
     }
 
+    @Override
+    public Integer getQty() {
+        return Integer.valueOf(serialNoQty.getText().toString().trim());
+    }
+
+    public void setQty(Integer qty) {
+        serialNoQty.setText(qty + "");
+    }
+
     private void setAdapterData(Boolean addFlag) {
         requestSerialNumFocus();
         if (TextUtils.isEmpty(getEdLogisticsNo())) {
@@ -198,25 +221,53 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             playErrorSoundPool();
             return;
         }
-        for (Object item : adapter.getData()) {
-            if (item instanceof SerialDetailNewEntity) {
-                if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailNewEntity) item).getSerialNo())) {
-                    showMsg("该序列号已存在列表！");
-                    playErrorSoundPool();
-                    return;
-                }
-            }
+        if (TextUtils.isEmpty(getEdLogisticsNo())) {
+            showMsg("请先扫描或输入装载号！");
+            playErrorSoundPool();
+            return;
         }
+
         // 检查序列号
         transferLoadConfirmPresenter.checkSerialNo(addFlag);
     }
 
     @Override
     public void addAdapterData(SerialDetailNewEntity entity) {
-        entity.setSerialNo(Utils.getSerialNum(getSerialNumber()));//序列号
+        List<Object> list = adapter.getData();
+        if (list != null && list.size() > 0 && entity!=null && !entity.isSerial()) {
+            List<SerialDetailNewEntity> items = new ArrayList<>();
+            for (int i = 0; i < list.size(); i++) {
+                Object item = list.get(i);
+                SerialDetailNewEntity one = (SerialDetailNewEntity) item;
+                if (entity.getSkuCode().equals(one.getSkuCode())) {
+                    Double qty = one.qty + entity.qty;
+                    one.setQty(qty);
+                    list.set(i, one);
+                    adapter.setData(i, one);
+                    numberCounts.setText("" + getAdaptSumQty());
+                    return;
+                }
+            }
+        }
+
         adapter.addData(entity);
-        numberCounts.setText("" + adapter.getData().size());
+        numberCounts.setText("" + getAdaptSumQty());
     }
+
+    public Double getAdaptSumQty() {
+        Double sumQty = 0D;
+        List<Object> list = adapter.getData();
+        if (list != null && list.size() > 0) {
+            for (int i = 0; i < list.size(); i++) {
+                Object item = list.get(i);
+                SerialDetailNewEntity one = (SerialDetailNewEntity) item;
+                sumQty = ArithUtil.add(sumQty, one.getQty());
+            }
+        }
+
+        return sumQty;
+    }
+
 
     // 删除适配器中数据
     @Override
@@ -250,5 +301,25 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     public void enableQtyAndConfirm() {
         add.setEnabled(true);
         serialNoQty.setEnabled(true);
+    }
+
+    public SerialDetailNewEntity getSerialDetailEntity() {
+        return serialDetailEntity;
+    }
+
+    public void setSerialDetailEntity(SerialDetailNewEntity serialDetailEntity) {
+        this.serialDetailEntity = serialDetailEntity;
+    }
+
+    @Override
+    public void toLastPage(){
+        initView();
+        //回到调拨装车确认前页面
+        Bundle bundle = new Bundle();
+        bundle.putString(Constants.BROADCAST_CODE, "clean");
+        Intent i = new Intent(Constants.BROADCAST_ACTION);
+        i.putExtras(bundle);
+        sendBroadcast(i);
+        Utils.start_Activity(this, TransferLoadActivity.class);
     }
 }

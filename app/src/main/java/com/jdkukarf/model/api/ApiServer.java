@@ -392,4 +392,6 @@ public class ApiServer {
     public static String transferLoadCheckSerial = "rfweb/rfController/transferLoadController/checkAndSaveSerialNo.shtml";
     //调拨装车-移除序列号
     public static String removeTransferLoadSerialByPk = "rfweb/rfController/transferLoadController/removeLoadSerialNoByPk.shtml";
+    //调拨装车-装车确认
+    public static String confirmTransferLd = "rfweb/rfController/transferLoadController/confirmTransferLd.shtml";
 }

@@ -670,6 +670,7 @@
         <activity
             android:name=".ui.activity.workbench.goods.CompleteLoadingActivity"
             android:configChanges="orientation|keyboardHidden"
+            android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
@@ -686,6 +687,7 @@
         <activity
             android:name=".ui.activity.workbench.loadvehicle.TransferLoadActivity"
             android:configChanges="orientation|keyboardHidden"
+            android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
@@ -697,6 +699,7 @@
             android:screenOrientation="portrait"
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
 
         <provider
             android:name="androidx.core.content.FileProvider"
