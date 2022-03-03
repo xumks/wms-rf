@@ -53,6 +53,12 @@ public class LoadingGoodsActivity extends BaseActivity implements ILoadingGoodsV
     @Override
     protected void initView() {
         setToolBarTitle("调拨收货");
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                ed_ldNo.clearFocus();
+                ed_ldNo.requestFocus();
+            }
+        });
     }
 
     @Override

@@ -23,13 +23,8 @@ public class LoadingGoodsPresenter extends BasePresenter{
     }
 
     public void getRfScanLoad() {
-        if(TextUtils.isEmpty(iLoadingGoodsView.getLdNo())){
-            iLoadingGoodsView.showMsg("请扫描或输入装车号！");
-            iLoadingGoodsView.playErrorSoundPool();
-            return;
-        }
-        if(TextUtils.isEmpty(iLoadingGoodsView.getLogisticNo())){
-            iLoadingGoodsView.showMsg("请扫描或输入装载号！");
+        if(TextUtils.isEmpty(iLoadingGoodsView.getLogisticNo()) && TextUtils.isEmpty(iLoadingGoodsView.getLdNo())){
+            iLoadingGoodsView.showMsg("请扫描或输入[装载号]或[装车号]！");
             iLoadingGoodsView.playErrorSoundPool();
             return;
         }

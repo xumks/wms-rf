@@ -65,7 +65,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
     Button btn_confirm;
     // 装车数
     @BindView(R.id.serialNoQty)
-    Button serialNoQty;
+    CleanEditText serialNoQty;
 
     private Adapter_ReceiveGood_Add adapter;
     private LoadingGoodsDetailPresenter loadingGoodsDetailPresenter;
@@ -84,6 +84,12 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
     @Override
     protected void initView() {
         setToolBarTitle("调拨收货详情");
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                ed_serialNunber.clearFocus();
+                ed_serialNunber.requestFocus();
+            }
+        });
         adapter = new Adapter_ReceiveGood_Add(this);
         mRecyclerView.setAdapter(adapter);
         GridLayoutManager layoutManager = new GridLayoutManager(this, 1);
@@ -286,6 +292,8 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
                 return;
             }
         }
+
+        serialNoQty.setText("1");
     }
 
     @Override

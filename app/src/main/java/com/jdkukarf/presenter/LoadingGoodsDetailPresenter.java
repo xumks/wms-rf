@@ -50,7 +50,7 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         SerialDetailEntity serialDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("serialDetail"), SerialDetailEntity.class);
                         if (serialDetailEntity == null) {
-                            SkuDetailEntity skuDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("skuDetail"), SkuDetailEntity.class);
+                            SkuDetailEntity skuDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("skuDetails"), SkuDetailEntity.class);
                             iLoadingGoodsDetailView.addAdapterData(skuDetailEntity);
                             return;
                         }
