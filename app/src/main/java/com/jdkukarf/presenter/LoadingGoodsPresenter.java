@@ -23,7 +23,11 @@ public class LoadingGoodsPresenter extends BasePresenter{
     }
 
     public void getRfScanLoad() {
-
+        if(TextUtils.isEmpty(iLoadingGoodsView.getLdNo())){
+            iLoadingGoodsView.showMsg("请扫描或输入装车号！");
+            iLoadingGoodsView.playErrorSoundPool();
+            return;
+        }
         if(TextUtils.isEmpty(iLoadingGoodsView.getLogisticNo())){
             iLoadingGoodsView.showMsg("请扫描或输入装载号！");
             iLoadingGoodsView.playErrorSoundPool();
@@ -32,6 +36,7 @@ public class LoadingGoodsPresenter extends BasePresenter{
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("logisticNo", iLoadingGoodsView.getLogisticNo());
+        jsonObject.put("ldNo", iLoadingGoodsView.getLdNo());
 
         HttpRequest.postString(ApiServer.RfScanLoad, jsonObject)
                 .subscribe(new BaseObserver<String>(iLoadingGoodsView) {

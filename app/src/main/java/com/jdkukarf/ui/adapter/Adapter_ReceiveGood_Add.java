@@ -14,6 +14,7 @@ import com.jdkukarf.model.entity.QueryProductDevelopmentSerialDetailsEntity;
 import com.jdkukarf.model.entity.QueryProductDevelopmentSkuDetailsEntity;
 import com.jdkukarf.model.entity.RfScanBlindShipsEntity;
 import com.jdkukarf.model.entity.SerialDetailEntity;
+import com.jdkukarf.model.entity.SkuDetailEntity;
 
 /**
  * Created by Jimmy on 2018-11-14.
@@ -77,7 +78,7 @@ public class Adapter_ReceiveGood_Add extends BaseQuickAdapter<Object, BaseViewHo
             }
             //数量
             helper.setText(R.id.locCode, ("" + ((AdvAsndetailsEntity) item).getScanQty()).replace(".0", ""));
-        }else if (item instanceof QueryProductDevelopmentSkuDetailsEntity){
+        } else if (item instanceof QueryProductDevelopmentSkuDetailsEntity) {
             helper.setGone(R.id.tv_serialTitle, false);
             helper.setGone(R.id.locCode, true);
             helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
@@ -85,8 +86,8 @@ public class Adapter_ReceiveGood_Add extends BaseQuickAdapter<Object, BaseViewHo
             //商品
             helper.setText(R.id.serialNumber, ((QueryProductDevelopmentSkuDetailsEntity) item).getLotAtt05());
             //数量
-            helper.setText(R.id.locCode, ""+((QueryProductDevelopmentSkuDetailsEntity) item).getQty());
-        }else if (item instanceof QueryProductDevelopmentSerialDetailsEntity){
+            helper.setText(R.id.locCode, "" + ((QueryProductDevelopmentSkuDetailsEntity) item).getQty());
+        } else if (item instanceof QueryProductDevelopmentSerialDetailsEntity) {
             if (helper.getAdapterPosition() + 1 <= 9) {
                 ((QueryProductDevelopmentSerialDetailsEntity) item).setRcvLineNo("000" + (helper.getAdapterPosition() + 1));
             } else if (helper.getAdapterPosition() + 1 >= 10 && helper.getAdapterPosition() + 1 <= 99) {
@@ -98,7 +99,12 @@ public class Adapter_ReceiveGood_Add extends BaseQuickAdapter<Object, BaseViewHo
             helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
             helper.setText(R.id.serialNumber, ((QueryProductDevelopmentSerialDetailsEntity) item).getSerialNo());   //序号的值
             helper.getView(R.id.remove).setEnabled(isRemove);
-        }else {
+        } else if (item instanceof SkuDetailEntity) {
+            helper.setGone(R.id.tv_serialTitle, false);
+            helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
+            helper.setText(R.id.serialNumber, "料号：" + ((SkuDetailEntity) item).getSkuCode() + "，数量：" + ((SkuDetailEntity) item).getQty());
+            helper.getView(R.id.remove).setEnabled(isRemove);
+        } else {
             helper.setGone(R.id.tv_serialTitle, true);
         }
         helper.addOnClickListener(R.id.remove);

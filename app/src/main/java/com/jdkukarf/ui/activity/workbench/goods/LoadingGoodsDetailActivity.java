@@ -11,6 +11,7 @@ import android.widget.CheckBox;
 import android.widget.TextView;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jakewharton.rxbinding2.view.RxView;
 import com.jdkukarf.R;
@@ -18,6 +19,9 @@ import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.AsnDetailsEntity;
 import com.jdkukarf.model.entity.SerialDetailEntity;
+import com.jdkukarf.model.entity.SerialDetailNewEntity;
+import com.jdkukarf.model.entity.SkuDetailEntity;
+import com.jdkukarf.model.util.ArithUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.LoadingGoodsDetailPresenter;
 import com.jdkukarf.ui.adapter.Adapter_ReceiveGood_Add;
@@ -31,6 +35,7 @@ import java.util.concurrent.TimeUnit;
 
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 import io.reactivex.functions.Consumer;
@@ -58,6 +63,9 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
     Button btn_query;
     @BindView(R.id.btn_confirm)
     Button btn_confirm;
+    // 装车数
+    @BindView(R.id.serialNoQty)
+    Button serialNoQty;
 
     private Adapter_ReceiveGood_Add adapter;
     private LoadingGoodsDetailPresenter loadingGoodsDetailPresenter;
@@ -115,7 +123,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
                     }
                     adapter.remove(position);
                     tv_serialNumber.setText("" + adapter.getData().size());
-                }catch (Exception e){
+                } catch (Exception e) {
                     showMsg("删除错误！");
                     return;
                 }
@@ -221,6 +229,19 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
         return getIntent().getStringExtra("logisticNo");
     }
 
+    // 获取上个页面传过来的装车号
+    @Override
+    public String getLdNo() {
+        return getIntent().getStringExtra("ldNo");
+    }
+
+    // 获取装车数
+    @Override
+    public String getQty() {
+        return serialNoQty.getText().toString().trim();
+    }
+
+
     @Override
     public String getLocCode() {
         return ed_location.getText().toString().trim();
@@ -234,6 +255,37 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
     @Override
     public List<Object> getAdapterData() {
         return adapter.getData();
+    }
+
+    public Double getAdaptSumQty() {
+        Double sumQty = 0d;
+        List<Object> list = adapter.getData();
+        if (list != null && list.size() > 0) {
+            for (int i = 0; i < list.size(); i++) {
+                JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(list.get(i)));
+                sumQty = ArithUtil.add(sumQty, jsonObject.getDouble("qty"));
+            }
+        }
+
+        return sumQty;
+    }
+
+    @Override
+    public void addAdapterData(SkuDetailEntity skuDetailEntity) {
+        playSuccessfulSoundPool();
+        adapter.addData(skuDetailEntity);
+        tv_serialNumber.setText("" + getAdaptSumQty());
+        for (AsnDetailsEntity item : asnDetails) {
+            if (item.getDef4().equals(skuDetailEntity.getSkuCode()) && item.getQty() > 0) {
+                item.setQty(item.getQty() - skuDetailEntity.getQty());
+                if (item.getQty() < 0) {
+                    showMsg("货号收货数量足够！");
+                    playErrorSoundPool();
+                    return;
+                }
+                return;
+            }
+        }
     }
 
     @Override

@@ -7,6 +7,7 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailEntity;
+import com.jdkukarf.model.entity.SkuDetailEntity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -26,7 +27,6 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
     }
 
     public void getRfScanSerialByLoad() {
-
         if (TextUtils.isEmpty(Utils.getSerialNum(iLoadingGoodsDetailView.getSerialNo()))) {
             iLoadingGoodsDetailView.showMsg("请扫描或输入序列号错误！");
             iLoadingGoodsDetailView.playErrorSoundPool();
@@ -34,21 +34,28 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
         }
 
         JSONObject jsonObject = new JSONObject();
+        jsonObject.put("ldNo", iLoadingGoodsDetailView.getLdNo()); //装车号
+        jsonObject.put("qty", iLoadingGoodsDetailView.getQty()); //装车数
         jsonObject.put("qrCode", iLoadingGoodsDetailView.getSerialNo()); //二维码
         jsonObject.put("logisticNo", iLoadingGoodsDetailView.getLogisticNo()); //装载号
-        boolean isEqual = TextUtils.equals(iLoadingGoodsDetailView.getSerialNo(),Utils.getProductCode(iLoadingGoodsDetailView.getSerialNo()));
-        jsonObject.put("skuCode", isEqual?"":Utils.getProductCode(iLoadingGoodsDetailView.getSerialNo())); //商品
+        boolean isEqual = TextUtils.equals(iLoadingGoodsDetailView.getSerialNo(), Utils.getProductCode(iLoadingGoodsDetailView.getSerialNo())); //是否一维码
+        jsonObject.put("skuCode", isEqual ? "" : Utils.getProductCode(iLoadingGoodsDetailView.getSerialNo())); //商品
         jsonObject.put("serialNo", Utils.getSerialNum(iLoadingGoodsDetailView.getSerialNo())); //序列号。
-        jsonObject.put("modelNo", isEqual?"":Utils.getModelNo(iLoadingGoodsDetailView.getSerialNo())); //番号
+        jsonObject.put("modelNo", isEqual ? "" : Utils.getModelNo(iLoadingGoodsDetailView.getSerialNo())); //番号
 
         HttpRequest.postString(ApiServer.rfScanSerialByLoad, jsonObject)
                 .subscribe(new BaseObserver<String>(iLoadingGoodsDetailView) {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iLoadingGoodsDetailView.addAdapterData(
-                                JSON.parseObject(JSON.parseObject(body).getString("serialDetail"),
-                                        SerialDetailEntity.class));
+                        SerialDetailEntity serialDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("serialDetail"), SerialDetailEntity.class);
+                        if (serialDetailEntity == null) {
+                            SkuDetailEntity skuDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("skuDetail"), SkuDetailEntity.class);
+                            iLoadingGoodsDetailView.addAdapterData(skuDetailEntity);
+                            return;
+                        }
+
+                        iLoadingGoodsDetailView.addAdapterData(serialDetailEntity);
                     }
 
                     @Override
@@ -61,14 +68,13 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
     }
 
     public void getRfReceiveByLoad() {
-
         if (iLoadingGoodsDetailView.getAdapterData().size() == 0) {
             iLoadingGoodsDetailView.showMsg("请扫描或输入序列号！");
             iLoadingGoodsDetailView.playErrorSoundPool();
             return;
         }
 
-        if(TextUtils.isEmpty(iLoadingGoodsDetailView.getLocCode())){
+        if (TextUtils.isEmpty(iLoadingGoodsDetailView.getLocCode())) {
             iLoadingGoodsDetailView.showMsg("请扫描或输入暂存库位！");
             iLoadingGoodsDetailView.playErrorSoundPool();
             return;
@@ -83,6 +89,7 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
         jsonObject.put("logisticNo", iLoadingGoodsDetailView.getLogisticNo()); //装载号
         jsonObject.put("locCode", iLoadingGoodsDetailView.getLocCode()); //暂存库位
         jsonObject.put("serialDetails", jsonArray);//序列号
+        jsonObject.put("ldNo", iLoadingGoodsDetailView.getLdNo());//装车号
 
         HttpRequest.postString(ApiServer.rfReceiveByLoad, jsonObject)
                 .subscribe(new BaseObserver<String>(iLoadingGoodsDetailView) {

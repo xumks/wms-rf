@@ -221,11 +221,6 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             playErrorSoundPool();
             return;
         }
-        if (TextUtils.isEmpty(getEdLogisticsNo())) {
-            showMsg("请先扫描或输入装载号！");
-            playErrorSoundPool();
-            return;
-        }
 
         // 检查序列号
         transferLoadConfirmPresenter.checkSerialNo(addFlag);
