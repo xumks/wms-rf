@@ -268,7 +268,8 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     @Override
     public void removeAdaptData(int position) {
         adapter.remove(position);
-        numberCounts.setText("" + adapter.getData().size());
+        numberCounts.setText("" + getAdaptSumQty());
+        this.requestSerialNumFocus();
     }
 
     @Override
