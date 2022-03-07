@@ -79,4 +79,32 @@ public class CompleteLoadingConfirmPresenter extends BasePresenter {
                     }
                 });
     }
+
+    /**
+     * 装车确认
+     */
+    public void comfireReceive() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("loadNo", iCompleteLoadConfirmView.getLoadNo());
+
+        HttpRequest.postString(ApiServer.comfireReceive, jsonObject)
+                .subscribe(new BaseObserver<String>(iCompleteLoadConfirmView) {
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iCompleteLoadConfirmView.goToLastPage();
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iCompleteLoadConfirmView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iCompleteLoadConfirmView.playErrorSoundPool();
+                    }
+                });
+    }
 }

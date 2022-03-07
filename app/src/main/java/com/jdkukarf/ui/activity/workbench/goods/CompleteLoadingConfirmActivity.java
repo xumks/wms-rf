@@ -136,19 +136,25 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
                 break;
             }
             case R.id.comfireReceive: {// 确认
-//                initView();
-                //回到完工装车确认前页面
-//                Utils.start_Activity(this, CompleteLoadingActivity.class);
-                //回到调拨装车确认前页面
-                Bundle bundle = new Bundle();
-                bundle.putString(Constants.BROADCAST_CODE, "clean");
-                Intent i = new Intent(Constants.BROADCAST_ACTION);
-                i.putExtras(bundle);
-                sendBroadcast(i);
-                Utils.start_Activity(this, CompleteLoadingActivity.class);
+                // 更新头状态为完全装车
+                completeLoadingConfirmPresenter.comfireReceive();
                 break;
             }
         }
+    }
+
+    /**
+     * 回到上个页面
+     */
+    @Override
+    public void goToLastPage(){
+        //回到调拨装车确认前页面
+        Bundle bundle = new Bundle();
+        bundle.putString(Constants.BROADCAST_CODE, "clean");
+        Intent i = new Intent(Constants.BROADCAST_ACTION);
+        i.putExtras(bundle);
+        sendBroadcast(i);
+        Utils.start_Activity(this, CompleteLoadingActivity.class);
     }
 
     @Override

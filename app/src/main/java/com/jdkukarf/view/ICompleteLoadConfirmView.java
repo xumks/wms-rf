@@ -24,4 +24,9 @@ public interface ICompleteLoadConfirmView extends IBaseNetView {
     void setLoadNo(String moveNo);
 
     String getLoadNo();
+
+    /**
+     * 回到上个页面
+     */
+    void goToLastPage();
 }
