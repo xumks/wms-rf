@@ -173,7 +173,6 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
         String modelNo = Utils.getModelNo(getSerialNumber());
         String lotNum = Utils.getLotNum(getSerialNumber());
 
-        entity.setSerialNo(Utils.getSerialNum(getSerialNumber()));//序列号
         //工单号
         if (!TextUtils.isEmpty(workCode)) {
             entity.setWorkNo(workCode);

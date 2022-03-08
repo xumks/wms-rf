@@ -1,6 +1,7 @@
 package com.jdkukarf.ui.adapter;
 
 import android.content.Context;
+import android.text.TextUtils;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
@@ -26,17 +27,25 @@ public class Adapter_CompleteMove_Add extends BaseQuickAdapter<Object, BaseViewH
             helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
             helper.setText(R.id.serialNumber, String.valueOf(item));   //序号的值
         } else if (item instanceof SerialDetailNewEntity) {
-            if (helper.getAdapterPosition() + 1 <= 9) {
-                ((SerialDetailNewEntity) item).setRcvLineNo("000" + (helper.getAdapterPosition() + 1));
-            } else if (helper.getAdapterPosition() + 1 >= 10 && helper.getAdapterPosition() + 1 <= 99) {
-                ((SerialDetailNewEntity) item).setRcvLineNo("00" + (helper.getAdapterPosition() + 1));
+            if (TextUtils.isEmpty(((SerialDetailNewEntity) item).getSerialNo())) {
+                helper.setGone(R.id.tv_serialTitle, false);
+                helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
+                helper.setText(R.id.serialNumber, "料号：" + ((SerialDetailNewEntity) item).getSkuCode() +
+                        "，数量：" + ((SerialDetailNewEntity) item).getQty());
+                helper.getView(R.id.remove).setEnabled(isRemove);
             } else {
-                ((SerialDetailNewEntity) item).setRcvLineNo("" + (helper.getAdapterPosition() + 1));
-            }
+                if (helper.getAdapterPosition() + 1 <= 9) {
+                    ((SerialDetailNewEntity) item).setRcvLineNo("000" + (helper.getAdapterPosition() + 1));
+                } else if (helper.getAdapterPosition() + 1 >= 10 && helper.getAdapterPosition() + 1 <= 99) {
+                    ((SerialDetailNewEntity) item).setRcvLineNo("00" + (helper.getAdapterPosition() + 1));
+                } else {
+                    ((SerialDetailNewEntity) item).setRcvLineNo("" + (helper.getAdapterPosition() + 1));
+                }
 
-            helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
-            helper.setText(R.id.serialNumber, ((SerialDetailNewEntity) item).getSerialNo());   //序号的值
-            helper.getView(R.id.remove).setEnabled(isRemove);
+                helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
+                helper.setText(R.id.serialNumber, ((SerialDetailNewEntity) item).getSerialNo());   //序号的值
+                helper.getView(R.id.remove).setEnabled(isRemove);
+            }
         } else {
             helper.setGone(R.id.tv_serialTitle, true);
         }

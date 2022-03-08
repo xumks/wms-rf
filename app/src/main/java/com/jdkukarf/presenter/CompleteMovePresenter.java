@@ -35,7 +35,7 @@ public class CompleteMovePresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         String resultData = ResultUtils.getResultData(body);
                         SerialDetailNewEntity serialDetailEntity = JSON.parseObject(resultData, SerialDetailNewEntity.class);
-                        serialDetailEntity.setQrCode(serialNumber);
+//                        serialDetailEntity.setQrCode(serialNumber);
                         iCompleteMoveView.addAdapterData(serialDetailEntity);
                         iCompleteMoveView.setMoveNo(serialDetailEntity.getMoveNo());
                     }
