@@ -85,7 +85,7 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
 
     @Override
     public void initView() {
-        setToolBarTitle("装车完工");
+        setToolBarTitle("完工装车");
 
         //车牌号获取焦点
         getWindow().getDecorView().post(new Runnable() {
