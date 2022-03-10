@@ -1,5 +1,7 @@
 package com.jdkukarf.presenter;
 
+import android.text.TextUtils;
+
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
@@ -34,6 +36,10 @@ public class CompleteLoadingConfirmPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         String resultData = ResultUtils.getResultData(body);
+                        String resultMsg = ResultUtils.getResultMsg(body);
+                        if (!TextUtils.isEmpty(resultMsg)) {
+                            iCompleteLoadConfirmView.showMsg(resultMsg);
+                        }
                         SerialDetailNewEntity serialDetailEntity = JSON.parseObject(resultData, SerialDetailNewEntity.class);
                         iCompleteLoadConfirmView.addAdapterData(serialDetailEntity);
                         iCompleteLoadConfirmView.setLoadNo(serialDetailEntity.getLoadNo());

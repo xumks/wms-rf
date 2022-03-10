@@ -16,4 +16,13 @@ public class ResultUtils {
         }
         return JSON.toJSONString(resultEntity.getReturnData());
     }
+
+    public static String getResultMsg(String data) {
+        if (TextUtils.isEmpty(data)) {
+            return "";
+        }
+        ResultEntity resultEntity = JSON.parseObject(data, ResultEntity.class);
+
+        return resultEntity.getReturnMessage();
+    }
 }
