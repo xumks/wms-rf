@@ -154,6 +154,27 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
 
     @Override
     public void initSelectData(ArrayList<ItemEntity> itemEntityList) {
+        ArrayList<ItemEntity> list = new ArrayList<>();
+        // 获取当前仓库
+        String defaultWareHouseId = Utils.getDefaultWareHouseId(CompleteLoadingActivity.this);
+        String[] orgIdAndWareHouseId = defaultWareHouseId.split("_");
+        if (orgIdAndWareHouseId != null && orgIdAndWareHouseId.length > 0) {
+            String userOrgId = orgIdAndWareHouseId[0];
+            for (ItemEntity itemEntity : itemEntityList) {
+                String code = itemEntity.getCode();
+                String[] codes = code.split("_");
+                if (code != null && codes.length > 0) {
+                    String inOrg = codes[0];
+                    if (userOrgId.equals(inOrg)) {
+                        list.add(itemEntity);
+                    }
+                }
+            }
+
+            moveInWhList = list;
+            return;
+        }
+
         moveInWhList = itemEntityList;
     }
 
