@@ -247,6 +247,22 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
         return serialNoQty.getText().toString().trim();
     }
 
+    @Override
+    public void enableQty(){
+        serialNoQty.setEnabled(true);
+    }
+
+    @Override
+    public void disableQty(){
+        serialNoQty.setEnabled(false);
+    }
+
+    // 收货数框是否可用状态
+    @Override
+    public boolean getQtyIsEnable(){
+        return serialNoQty.isEnabled();
+    }
+
 
     @Override
     public String getLocCode() {

@@ -45,14 +45,6 @@
                     android:textColor="@color/text_color"
                     android:textColorHint="@color/text_color_hint" />
 
-                <Button
-                    android:id="@+id/btn_serial"
-                    android:layout_width="60dp"
-                    android:layout_height="30dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/btn_selector_blue"
-                    android:text="@string/comfire"
-                    android:textColor="@android:color/white" />
             </LinearLayout>
 
             <LinearLayout
@@ -77,6 +69,8 @@
                     android:hint="@string/hint_scan_qty"
                     android:gravity="center"
                     android:text="@string/one"
+                    android:background="@drawable/ed_select_line"
+                    android:enabled="false"
                     android:imeOptions="actionDone"
                     android:selectAllOnFocus="true"
                     android:singleLine="true"
@@ -84,6 +78,15 @@
                     android:textColor="@color/text_color"
                     android:textColorHint="@color/text_color_hint"
                     android:textSize="18sp"/>
+
+                <Button
+                    android:id="@+id/btn_serial"
+                    android:layout_width="60dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/btn_selector_blue"
+                    android:text="@string/comfire"
+                    android:textColor="@android:color/white" />
             </LinearLayout>
 
             <CheckBox

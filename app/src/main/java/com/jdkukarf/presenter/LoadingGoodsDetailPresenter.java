@@ -21,6 +21,7 @@ import com.jdkukarf.view.ILoadingGoodsDetailView;
 public class LoadingGoodsDetailPresenter extends BasePresenter {
 
     private ILoadingGoodsDetailView iLoadingGoodsDetailView;
+    private boolean addFlag = true;
 
     public LoadingGoodsDetailPresenter(ILoadingGoodsDetailView iLoadingGoodsDetailView) {
         this.iLoadingGoodsDetailView = iLoadingGoodsDetailView;
@@ -50,8 +51,16 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         SerialDetailEntity serialDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("serialDetail"), SerialDetailEntity.class);
                         if (serialDetailEntity == null) {
-                            SkuDetailEntity skuDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("skuDetails"), SkuDetailEntity.class);
-                            iLoadingGoodsDetailView.addAdapterData(skuDetailEntity);
+                            addFlag = !addFlag;
+                            // 非序列号管理
+                            iLoadingGoodsDetailView.enableQty();
+                            boolean qtyIsEnable = iLoadingGoodsDetailView.getQtyIsEnable();
+                            if (addFlag && qtyIsEnable) {
+                                SkuDetailEntity skuDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("skuDetails"), SkuDetailEntity.class);
+                                iLoadingGoodsDetailView.addAdapterData(skuDetailEntity);
+
+                                iLoadingGoodsDetailView.disableQty();
+                            }
                             return;
                         }
 

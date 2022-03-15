@@ -27,4 +27,11 @@ public interface ILoadingGoodsDetailView extends IBaseNetView{
 
     // 获取装车数
     String getQty();
+
+    void enableQty();
+
+    void disableQty();
+
+    // 收货数框是否可用状态
+    boolean getQtyIsEnable();
 }
