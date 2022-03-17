@@ -27,6 +27,7 @@ public class SerialDetailEntity extends BaseEntity {
     public double qty; //需要扫描数量
     private String sourceSystem;//  来源系统
     private String purchaseOrder;// 采购单号
+    public boolean isSerial;//是否序列号管理
 
 
     public int getJobId() {
@@ -187,5 +188,13 @@ public class SerialDetailEntity extends BaseEntity {
 
     public void setPurchaseOrder(String purchaseOrder) {
         this.purchaseOrder = purchaseOrder;
+    }
+
+    public boolean isSerial() {
+        return isSerial;
+    }
+
+    public void setSerial(boolean serial) {
+        isSerial = serial;
     }
 }

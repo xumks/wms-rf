@@ -10,6 +10,7 @@ public class SkuDetailEntity extends BaseEntity {
     public String modelNo; //番号
     public String workNo; //工单号
     public Double qty;//数量
+    public boolean isSerial;//是否序列号管理
 
     public String getSkuCode() {
         return skuCode;
@@ -49,5 +50,13 @@ public class SkuDetailEntity extends BaseEntity {
 
     public void setQty(Double qty) {
         this.qty = qty;
+    }
+
+    public boolean isSerial() {
+        return isSerial;
+    }
+
+    public void setSerial(boolean serial) {
+        isSerial = serial;
     }
 }

@@ -14,6 +14,8 @@ import com.jdkukarf.model.util.okgohttp.HttpRequest;
 import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
 import com.jdkukarf.view.ILoadingGoodsDetailView;
 
+import java.util.ArrayList;
+
 /**
  * Created by Jimmy on 2019/4/19.
  */
@@ -57,6 +59,7 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
                             boolean qtyIsEnable = iLoadingGoodsDetailView.getQtyIsEnable();
                             if (addFlag && qtyIsEnable) {
                                 SkuDetailEntity skuDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("skuDetails"), SkuDetailEntity.class);
+                                skuDetailEntity.setSerial(false);
                                 iLoadingGoodsDetailView.addAdapterData(skuDetailEntity);
 
                                 iLoadingGoodsDetailView.disableQty();
@@ -64,6 +67,7 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
                             return;
                         }
 
+                        serialDetailEntity.setSerial(true);
                         iLoadingGoodsDetailView.addAdapterData(serialDetailEntity);
                     }
 
@@ -89,15 +93,26 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
             return;
         }
 
+        JSONArray serialDetails = new JSONArray();
+        JSONArray skuDetails = new JSONArray();
+
         JSONArray jsonArray = new JSONArray();
         for (Object item : iLoadingGoodsDetailView.getAdapterData()) {
             jsonArray.add(item);
+            JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(item));
+
+            if (jsonObject.getBoolean("isSerial")) {
+                serialDetails.add(item);
+            } else {
+                skuDetails.add(item);
+            }
         }
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("logisticNo", iLoadingGoodsDetailView.getLogisticNo()); //装载号
         jsonObject.put("locCode", iLoadingGoodsDetailView.getLocCode()); //暂存库位
-        jsonObject.put("serialDetails", jsonArray);//序列号
+        jsonObject.put("serialDetails", serialDetails);//序列号
+        jsonObject.put("skuDetails", skuDetails);//非序列号
         jsonObject.put("ldNo", iLoadingGoodsDetailView.getLdNo());//装车号
 
         HttpRequest.postString(ApiServer.rfReceiveByLoad, jsonObject)
@@ -107,6 +122,12 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iLoadingGoodsDetailView.showMsg("装载号收货成功！");
                         iLoadingGoodsDetailView.finish();
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iLoadingGoodsDetailView.playErrorSoundPool();
                     }
                 });
     }
