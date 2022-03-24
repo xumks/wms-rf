@@ -108,15 +108,89 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:text="@string/trayNo"
+                    android:textColor="@color/text_color_hint"
+                    android:textSize="18sp" />
+
+                <com.jdkukarf.widget.CleanEditText
+                    android:id="@+id/ed_trayNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_scan_input"
+                    android:imeOptions="actionDone"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:textColor="@color/text_color"
+                    android:textColorHint="@color/text_color_hint" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="horizontal"
                 android:gravity="right">
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="160dp"
+                android:layout_height="30dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="0dp"
+                android:paddingRight="0dp"
+                android:paddingLeft="0dp"
+                android:orientation="horizontal"
+                android:gravity="left"
+                android:background="@drawable/border1">
+
+                <Button
+                    android:id="@+id/skuInfo"
+                    android:layout_width="5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="0dp"
+                    android:layout_marginBottom="1dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/border1"
+                    android:fitsSystemWindows="true"
+                    android:paddingLeft="0dp"
+                    android:paddingRight="0dp"
+                    android:text="商品明细"
+                    android:textColor="@android:color/black"
+                    android:textSize="12dp" />
+
+                <Button
+                    android:id="@+id/trayInfo"
+                    android:layout_width="5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="0dp"
+                    android:layout_marginRight="1dp"
+                    android:paddingRight="0dp"
+                    android:paddingLeft="0dp"
+                    android:layout_weight="1"
+                    android:text="托盘信息"
+                    android:fitsSystemWindows="true"
+                    android:textColor="@android:color/white"
+                    android:background="@color/text_color_hint"
+                    android:textSize="12dp"/>
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycleView"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
+                android:background="@drawable/ed_select_line" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/trayInfoRecycleView"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:visibility="gone"
                 android:background="@drawable/ed_select_line" />
 
             <LinearLayout

@@ -24,6 +24,7 @@ import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.TransferLoadConfirmPresenter;
 import com.jdkukarf.ui.adapter.Adapter_CompleteLoad_Add;
 import com.jdkukarf.ui.adapter.Adapter_TransferLoad_Add;
+import com.jdkukarf.ui.adapter.Adapter_TrayInfo_Add;
 import com.jdkukarf.view.ITransferLoadConfirmView;
 import com.jdkukarf.widget.CleanEditText;
 
@@ -52,6 +53,9 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     //已扫数据显示区
     @BindView(R.id.recycleView)
     RecyclerView mRecyclerView;
+    //托盘信息显示区
+    @BindView(R.id.trayInfoRecycleView)
+    RecyclerView mTrayInfoRecycleView;
     //件数
     @BindView(R.id.numberCounts)
     TextView numberCounts;
@@ -64,9 +68,16 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     //序列号添加按钮（底部'确认'按钮）
     @BindView(R.id.add)
     Button add;
+    //商品明细
+    @BindView(R.id.skuInfo)
+    Button skuInfoBtn;
+    //托盘明细
+    @BindView(R.id.trayInfo)
+    Button trayInfoBtn;
 
     private TransferLoadConfirmPresenter transferLoadConfirmPresenter;
     private Adapter_TransferLoad_Add adapter;
+    private Adapter_TrayInfo_Add trayInfoAdapter;
     private LinearLayoutManager layoutManager;
     private String ldNo = "";
     private SerialDetailNewEntity serialDetailEntity = null;// 当非序列号管理产品时，校验后的数据保存到这里
@@ -87,11 +98,17 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         });
 
         adapter = new Adapter_TransferLoad_Add(this);
+        trayInfoAdapter = new Adapter_TrayInfo_Add(this);
+
         layoutManager = new LinearLayoutManager(this);
         layoutManager.setOrientation(RecyclerView.VERTICAL);
         mRecyclerView.setItemAnimator(new DefaultItemAnimator());
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setAdapter(adapter);
+
+        mTrayInfoRecycleView.setItemAnimator(new DefaultItemAnimator());
+        mTrayInfoRecycleView.setLayoutManager(layoutManager);
+        mTrayInfoRecycleView.setAdapter(trayInfoAdapter);
 
         serialNumber.setText("");
         numberCounts.setText("0");
@@ -125,6 +142,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                 return false;
             }
         });
+        // 商品信息
         adapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
@@ -132,6 +150,13 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                 SerialDetailNewEntity data = (SerialDetailNewEntity) adapter.getData().get(position);
                 long jobId = data.getJobId();
                 transferLoadConfirmPresenter.removeTransferLoadSerialByPk(jobId, position);
+            }
+        });
+        // 托盘信息
+        trayInfoAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
+            @Override
+            public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
+
             }
         });
         edLogisticsNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
@@ -145,7 +170,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         });
     }
 
-    @OnClick({R.id.add, R.id.comfireReceive})
+    @OnClick({R.id.add, R.id.comfireReceive, R.id.skuInfo, R.id.trayInfo})
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.add: {// 确认
@@ -155,6 +180,16 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             }
             case R.id.comfireReceive: {// 确认装车
                 transferLoadConfirmPresenter.confirmLd();
+                break;
+            }
+            case R.id.skuInfo: {
+                showMsg("mRecyclerView 显示");
+                mRecyclerView.setVisibility(View.VISIBLE);
+                break;
+            }
+            case R.id.trayInfo: {
+                showMsg("mRecyclerView 隐藏");
+                mRecyclerView.setVisibility(View.GONE);
                 break;
             }
         }
@@ -229,7 +264,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     @Override
     public void addAdapterData(SerialDetailNewEntity entity) {
         List<Object> list = adapter.getData();
-        if (list != null && list.size() > 0 && entity!=null && !entity.isSerial()) {
+        if (list != null && list.size() > 0 && entity != null && !entity.isSerial()) {
             List<SerialDetailNewEntity> items = new ArrayList<>();
             for (int i = 0; i < list.size(); i++) {
                 Object item = list.get(i);
@@ -308,7 +343,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     }
 
     @Override
-    public void toLastPage(){
+    public void toLastPage() {
         initView();
         //回到调拨装车确认前页面
         Bundle bundle = new Bundle();
