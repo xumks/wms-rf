@@ -74,11 +74,14 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     //托盘明细
     @BindView(R.id.trayInfo)
     Button trayInfoBtn;
+    @BindView(R.id.ed_trayNo)
+    CleanEditText edTrayNo;
 
     private TransferLoadConfirmPresenter transferLoadConfirmPresenter;
     private Adapter_TransferLoad_Add adapter;
     private Adapter_TrayInfo_Add trayInfoAdapter;
     private LinearLayoutManager layoutManager;
+    private LinearLayoutManager trayInfoLayoutManager;
     private String ldNo = "";
     private SerialDetailNewEntity serialDetailEntity = null;// 当非序列号管理产品时，校验后的数据保存到这里
 
@@ -102,12 +105,16 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
 
         layoutManager = new LinearLayoutManager(this);
         layoutManager.setOrientation(RecyclerView.VERTICAL);
+
         mRecyclerView.setItemAnimator(new DefaultItemAnimator());
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setAdapter(adapter);
 
+        trayInfoLayoutManager = new LinearLayoutManager(this);
+        trayInfoLayoutManager.setOrientation(RecyclerView.VERTICAL);
+
         mTrayInfoRecycleView.setItemAnimator(new DefaultItemAnimator());
-        mTrayInfoRecycleView.setLayoutManager(layoutManager);
+        mTrayInfoRecycleView.setLayoutManager(trayInfoLayoutManager);
         mTrayInfoRecycleView.setAdapter(trayInfoAdapter);
 
         serialNumber.setText("");
@@ -185,11 +192,13 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             case R.id.skuInfo: {
                 showMsg("mRecyclerView 显示");
                 mRecyclerView.setVisibility(View.VISIBLE);
+                mTrayInfoRecycleView.setVisibility(View.GONE);
                 break;
             }
             case R.id.trayInfo: {
                 showMsg("mRecyclerView 隐藏");
                 mRecyclerView.setVisibility(View.GONE);
+                mTrayInfoRecycleView.setVisibility(View.VISIBLE);
                 break;
             }
         }
@@ -212,6 +221,11 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     @Override
     public String getSerialNumber() {
         return serialNumber.getText().toString().trim();
+    }
+
+    @Override
+    public String getTrayNo() {
+        return edTrayNo.getText().toString().trim();
     }
 
     @Override

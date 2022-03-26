@@ -47,4 +47,7 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
 
     // 跳转到上个页面
     void toLastPage();
+
+    // 获取托盘号
+    String getTrayNo();
 }
