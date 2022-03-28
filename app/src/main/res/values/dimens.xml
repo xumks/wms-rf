@@ -55,4 +55,5 @@
 
     <dimen name="textsize17">17sp</dimen>
     <dimen name="fontsize_large">25sp</dimen>
+    <dimen name="dp_20">20dp</dimen>
 </resources>

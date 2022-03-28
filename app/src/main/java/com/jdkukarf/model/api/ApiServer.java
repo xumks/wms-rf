@@ -325,6 +325,12 @@ public class ApiServer {
     // 备货移库确认
     public static String WMSRF_MOVE_updateLocStock = "rfweb/rfController/WMSRF_MOVE_updateLocStock.shtml";
 
+
+    // 装车任务取消
+    public static String WMSRF_GD_Cancel = "rfweb/rfController/WMSRF_GD_Cancel.shtml";
+
+    public static String WMSRF_EXCEPTION_TASK_SCAN = "rfweb/rfController/WMSRF_AGV_MOV_QueryTraying.shtml";
+
     /**
      * 装车
      */
