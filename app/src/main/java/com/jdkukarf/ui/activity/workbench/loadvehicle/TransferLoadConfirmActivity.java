@@ -74,6 +74,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     //托盘明细
     @BindView(R.id.trayInfo)
     Button trayInfoBtn;
+    //托盘号扫描框
     @BindView(R.id.ed_trayNo)
     CleanEditText edTrayNo;
 
@@ -92,7 +93,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
 
     @Override
     public void initView() {
-        // 序列号框获取焦点
+        // 装载号框获取焦点
         getWindow().getDecorView().post(new Runnable() {
             public void run() {
                 edLogisticsNo.clearFocus();
@@ -140,6 +141,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
 
     @Override
     protected void setListener() {
+        // 扫描序列号
         serialNumber.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
@@ -149,7 +151,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                 return false;
             }
         });
-        // 商品信息
+        // 删除商品信息
         adapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
@@ -159,18 +161,29 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                 transferLoadConfirmPresenter.removeTransferLoadSerialByPk(jobId, position);
             }
         });
-        // 托盘信息
+        // 删除托盘信息
         trayInfoAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
 
             }
         });
+        // 扫描装载号后自动聚焦到序列号框
         edLogisticsNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP)) || i == EditorInfo.IME_ACTION_DONE) {
                     requestSerialNumFocus();
+                }
+                return false;
+            }
+        });
+        // 扫描托盘号
+        edTrayNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+                if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP)) || i == EditorInfo.IME_ACTION_DONE) {
+                    setAdapterData(false);
                 }
                 return false;
             }
@@ -260,8 +273,8 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             playErrorSoundPool();
             return;
         }
-        if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+        if (TextUtils.isEmpty(getSerialNumber()) && TextUtils.isEmpty(getTrayNo())) {
+            showMsg("请先扫描或输入序列号或托盘号！");
             playErrorSoundPool();
             return;
         }
