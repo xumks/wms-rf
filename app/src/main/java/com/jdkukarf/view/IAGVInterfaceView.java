@@ -9,11 +9,19 @@ public interface IAGVInterfaceView extends IBaseNetView {
 
     String getPalletCode();
 
+    String getInterCode();
+
+    String getCurrentFloor();
+
     String getTargetLocation();
 
     void setSerialNo(String serialNo);
 
     void setPalletCode(String palletCode);
+
+    void setCurrnetFoor(String currnetFoor);
+
+    void setRecommendLocation(String recommendLocation);
 
     void cleanData();
 

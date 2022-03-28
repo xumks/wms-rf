@@ -12,6 +12,7 @@ import com.jdkukarf.model.util.okgohttp.HttpRequest;
 import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
 import com.jdkukarf.view.IAGVInterfaceView;
 import com.jdkukarf.view.IPalletMoveView;
+import com.lzy.okgo.model.HttpParams;
 
 public class AGVInterfacePresenter extends BasePresenter {
 
@@ -115,4 +116,41 @@ public class AGVInterfacePresenter extends BasePresenter {
 
     }
 
+    public void queryInterTraying(IAGVInterfaceView iAgvInterfaceView, boolean b, boolean b1) {
+        String interCode = iAgvInterfaceView.getInterCode();
+        if (TextUtils.isEmpty(interCode)) {
+            iAgvInterfaceView.showMsg("您扫描的托盘码有误！");
+            return;
+        }
+
+        HttpParams httpParams = new HttpParams();
+        httpParams.put("locCode", interCode);
+        HttpRequest.postString(ApiServer.WMSRF_AGV_QueryLocCode, httpParams)
+                .subscribe(new BaseObserver<String>(iAgvInterfaceView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        tracyCodeByRequest = JSON.parseObject(body).getString("toZoneFloor");
+                        iAgvInterfaceView.setCurrnetFoor(tracyCodeByRequest);
+
+                        tracyCodeByRequest = JSON.parseObject(body).getString("toLocCode");
+                        iAgvInterfaceView.setRecommendLocation(tracyCodeByRequest);
+
+
+                        if (TextUtils.isEmpty(tracyCodeByRequest)) {
+                            iAgvInterfaceView.showMsg("推荐库位为空！");
+                            return;
+                        }
+
+                        iAgvInterfaceView.showList(JSON.parseObject(body, QueryTrayingResponseEntity.class));
+
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iAgvInterfaceView.setPalletCode("");
+                    }
+                });
+    }
 }

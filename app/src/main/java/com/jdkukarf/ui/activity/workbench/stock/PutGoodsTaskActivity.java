@@ -88,9 +88,11 @@ public class PutGoodsTaskActivity extends BaseActivity implements IPutGoodsTaskV
     @Override
     protected void initData() {
         putGoodsTaskPresenter = new PutGoodsTaskPresenter(this);
+        putGoodsTaskPresenter.loadData();
         List<AdvAsndetailsEntity> advAsndetails = JSON.parseArray(
                 getIntent().getStringExtra("item"), AdvAsndetailsEntity.class);
-        if (advAsndetails.size() == 0) {
+
+        if (advAsndetails ==null || advAsndetails.size() == 0) {
             mRecyclerView.setVisibility(View.GONE);
             tv_hint.setVisibility(View.VISIBLE);
             tv_hint.setText("暂无箱号数据");
@@ -127,4 +129,8 @@ public class PutGoodsTaskActivity extends BaseActivity implements IPutGoodsTaskV
     }
 
 
+    @Override
+    public String getPalletCode() {
+        return palletCode;
+    }
 }

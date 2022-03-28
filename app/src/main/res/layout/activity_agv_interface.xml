@@ -85,6 +85,7 @@
                     android:background="@drawable/btn_selector_blue"
                     android:fitsSystemWindows="true"
                     android:text="@string/toView"
+                    android:visibility="gone"
                     android:textColor="@android:color/white" />
             </LinearLayout>
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -135,6 +136,7 @@
                     android:layout_marginRight="3dp"
                     android:background="@drawable/btn_selector_blue"
                     android:fitsSystemWindows="true"
+                    android:visibility="gone"
                     android:text="@string/toView"
                     android:textColor="@android:color/white" />
             </LinearLayout>
@@ -178,11 +180,10 @@
                 android:textSize="18sp"
                 android:layout_gravity="center_vertical"/>
 
-            <androidx.appcompat.widget.AppCompatTextView
+            <com.jdkukarf.widget.CleanEditText
                 android:id="@+id/et_current_floor"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/currentFloorText"
                 android:textSize="18sp"
                 android:layout_marginLeft="@dimen/dp_20"
                 android:layout_gravity="center_vertical"/>

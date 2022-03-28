@@ -326,6 +326,9 @@ public class ApiServer {
     public static String WMSRF_MOVE_updateLocStock = "rfweb/rfController/WMSRF_MOVE_updateLocStock.shtml";
 
 
+    //交接码扫描：
+    public static String WMSRF_AGV_QueryLocCode =  "rfweb/rfController/WMSRF_AGV_QueryLocCode.shtml";
+
     // 装车任务取消
     public static String WMSRF_GD_Cancel = "rfweb/rfController/WMSRF_GD_Cancel.shtml";
 

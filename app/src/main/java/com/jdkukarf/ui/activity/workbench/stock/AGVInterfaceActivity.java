@@ -9,6 +9,7 @@ import android.widget.TextView;
 
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.R;
+import com.jdkukarf.global.App;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
 import com.jdkukarf.model.util.Utils;
@@ -26,16 +27,24 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
 
     @BindView(R.id.et_serial_no)
     CleanEditText etSerialNo; //序列号
+
+    @BindView(R.id.et_pallet_code)
+    CleanEditText etPalletCode; //托盘码
+
     @BindView(R.id.et_inter_code)
-    CleanEditText etInterCode; //托盘码
+    CleanEditText etInterCode; //
     @BindView(R.id.et_recommend_location)
-    CleanEditText etRecommendLocation; //目标库位
+    CleanEditText etRecommendLocation; //库位
+
+    @BindView(R.id.et_current_floor)
+    CleanEditText etCurrentFloor;
+
     @BindView(R.id.btn_inter_query)
     Button btn_query;
     @BindView(R.id.btn_confirm)
     Button btn_confirm; //上架确认-按钮
 
-    private AGVInterfacePresenter agvInterfacePresenter ;
+    private AGVInterfacePresenter agvInterfacePresenter;
 
     @Override
     protected int initContentView() {
@@ -46,6 +55,12 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
     protected void initView() {
         setToolBarTitle("AGV接货扫码");
         showList(null);
+
+        if (App.isDebug) {
+            etSerialNo.setText("JDN2108310002177/1");
+            etPalletCode.setText("T0200000030");
+            etInterCode.setText("4-01-1");
+        }
     }
 
     @Override
@@ -64,7 +79,21 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
                         return false;
                     }
                     etRecommendLocation.requestFocus();
-                    agvInterfacePresenter.queryTraying("",true,false);
+//                    agvInterfacePresenter.queryTraying("",true,false);
+                }
+                return false;
+            }
+        });
+
+        etPalletCode.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
+                    if (TextUtils.isEmpty(getSerialNo())) {
+                        showMsg("您扫描的识别托盘有误！");
+                        return false;
+                    }
+                    etPalletCode.requestFocus();
                 }
                 return false;
             }
@@ -78,8 +107,8 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
                         showMsg("您扫描的托盘码有误！");
                         return false;
                     }
-                    etRecommendLocation.requestFocus();
-                    agvInterfacePresenter.queryTraying(getPalletCode(),false,false);
+                    etInterCode.requestFocus();
+                    agvInterfacePresenter.queryInterTraying(AGVInterfaceActivity.this, false, false);
                 }
                 return false;
             }
@@ -100,14 +129,14 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
         });
     }
 
-    @OnClick({R.id.btn_confirm,R.id.btn_query})
+    @OnClick({R.id.btn_confirm, R.id.btn_query})
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_confirm://确认接口
                 agvInterfacePresenter.updateLocStock();
                 break;
             case R.id.btn_query://查看
-                agvInterfacePresenter.queryTraying(getPalletCode(),false,true);
+                agvInterfacePresenter.queryTraying(getPalletCode(), false, true);
                 break;
         }
     }
@@ -119,7 +148,17 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
 
     @Override
     public String getPalletCode() {
+        return etPalletCode.getText().toString().trim();
+    }
+
+    @Override
+    public String getInterCode() {
         return etInterCode.getText().toString().trim();
+    }
+
+    @Override
+    public String getCurrentFloor() {
+        return etCurrentFloor.getText().toString().trim();
     }
 
     @Override
@@ -135,6 +174,16 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
     @Override
     public void setPalletCode(String palletCode) {
         this.etInterCode.setText(palletCode);
+    }
+
+    @Override
+    public void setCurrnetFoor(String currnetFoor) {
+
+    }
+
+    @Override
+    public void setRecommendLocation(String recommendLocation) {
+
     }
 
     @Override

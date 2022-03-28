@@ -13,6 +13,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jdkukarf.R;
+import com.jdkukarf.global.App;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.ItemEntity;
@@ -59,6 +60,11 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
     protected void initView() {
         setToolBarTitle("装车下楼");
         showList(null);
+
+        if(App.isDebug)
+        {
+            etBookOrder.setText("20210923004");
+        }
     }
 
     @Override

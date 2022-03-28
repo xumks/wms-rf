@@ -90,6 +90,7 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
         {
             txtPhone.setText("TESTJD");
             txtPhone.setText("HLGHG");
+            txtPhone.setText("HLGJD");
             txtPassword.setText("123456");
         }
 

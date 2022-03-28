@@ -321,20 +321,20 @@ public class MainFragment extends BaseFragment {
             case "595604":
                 entitys.add(new ItemEntity("备货查询", StockSearchActivity.class));
                 break;
-//            case "595605":
-//                entitys.add(new ItemEntity("备货移库", PalletMoveActivity.class));
-//                break;
+            case "595605":
+                entitys.add(new ItemEntity("备货移库", PalletMoveActivity.class));
+                break;
 
             case "595800":
                 entitys.add(new ItemEntity("AGV交接", AGVInterfaceActivity.class));
                 break;
-//            case "595607":
-//                entitys.add(new ItemEntity("装车下楼", PutGoodsGoActivity.class));
-//                break;
-//            case "595605":
-//                entitys.add(new ItemEntity("任务取消", TaskCancelActivity.class));
-//                break;
-            case "595605":
+            case "595097":
+                entitys.add(new ItemEntity("装车下楼", PutGoodsGoActivity.class));
+                break;
+            case "595099":
+                entitys.add(new ItemEntity("任务取消", TaskCancelActivity.class));
+                break;
+            case "595098":
                 entitys.add(new ItemEntity("AGV过度区异常件", ExceptionTaskActivity.class));
                 break;
 

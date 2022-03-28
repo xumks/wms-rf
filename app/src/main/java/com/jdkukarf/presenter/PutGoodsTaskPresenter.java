@@ -21,6 +21,41 @@ public class PutGoodsTaskPresenter extends BasePresenter {
         this.tracyCodeByRequest = "";
     }
 
+    public void queryTask(IPutGoodsTaskView iPutGoodsTaskView, boolean isSerialNo, boolean isJump) {
+        String palletCode = iPutGoodsTaskView.getPalletCode();
+
+        if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
+            iPutGoodsTaskView.showMsg("您扫描的预约单号有误！");
+            return;
+        }
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("appointNo", isSerialNo ? "" : palletCode);
+
+        HttpParams httpParams = new HttpParams();
+        httpParams.put("appointNo", palletCode);
+        ;
+
+        HttpRequest.putString(ApiServer.WMSRF_GD_Cancel, httpParams)
+                .subscribe(new BaseObserver<String>(iPutGoodsTaskView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        String returnCode = JSON.parseObject(body).getString("returnCode");
+                        String returnMessage = JSON.parseObject(body).getString("returnMessage");
+
+                        iPutGoodsTaskView.showMsg(returnMessage);
+
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                    }
+                });
+
+    }
+
 
     public void cancelTask(String palletCode, boolean isSerialNo, boolean isJump) {
 
@@ -33,7 +68,8 @@ public class PutGoodsTaskPresenter extends BasePresenter {
         jsonObject.put("appointNo", isSerialNo ? "" : palletCode);
 
         HttpParams httpParams = new HttpParams();
-        httpParams.put("appointNo",palletCode);;
+        httpParams.put("appointNo", palletCode);
+        ;
 
         HttpRequest.putString(ApiServer.WMSRF_GD_Cancel, httpParams)
                 .subscribe(new BaseObserver<String>(iPutGoodsTaskView) {
