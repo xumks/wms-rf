@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.KeyEvent;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
@@ -143,11 +144,37 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
         }
     }
 
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            // 如果没有没有扫码明细，则删除完工装车头信息
+            completeLoadingConfirmPresenter.deleteHeaderIfNoScanData();
+
+            finish();
+
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_BACK) {
+            // 如果没有没有扫码明细，则删除完工装车头信息
+            completeLoadingConfirmPresenter.deleteHeaderIfNoScanData();
+
+            finish();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+
     /**
      * 回到上个页面
      */
     @Override
-    public void goToLastPage(){
+    public void goToLastPage() {
         //回到调拨装车确认前页面
         Bundle bundle = new Bundle();
         bundle.putString(Constants.BROADCAST_CODE, "clean");

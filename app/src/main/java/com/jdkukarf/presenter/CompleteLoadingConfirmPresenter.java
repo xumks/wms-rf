@@ -113,4 +113,27 @@ public class CompleteLoadingConfirmPresenter extends BasePresenter {
                     }
                 });
     }
+
+    /**
+     * 如果没有没有扫码明细，则删除完工装车头信息
+     */
+    public void deleteHeaderIfNoScanData() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("loadNo", iCompleteLoadConfirmView.getLoadNo());
+
+        HttpRequest.postString(ApiServer.deleteHeaderIfNoScanData, jsonObject)
+                .subscribe(new BaseObserver<String>(iCompleteLoadConfirmView) {
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                    }
+                });
+    }
 }
