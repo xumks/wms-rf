@@ -25,6 +25,8 @@ public class CompleteLoadingConfirmPresenter extends BasePresenter {
 
     // 检查序列号,扫描数量不能超过序列号档案的完工数
     public void checkSerialNo() {
+        iCompleteLoadConfirmView.requestSerialNumFocus();
+
         JSONObject jsonObject = new JSONObject();
         String serialNumber = iCompleteLoadConfirmView.getSerialNumber();
         String loadNo = iCompleteLoadConfirmView.getLoadNo();
@@ -35,6 +37,8 @@ public class CompleteLoadingConfirmPresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iCompleteLoadConfirmView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        iCompleteLoadConfirmView.requestSerialNumFocus();
+
                         String resultData = ResultUtils.getResultData(body);
                         String resultMsg = ResultUtils.getResultMsg(body);
                         if (!TextUtils.isEmpty(resultMsg)) {

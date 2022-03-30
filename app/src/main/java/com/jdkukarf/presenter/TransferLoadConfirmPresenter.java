@@ -58,6 +58,7 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iTransferLoadConfirmView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        iTransferLoadConfirmView.requestSerialNumFocus();
                         String resultData = ResultUtils.getResultData(body);
 
                         Map<String, Object> map = JSON.parseObject(resultData, Map.class);
