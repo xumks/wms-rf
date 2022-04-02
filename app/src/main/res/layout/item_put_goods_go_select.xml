@@ -6,12 +6,14 @@
     android:layout_marginLeft="5dp"
     android:layout_marginTop="5dp"
     android:layout_marginRight="5dp"
-    android:orientation="vertical">
+    android:background="@color/lightgrey"
+    android:orientation="vertical"
+    android:padding="5dp">
+
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/lightgrey"
         android:orientation="vertical"
         android:padding="5dp">
 
@@ -22,13 +24,13 @@
             android:orientation="horizontal">
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_weight="1"
-                android:text="@string/loadingNo"
+                android:text="@string/loadingNo1"
                 android:textColor="@color/text_color"
                 android:textSize="18sp" />
+
             <TextView
                 android:id="@+id/tv_orderNo"
                 android:layout_width="0dp"
@@ -37,32 +39,39 @@
                 android:layout_weight="1"
                 android:textColor="@color/text_color"
                 android:textSize="18sp" />
+        </LinearLayout>
+        <View
+            android:id="@+id/view_line2"
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:layout_marginLeft="5dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="5dp"
+            android:background="#c5c5c5" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginTop="5dp"
+            android:orientation="horizontal">
+
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_weight="1"
-                android:text="@string/loadingNo"
+                android:text="@string/pallet_code"
                 android:textColor="@color/text_color"
                 android:textSize="18sp" />
+
             <TextView
                 android:id="@+id/tv_tray_no"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="@color/text_color"
                 android:layout_weight="1"
+                android:textColor="@color/text_color"
                 android:textSize="18sp" />
 
-            <Button
-                android:id="@+id/remove"
-                android:layout_width="50dp"
-                android:layout_height="30dp"
-                android:layout_marginLeft="5dp"
-                android:background="@drawable/btn_selector_blue"
-                android:text="@string/remove"
-                android:textColor="@android:color/white"
-                android:visibility="gone" />
         </LinearLayout>
 
         <View
@@ -74,26 +83,29 @@
             android:layout_marginRight="5dp"
             android:background="#c5c5c5" />
 
-        <TextView
-            android:id="@+id/textView0"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="5dp"
             android:layout_marginTop="5dp"
-            android:text="@string/item_type"
-            android:textColor="@color/text_color"
-            android:textSize="18sp" />
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/textView1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_marginTop="5dp"
-            android:text="@string/project"
-            android:textColor="@color/text_color"
-            android:textSize="18sp"
-            android:visibility="gone" />
+            <TextView
+                android:id="@+id/textView0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/item_type"
+                android:textColor="@color/text_color"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/textView1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp"
+                android:textColor="@color/text_color"
+                android:textSize="18sp" />
+        </LinearLayout>
 
     </LinearLayout>
 

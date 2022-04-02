@@ -44,15 +44,18 @@ public class PutGoodsGoPresenter extends BasePresenter {
     }
 
 
-    public void queryTraying(String palletCode, boolean isSerialNo, boolean isJump) {
-        String loadPort = iPutGoodsGoView.getLoadPort();
-        if (TextUtils.isEmpty(loadPort) && isSerialNo) {
-            iPutGoodsGoView.showMsg("您扫描的识别托盘有误！");
+    public void queryTraying(IPutGoodsGoView iPutGoodsGoView, boolean isSerialNo, boolean isJump) {
+
+
+        String palletCode = iPutGoodsGoView.getPalletCode();
+        if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
+            iPutGoodsGoView.showMsg("您扫描的预约单号有误！");
             return;
         }
 
-        if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
-            iPutGoodsGoView.showMsg("您扫描的托盘码有误！");
+        String loadPort = iPutGoodsGoView.getLoadPort();
+        if (TextUtils.isEmpty(loadPort) || loadPort ==null) {
+            iPutGoodsGoView.showMsg("您选择的装车口有误！");
             return;
         }
 

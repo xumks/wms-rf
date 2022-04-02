@@ -34,15 +34,128 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
     @BindView(R.id.et_inter_code)
     CleanEditText etInterCode; //
     @BindView(R.id.et_recommend_location)
-    CleanEditText etRecommendLocation; //库位
+    TextView etRecommendLocation; //库位
 
     @BindView(R.id.et_current_floor)
-    CleanEditText etCurrentFloor;
+    TextView etCurrentFloor;
 
     @BindView(R.id.btn_inter_query)
     Button btn_query;
     @BindView(R.id.btn_confirm)
     Button btn_confirm; //上架确认-按钮
+
+
+    private String areaCode;
+    private String locCode;
+    private String logisticNo;
+    private int returnCode;
+    private String returnMessage;
+    private int taskLoadSequence;
+    private String toLocCode;
+    private String toZoneCode;
+    private String toZoneFloor;
+    private String zoneCode;
+    private String zoneFloor;
+
+    @Override
+    public void setAreaCode(String areaCode) {
+        this.areaCode = areaCode;
+    }
+
+    @Override
+    public String getAreaCode() {
+        return areaCode;
+    }
+
+    @Override
+    public void setLocCode(String locCode) {
+        this.locCode = locCode;
+    }
+
+    @Override
+    public String getLocCode() {
+        return locCode;
+    }
+
+    @Override
+    public void setReturnCode(int returnCode) {
+        this.returnCode = returnCode;
+    }
+
+    @Override
+    public int getReturnCode() {
+        return returnCode;
+    }
+
+    @Override
+    public void setReturnMessage(String returnMessage) {
+        this.returnMessage = returnMessage;
+    }
+
+    @Override
+    public String getReturnMessage() {
+        return returnMessage;
+    }
+
+    @Override
+    public void setTaskLoadSequence(int taskLoadSequence) {
+        this.taskLoadSequence = taskLoadSequence;
+    }
+
+    @Override
+    public int getTaskLoadSequence() {
+        return taskLoadSequence;
+    }
+
+    @Override
+    public void setToLocCode(String toLocCode) {
+        this.toLocCode = toLocCode;
+    }
+
+    @Override
+    public String getToLocCode() {
+        return toLocCode;
+    }
+
+    @Override
+    public void setToZoneCode(String toZoneCode) {
+        this.toZoneCode = toZoneCode;
+    }
+
+    @Override
+    public String getToZoneCode() {
+        return toZoneCode;
+    }
+
+    @Override
+    public void setToZoneFloor(String toZoneFloor) {
+        this.toZoneFloor = toZoneFloor;
+    }
+
+    @Override
+    public String getToZoneFloor() {
+        return toZoneFloor;
+    }
+
+    @Override
+    public void setZoneCode(String zoneCode) {
+        this.zoneCode = zoneCode;
+    }
+
+    @Override
+    public String getZoneCode() {
+        return zoneCode;
+    }
+
+    @Override
+    public void setZoneFloor(String zoneFloor) {
+        this.zoneFloor = zoneFloor;
+    }
+
+    @Override
+    public String getZoneFloor() {
+        return zoneFloor;
+    }
 
     private AGVInterfacePresenter agvInterfacePresenter;
 
@@ -78,8 +191,8 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
                         showMsg("您扫描的识别托盘有误！");
                         return false;
                     }
-                    etRecommendLocation.requestFocus();
-//                    agvInterfacePresenter.queryTraying("",true,false);
+                    etSerialNo.requestFocus();
+                    agvInterfacePresenter.queryTrayCode(AGVInterfaceActivity.this, true, false);
                 }
                 return false;
             }
@@ -90,10 +203,12 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-                        showMsg("您扫描的识别托盘有误！");
-                        return false;
+//                        showMsg("您扫描的识别托盘有误！");
+//                        return false;
                     }
-                    etPalletCode.requestFocus();
+
+                    agvInterfacePresenter.queryTrayCode(AGVInterfaceActivity.this, true, false);
+//                    etPalletCode.requestFocus();
                 }
                 return false;
             }
@@ -133,7 +248,7 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_confirm://确认接口
-                agvInterfacePresenter.updateLocStock();
+                agvInterfacePresenter.updateLocStock(AGVInterfaceActivity.this);
                 break;
             case R.id.btn_query://查看
                 agvInterfacePresenter.queryTraying(getPalletCode(), false, true);
@@ -173,24 +288,26 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
 
     @Override
     public void setPalletCode(String palletCode) {
-        this.etInterCode.setText(palletCode);
+        this.etPalletCode.setText(palletCode);
     }
 
     @Override
     public void setCurrnetFoor(String currnetFoor) {
-
+        this.etCurrentFloor.setText(currnetFoor);
     }
 
     @Override
     public void setRecommendLocation(String recommendLocation) {
-
+        this.etRecommendLocation.setText(recommendLocation);
     }
 
     @Override
     public void cleanData() {
         etSerialNo.setText("");
+        etPalletCode.setText("");
         etInterCode.setText("");
         etRecommendLocation.setText("");
+        etCurrentFloor.setText("");
         showList(null);
     }
 
@@ -214,4 +331,13 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
                 Utils.getBasicNameValuePair("body", JSONObject.toJSONString(jsonObject)));
     }
 
+    @Override
+    public String getLogisticNo() {
+        return logisticNo;
+    }
+
+    @Override
+    public void setLogisticNo(String logisticNo) {
+        this.logisticNo = logisticNo;
+    }
 }

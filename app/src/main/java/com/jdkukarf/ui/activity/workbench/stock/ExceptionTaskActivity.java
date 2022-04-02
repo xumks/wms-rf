@@ -27,25 +27,164 @@ public class ExceptionTaskActivity extends BaseActivity implements IExceptionTas
     CleanEditText serialNo ; //
 
     @BindView(R.id.et_bar_code)
-    CleanEditText trayCode; //
+    CleanEditText et_trayCode; //
 
     @BindView(R.id.et_box_code)
-    CleanEditText locCode; //
+    CleanEditText et_locCode; //
 
     @BindView(R.id.et_task_type)
-    CleanEditText taskType; //
+    CleanEditText et_taskType; //
 
 
     @BindView(R.id.et_target_location)
-    CleanEditText toLocCode; //
+    CleanEditText et_toLocCode; //
 
     @BindView(R.id.et_target_floor)
-    CleanEditText toZoneFloor; //
+    CleanEditText et_toZoneFloor; //
 
     @BindView(R.id.btn_confirm)
     Button btn_confirm; //上架确认-按钮
 
     private ExceptionTaskPresenter exceptionTaskPresenter;
+
+    private String areaCode;
+    private String locCode;
+    private String logisticNo;
+    private int returnCode;
+    private String returnMessage;
+    private int taskLoadSequence;
+    private String taskType;
+    private String toLocCode;
+    private String toZoneCode;
+    private String toZoneFloor;
+    private String trayCode;
+    private String zoneCode;
+    private String zoneFloor;
+
+    @Override
+    public void setAreaCode(String areaCode) {
+        this.areaCode = areaCode;
+    }
+    @Override
+    public String getAreaCode() {
+        return areaCode;
+    }
+
+    @Override
+    public void setLocCode(String locCode) {
+        this.locCode = locCode;
+        this.et_locCode.setText(locCode);
+    }
+    @Override
+    public String getLocCode() {
+        return locCode;
+    }
+
+    @Override
+    public void setLogisticNo(String logisticNo) {
+        this.logisticNo = logisticNo;
+    }
+    @Override
+    public String getLogisticNo() {
+        return logisticNo;
+    }
+
+    @Override
+    public void setReturnCode(int returnCode) {
+        this.returnCode = returnCode;
+    }
+    @Override
+    public int getReturnCode() {
+        return returnCode;
+    }
+
+    @Override
+    public void setReturnMessage(String returnMessage) {
+        this.returnMessage = returnMessage;
+    }
+    @Override
+    public String getReturnMessage() {
+        return returnMessage;
+    }
+
+    @Override
+    public void setTaskLoadSequence(int taskLoadSequence) {
+        this.taskLoadSequence = taskLoadSequence;
+    }
+    @Override
+    public int getTaskLoadSequence() {
+        return taskLoadSequence;
+    }
+
+    @Override
+    public void setTaskType(String taskType) {
+        this.taskType = taskType;
+        this.et_taskType.setText(taskType);
+    }
+    @Override
+    public String getTaskType() {
+        return taskType;
+    }
+
+    @Override
+    public void setToLocCode(String toLocCode) {
+        this.toLocCode = toLocCode;
+        et_toLocCode.setText(toLocCode);
+    }
+    @Override
+    public String getToLocCode() {
+        return toLocCode;
+    }
+
+    @Override
+    public void setToZoneCode(String toZoneCode) {
+        this.toZoneCode = toZoneCode;
+    }
+    @Override
+    public String getToZoneCode() {
+        return toZoneCode;
+    }
+
+    @Override
+    public void setToZoneFloor(String toZoneFloor) {
+        this.toZoneFloor = toZoneFloor;
+        this.et_toZoneFloor.setText(toZoneFloor);
+    }
+    @Override
+    public String getToZoneFloor() {
+        return toZoneFloor;
+    }
+
+    @Override
+    public void setTrayCode(String trayCode) {
+        this.trayCode = trayCode;
+        this.et_trayCode.setText(trayCode);
+    }
+
+    @Override
+    public String getTrayCode() {
+        trayCode = et_trayCode.getText().toString().trim();
+        return trayCode;
+    }
+
+    @Override
+    public void setZoneCode(String zoneCode) {
+        this.zoneCode = zoneCode;
+    }
+    @Override
+    public String getZoneCode() {
+        return zoneCode;
+    }
+
+    @Override
+    public void setZoneFloor(String zoneFloor) {
+        this.zoneFloor = zoneFloor;
+    }
+    @Override
+    public String getZoneFloor() {
+        return zoneFloor;
+    }
+
 
     @Override
     protected int initContentView() {
@@ -58,8 +197,8 @@ public class ExceptionTaskActivity extends BaseActivity implements IExceptionTas
 
         if(App.isDebug)
         {
-            serialNo.setText("TESTJD");
-            trayCode.setText("test001");
+            serialNo.setText("JDN2108310002177/1");
+            et_trayCode.setText("test001");
         }
     }
 
@@ -75,22 +214,23 @@ public class ExceptionTaskActivity extends BaseActivity implements IExceptionTas
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("您扫描的预约单号有误！");
+                        showMsg("请扫描正确序列号！");
                         return false;
                     }
-                    serialNo.requestFocus();
+//                    serialNo.requestFocus();
+                    exceptionTaskPresenter.getMoveTask(getPalletCode(),getTrayCode());
                 }
                 return false;
             }
         });
 
-        trayCode.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+        et_trayCode.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
-                    if (TextUtils.isEmpty(getPalletCode())) {
+                    if (TextUtils.isEmpty(getTrayCode())) {
                         showMsg("您扫描的托盘码有误！");
-                        trayCode.requestFocus();
+                        et_trayCode.requestFocus();
                         return false;
                     }
 
@@ -106,7 +246,7 @@ public class ExceptionTaskActivity extends BaseActivity implements IExceptionTas
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_confirm://确认接口
-                exceptionTaskPresenter.cancelTask(getPalletCode(), false, true);
+                exceptionTaskPresenter.moveTask(getPalletCode(), getTrayCode());
                 break;
             case R.id.btn_clean://
                 serialNo.setText("");
@@ -120,25 +260,20 @@ public class ExceptionTaskActivity extends BaseActivity implements IExceptionTas
         return serialNo.getText().toString().trim();
     }
 
-    @Override
-    public String getTrayCode() {
-        return trayCode.getText().toString().trim();
-    }
-
 
     @Override
     public void setPalletCode(String palletCode) {
-        this.serialNo.setText(palletCode);
-    }
-
-    @Override
-    public void setTrayCode(String trayCode) {
-        this.trayCode.setText(trayCode);
+        this.et_trayCode.setText(palletCode);
     }
 
     @Override
     public void cleanData() {
         serialNo.setText("");
+        et_locCode.setText("");
+        et_toZoneFloor.setText("");
+        et_toLocCode.setText("");
+        et_trayCode.setText("");
+        et_taskType.setText("");
     }
 
     @Override

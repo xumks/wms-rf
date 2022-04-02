@@ -85,7 +85,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
                         return false;
                     }
                     tv_loadingPort.requestFocus();
-                    putGoodsGoPresenter.queryTraying(getPalletCode(),false,false);
+                    putGoodsGoPresenter.queryTraying(PutGoodsGoActivity.this,false,false);
                 }
                 return false;
             }
@@ -111,7 +111,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
         switch (v.getId()) {
             case R.id.btn_confirm://确认接口
 //                putGoodsGoPresenter.updateLocStock();
-                putGoodsGoPresenter.queryTraying(getPalletCode(),false,true);
+                putGoodsGoPresenter.queryTraying(PutGoodsGoActivity.this,false,true);
                 break;
             case R.id.btn_clean://
                 etBookOrder.setText("");
@@ -148,7 +148,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
 
     @Override
     public String getLoadPort() {
-        return tv_loadingPort.getText().toString().trim();
+        return loadPortCode;
     }
 
     @Override

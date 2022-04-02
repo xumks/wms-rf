@@ -27,18 +27,15 @@ public class TaskCancelPresenter extends BasePresenter {
 
     public void cancelTask(String palletCode, boolean isSerialNo, boolean isJump) {
 
-        if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
+        if (TextUtils.isEmpty(palletCode) ) {
             iTaskCancelView.showMsg("您扫描的预约单号有误！");
             return;
         }
 
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("appointNo", isSerialNo ? "" : palletCode);
+        jsonObject.put("appointNo",  palletCode);
 
-        HttpParams httpParams = new HttpParams();
-        httpParams.put("appointNo",palletCode);;
-
-        HttpRequest.putString(ApiServer.WMSRF_GD_Cancel, httpParams)
+        HttpRequest.postString(ApiServer.WMSRF_GD_Cancel, jsonObject)
                 .subscribe(new BaseObserver<String>(iTaskCancelView) {
 
                     @Override
@@ -48,6 +45,9 @@ public class TaskCancelPresenter extends BasePresenter {
 
                         iTaskCancelView.showMsg(returnMessage);
 
+                        if(returnCode.equals("0")) {
+                            iTaskCancelView.setPalletCode("");
+                        }
                     }
 
                     @Override

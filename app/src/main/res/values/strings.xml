@@ -44,8 +44,11 @@
     <string name="specifications">规&#8195;&#8195;格：</string>
     <string name="model">型&#8195;&#8195;号：</string>
     <string name="carNo">车&#8194;牌&#8194;号：</string>
+    <string name="carNo2">车牌号：</string>
     <string name="loadingNo">装&#8194;载&#8194;号：</string>
+    <string name="loadingNo1">装载号：</string>
     <string name="loadingPort">装&#8194;车&#8194;口：</string>
+    <string name="loadingPort2">装车口：</string>
     <string name="warehouseBill">入库单号：</string>
     <string name="num_add">序列号加入</string>
     <string name="num_remove">序列号剔除</string>
@@ -207,6 +210,7 @@
     <string name="pallet_code1">托&#8194;盘&#8194;码：</string>
     <string name="inter_code">交&#8194;接&#8194;码：</string>
     <string name="load_port">装&#8194;车&#8194;口：</string>
+    <string name="load_port2">装车口：</string>
 
     <string name="remove_goods">商品删除</string>
 
@@ -231,7 +235,7 @@
     <string name="employee_no">工&#8195;&#8195;号：</string>
     <string name="start_package">开始拣货</string>
     <string name="end_package">结束拣货</string>
-    <string name="currentFloor">库位楼层</string>
+    <string name="currentFloor">库位楼层：</string>
     <string name="currentFloorText">二楼</string>
     <string name="booking_order">预约单号：</string>
 
@@ -244,6 +248,7 @@
     <string name="target_position">目标库位：</string>
     <string name="target_floor">目标楼层：</string>
     <string name="redoTask">重新生成任务</string>
+    <string name="selectAll">选择全部</string>
 
 
 </resources>

@@ -5,11 +5,13 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.global.App;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
 import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
+import com.jdkukarf.ui.activity.workbench.stock.AGVInterfaceActivity;
 import com.jdkukarf.view.IAGVInterfaceView;
 import com.jdkukarf.view.IPalletMoveView;
 import com.lzy.okgo.model.HttpParams;
@@ -24,27 +26,35 @@ public class AGVInterfacePresenter extends BasePresenter {
         this.tracyCodeByRequest = "";
     }
 
-    public void updateLocStock() {
+    public void updateLocStock(IAGVInterfaceView iagvInterfaceView) {
         if (TextUtils.isEmpty(iAgvInterfaceView.getPalletCode())) {
             iAgvInterfaceView.showMsg("未查询到对应的托盘码！");
             return;
         }
 
-        if (!TextUtils.equals(tracyCodeByRequest, iAgvInterfaceView.getPalletCode())) {
-            iAgvInterfaceView.showMsg("请输入或扫描识别托盘与托盘码有误！");
+        if (TextUtils.isEmpty(iAgvInterfaceView.getInterCode())) {
+            iAgvInterfaceView.showMsg("交接码为空！");
             return;
         }
 
-        if (TextUtils.isEmpty(iAgvInterfaceView.getTargetLocation())) {
-            iAgvInterfaceView.showMsg("请输入或扫描目标库位！");
-            return;
-        }
+//        if (TextUtils.isEmpty(iAgvInterfaceView.getSerialNo())) {
+//            iAgvInterfaceView.showMsg("目标楼层为空！");
+//            return;
+//        }
 
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("serailNo", iAgvInterfaceView.getSerialNo());
+        jsonObject.put("areaCode", iAgvInterfaceView.getAreaCode());
         jsonObject.put("trayCode", iAgvInterfaceView.getPalletCode());
-        jsonObject.put("locCode", iAgvInterfaceView.getTargetLocation());
-        HttpRequest.postString(ApiServer.WMSRF_MOVE_updateLocStock, jsonObject)
+        jsonObject.put("logisticNo", iAgvInterfaceView.getLogisticNo());
+        jsonObject.put("toLocCode", iAgvInterfaceView.getToLocCode());
+        jsonObject.put("toZoneCode", iAgvInterfaceView.getToZoneCode());
+        jsonObject.put("toZoneFloor", iAgvInterfaceView.getToZoneFloor());
+        jsonObject.put("locCode", iAgvInterfaceView.getLocCode());
+        jsonObject.put("zoneCode", iAgvInterfaceView.getZoneCode());
+        jsonObject.put("zoneFloor", iAgvInterfaceView.getZoneFloor());
+        jsonObject.put("serailNo", iAgvInterfaceView.getSerialNo());
+
+        HttpRequest.postString(ApiServer.WMSRF_AGV_CommandConfirmation, jsonObject)
                 .subscribe(new BaseObserver<String>(iAgvInterfaceView) {
 
                     @Override
@@ -101,7 +111,7 @@ public class AGVInterfacePresenter extends BasePresenter {
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {
                         super.onCodeError(t);
-                        iAgvInterfaceView.setPalletCode("");
+//                        iAgvInterfaceView.setPalletCode("");
                     }
                 });
 
@@ -123,13 +133,17 @@ public class AGVInterfacePresenter extends BasePresenter {
             return;
         }
 
-        HttpParams httpParams = new HttpParams();
-        httpParams.put("locCode", interCode);
-        HttpRequest.postString(ApiServer.WMSRF_AGV_QueryLocCode, httpParams)
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("locCode", interCode);
+
+        HttpRequest.postString(ApiServer.WMSRF_AGV_QueryLocCode, jsonObject)
                 .subscribe(new BaseObserver<String>(iAgvInterfaceView) {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        if (App.isDebug) {
+//                            body = "{\"areaCode\":\"AREA\",\"locCode\":\"0-0\",\"returnCode\":0,\"returnMessage\":\"操作成功\",\"taskLoadSequence\":0,\"toLocCode\":\"L2\",\"toZoneCode\":\"H2\",\"toZoneFloor\":\"2\",\"zoneCode\":\"ZONE\",\"zoneFloor\":\"3\"}";
+                        }
                         tracyCodeByRequest = JSON.parseObject(body).getString("toZoneFloor");
                         iAgvInterfaceView.setCurrnetFoor(tracyCodeByRequest);
 
@@ -137,19 +151,84 @@ public class AGVInterfacePresenter extends BasePresenter {
                         iAgvInterfaceView.setRecommendLocation(tracyCodeByRequest);
 
 
+                        String codeByRequest = JSON.parseObject(body).getString("areaCode");
+                        iAgvInterfaceView.setAreaCode(codeByRequest);
+
+                        codeByRequest = JSON.parseObject(body).getString("locCode");
+                        iAgvInterfaceView.setLocCode(codeByRequest);
+
+                        codeByRequest = JSON.parseObject(body).getString("taskLoadSequence");
+                        iAgvInterfaceView.setTaskLoadSequence(Integer.parseInt(codeByRequest));
+
+                        codeByRequest = JSON.parseObject(body).getString("toLocCode");
+                        iAgvInterfaceView.setToLocCode(codeByRequest);
+
+                        codeByRequest = JSON.parseObject(body).getString("toZoneCode");
+                        iAgvInterfaceView.setToZoneCode(codeByRequest);
+
+                        codeByRequest = JSON.parseObject(body).getString("toZoneFloor");
+                        iAgvInterfaceView.setToZoneFloor(codeByRequest);
+
+                        codeByRequest = JSON.parseObject(body).getString("zoneCode");
+                        iAgvInterfaceView.setZoneCode(codeByRequest);
+
+                        codeByRequest = JSON.parseObject(body).getString("zoneFloor");
+                        iAgvInterfaceView.setZoneFloor(codeByRequest);
+
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
                             iAgvInterfaceView.showMsg("推荐库位为空！");
                             return;
                         }
 
-                        iAgvInterfaceView.showList(JSON.parseObject(body, QueryTrayingResponseEntity.class));
+//                        iAgvInterfaceView.showList(JSON.parseObject(body, QueryTrayingResponseEntity.class));
 
                     }
 
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {
                         super.onCodeError(t);
-                        iAgvInterfaceView.setPalletCode("");
+                    }
+                });
+    }
+
+    public void queryTrayCode(AGVInterfaceActivity agvInterfaceActivity, boolean b, boolean b1) {
+        String serialNo = iAgvInterfaceView.getSerialNo();
+        String trayCode = iAgvInterfaceView.getPalletCode();
+
+        if (TextUtils.isEmpty(serialNo) && TextUtils.isEmpty(trayCode)) {
+            iAgvInterfaceView.showMsg("您扫描的识别托盘码有误！");
+            return;
+        }
+
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("serailNo", serialNo);
+        jsonObject.put("trayCode", trayCode);
+        HttpRequest.postString(ApiServer.WMSRF_AGV_QueryTraying, jsonObject)
+                .subscribe(new BaseObserver<String>(iAgvInterfaceView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        if (App.isDebug) {
+//                            body = "{\"logisticNo\":\"921010400500\",\"returnCode\":0,\"returnMessage\":\"操作成功\",\"trayCode\":\"test001\"}";
+                        }
+                        tracyCodeByRequest = JSON.parseObject(body).getString("trayCode");
+
+                        if (TextUtils.isEmpty(tracyCodeByRequest)) {
+                            iAgvInterfaceView.showMsg("托盘码为空！");
+                            return;
+                        }
+
+                        iAgvInterfaceView.setPalletCode(tracyCodeByRequest);
+
+                        String codeByRequest = JSON.parseObject(body).getString("logisticNo");
+                        iAgvInterfaceView.setLogisticNo(codeByRequest);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+//                        iAgvInterfaceView.setPalletCode("");
                     }
                 });
     }
