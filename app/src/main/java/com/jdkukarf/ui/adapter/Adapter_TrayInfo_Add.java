@@ -27,39 +27,9 @@ public class Adapter_TrayInfo_Add extends BaseQuickAdapter<Object, BaseViewHolde
 
     @Override
     protected void convert(final BaseViewHolder helper, final Object item) {
-        if (item instanceof String) {
-            helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
-            helper.setText(R.id.serialNumber, String.valueOf(item));   //序号的值
-        } else if (item instanceof SerialDetailNewEntity) {
-            if (!((SerialDetailNewEntity) item).isSerial()) {
-                helper.setGone(R.id.notSerial, true);
-                helper.setGone(R.id.tv_serialTitle, false);
-                helper.setGone(R.id.serialNumber, false);
-                helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
-                helper.setText(R.id.skuCode, "料号：" + ((SerialDetailNewEntity) item).getSkuCode());
-                helper.setText(R.id.qty, "数量：" + ((SerialDetailNewEntity) item).getQty());
-                helper.getView(R.id.remove).setEnabled(isRemove);
-            } else {
-                helper.setGone(R.id.notSerial, false);
-                helper.setGone(R.id.tv_serialTitle, true);
-                helper.setGone(R.id.serialNumber, true);
-                if (helper.getAdapterPosition() + 1 <= 9) {
-                    ((SerialDetailNewEntity) item).setRcvLineNo("000" + (helper.getAdapterPosition() + 1));
-                } else if (helper.getAdapterPosition() + 1 >= 10 && helper.getAdapterPosition() + 1 <= 99) {
-                    ((SerialDetailNewEntity) item).setRcvLineNo("00" + (helper.getAdapterPosition() + 1));
-                } else {
-                    ((SerialDetailNewEntity) item).setRcvLineNo("" + (helper.getAdapterPosition() + 1));
-                }
-
-                helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
-                helper.setText(R.id.serialNumber, ((SerialDetailNewEntity) item).getSerialNo());   //序号的值
-                helper.getView(R.id.remove).setEnabled(isRemove);
-            }
-        } else if (item instanceof QueryOwnerSkuDetailsEntity) {
-            helper.setGone(R.id.tv_serialTitle, false);
-            helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
-            helper.setText(R.id.serialNumber, "工单：" + ((QueryOwnerSkuDetailsEntity) item).getWorkNo() +
-                    "，数量：" + ((QueryOwnerSkuDetailsEntity) item).getQty());
+        if (item instanceof SerialDetailNewEntity) {
+            helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));//序号
+            helper.setText(R.id.trayNo, "托盘号：" + ((SerialDetailNewEntity) item).getTraceId());
             helper.getView(R.id.remove).setEnabled(isRemove);
         } else {
             helper.setGone(R.id.tv_serialTitle, true);
