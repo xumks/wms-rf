@@ -10,4 +10,10 @@ public interface ILoadingGoodsView extends IBaseNetView {
     void cleanView();
 
     void playErrorSoundPool();
+
+    /**
+     * 获取装车号
+     * @return
+     */
+    String getLdNo();
 }

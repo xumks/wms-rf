@@ -1,0 +1,147 @@
+package com.jdkukarf.presenter;
+
+import android.content.Intent;
+import android.os.Bundle;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.global.Constants;
+import com.jdkukarf.model.api.ApiServer;
+import com.jdkukarf.model.entity.SerialDetailNewEntity;
+import com.jdkukarf.model.util.ResultUtils;
+import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.model.util.okgohttp.BaseObserver;
+import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadActivity;
+import com.jdkukarf.view.ITransferLoadConfirmView;
+import com.jdkukarf.view.ITransferLoadConfirmView;
+
+import java.util.Map;
+
+/**
+ * Description: 调拨装车确认
+ *
+ * @author yuxueqing
+ * @date 2022-02-16 16:25
+ */
+public class TransferLoadConfirmPresenter extends BasePresenter {
+
+    private ITransferLoadConfirmView iTransferLoadConfirmView;
+
+    public TransferLoadConfirmPresenter(ITransferLoadConfirmView iTransferLoadConfirmView) {
+        this.iTransferLoadConfirmView = iTransferLoadConfirmView;
+    }
+
+    // 检查序列号
+    public void checkSerialNo(Boolean addFlag) {
+        // addFlag为true证明是点确认按钮进入的，否则为扫序列号进入
+        if (addFlag == true) {
+            addFlag = true;
+        } else {
+            addFlag = false;
+        }
+        JSONObject jsonObject = new JSONObject();
+        String serialNumber = iTransferLoadConfirmView.getSerialNumber();//序列号框内容
+        String ldNo = iTransferLoadConfirmView.getLdNo();//调出装车单号
+        String logisticsNo = iTransferLoadConfirmView.getEdLogisticsNo();//装载号
+        Integer qty = iTransferLoadConfirmView.getQty();
+
+        jsonObject.put("qrCode", serialNumber);
+        jsonObject.put("ldNo", ldNo);
+        jsonObject.put("logisticsNo", logisticsNo);
+        jsonObject.put("qty", qty);
+        jsonObject.put("addFlag", addFlag);
+
+        Boolean finalAddFlag = addFlag;
+        HttpRequest.postString(ApiServer.transferLoadCheckSerial, jsonObject)
+                .subscribe(new BaseObserver<String>(iTransferLoadConfirmView) {
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iTransferLoadConfirmView.requestSerialNumFocus();
+                        String resultData = ResultUtils.getResultData(body);
+
+                        Map<String, Object> map = JSON.parseObject(resultData, Map.class);
+                        Boolean isSerial = Boolean.parseBoolean(map.get("isSerial").toString());
+
+                        SerialDetailNewEntity serialDetailEntity = JSON.parseObject(map.get("saveDataResult").toString(), SerialDetailNewEntity.class);
+                        serialDetailEntity.setSerial(isSerial);
+                        serialDetailEntity.setSerialNo(Utils.getSerialNum(serialNumber));
+                        // 如果是序列号管理直接向适配器中插入数据，否则等待‘确认’后再插入
+                        if (isSerial) {
+                            iTransferLoadConfirmView.addAdapterData(serialDetailEntity);
+                        } else {// 非序列号管理产品，等待‘确认’后再插入
+                            iTransferLoadConfirmView.addAdapterDataManual(serialDetailEntity, finalAddFlag);
+                        }
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+                });
+    }
+
+    // 通过主键删除调拨装车序列号表数据
+    public void removeTransferLoadSerialByPk(Long jobId, int position) {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("jobId", jobId);
+
+        HttpRequest.postString(ApiServer.removeTransferLoadSerialByPk, jsonObject)
+                .subscribe(new BaseObserver<String>(iTransferLoadConfirmView) {
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iTransferLoadConfirmView.showMsg("序列号移除成功");
+                        iTransferLoadConfirmView.removeAdaptData(position);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+                });
+    }
+
+    /**
+     * 确认装车
+     */
+    public void confirmLd() {
+        JSONObject jsonObject = new JSONObject();
+        String ldNo = iTransferLoadConfirmView.getLdNo();//调出装车单号
+        jsonObject.put("ldNo", ldNo);
+
+        HttpRequest.postString(ApiServer.confirmTransferLd, jsonObject)
+                .subscribe(new BaseObserver<String>(iTransferLoadConfirmView) {
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iTransferLoadConfirmView.toLastPage();
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+                });
+    }
+}

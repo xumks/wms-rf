@@ -19,6 +19,8 @@ import com.jdkukarf.ui.activity.workbench.delivery.DeliverBlindActivity;
 import com.jdkukarf.ui.activity.workbench.delivery.DeliverGoodsActivity;
 import com.jdkukarf.ui.activity.workbench.delivery.DeliverSapBlindActivity;
 import com.jdkukarf.ui.activity.workbench.delivery.TransferAllocationActivity;
+import com.jdkukarf.ui.activity.workbench.goods.CompleteLoadingActivity;
+import com.jdkukarf.ui.activity.workbench.goods.CompleteMoveActivity;
 import com.jdkukarf.ui.activity.workbench.goods.DevelopmentPartActivity;
 import com.jdkukarf.ui.activity.workbench.goods.DevelopmentSerialActivity;
 import com.jdkukarf.ui.activity.workbench.goods.LoadingGoodsActivity;
@@ -43,6 +45,7 @@ import com.jdkukarf.ui.activity.workbench.inventory.InventorySearchActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryTrackingBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.ReturnLocationPalletActivity;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferByVirtualSerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferEntireLocActivity;
@@ -340,6 +343,15 @@ public class MainFragment extends BaseFragment {
             case "595038":
                 entitys.add(new ItemEntity("拣货回单", PackagingReceiptActivity.class));
                 break;
+            case "595401":
+                entitys.add(new ItemEntity("完工移动", CompleteMoveActivity.class));
+                break;
+            case "595402":
+                entitys.add(new ItemEntity("完工装车", CompleteLoadingActivity.class));
+                break;
+            case "595097":
+                entitys.add(new ItemEntity("调拨装车", TransferLoadActivity.class));
+                break;
         }
     }
 
@@ -399,6 +411,11 @@ public class MainFragment extends BaseFragment {
             case "595300":
                 item.setTitle("分配");
                 item.setStatus(Constants.ALLOCATION);
+                dataList.add(item);
+                break;
+            case "595400":
+                item.setTitle("非园区仓完工");
+                item.setStatus(Constants.NOT_BASE_WH);
                 dataList.add(item);
                 break;
         }
