@@ -81,6 +81,14 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
         mRecyclerView.setItemAnimator(new DefaultItemAnimator());
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setAdapter(adapter);
+
+        serialNumber.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                serialNumber.clearFocus();
+                serialNumber.requestFocus();
+            }
+        }, 200);
     }
 
     @Override

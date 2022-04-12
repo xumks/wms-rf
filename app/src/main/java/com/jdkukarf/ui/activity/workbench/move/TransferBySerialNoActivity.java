@@ -57,6 +57,14 @@ public class TransferBySerialNoActivity extends BaseActivity implements ITransfe
 
     @Override
     protected void initView() {
+        serialNumber.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                serialNumber.clearFocus();
+                serialNumber.requestFocus();
+            }
+        }, 200);
+
         setToolBarTitle("序列号移库");
     }
 
