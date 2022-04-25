@@ -41,6 +41,10 @@ public class CompleteLoadingPresenter extends BasePresenter {
 
                     @Override
                     protected void onSuccees(String body) {
+                        if (TextUtils.isEmpty(body)) {
+                            iCompleteLoadView.showMsg("未获取到仓库数据");
+                            return;
+                        }
                         ArrayList<CodeMaster> codeMasterList = JSON.parseObject(body, new TypeReference<ArrayList<CodeMaster>>() {
                         });
 
@@ -62,18 +66,14 @@ public class CompleteLoadingPresenter extends BasePresenter {
     }
 
     private ArrayList<ItemEntity> tranJsonToItemEntityList(ArrayList<CodeMaster> codeMasterList) {
-
         ArrayList<ItemEntity> itemEntityList = new ArrayList<>();
-
-        if (codeMasterList.size() > 0) {
-
+        if (codeMasterList != null && codeMasterList.size() > 0) {
             for (CodeMaster codeMaster : codeMasterList) {
                 itemEntityList.add(new ItemEntity(codeMaster.getName(), codeMaster.getCode()));
             }
         }
 
         return itemEntityList;
-
     }
 
     //下一步，保存完工装车头信息
@@ -82,8 +82,8 @@ public class CompleteLoadingPresenter extends BasePresenter {
         String carNo = iCompleteLoadView.getCarNo();//车牌号
         String moveInWhCode = iCompleteLoadView.getMoveInWhCode();//调入仓库编码
 
-        jsonObject.put("carNo",carNo);
-        jsonObject.put("moveInWhCode",moveInWhCode);
+        jsonObject.put("carNo", carNo);
+        jsonObject.put("moveInWhCode", moveInWhCode);
 
         HttpRequest.postString(ApiServer.completeLoadNextStep, jsonObject)
                 .subscribe(new BaseObserver<String>(iCompleteLoadView) {
@@ -91,7 +91,7 @@ public class CompleteLoadingPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         String resultData = ResultUtils.getResultData(body);
                         CompleteLoadingEntity completeLoadingEntity = JSON.parseObject(resultData, CompleteLoadingEntity.class);
-                        if(completeLoadingEntity==null || TextUtils.isEmpty(completeLoadingEntity.getLoadNo())){
+                        if (completeLoadingEntity == null || TextUtils.isEmpty(completeLoadingEntity.getLoadNo())) {
                             iCompleteLoadView.showMsg("生成装车单号失败，请重试！");
                             return;
                         }
