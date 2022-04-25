@@ -45,6 +45,7 @@ public class Constants {
     public static final String PREPARE_GOODS = "PREPARE_GOODS";
     public static final String LOAD_VEHICLE = "LOAD_VEHICLE";
     public static final String ALLOCATION = "ALLOCATION";
+    public static final String NOT_BASE_WH = "NOT_BASE_WH";//非园区仓完工
 
     public static final int BLUETOOTH_CODE = 1111;//打开蓝牙
 

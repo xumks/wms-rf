@@ -27,6 +27,9 @@ public class LoadingGoodsActivity extends BaseActivity implements ILoadingGoodsV
 
     @BindView(R.id.ed_loadingNo)
     CleanEditText ed_loadingNo;
+    // 装车号
+    @BindView(R.id.ed_ldNo)
+    CleanEditText ed_ldNo;
     @BindView(R.id.btn_next)
     Button btn_next;
     @BindView(R.id.ed_location)
@@ -50,6 +53,12 @@ public class LoadingGoodsActivity extends BaseActivity implements ILoadingGoodsV
     @Override
     protected void initView() {
         setToolBarTitle("调拨收货");
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                ed_ldNo.clearFocus();
+                ed_ldNo.requestFocus();
+            }
+        });
     }
 
     @Override
@@ -113,11 +122,19 @@ public class LoadingGoodsActivity extends BaseActivity implements ILoadingGoodsV
         return ed_location.getText().toString().trim();
     }
 
+    // 获取装车号
+    @Override
+    public String getLdNo() {
+        return ed_ldNo.getText().toString().trim();
+    }
+
     @Override
     public void startLoadingGoodsDetail(String asnDetails) {
         Utils.start_Activity(this, LoadingGoodsDetailActivity.class,
                 Utils.getBasicNameValuePair("logisticNo", getLogisticNo()),
-                Utils.getBasicNameValuePair("asnDetails", asnDetails));
+                Utils.getBasicNameValuePair("asnDetails", asnDetails),
+                Utils.getBasicNameValuePair("ldNo", getLdNo())
+        );
     }
 
     @Override
