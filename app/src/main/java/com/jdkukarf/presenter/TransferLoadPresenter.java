@@ -35,11 +35,9 @@ public class TransferLoadPresenter extends BasePresenter {
     }
 
     private ArrayList<ItemEntity> tranJsonToItemEntityList(ArrayList<CodeMaster> codeMasterList) {
-
         ArrayList<ItemEntity> itemEntityList = new ArrayList<>();
 
-        if (codeMasterList.size() > 0) {
-
+        if (codeMasterList != null && codeMasterList.size() > 0) {
             for (CodeMaster codeMaster : codeMasterList) {
                 itemEntityList.add(new ItemEntity(codeMaster.getName(), codeMaster.getCode()));
             }
@@ -53,7 +51,7 @@ public class TransferLoadPresenter extends BasePresenter {
         JSONObject jsonObject = new JSONObject();
         String carNo = iTransferLoadView.getCarNo();//车牌号
 
-        jsonObject.put("carNo",carNo);
+        jsonObject.put("carNo", carNo);
 
         HttpRequest.postString(ApiServer.transferLoadNextStep, jsonObject)
                 .subscribe(new BaseObserver<String>(iTransferLoadView) {
@@ -61,7 +59,7 @@ public class TransferLoadPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         String resultData = ResultUtils.getResultData(body);
                         TransferLoadEntity transferLoadEntity = JSON.parseObject(resultData, TransferLoadEntity.class);
-                        if(transferLoadEntity==null || TextUtils.isEmpty(transferLoadEntity.getLdNo())){
+                        if (transferLoadEntity == null || TextUtils.isEmpty(transferLoadEntity.getLdNo())) {
                             iTransferLoadView.showMsg("生成装车单号失败，请重试！");
                             return;
                         }

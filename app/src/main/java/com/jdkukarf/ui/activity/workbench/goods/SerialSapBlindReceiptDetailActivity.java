@@ -92,11 +92,13 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
             tv_shelf_area.setText(floor.getTitle());
         }
 
-        if("MISAP".equals(getOrderType())){
+        if ("MISAP".equals(getOrderType())) {
             setToolBarTitle("SAP完工入库");
-        }else if ("MIPI".equals(getOrderType())){
+        } else if ("MIPI".equals(getOrderType())) {
             setToolBarTitle("外协完工入库");
-        }else{
+        } else if ("MIPI_NM_RJ".equals(getOrderType())) {
+            setToolBarTitle("外协采购入库");
+        } else {
             setToolBarTitle("SAP序列号调入");
         }
 

@@ -96,6 +96,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
 
     private List<ItemEntity> moveInWhList = new ArrayList<ItemEntity>();
     private List<ItemEntity> moveOutWhList = new ArrayList<ItemEntity>();
+    private final String[] showWareHouses = {"163", "203", "221", "261", "201", "202", "241", "242", "282", "522", "523", "502", "662", "382"};
 
     @Override
     public boolean isPlaySoundPool() {
@@ -116,7 +117,20 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     protected void initData() {
         deliverSapBlindPresenter = new DeliverSapBlindPresenter(this);
         orderConfigsList.add(new ItemEntity("调拨出库", "AO"));
-        orderConfigsList.add(new ItemEntity("杂发", "OO"));
+
+        // 获取当前仓库
+        String defaultWareHouseId = Utils.getDefaultWareHouseId(DeliverSapBlindActivity.this);
+        if (!TextUtils.isEmpty(defaultWareHouseId)) {
+            String wareHouseId = defaultWareHouseId.substring(defaultWareHouseId.indexOf("_") + 1);
+
+            // 只有外贸的仓库才显示杂发选项
+            for (String wareHouse : showWareHouses) {
+                if (wareHouse.equals(wareHouseId)) {
+                    orderConfigsList.add(new ItemEntity("杂发", "OO"));
+                    break;
+                }
+            }
+        }
 
         deliverSapBlindPresenter.getSysDicInfo("SAP_MOVE_REASON");
 

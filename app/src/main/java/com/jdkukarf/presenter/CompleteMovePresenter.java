@@ -33,6 +33,7 @@ public class CompleteMovePresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iCompleteMoveView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        iCompleteMoveView.requestSerialNumFocus();
                         String resultData = ResultUtils.getResultData(body);
                         SerialDetailNewEntity serialDetailEntity = JSON.parseObject(resultData, SerialDetailNewEntity.class);
 //                        serialDetailEntity.setQrCode(serialNumber);

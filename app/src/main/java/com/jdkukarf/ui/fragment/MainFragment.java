@@ -150,7 +150,6 @@ public class MainFragment extends BaseFragment {
                 @Override
                 public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                     try {
-
                         if ("外协完工入库".equals(entitys.get(position).getTitle())) {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
@@ -163,12 +162,14 @@ public class MainFragment extends BaseFragment {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
                                     new BasicNameValuePair("orderType", "AI_IN_SEQ_SAP"));
+                        } else if ("外协采购入库".equals(entitys.get(position).getTitle())) {
+                            Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
+                                    Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
+                                    new BasicNameValuePair("orderType", "MIPI_NM_RJ"));
                         } else {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()));
                         }
-
-
                     } catch (Exception e) {
                         ((HomePageActivity) getActivity()).showMsg("请重新选择菜单！");
                     }
@@ -266,6 +267,9 @@ public class MainFragment extends BaseFragment {
                 break;
             case "595204":
                 entitys.add(new ItemEntity("外协完工入库", SerialSapBlindReceiptActivity.class));
+                break;
+            case "595207":
+                entitys.add(new ItemEntity("外协采购入库", SerialSapBlindReceiptActivity.class));
                 break;
             case "595205":
                 entitys.add(new ItemEntity("SAP杂收入库", MixedSapBlindHomeActivity.class));

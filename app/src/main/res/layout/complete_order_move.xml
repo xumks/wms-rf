@@ -37,7 +37,12 @@
                     android:selectAllOnFocus="true"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint" />
+                    android:textColorHint="@color/text_color_hint"
+                    android:nextFocusDown="@id/serialNumber"
+                    android:nextFocusForward="@id/serialNumber"
+                    android:nextFocusLeft="@id/serialNumber"
+                    android:nextFocusRight="@id/serialNumber"
+                    android:nextFocusUp="@id/serialNumber"/>
 
                 <Button
                     android:id="@+id/add"

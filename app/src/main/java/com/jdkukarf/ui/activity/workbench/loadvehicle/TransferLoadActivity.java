@@ -161,4 +161,12 @@ public class TransferLoadActivity extends BaseActivity implements ITransferLoadV
     public void setLdNo(String ldNo) {
         this.ldNo = ldNo;
     }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mBroadcastReceiver != null) {
+            unregisterReceiver(mBroadcastReceiver);
+        }
+    }
 }
