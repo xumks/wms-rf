@@ -2,6 +2,8 @@ package com.jdkukarf.view;
 
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 
+import java.util.Set;
+
 public interface ITransferLoadConfirmView extends IBaseNetView {
 
     ///使序列号框启用并聚焦
@@ -47,4 +49,17 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
 
     // 跳转到上个页面
     void toLastPage();
+
+    // 获取托盘号
+    String getTrayNo();
+
+    // 托盘号获取焦点
+    void requestTrayNoFocus();
+
+    // 删除托盘信息
+    void removeTrayAdaptData(int position);
+
+    void removeSkuAdaptData(String traceId);
+
+    void removeTrayAdaptDataByIds(Set<String> traceIds);
 }

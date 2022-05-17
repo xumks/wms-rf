@@ -14,11 +14,12 @@
             android:layout_height="wrap_content"
             android:background="@android:color/white"
             android:orientation="vertical"
-            android:padding="10dp">
+            android:padding="5dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:padding="0dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -43,7 +44,8 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:padding="0dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -74,17 +76,19 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:padding="0dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/serialNo"
+                    android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
                 <com.jdkukarf.widget.CleanEditText
                     android:id="@+id/serialNumber"
-                    android:layout_width="120dp"
+                    android:layout_width="130dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:hint="@string/hint_scan_input"
@@ -97,8 +101,7 @@
                     android:nextFocusForward="@id/serialNumber"
                     android:nextFocusLeft="@id/serialNumber"
                     android:nextFocusRight="@id/serialNumber"
-                    android:nextFocusUp="@id/serialNumber"
-                    />
+                    android:nextFocusUp="@id/serialNumber"/>
 
                 <com.jdkukarf.widget.CleanEditText
                     android:id="@+id/serialNoQty"
@@ -120,15 +123,88 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="right">
+                android:padding="0dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:text="@string/trayNo"
+                    android:textColor="@color/text_color_hint"
+                    android:textSize="18sp" />
+
+                <com.jdkukarf.widget.CleanEditText
+                    android:id="@+id/ed_trayNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_scan_input"
+                    android:imeOptions="actionDone"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:textColor="@color/text_color"
+                    android:textColorHint="@color/text_color_hint"
+                    android:nextFocusDown="@id/ed_trayNo"
+                    android:nextFocusForward="@id/ed_trayNo"
+                    android:nextFocusLeft="@id/ed_trayNo"
+                    android:nextFocusRight="@id/ed_trayNo"
+                    android:nextFocusUp="@id/ed_trayNo"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="160dp"
+                android:layout_height="30dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="0dp"
+                android:paddingRight="0dp"
+                android:paddingLeft="0dp"
+                android:orientation="horizontal"
+                android:gravity="left"
+                android:background="@drawable/border1">
+
+                <Button
+                    android:id="@+id/skuInfo"
+                    android:layout_width="5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="0dp"
+                    android:layout_marginBottom="1dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/border1"
+                    android:fitsSystemWindows="true"
+                    android:paddingLeft="0dp"
+                    android:paddingRight="0dp"
+                    android:text="商品明细"
+                    android:textColor="@android:color/black"
+                    android:textSize="12dp" />
+
+                <Button
+                    android:id="@+id/trayInfo"
+                    android:layout_width="5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="0dp"
+                    android:layout_marginRight="1dp"
+                    android:paddingRight="0dp"
+                    android:paddingLeft="0dp"
+                    android:layout_weight="1"
+                    android:text="托盘信息"
+                    android:fitsSystemWindows="true"
+                    android:textColor="@android:color/white"
+                    android:background="@color/text_color_hint"
+                    android:textSize="12dp"/>
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycleView"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
+                android:background="@drawable/ed_select_line" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/trayInfoRecycleView"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:visibility="gone"
                 android:background="@drawable/ed_select_line" />
 
             <LinearLayout
@@ -141,15 +217,32 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:text="板数："
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/trayCounts"
+                    android:layout_width="60dp"
+                    android:layout_height="wrap_content"
+                    android:background="@android:drawable/editbox_background_normal"
+                    android:inputType="number"
+                    android:gravity="center"
+                    android:text="@string/zero"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="@string/number"
                     android:textSize="18sp" />
 
                 <TextView
                     android:id="@+id/numberCounts"
-                    android:layout_width="90dp"
+                    android:layout_width="60dp"
                     android:layout_height="wrap_content"
                     android:background="@android:drawable/editbox_background_normal"
                     android:inputType="number"
+                    android:gravity="center"
                     android:text="@string/zero"
                     android:textSize="18sp" />
             </LinearLayout>
@@ -158,14 +251,17 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="5dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp"
             android:orientation="horizontal">
             <Button
                 android:id="@+id/add"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="5dp"
+                android:layout_marginTop="0dp"
+                android:layout_marginBottom="0dp"
+                android:layout_marginLeft="5dp"
+                android:layout_marginRight="5dp"
                 android:layout_weight="1"
                 android:enabled="false"
                 android:background="@drawable/btn_selector_blue"
@@ -177,7 +273,10 @@
                 android:id="@+id/comfireReceive"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="5dp"
+                android:layout_marginTop="0dp"
+                android:layout_marginBottom="0dp"
+                android:layout_marginLeft="5dp"
+                android:layout_marginRight="5dp"
                 android:layout_weight="1"
                 android:background="@drawable/btn_selector_blue"
                 android:text="@string/load_confirm"

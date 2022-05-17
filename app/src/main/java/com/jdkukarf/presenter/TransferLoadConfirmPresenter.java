@@ -2,6 +2,7 @@ package com.jdkukarf.presenter;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
@@ -17,7 +18,9 @@ import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadActivity;
 import com.jdkukarf.view.ITransferLoadConfirmView;
 import com.jdkukarf.view.ITransferLoadConfirmView;
 
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Description: 调拨装车确认
@@ -45,13 +48,15 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
         String serialNumber = iTransferLoadConfirmView.getSerialNumber();//序列号框内容
         String ldNo = iTransferLoadConfirmView.getLdNo();//调出装车单号
         String logisticsNo = iTransferLoadConfirmView.getEdLogisticsNo();//装载号
-        Integer qty = iTransferLoadConfirmView.getQty();
+        Integer qty = iTransferLoadConfirmView.getQty();//数量
+        String trayNo = iTransferLoadConfirmView.getTrayNo();//托盘码
 
         jsonObject.put("qrCode", serialNumber);
         jsonObject.put("ldNo", ldNo);
         jsonObject.put("logisticsNo", logisticsNo);
         jsonObject.put("qty", qty);
         jsonObject.put("addFlag", addFlag);
+        jsonObject.put("trayNo", trayNo);
 
         Boolean finalAddFlag = addFlag;
         HttpRequest.postString(ApiServer.transferLoadCheckSerial, jsonObject)
@@ -61,17 +66,18 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                         iTransferLoadConfirmView.requestSerialNumFocus();
                         String resultData = ResultUtils.getResultData(body);
 
-                        Map<String, Object> map = JSON.parseObject(resultData, Map.class);
-                        Boolean isSerial = Boolean.parseBoolean(map.get("isSerial").toString());
+                        List<JSONObject> list = JSON.parseObject(resultData, List.class);
+                        for (JSONObject item : list) {
+                            Boolean isSerial = item.getBoolean("isSerial");
 
-                        SerialDetailNewEntity serialDetailEntity = JSON.parseObject(map.get("saveDataResult").toString(), SerialDetailNewEntity.class);
-                        serialDetailEntity.setSerial(isSerial);
-                        serialDetailEntity.setSerialNo(Utils.getSerialNum(serialNumber));
-                        // 如果是序列号管理直接向适配器中插入数据，否则等待‘确认’后再插入
-                        if (isSerial) {
-                            iTransferLoadConfirmView.addAdapterData(serialDetailEntity);
-                        } else {// 非序列号管理产品，等待‘确认’后再插入
-                            iTransferLoadConfirmView.addAdapterDataManual(serialDetailEntity, finalAddFlag);
+                            SerialDetailNewEntity serialDetailEntity = JSON.parseObject(item.getString("saveDataResult"), SerialDetailNewEntity.class);
+                            serialDetailEntity.setSerial(isSerial);
+                            // 如果是序列号管理直接向适配器中插入数据，否则等待‘确认’后再插入
+                            if (isSerial) {
+                                iTransferLoadConfirmView.addAdapterData(serialDetailEntity);
+                            } else {// 非序列号管理产品，等待‘确认’后再插入
+                                iTransferLoadConfirmView.addAdapterDataManual(serialDetailEntity, finalAddFlag);
+                            }
                         }
                     }
 
@@ -100,6 +106,11 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iTransferLoadConfirmView.showMsg("序列号移除成功");
                         iTransferLoadConfirmView.removeAdaptData(position);
+
+                        String resultData = ResultUtils.getResultData(body);
+                        Set<String> traceIds = JSON.parseObject(resultData, Set.class);
+
+                        iTransferLoadConfirmView.removeTrayAdaptDataByIds(traceIds);
                     }
 
                     @Override
@@ -129,6 +140,46 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iTransferLoadConfirmView.toLastPage();
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+                });
+    }
+
+    /**
+     * 删除托盘信息
+     *
+     * @param data
+     * @param position
+     * @author yuxueqing
+     * @date 2022-04-05
+     */
+    public void removeTrayInfoSerialByTrayNo(SerialDetailNewEntity data, int position) {
+        String ldNo = iTransferLoadConfirmView.getLdNo();//调出装车单号
+        String trayNo = data.getTraceId();
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("trayNo", trayNo);
+        jsonObject.put("ldNo", ldNo);
+
+
+        HttpRequest.postString(ApiServer.removeTransferLoadSerialByTrayNo, jsonObject)
+                .subscribe(new BaseObserver<String>(iTransferLoadConfirmView) {
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iTransferLoadConfirmView.showMsg("序列号移除成功");
+
+                        iTransferLoadConfirmView.removeSkuAdaptData(data.getTraceId());
+                        iTransferLoadConfirmView.removeTrayAdaptData(position);
                     }
 
                     @Override
