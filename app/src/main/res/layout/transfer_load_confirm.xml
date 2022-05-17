@@ -64,7 +64,13 @@
                     android:selectAllOnFocus="true"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint" />
+                    android:textColorHint="@color/text_color_hint"
+                    android:nextFocusDown="@id/ed_logisticsNo"
+                    android:nextFocusForward="@id/ed_logisticsNo"
+                    android:nextFocusLeft="@id/ed_logisticsNo"
+                    android:nextFocusRight="@id/ed_logisticsNo"
+                    android:nextFocusUp="@id/ed_logisticsNo"
+                    />
             </LinearLayout>
 
             <LinearLayout
