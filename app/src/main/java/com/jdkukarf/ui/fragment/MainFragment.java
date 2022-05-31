@@ -37,6 +37,7 @@ import com.jdkukarf.ui.activity.workbench.goods.ReceiveGoodSapActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ScanGoodsActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ScanGoodsSapActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialBlindReceiptActivity;
+import com.jdkukarf.ui.activity.workbench.goods.SerialSapCompleteInActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialTransferInActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialSapBlindReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryBySerialNoActivity;
@@ -259,8 +260,11 @@ public class MainFragment extends BaseFragment {
             case "595103":
                 entitys.add(new ItemEntity("一步收货", ReceivableInAdvanceActivity.class));
                 break;
-            case "595203":
+            case "595404":
                 entitys.add(new ItemEntity("SAP完工入库", SerialSapBlindReceiptActivity.class));
+                break;
+            case "595203":
+                entitys.add(new ItemEntity("完工入库(有单)", SerialSapCompleteInActivity.class));
                 break;
             case "595047":
                 entitys.add(new ItemEntity("SAP杂发", DeliverSapBlindActivity.class));
