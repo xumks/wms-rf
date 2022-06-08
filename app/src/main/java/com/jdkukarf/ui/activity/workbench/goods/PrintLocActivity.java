@@ -11,12 +11,16 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.alibaba.fastjson.JSONObject;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jdkukarf.R;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.SerialDetailEntity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.PrintLocPresent;
+import com.jdkukarf.presenter.SerialLocPrintPresent;
+import com.jdkukarf.presenter.SerialSapCompleteinReceiptDetailPresent;
+import com.jdkukarf.ui.adapter.Adapter_CompleteIn_Add;
 import com.jdkukarf.ui.adapter.Adapter_ReceiveGood_Add;
 import com.jdkukarf.view.IPrintLocView;
 import com.jdkukarf.widget.CleanEditText;
@@ -42,13 +46,13 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
     @BindView(R.id.comfireReceive)
     Button comfireReceive;          //确认收货
     @BindView(R.id.printLoc)
-    Button printLoc;        //打印
+    Button printLoc;        //确认上架
     @BindView(R.id.numberCounts)
     TextView numberCounts;          //件数
 
-    private Adapter_ReceiveGood_Add adapter;
+    private Adapter_CompleteIn_Add adapter;
     private LinearLayoutManager layoutManager;
-    private PrintLocPresent printLocPresent;
+    private SerialLocPrintPresent serialLocPrintPresent;
 
     @Override
     public boolean isPlaySoundPool() {
@@ -57,24 +61,31 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
 
     @Override
     protected int initContentView() {
-        return R.layout.activity_print_loc;
+        return R.layout.activity_serial_sap_complatein_receipt;
     }
 
     @Override
     protected void initView() {
-        adapter = new Adapter_ReceiveGood_Add(this);
+        adapter = new Adapter_CompleteIn_Add(this);
         layoutManager = new LinearLayoutManager(this);
         layoutManager.setOrientation(RecyclerView.VERTICAL);
         mRecyclerView.setItemAnimator(new DefaultItemAnimator());
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setAdapter(adapter);
+        // 装载号框获取焦点
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                serialNumber.clearFocus();
+                serialNumber.requestFocus();
+            }
+        });
     }
 
     @Override
     protected void initData() {
-        printLocPresent = new PrintLocPresent(this);
+        serialLocPrintPresent = new SerialLocPrintPresent(this);
 
-        setToolBarTitle("库位补打");
+        setToolBarTitle("完工入库(有单)");
     }
 
     @Override
@@ -97,15 +108,15 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
         });
     }
 
-    @OnClick({R.id.add, R.id.comfireReceive})
+    @OnClick({R.id.add, R.id.printLoc})
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.add: {//序列号加入
                 setAdapterData();
                 break;
             }
-            case R.id.comfireReceive: {     //确认
-                printLocPresent.comfire();
+            case R.id.printLoc: { //库位补打
+                Utils.start_Activity(this, PrintLocActivity.class);
                 break;
             }
         }
@@ -132,7 +143,7 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
                 }
             }
         }
-        printLocPresent.getWMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo();
+        serialLocPrintPresent.getWMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo();
     }
 
     public void requestFocus() {
@@ -173,14 +184,15 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
         adapter.notifyDataSetChanged();
     }
 
-    public void addAdapterData(String ownerCode, String ownerName) {
+    public void addAdapterData(JSONObject resultJsonObject) {
         SerialDetailEntity entity = new SerialDetailEntity();
-        entity.setOwnerCode(ownerCode);
-        entity.setOwnerName(ownerName);
+        entity.setOwnerCode(resultJsonObject.getString("ownerCode"));
+        entity.setOwnerName(resultJsonObject.getString("ownerName"));
         entity.setSerialNo(Utils.getSerialNum(getSerialNumber()));//序列号
         entity.setWorkNo(Utils.getWorkCode(getSerialNumber()));//工单号
         entity.setModelNo(Utils.getModelNo(getSerialNumber()));//番号
         entity.setLotNum(Utils.getLotNum(getSerialNumber()));//批次号
+        entity.setLocCode(resultJsonObject.getString("locCode"));
         adapter.addData(entity);
         numberCounts.setText("" + adapter.getData().size());
     }

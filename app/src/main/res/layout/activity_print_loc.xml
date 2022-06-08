@@ -135,17 +135,6 @@
             android:orientation="horizontal">
 
             <Button
-                android:id="@+id/comfireReceive"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_margin="5dp"
-                android:background="@drawable/btn_selector_blue"
-                android:text="@string/comfire_receive"
-                android:textColor="@android:color/white"
-                android:textSize="16sp" />
-
-            <Button
                 android:id="@+id/printLoc"
                 android:clickable="false"
                 android:background="@drawable/btn_selector_blue"
@@ -153,7 +142,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_margin="5dp"
-                android:text="库位补打"
+                android:text="打印"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />
         </LinearLayout>

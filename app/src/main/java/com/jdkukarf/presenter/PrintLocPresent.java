@@ -1,7 +1,5 @@
 package com.jdkukarf.presenter;
 
-import android.text.TextUtils;
-
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
@@ -18,7 +16,6 @@ import com.jdkukarf.view.IPrintLocView;
 public class PrintLocPresent extends BasePresenter {
 
     private IPrintLocView iPrintLocView;
-    private String traceId;                 //源跟踪号
 
     public PrintLocPresent(IPrintLocView iPrintLocView) {
         this.iPrintLocView = iPrintLocView;
@@ -34,7 +31,7 @@ public class PrintLocPresent extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         JSONObject resultJsonObject = JSON.parseObject(body);
-                            iPrintLocView.addAdapterData(resultJsonObject.getString("ownerCode"), resultJsonObject.getString("ownerName"));
+                            iPrintLocView.addAdapterData(resultJsonObject);
                     }
                 });
     }

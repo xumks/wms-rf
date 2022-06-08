@@ -260,10 +260,10 @@ public class MainFragment extends BaseFragment {
             case "595103":
                 entitys.add(new ItemEntity("一步收货", ReceivableInAdvanceActivity.class));
                 break;
-            case "595404":
+            case "595203":
                 entitys.add(new ItemEntity("SAP完工入库", SerialSapBlindReceiptActivity.class));
                 break;
-            case "595203":
+            case "595208":
                 entitys.add(new ItemEntity("完工入库(有单)", SerialSapCompleteInActivity.class));
                 break;
             case "595047":

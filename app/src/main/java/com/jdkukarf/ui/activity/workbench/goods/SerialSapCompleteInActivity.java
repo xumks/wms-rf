@@ -18,6 +18,8 @@ import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.SerialDetailEntity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.SerialSapCompleteinReceiptDetailPresent;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadActivity;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadConfirmActivity;
 import com.jdkukarf.ui.adapter.Adapter_CompleteIn_Add;
 import com.jdkukarf.ui.adapter.Adapter_ReceiveGood_Add;
 import com.jdkukarf.view.ISerialSapCompleteinReceiptDetailView;
@@ -106,15 +108,19 @@ public class SerialSapCompleteInActivity extends BaseActivity implements ISerial
         });
     }
 
-    @OnClick({R.id.add, R.id.comfireReceive})
+    @OnClick({R.id.add, R.id.comfireReceive, R.id.printLoc})
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.add: {//序列号加入
                 setAdapterData();
                 break;
             }
-            case R.id.comfireReceive: {     //确认
+            case R.id.comfireReceive: { //确认
                 serialSapCompleteinReceiptDetailPresent.comfire();
+                break;
+            }
+            case R.id.printLoc: { //库位补打
+                Utils.start_Activity(this, PrintLocActivity.class);
                 break;
             }
         }

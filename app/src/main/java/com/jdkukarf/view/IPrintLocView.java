@@ -1,5 +1,7 @@
 package com.jdkukarf.view;
 
+import com.alibaba.fastjson.JSONObject;
+
 import java.util.List;
 
 public interface IPrintLocView extends IBaseNetView {
@@ -14,5 +16,5 @@ public interface IPrintLocView extends IBaseNetView {
 
     void setViewEnabled(boolean b);
 
-    void addAdapterData(String ownerCode, String ownerName);
+    void addAdapterData(JSONObject resultJsonObject);
 }
