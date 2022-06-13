@@ -54,7 +54,8 @@ public class SerialSapCompleteinReceiptDetailPresent extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         JSONObject jsonObject = JSONObject.parseObject(body);
                         iSerialSapCompleteinReceiptDetailView.showMsg("提交成功");
-                        iSerialSapCompleteinReceiptDetailView.setViewEnabled(false);
+//                        iSerialSapCompleteinReceiptDetailView.setViewEnabled(false);
+                        iSerialSapCompleteinReceiptDetailView.cleanData();
                     }
 
                     @Override
