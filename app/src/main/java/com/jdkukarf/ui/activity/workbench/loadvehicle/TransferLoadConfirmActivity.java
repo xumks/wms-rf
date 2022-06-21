@@ -243,9 +243,13 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     // 非序列号管理产品，手动向适配器加入数据
     @Override
     public void addAdapterDataManual(SerialDetailNewEntity serialDetailEntity, Boolean addFlag) {
+        Double goodsQuantity = Utils.getGoodsQuantity(this.getSerialNumber());
+        if (goodsQuantity == 0D) {
+            goodsQuantity = 1D;
+        }
         this.enableQtyAndConfirm();
         this.setSerialDetailEntity(serialDetailEntity);
-        this.setQty(1);
+        this.setQty(goodsQuantity.intValue());
 
         if (addFlag) {
             addAdapterData(serialDetailEntity);
