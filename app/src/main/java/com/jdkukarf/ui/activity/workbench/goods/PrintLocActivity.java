@@ -1,10 +1,14 @@
 package com.jdkukarf.ui.activity.workbench.goods;
 
+import android.graphics.Bitmap;
+import android.text.Html;
 import android.text.TextUtils;
 import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.DefaultItemAnimator;
@@ -13,13 +17,17 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSONObject;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.jakewharton.rxbinding2.view.RxView;
 import com.jdkukarf.R;
 import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.entity.RfPrintLabelScanSerialNumberEntity;
 import com.jdkukarf.model.entity.SerialDetailEntity;
+import com.jdkukarf.model.util.BluetoothPrintUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.PrintLocPresent;
 import com.jdkukarf.presenter.SerialLocPrintPresent;
 import com.jdkukarf.presenter.SerialSapCompleteinReceiptDetailPresent;
+import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintDetailActivity;
 import com.jdkukarf.ui.adapter.Adapter_CompleteIn_Add;
 import com.jdkukarf.ui.adapter.Adapter_ReceiveGood_Add;
 import com.jdkukarf.view.IPrintLocView;
@@ -27,9 +35,12 @@ import com.jdkukarf.widget.CleanEditText;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.bertsir.zbar.utils.QRUtils;
+import io.reactivex.functions.Consumer;
 
 /**
  * Created by yuxueqing on 2022-05-23
@@ -43,16 +54,15 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
     RecyclerView mRecyclerView;
     @BindView(R.id.add)
     Button add;               //序列号添加按钮
-    @BindView(R.id.comfireReceive)
-    Button comfireReceive;          //确认收货
     @BindView(R.id.printLoc)
-    Button printLoc;        //确认上架
+    Button printLoc;        //库位打印
     @BindView(R.id.numberCounts)
     TextView numberCounts;          //件数
 
     private Adapter_CompleteIn_Add adapter;
     private LinearLayoutManager layoutManager;
     private SerialLocPrintPresent serialLocPrintPresent;
+    private BluetoothPrintUtil bluetoothPrintUtil;
 
     @Override
     public boolean isPlaySoundPool() {
@@ -61,7 +71,7 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
 
     @Override
     protected int initContentView() {
-        return R.layout.activity_serial_sap_complatein_receipt;
+        return R.layout.activity_print_loc;
     }
 
     @Override
@@ -84,8 +94,10 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
     @Override
     protected void initData() {
         serialLocPrintPresent = new SerialLocPrintPresent(this);
+        bluetoothPrintUtil = new BluetoothPrintUtil();
+        bluetoothPrintUtil.setInitBluetooth(false);
 
-        setToolBarTitle("完工入库(有单)");
+        setToolBarTitle("库位补打");
     }
 
     @Override
@@ -116,11 +128,51 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
                 break;
             }
             case R.id.printLoc: { //库位补打
-                Utils.start_Activity(this, PrintLocActivity.class);
+//                print();
+                requestFocus();
                 break;
             }
         }
     }
+
+    @Override
+    public void print(JSONObject resultJsonObject) {
+        //初始化需要打印的页面
+        View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_loc, null);
+
+        TextView tv_sku_code = bluetoothPrintView.findViewById(R.id.tv_sku_code);//商品编码
+        TextView tv_serial_no = bluetoothPrintView.findViewById(R.id.tv_serial_no);//序列号
+        TextView tv_loc_code = bluetoothPrintView.findViewById(R.id.tv_loc_code);//库位
+        TextView tv_zone = bluetoothPrintView.findViewById(R.id.tv_zone);//库区
+
+        SerialDetailEntity entity = new SerialDetailEntity();
+        entity.setSerialNo(Utils.getSerialNum(getSerialNumber()));//序列号
+        entity.setLocCode(resultJsonObject.getString("locCode"));
+        entity.setZone(resultJsonObject.getString("zone"));
+        entity.setSkuCode(resultJsonObject.getString("skuCode"));
+
+        tv_sku_code.setText(entity.getSkuCode());
+        tv_serial_no.setText(entity.getSerialNo());
+        tv_loc_code.setText(entity.getLocCode());
+        tv_zone.setText(entity.getZone());
+
+        //将view转成Bitmap进行打印
+        Bitmap bmp = Utils.view2Bitmap(bluetoothPrintView);
+        bluetoothPrintUtil.initBluetoothDevice(this, bmp);
+        bluetoothPrintUtil.setOnPrintSuccess(new BluetoothPrintUtil.ICallBack() {
+            @Override
+            public void onPrintSuccess() {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        addAdapterData(resultJsonObject);
+                        requestFocus();
+                    }
+                });
+            }
+        });
+    }
+
 
     private void setAdapterData() {
         requestFocus();
@@ -176,7 +228,6 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
     @Override
     public void setViewEnabled(boolean b) {
         serialNumber.setText("");
-        comfireReceive.setEnabled(b);
         serialNumber.setEnabled(b);
         mRecyclerView.setEnabled(b);
         add.setEnabled(b);
@@ -193,6 +244,8 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
         entity.setModelNo(Utils.getModelNo(getSerialNumber()));//番号
         entity.setLotNum(Utils.getLotNum(getSerialNumber()));//批次号
         entity.setLocCode(resultJsonObject.getString("locCode"));
+        entity.setZone(resultJsonObject.getString("zone"));
+        entity.setSkuCode(resultJsonObject.getString("skuCode"));
         adapter.addData(entity);
         numberCounts.setText("" + adapter.getData().size());
     }

@@ -130,6 +130,8 @@ public class ApiServer {
     public static String WMSRF_RC_SAP_RecevingBySerials = "rfweb/sapRfController/WMSRF_RC_RecevingBySerials.shtml";
     //完工入库(有单)扫描--扫描序列号
     public static String WMSRF_RC_InWhRecevingQueryOwnerCodeByWorkNoOrSerialNo = "rfweb/rfController/WMSRF_RC_InWhRecevingQueryOwnerCodeByWorkNoOrSerialNo.shtml";
+    //完工入库(有单)扫描--库位打印-获取序列号信息
+    public static String WMSRF_RC_PRINT_LOC_GET_SERIAL_INFO = "rfweb/rfController/WMSRF_RC_PRINT_LOC_GET_SERIAL_INFO.shtml";
     //完工入库(有单)扫描--确认收货接口
     public static String WMSRF_RC_InWhRecevingBySerials = "rfweb/sapRfController/WMSRF_RC_InWhRecevingBySerials.shtml";
     //录入订单信息--确认

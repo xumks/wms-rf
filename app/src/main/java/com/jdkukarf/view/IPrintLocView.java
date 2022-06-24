@@ -17,4 +17,6 @@ public interface IPrintLocView extends IBaseNetView {
     void setViewEnabled(boolean b);
 
     void addAdapterData(JSONObject resultJsonObject);
+
+    void print(JSONObject resultJsonObject);
 }

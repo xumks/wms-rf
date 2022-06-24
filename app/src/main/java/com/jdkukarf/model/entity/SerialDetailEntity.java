@@ -22,6 +22,7 @@ public class SerialDetailEntity extends BaseEntity {
     private String lotNum ; //批次号
     private String traceId ;  //跟踪号
     public String locCode ;
+    public String zone ; //库区
     public String modelNo ;  //番号
     private String def4;  //货号
     public double qty; //需要扫描数量
@@ -196,5 +197,13 @@ public class SerialDetailEntity extends BaseEntity {
 
     public void setSerial(boolean serial) {
         isSerial = serial;
+    }
+
+    public String getZone() {
+        return zone;
+    }
+
+    public void setZone(String zone) {
+        this.zone = zone;
     }
 }

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_print"
+    android:layout_width="match_parent"
+    android:layout_height="450dp"
+    android:layout_marginLeft="10dp"
+    android:background="@android:color/transparent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_qrCode"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        tools:text=""
+        android:paddingBottom="5dp"
+        android:textColor="@android:color/black"
+        android:textSize="@dimen/fontsize_large" />
+
+    <!--  商品编码  -->
+    <LinearLayout
+        android:layout_width="350dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="商品编码"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/left_line"/>
+
+        <TextView
+            android:id="@+id/tv_sku_code"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            tools:text=""
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize20" />
+
+    </LinearLayout>
+
+    <!--  序列号  -->
+    <LinearLayout
+        android:layout_width="350dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="序列号"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/left_line"/>
+
+        <TextView
+            android:id="@+id/tv_serial_no"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            tools:text=""
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize20" />
+
+    </LinearLayout>
+
+    <!--  库位  -->
+    <LinearLayout
+        android:layout_width="350dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="库位"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/left_line"/>
+
+        <TextView
+            android:id="@+id/tv_loc_code"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            tools:text=""
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize45" />
+
+    </LinearLayout>
+
+    <!--  库区  -->
+    <LinearLayout
+        android:layout_width="350dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="库区"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/left_line"/>
+
+        <TextView
+            android:id="@+id/tv_zone"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            tools:text=""
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize45" />
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="350dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="5dp"
+        android:background="@android:color/transparent"
+        android:text="用来撑起下面空白区域的"
+        android:visibility="invisible"
+        android:textColor="@android:color/black"
+        android:textSize="@dimen/textsize17" />
+
+</LinearLayout>

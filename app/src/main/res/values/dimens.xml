@@ -54,5 +54,7 @@
     <dimen name="fab_margin">16dp</dimen>
 
     <dimen name="textsize17">17sp</dimen>
+    <dimen name="textsize20">20sp</dimen>
+    <dimen name="textsize45">45sp</dimen>
     <dimen name="fontsize_large">25sp</dimen>
 </resources>

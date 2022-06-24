@@ -47,6 +47,7 @@ public class CompleteLoadingConfirmPresenter extends BasePresenter {
                         SerialDetailNewEntity serialDetailEntity = JSON.parseObject(resultData, SerialDetailNewEntity.class);
                         iCompleteLoadConfirmView.addAdapterData(serialDetailEntity);
                         iCompleteLoadConfirmView.setLoadNo(serialDetailEntity.getLoadNo());
+                        iCompleteLoadConfirmView.playSuccessfulSoundPool();
                     }
 
                     @Override

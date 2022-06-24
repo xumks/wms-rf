@@ -12,8 +12,8 @@ import com.jdkukarf.view.ISerialSapCompleteinReceiptDetailView;
 
 /**
  * Created by yuxueqing on 2022-05-24
+ * 库位打印
  */
-
 public class SerialLocPrintPresent extends BasePresenter {
 
     private IPrintLocView iPrintLocView;
@@ -27,41 +27,14 @@ public class SerialLocPrintPresent extends BasePresenter {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("serialNo", Utils.getSerialNum(iPrintLocView.getSerialNumber())); //序列号
         jsonObject.put("workNo", Utils.getWorkCode(iPrintLocView.getSerialNumber()));    //工单号
-        HttpRequest.postString(ApiServer.WMSRF_RC_InWhRecevingQueryOwnerCodeByWorkNoOrSerialNo, jsonObject)
+        HttpRequest.postString(ApiServer.WMSRF_RC_PRINT_LOC_GET_SERIAL_INFO, jsonObject)
                 .subscribe(new BaseObserver<String>(iPrintLocView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         JSONObject resultJsonObject = JSON.parseObject(body);
-//                        iPrintLocView.addAdapterData(resultJsonObject.getString("ownerCode"), resultJsonObject.getString("ownerName"));
-                        iPrintLocView.addAdapterData(resultJsonObject);
+                        iPrintLocView.print(resultJsonObject);
+
                     }
                 });
-    }
-
-    //确认接口
-    public void comfire() {
-        if (iPrintLocView.getAdapterData().size() == 0) {
-            iPrintLocView.showMsg("序列号列表不能为空");
-            return;
-        }
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("serialsDetails", iPrintLocView.getAdapterData());//序列号集合
-        HttpRequest.postString(ApiServer.WMSRF_RC_InWhRecevingBySerials, jsonObject)
-                .subscribe(new BaseObserver<String>(iPrintLocView) {
-
-                    @Override
-                    protected void onSucceesBaseBean(String body) {
-                        JSONObject jsonObject = JSONObject.parseObject(body);
-                        iPrintLocView.showMsg("提交成功");
-                        iPrintLocView.setViewEnabled(false);
-                    }
-
-                    @Override
-                    protected void onCodeError(ResponseBaseBean t) {
-                        super.onCodeError(t);
-                        iPrintLocView.playErrorSoundPool();
-                    }
-                });
-
     }
 }
