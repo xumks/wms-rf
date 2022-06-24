@@ -54,8 +54,8 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
     RecyclerView mRecyclerView;
     @BindView(R.id.add)
     Button add;               //序列号添加按钮
-    @BindView(R.id.printLoc)
-    Button printLoc;        //库位打印
+//    @BindView(R.id.printLoc)
+//    Button printLoc;        //库位打印
     @BindView(R.id.numberCounts)
     TextView numberCounts;          //件数
 
@@ -120,16 +120,11 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
         });
     }
 
-    @OnClick({R.id.add, R.id.printLoc})
+    @OnClick({R.id.add})
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.add: {//序列号加入
                 setAdapterData();
-                break;
-            }
-            case R.id.printLoc: { //库位补打
-//                print();
-                requestFocus();
                 break;
             }
         }
