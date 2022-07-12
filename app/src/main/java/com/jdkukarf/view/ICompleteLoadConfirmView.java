@@ -13,6 +13,8 @@ public interface ICompleteLoadConfirmView extends IBaseNetView {
 
     void playErrorSoundPool();
 
+    void playSuccessfulSoundPool();
+
     // 获取序列号
     String getSerialNumber();
 

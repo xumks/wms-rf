@@ -700,6 +700,22 @@
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
 
+        <!-- 完工入库（有单） -->
+        <activity
+            android:name=".ui.activity.workbench.goods.SerialSapCompleteInActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 完工入库（有单）- 库位补打 -->
+        <activity
+            android:name=".ui.activity.workbench.goods.PrintLocActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
