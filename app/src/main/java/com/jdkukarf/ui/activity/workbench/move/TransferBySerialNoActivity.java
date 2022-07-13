@@ -153,6 +153,7 @@ public class TransferBySerialNoActivity extends BaseActivity implements ITransfe
 
     @Override
     public void addProduct(TransferProductEntity productEntity) {
+        productEntity.setMvWeight(productEntity.getWeight());
         productList.add(productEntity);
         showMsg("序列号:" + productEntity.getSerialNo() + " 商品添加成功");
         skuName.setText(productEntity.getSkuName());
