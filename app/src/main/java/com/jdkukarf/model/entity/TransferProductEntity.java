@@ -28,6 +28,7 @@ public class TransferProductEntity extends BaseEntity {
     private String traceId; //跟踪号
     private String lotNum; //批次号
     private double weight; //重量
+    private double mvWeight; //移动重量
     private String isSerialLoc; //是否序列号库位管理
     private String serialNo; //序列号
     private String parentSerialNo;  //父件序列号
@@ -327,5 +328,13 @@ public class TransferProductEntity extends BaseEntity {
 
     public void setMvStatus(String mvStatus) {
         this.mvStatus = mvStatus;
+    }
+
+    public double getMvWeight() {
+        return mvWeight;
+    }
+
+    public void setMvWeight(double mvWeight) {
+        this.mvWeight = mvWeight;
     }
 }
