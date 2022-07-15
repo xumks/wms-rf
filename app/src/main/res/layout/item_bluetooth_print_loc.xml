@@ -163,11 +163,11 @@
     </LinearLayout>
 
     <TextView
-        android:id="@+id/serialNoLastFour"
+        android:id="@+id/tv_serialno_lastfour"
         android:layout_width="350dp"
         android:layout_height="wrap_content"
         android:gravity="center"
-        tools:text="asdfas"
+        tools:text=""
         android:paddingBottom="5dp"
         android:textColor="@android:color/black"
         android:textSize="@dimen/textsize45" />
