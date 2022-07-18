@@ -14,27 +14,36 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.jakewharton.rxbinding2.view.RxView;
 import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.entity.EsCompany;
+import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 import com.jdkukarf.model.entity.TransferLoadEntity;
 import com.jdkukarf.model.util.ArithUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.TransferLoadConfirmPresenter;
+import com.jdkukarf.ui.activity.workbench.goods.CompleteLoadingActivity;
 import com.jdkukarf.ui.adapter.Adapter_CompleteLoad_Add;
 import com.jdkukarf.ui.adapter.Adapter_TransferLoad_Add;
 import com.jdkukarf.ui.adapter.Adapter_TrayInfo_Add;
 import com.jdkukarf.view.ITransferLoadConfirmView;
 import com.jdkukarf.widget.CleanEditText;
+import com.jdkukarf.widget.ListSelectDialog;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import io.reactivex.functions.Consumer;
 
 /**
  * Description: 调拨装车确认
@@ -82,6 +91,12 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     //托盘号扫描框
     @BindView(R.id.ed_trayNo)
     CleanEditText edTrayNo;
+    // 调入仓库
+    @BindView(R.id.tv_trwh)
+    TextView tv_trwh;
+    // 调入基地
+    @BindView(R.id.tv_trbase)
+    TextView tv_trbase;
 
     private TransferLoadConfirmPresenter transferLoadConfirmPresenter;
     private Adapter_TransferLoad_Add adapter;
@@ -90,6 +105,15 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     private LinearLayoutManager trayInfoLayoutManager;
     private String ldNo = "";
     private SerialDetailNewEntity serialDetailEntity = null;// 当非序列号管理产品时，校验后的数据保存到这里
+
+    // 仓库下拉框数据
+    private List<ItemEntity> whList = new ArrayList<ItemEntity>();
+    // 基地下拉框数据
+    private List<ItemEntity> baseList = new ArrayList<ItemEntity>();
+    // 选中的调入仓库
+    private String whCode = "";
+    // 选中的调入基地
+    private String baseCode = "";
 
     @Override
     protected int initContentView() {
@@ -142,6 +166,12 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
 
         edLoadNo.setText(transferLoadEntity.getLdNo());
         ldNo = transferLoadEntity.getLdNo();
+
+        // 获取调入基地下拉框数据
+        transferLoadConfirmPresenter.getBaseSelectBox();
+
+        // 获取调入仓库下拉框数据
+        transferLoadConfirmPresenter.getWhSelectBox();
     }
 
     @Override
@@ -203,6 +233,23 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                 return true;
             }
         });
+        RxView.clicks(tv_trwh)
+                .throttleFirst(300, TimeUnit.MILLISECONDS)
+                .subscribe(new Consumer<Object>() {
+                    @Override
+                    public void accept(Object o) throws Exception {
+                        showListWhSelectDialog(whList);
+
+                    }
+                });
+        RxView.clicks(tv_trbase)
+                .throttleFirst(300, TimeUnit.MILLISECONDS)
+                .subscribe(new Consumer<Object>() {
+                    @Override
+                    public void accept(Object o) throws Exception {
+                        showListBaseSelectDialog(baseList);
+                    }
+                });
     }
 
     @OnClick({R.id.add, R.id.comfireReceive, R.id.skuInfo, R.id.trayInfo})
@@ -388,7 +435,6 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         return sumQty;
     }
 
-
     // 删除适配器中数据
     @Override
     public void removeAdaptData(int position) {
@@ -520,6 +566,9 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         this.serialDetailEntity = serialDetailEntity;
     }
 
+    /**
+     * 回到调拨装车确认前页面
+     */
     @Override
     public void toLastPage() {
         initView();
@@ -530,5 +579,104 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         i.putExtras(bundle);
         sendBroadcast(i);
         Utils.start_Activity(this, TransferLoadActivity.class);
+    }
+
+    /**
+     * 初始化仓库下拉框
+     *
+     * @param itemEntityList
+     */
+    @Override
+    public void initWhSelectData(ArrayList<ItemEntity> itemEntityList) {
+        whList = itemEntityList;
+    }
+
+    // 选择调入基地
+    public void showListBaseSelectDialog(final List<ItemEntity> itemEntityList) {
+        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入基地", itemEntityList);
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
+                if (TextUtils.isEmpty(itemEntityList.get(position).getCode()) || TextUtils.isEmpty(itemEntityList.get(position).getTitle())) {
+                    showMsg("基地配置有误！");
+                } else {
+                    if (!baseCode.equals(itemEntityList.get(position).getCode())) {
+                        tv_trbase.setText(itemEntityList.get(position).getTitle());
+                        baseCode = itemEntityList.get(position).getCode();
+
+                        whCode = "";
+                        tv_trwh.setText("请选择调入仓库");
+                    }
+                }
+                dialog.dismiss();
+            }
+        });
+        dialog.show();
+    }
+
+    // 选择调入仓库
+    public void showListWhSelectDialog(final List<ItemEntity> itemEntityList) {
+        if (TextUtils.isEmpty(baseCode) || baseList == null || baseList.size() < 1) {
+            return;
+        }
+        List<ItemEntity> itemEntityListNew = filterByBaseCode(itemEntityList);
+
+        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入仓库", itemEntityListNew);
+        dialog.setCanceledOnTouchOutside(false);
+
+        dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
+                if (itemEntityListNew.get(position).getCode().lastIndexOf("_") == -1) {
+                    showMsg("sap库存地点配置错误！");
+                } else {
+                    tv_trwh.setText(itemEntityListNew.get(position).getTitle());
+                    whCode = itemEntityListNew.get(position).getCode();
+                }
+                dialog.dismiss();
+            }
+        });
+        dialog.show();
+    }
+
+    private List<ItemEntity> filterByBaseCode(List<ItemEntity> itemEntityList) {
+        if (TextUtils.isEmpty(baseCode) || baseList == null || baseList.size() < 1) {
+            return new ArrayList<ItemEntity>();
+        }
+
+        ArrayList<ItemEntity> list = new ArrayList<>();
+        for (ItemEntity item : itemEntityList) {
+            // 获取当前仓库
+            String defaultWareHouseId = item.getCode();
+            String[] orgIdAndWareHouseId = defaultWareHouseId.split("_");
+            if (orgIdAndWareHouseId != null && orgIdAndWareHouseId.length > 0) {
+                String userOrgId = orgIdAndWareHouseId[0];
+                if (userOrgId.equals(baseCode)) {
+                    list.add(item);
+                }
+            }
+        }
+
+        return list;
+    }
+
+    /**
+     * 初始化基地下拉框
+     *
+     * @param esCompanyList
+     */
+    @Override
+    public void initBaseSelectData(ArrayList<EsCompany> esCompanyList) {
+        ArrayList<ItemEntity> list = new ArrayList<>();
+
+        for (EsCompany esCompany : esCompanyList) {
+            ItemEntity itemEntity = new ItemEntity();
+            itemEntity.setCode(esCompany.getOrgId());
+            itemEntity.setTitle(esCompany.getEscoCompanyName());
+            list.add(itemEntity);
+        }
+
+        baseList = list;
     }
 }

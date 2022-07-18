@@ -280,6 +280,11 @@ public class ApiServer {
     public static String SYS_CODE_MATER_URL = "rfweb/popWinController/getCodeMaster.shtml";
 
     /**
+     * 获取基地
+     */
+    public static String RF_GET_BASE = "inbweb/oaUserController/queryEsCompany.shtml";
+
+    /**
      * 获取成本中心
      */
     public static String RF_COST_CENTER_CODE = "rfweb/rfController/queryCostCenter.shtml";
