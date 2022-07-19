@@ -359,13 +359,14 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             this.requestSerialNumFocus();
         }
 
-        if (TextUtils.isEmpty(getEdLogisticsNo())) {
-            showMsg("请先扫描或输入装载号！");
+        if (TextUtils.isEmpty(whCode) && TextUtils.isEmpty(getEdLogisticsNo())) {
+//            showMsg("请扫描或输入装载号！");
+            showMsg("请输入【装载号】或【调入仓库】");
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(getSerialNumber()) && TextUtils.isEmpty(getTrayNo())) {
-            showMsg("请先扫描或输入序列号或托盘号！");
+            showMsg("请扫描或输入序列号或托盘号！");
             playErrorSoundPool();
             return;
         }
@@ -678,5 +679,21 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         }
 
         baseList = list;
+    }
+
+    /**
+     * 获取基地
+     */
+    @Override
+    public String getBaseId() {
+        return this.baseCode;
+    }
+
+    /**
+     * 获取仓库
+     */
+    @Override
+    public String getWhId() {
+        return this.whCode;
     }
 }

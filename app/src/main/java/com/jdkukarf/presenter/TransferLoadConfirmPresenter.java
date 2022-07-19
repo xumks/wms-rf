@@ -127,6 +127,8 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
         String logisticsNo = iTransferLoadConfirmView.getEdLogisticsNo();//装载号
         Integer qty = iTransferLoadConfirmView.getQty();//数量
         String trayNo = iTransferLoadConfirmView.getTrayNo();//托盘码
+        String baseId = iTransferLoadConfirmView.getBaseId();//基地
+        String whId = iTransferLoadConfirmView.getWhId();//仓库
 
         jsonObject.put("qrCode", serialNumber);
         jsonObject.put("ldNo", ldNo);
@@ -134,6 +136,8 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
         jsonObject.put("qty", qty);
         jsonObject.put("addFlag", addFlag);
         jsonObject.put("trayNo", trayNo);
+        jsonObject.put("baseId", baseId);
+        jsonObject.put("whId", whId);
 
         Boolean finalAddFlag = addFlag;
         HttpRequest.postString(ApiServer.transferLoadCheckSerial, jsonObject)

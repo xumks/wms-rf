@@ -79,4 +79,14 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
      * @param esCompanyList
      */
     void initBaseSelectData(ArrayList<EsCompany> esCompanyList);
+
+    /**
+     * 获取基地
+     */
+    String getBaseId();
+
+    /**
+     * 获取仓库
+     */
+    String getWhId();
 }
