@@ -34,7 +34,7 @@ public class App extends MultiDexApplication {
     /**
      * true表示是DeBug签名 false表示正式签名
      */
-    public static boolean isDebug = false;
+    public static boolean isDebug = true;
     public static final long TIMEOUT_SECONDS = 60;//网络请求的超时时间(秒)
 
     @TargetApi(Build.VERSION_CODES.JELLY_BEAN_MR2)

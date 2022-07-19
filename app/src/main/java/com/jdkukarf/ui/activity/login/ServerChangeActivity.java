@@ -76,7 +76,7 @@ public class ServerChangeActivity extends BaseActivity {
             item3.setTitle("生产环境");
             item3.setRemark("ServerChange");
             dataLiset.add(item1);
-//            dataLiset.add(item2);
+            dataLiset.add(item2);
             dataLiset.add(item3);
             adapter.setNewData(dataLiset);
         } else {
@@ -111,6 +111,9 @@ public class ServerChangeActivity extends BaseActivity {
                         ApiServer.HostUrl = Constants.HostUrlTest;
                         break;
                     case 1:
+                        ApiServer.HostUrl = Constants.HostUrlUat;
+                        break;
+                    case 2:
                         ApiServer.HostUrl = Constants.HostUrlProduction;
                         break;
                 }

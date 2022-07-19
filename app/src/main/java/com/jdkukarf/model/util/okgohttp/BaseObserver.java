@@ -1,6 +1,7 @@
 package com.jdkukarf.model.util.okgohttp;
 
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 
 import com.alibaba.fastjson.JSON;
@@ -43,6 +44,7 @@ public abstract class BaseObserver<T> implements Observer<Response<T>> {
                 mBaseNetView.showMsg("服务器返回的body为空！");
                 return;
             }
+            Log.e("response",tResponse.body().toString());//打印返回值
             ResponseBaseBean responseBaseBean = JSON.parseObject(tResponse.body().toString(), ResponseBaseBean.class);
             if (responseBaseBean.isSuccess()) {//虚拟登录
                 onSuccees(responseBaseBean.getData());

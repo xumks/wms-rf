@@ -392,7 +392,6 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
 
         for (Integer pos : pickNoMap.keySet()) {
             SerialDetailRequest item = serialDetailInitList.get(pos);
-
             if ("Y".equals(item.getIsSerial())) {//判断是否是序列号商品
                 if (TextUtils.isEmpty(item.getSerialNo())) {//商品中的序列号为空
                     numberPickingComfirePresent.getWMSRF_PK_GetInvBySerialNo(item);

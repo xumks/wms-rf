@@ -36,6 +36,7 @@
     <string name="deliveryNote">送&#8194;货&#8194;单：</string>
     <string name="storehouseLong">库&#8195;&#8195;位：</string>
     <string name="palletNo">托&#8194;盘&#8194;号：</string>
+    <string name="pickingNumberLong">拣&#8194;货&#8194;数：</string>
     <string name="project">项&#8195;&#8195;目：</string>
     <string name="numberLong">件&#8195;&#8195;数：</string>
     <string name="batchNo">批&#8194;次&#8194;号：</string>
@@ -106,6 +107,7 @@
     <string name="selectPlease">请选择</string>
     <string name="orderType">订单类型：</string>
     <string name="transferredWarehouse">调入仓库：</string>
+    <string name="transferredBase">调入基地：</string>
     <string name="handlingDepartment">经手部门：</string>
     <string name="documentType">单据类型：</string>
     <string name="serialNunmber">序列号件数：</string>
@@ -224,6 +226,7 @@
     <string name="order_wave">订单波次：</string>
 
     <string name="already_receive">已收：</string>
+    <string name="already_pick_num">已拣货件数：</string>
     <string name="not_receive">未收：</string>
 
     <string name="packaging_dispatch">拣货派单</string>
