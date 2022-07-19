@@ -330,6 +330,29 @@ public class ApiServer {
     // 备货移库确认
     public static String WMSRF_MOVE_updateLocStock = "rfweb/rfController/WMSRF_MOVE_updateLocStock.shtml";
 
+    //扫描托盘码（rf页面新增识别托盘框）：
+    public static String WMSRF_AGV_QueryTraying =  "rfweb/rfController/WMSRF_AGV_QueryTraying.shtml";
+
+    //交接码扫描：
+    public static String WMSRF_AGV_QueryLocCode =  "rfweb/rfController/WMSRF_AGV_QueryLocCode.shtml";
+
+    //交接码：
+    public static String WMSRF_AGV_CommandConfirmation=  "rfweb/rfController/WMSRF_AGV_CommandConfirmation.shtml";
+
+    // 装车任务取消
+    public static String WMSRF_AGV_MOV_TaskConfirmation= "rfweb/rfController/WMSRF_AGV_MOV_TaskConfirmation.shtml";
+
+    // 装车任务取消
+    public static String WMSRF_GD_Cancel = "rfweb/rfController/WMSRF_GD_Cancel.shtml";
+
+    // 装车下楼
+    public static String WMSRF_GD_CheckLoadOrder= "rfweb/rfController/WMSRF_GD_CheckLoadOrder.shtml";
+
+    // 装车下楼
+    public static String WMSRF_GD_ConfirmGD= "rfweb/rfController/WMSRF_GD_ConfirmGD.shtml";
+
+    public static String WMSRF_AGV_MOV_QueryTraying = "rfweb/rfController/WMSRF_AGV_MOV_QueryTraying.shtml";
+
     /**
      * 装车
      */

@@ -27,6 +27,7 @@ import java.util.TimerTask;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 
@@ -192,7 +193,7 @@ public class HomePageActivity extends BaseNoToolBarActivity implements IHomePage
     }
 
     @Override
-    public void saveWareHouseName(String defaultWareHouseName, String defaultWareHouseCode,String defaultWareHouseId) {
+    public void saveWareHouseName(String defaultWareHouseName, String defaultWareHouseCode, String defaultWareHouseId) {
         Map map = JSON.parseObject(Utils.getStringValue(this, Constants.USER), Map.class);
         map.put("defaultWareHouseName", defaultWareHouseName);
         map.put("defaultWareHouseCode", defaultWareHouseCode);

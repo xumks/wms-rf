@@ -86,6 +86,14 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
             txtPassword.setText("");
         }
 
+        if(App.isDebug)
+        {
+            txtPhone.setText("TESTJD");
+            txtPhone.setText("HLGHG");
+            txtPhone.setText("HLGJD");
+            txtPassword.setText("123456");
+        }
+
         setLanguage(Utils.getIntValue(LoginActivity.this,Constants.LANGUAGE_CODE));
     }
 

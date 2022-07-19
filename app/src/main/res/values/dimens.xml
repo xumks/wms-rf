@@ -57,4 +57,5 @@
     <dimen name="textsize20">20sp</dimen>
     <dimen name="textsize45">45sp</dimen>
     <dimen name="fontsize_large">25sp</dimen>
+    <dimen name="dp_20">20dp</dimen>
 </resources>
