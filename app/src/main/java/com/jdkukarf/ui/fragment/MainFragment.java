@@ -335,7 +335,7 @@ public class MainFragment extends BaseFragment {
             case "595800":
                 entitys.add(new ItemEntity("AGV交接", AGVInterfaceActivity.class));
                 break;
-            case "595097":
+            case "595100":
                 entitys.add(new ItemEntity("装车下楼", PutGoodsGoActivity.class));
                 break;
             case "595099":
