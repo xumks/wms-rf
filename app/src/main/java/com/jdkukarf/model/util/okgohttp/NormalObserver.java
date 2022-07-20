@@ -1,6 +1,7 @@
 package com.jdkukarf.model.util.okgohttp;
 
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 
 import com.jdkukarf.global.App;
@@ -36,7 +37,7 @@ public abstract class NormalObserver<T> implements Observer<Response<T>> {
                 mBaseNetView.showMsg("服务器返回的body为空！");
                 return;
             }
-
+            Log.e("response",tResponse.body().toString());
             onSuccees(tResponse.body().toString());
 
 //            ResponseBaseBean responseBaseBean = JSON.parseObject(tResponse.body().toString(), ResponseBaseBean.class);

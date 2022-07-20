@@ -219,8 +219,8 @@ public class ApiServer {
     public static String RfScanAppointNo = "rfweb/rfController/RfScanAppointNo.shtml";
     //装车完成按钮
     public static String RFLoadConfirm = "rfweb/rfController/RFLoadConfirm.shtml";
-
-
+    //调拨拣货接口
+    public static String RFTransferpk = "rfweb/rfController/rfTransferPk.shtml";
     /**
      * 移库接口
      **/

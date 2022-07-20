@@ -19,6 +19,7 @@ import com.jdkukarf.presenter.HomePagePresenter;
 import com.jdkukarf.ui.activity.home.HomePageActivity;
 import com.jdkukarf.ui.activity.login.LoginActivity;
 import com.jdkukarf.ui.activity.personal.MyPwdActivity;
+import com.jdkukarf.ui.activity.workbench.picking.TransfersPickingActivity;
 import com.jdkukarf.widget.ListSelectDialog;
 import com.tencent.bugly.beta.Beta;
 
