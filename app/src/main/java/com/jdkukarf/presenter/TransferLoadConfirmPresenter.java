@@ -1,25 +1,26 @@
 package com.jdkukarf.presenter;
 
-import android.content.Intent;
-import android.os.Bundle;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.jdkukarf.global.Constants;
+import com.alibaba.fastjson.TypeReference;
 import com.jdkukarf.model.api.ApiServer;
+import com.jdkukarf.model.entity.CodeMaster;
+import com.jdkukarf.model.entity.EsCompany;
+import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 import com.jdkukarf.model.util.ResultUtils;
-import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.NormalObserver;
 import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
-import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadActivity;
 import com.jdkukarf.view.ITransferLoadConfirmView;
-import com.jdkukarf.view.ITransferLoadConfirmView;
+import com.lzy.okgo.model.HttpParams;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 /**
@@ -36,6 +37,82 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
         this.iTransferLoadConfirmView = iTransferLoadConfirmView;
     }
 
+    // 调入基地 下拉框
+    public void getBaseSelectBox() {
+        HttpParams params = new HttpParams();
+
+        HttpRequest.getString(ApiServer.RF_GET_BASE, params)
+                .subscribe(new NormalObserver<String>(iTransferLoadConfirmView) {
+
+                    @Override
+                    protected void onSuccees(String body) {
+                        if (TextUtils.isEmpty(body)) {
+                            iTransferLoadConfirmView.showMsg("未获取到基地数据");
+                            return;
+                        }
+
+                        JSONObject bodyJsonObject = JSON.parseObject(body);
+                        Boolean isSuccess = bodyJsonObject.getBoolean("isSuccess");
+                        if (!isSuccess) {
+                            iTransferLoadConfirmView.showMsg("未获取到基地数据");
+                            return;
+                        }
+
+                        ArrayList<EsCompany> baseList = JSON.parseObject(bodyJsonObject.getString("message"), new TypeReference<ArrayList<EsCompany>>() {
+                        });
+
+                        // 下拉框赋值
+                        iTransferLoadConfirmView.initBaseSelectData(baseList);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+                });
+    }
+
+    // 调入仓库 下拉框
+    public void getWhSelectBox() {
+        HttpParams params = new HttpParams();
+        params.put("cfgKey", "SAP_WM_WH_DIC");
+
+        HttpRequest.getString(ApiServer.SYS_CODE_MATER_URL, params)
+                .subscribe(new NormalObserver<String>(iTransferLoadConfirmView) {
+
+                    @Override
+                    protected void onSuccees(String body) {
+                        if (TextUtils.isEmpty(body)) {
+                            iTransferLoadConfirmView.showMsg("未获取到仓库数据");
+                            return;
+                        }
+                        ArrayList<CodeMaster> codeMasterList = JSON.parseObject(body, new TypeReference<ArrayList<CodeMaster>>() {
+                        });
+
+                        // 下拉框赋值
+                        iTransferLoadConfirmView.initWhSelectData(tranJsonToItemEntityList(codeMasterList));
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iTransferLoadConfirmView.playErrorSoundPool();
+                    }
+                });
+    }
+
+    private ArrayList<ItemEntity> tranJsonToItemEntityList(ArrayList<CodeMaster> codeMasterList) {
+        ArrayList<ItemEntity> itemEntityList = new ArrayList<>();
+        if (codeMasterList != null && codeMasterList.size() > 0) {
+            for (CodeMaster codeMaster : codeMasterList) {
+                itemEntityList.add(new ItemEntity(codeMaster.getName(), codeMaster.getCode()));
+            }
+        }
+
+        return itemEntityList;
+    }
+
     // 检查序列号
     public void checkSerialNo(Boolean addFlag) {
         // addFlag为true证明是点确认按钮进入的，否则为扫序列号进入
@@ -50,6 +127,8 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
         String logisticsNo = iTransferLoadConfirmView.getEdLogisticsNo();//装载号
         Integer qty = iTransferLoadConfirmView.getQty();//数量
         String trayNo = iTransferLoadConfirmView.getTrayNo();//托盘码
+        String baseId = iTransferLoadConfirmView.getBaseId();//基地
+        String whId = iTransferLoadConfirmView.getWhId();//仓库
 
         jsonObject.put("qrCode", serialNumber);
         jsonObject.put("ldNo", ldNo);
@@ -57,6 +136,8 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
         jsonObject.put("qty", qty);
         jsonObject.put("addFlag", addFlag);
         jsonObject.put("trayNo", trayNo);
+        jsonObject.put("baseId", baseId);
+        jsonObject.put("whId", whId);
 
         Boolean finalAddFlag = addFlag;
         HttpRequest.postString(ApiServer.transferLoadCheckSerial, jsonObject)

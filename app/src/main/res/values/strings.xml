@@ -106,6 +106,7 @@
     <string name="selectPlease">请选择</string>
     <string name="orderType">订单类型：</string>
     <string name="transferredWarehouse">调入仓库：</string>
+    <string name="transferredBase">调入基地：</string>
     <string name="handlingDepartment">经手部门：</string>
     <string name="documentType">单据类型：</string>
     <string name="serialNunmber">序列号件数：</string>
@@ -232,7 +233,7 @@
     <string name="start_package">开始拣货</string>
     <string name="end_package">结束拣货</string>
 
-    <string name="load_no">装车号：</string>
+    <string name="load_no">装车单号：</string>
     <string name="load_confirm">装车确认</string>
 
 
