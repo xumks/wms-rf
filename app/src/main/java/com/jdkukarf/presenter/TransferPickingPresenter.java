@@ -62,7 +62,7 @@ public class TransferPickingPresenter extends BasePresenter {
     // 调入基地 下拉框
     public void getBaseSelectBox() {
         HttpParams params = new HttpParams();
-        HttpRequest.getString(ApiServer.queryEsCompany, params)
+        HttpRequest.getString(ApiServer.RF_GET_BASE, params)
                 .subscribe(new NormalObserver<String>(iTransfersPickingActivityView) {
                     @Override
                     protected void onSuccees(String body) {
