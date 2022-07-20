@@ -1,5 +1,6 @@
 package com.jdkukarf.ui.activity.workbench.shelves;
 
+import android.content.DialogInterface;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.View;
@@ -9,6 +10,7 @@ import android.widget.TextView;
 
 import com.jdkukarf.R;
 import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.ShelvesBySerialNoPresenter;
 import com.jdkukarf.view.IShelvesBySerialNoView;
 import com.jdkukarf.widget.CleanEditText;
@@ -42,6 +44,8 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     @Override
     protected void initView() {
         setToolBarTitle("扫描序列号上架");
+        Utils utils = new Utils();
+        utils.setDialogListener(this);
     }
 
     @Override
@@ -75,7 +79,11 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_confirm://确认接口
-                shelvesBySerialNoPresenter.confirmShelves();
+                if (!getLocCode().equals(getPaLoc())) {
+                    showAddConfirmDialog();
+                } else {
+                    shelvesBySerialNoPresenter.confirmShelves();
+                }
                 break;
         }
     }
@@ -122,5 +130,17 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     @Override
     public void requestFocus() {
         serialNo.requestFocus();
+    }
+
+    @Override
+    public void showAddConfirmDialog() {
+        Utils utils = new Utils();
+        utils.setDialogListener(this);
+        utils.showAlertDialog(this, "提示", "是否上架到【非推荐库位】?", "是", "否", R.id.btn_confirm);
+    }
+
+    @Override
+    public void comfire(int id, DialogInterface dialog) {
+        shelvesBySerialNoPresenter.confirmShelves();
     }
 }
