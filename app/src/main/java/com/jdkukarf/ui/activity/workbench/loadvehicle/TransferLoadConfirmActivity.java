@@ -417,8 +417,10 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                 }
             }
         } else {
-            trayInfoAdapter.addData(entity);
-            trayCounts.setText(trayInfoAdapter.getData().size() + "");
+            if (!TextUtils.isEmpty(entity.getTraceId())) {
+                trayInfoAdapter.addData(entity);
+                trayCounts.setText(trayInfoAdapter.getData().size() + "");
+            }
         }
     }
 
