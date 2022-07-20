@@ -358,7 +358,7 @@ public class MainFragment extends BaseFragment {
                 entitys.add(new ItemEntity("调拨装车", TransferLoadActivity.class));
                 break;
             case "595039":
-                entitys.add(new ItemEntity("调拨拣货确认", TransfersPickingActivity.class));
+                entitys.add(new ItemEntity("调拨拣货", TransfersPickingActivity.class));
                 break;
         }
     }

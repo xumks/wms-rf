@@ -56,6 +56,7 @@ public class HttpRequest {
 
     public static Observable<Response<String>> postString(String url, JSON json){
         Log.e("postStringurl",ApiServer.HostUrl + url);
+        Log.e("请求参数params",json.toString());
         HttpParams params = new HttpParams();
         params.put("data", json.toString().replaceAll("\\\\n",""));
         Observable<Response<String>> responseObservable = null;

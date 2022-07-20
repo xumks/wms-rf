@@ -283,6 +283,12 @@
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
         <activity
+            android:name=".ui.activity.workbench.picking.TransfersPickingSelectActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+        <activity
             android:name=".ui.activity.workbench.picking.LoadingNoPrintDetailActivity"
             android:configChanges="orientation|keyboardHidden"
             android:screenOrientation="portrait"

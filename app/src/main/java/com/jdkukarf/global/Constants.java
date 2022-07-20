@@ -80,7 +80,7 @@ public class Constants {
 
     //测试环境
     public static String HostUrlTest = "http://47.99.55.72:8080/rf_web/";
-    public static String HostUrlUat = "http://uat-wms.k8s.kukasofa.com:8080/wms-web/";
+        public static String HostUrlUat = "http://uat-wms.k8s.kukasofa.com:8080/wms-web/";
     //生产环境
     public static String HostUrlProduction = "https://wms.kukasofa.com/wms-web/";
 //    public static String HostUrlProduction = "http://10.5.161.141:2000/wms-web/";

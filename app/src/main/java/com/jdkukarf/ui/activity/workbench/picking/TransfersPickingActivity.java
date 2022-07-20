@@ -72,12 +72,12 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
     private String moveInWhCode = ""; //调入仓库Code
     private String orgId = ""; //基地id
     private String whId = "";//仓库id
-    public static List<SerialDetailRequest> serialDetailInitList;//当次扫描返回的数据集合 用于点查询展示
+    public static List<SerialDetailRequest> serialDetailInitList = new ArrayList<>();//当次扫描返回的数据集合 用于点查询展示
     private List<ItemEntity> moveInWhList = new ArrayList<ItemEntity>();
     private List<ItemEntity> moveInbaseList = new ArrayList<ItemEntity>();
     private Map<String, String> seriallMap = new HashMap<>();//key:扫描的序列号，value:扫描的序列号
     private Map<String, Map<Integer, String>> serialMap = new HashMap<>();//key:【skuCode;serialNo】，value:（key:在serialDetailList的pos;,value:能拣货的pickNum）
-
+    private int  num = 0;//已拣货数量;
     @Override
     protected int initContentView() {
         return R.layout.activity_transfer_picking;
@@ -86,6 +86,15 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
     @Override
     public void initView() {
         setToolBarTitle("调拨拣货确认");
+        location.setEnabled(false);
+        specifications.setEnabled(false);
+        articleNumber.setEnabled(false);
+        pickingNumber.setEnabled(false);
+        btn_confirm.setEnabled(false);
+        location.setText("");
+        specifications.setText("");
+        articleNumber.setText("");
+        pickingNumber.setText("");
     }
 
 
@@ -152,7 +161,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
                         || i == EditorInfo.IME_ACTION_DONE) {
 //                    serialNumber.setEnabled(false);
-                    transferPickingPresenter.getWMSRF_PK_RFTransferPk("Y",orgId,whId);
+                    transferPickingPresenter.getWMSRF_PK_RFTransferPk("Y",orgId,whId,"1");
                 }
                 return true;
             }
@@ -255,10 +264,10 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_querySerial:
-                Utils.start_ActivityForResult(this, NumberPickingSelectActivity.class, Constants.INVENTORY_CODE);
+                Utils.start_ActivityForResult(this, TransfersPickingSelectActivity.class, Constants.INVENTORY_CODE);
                 break;
             case R.id.btn_confirm:
-                transferPickingPresenter.getWMSRF_PK_RFTransferPk("N",orgId,whId);
+                transferPickingPresenter.getWMSRF_PK_RFTransferPk("N",orgId,whId,pickingNumber.getText().toString().trim());
                 break;
         }
     }
@@ -266,59 +275,38 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
     @Override
     public void scanSerialNext(String body) {
         JSONObject jsonObject = JSON.parseObject(body);
-        String skuCode = jsonObject.getString("skuCode");
-        String ownerCode = jsonObject.getString("ownerCode");
-        //搜索序列号商品
-        serialNumber.clearFocus();
-        serialNumber.requestFocus();
-        String currentSerialNumber = getSerialNumber();
-        if (seriallMap.get(currentSerialNumber) != null) {
-            showMsg("该序列号已扫描过了！");
-            playErrorSoundPool();
+        Boolean isConfirm = jsonObject.getBoolean("confirm");
+        String serialDetail = jsonObject.getString("serialDetail");
+        int   returnCode = jsonObject.getInteger("returnCode");
+        List<SerialDetailRequest> detailArray = JSON.parseArray(serialDetail, SerialDetailRequest.class);
+        if (returnCode!=0){
+            showMsg("请求失败！");
             return;
         }
-        boolean isEqual = TextUtils.equals(currentSerialNumber, Utils.getProductCode(currentSerialNumber));
-        skuCode = isEqual ? skuCode : Utils.getProductCode(currentSerialNumber);
-        String serialNum = Utils.getSerialNum(currentSerialNumber);
-
-        Map<Integer, String> pickNoMap = new HashMap<>();
-        if (serialMap.get(skuCode + ";" + serialNum + ";" + ownerCode) != null) {//商品列表有扫描的（商品编码;序列号;货主）
-            pickNoMap = serialMap.get(skuCode + ";" + serialNum + ";" + ownerCode);
-        } else if (serialMap.get(skuCode + ";;" + ownerCode) != null) {
-            pickNoMap = serialMap.get(skuCode + ";;" + ownerCode);
-        } else if (serialMap.get(skuCode + ";" + serialNum + ";") != null) {
-            pickNoMap = serialMap.get(skuCode + ";" + serialNum + ";");
-        } else if (serialMap.get(skuCode + ";;") != null) {
-            pickNoMap = serialMap.get(skuCode + ";;");
+        if (detailArray.size()<1){
+            showMsg("获取数据异常！");
+            return;
         }
-
-//        for (Integer pos : pickNoMap.keySet()) {
-//            SerialDetailRequest item = serialDetailInitList.get(pos);
-//            if ("Y".equals(item.getIsSerial())) {//判断是否是序列号商品
-//                if (TextUtils.isEmpty(item.getSerialNo())) {//商品中的序列号为空
-//                    numberPickingComfirePresent.getWMSRF_PK_GetInvBySerialNo(item);
-//                    return;
-//                } else {
-//                    if (serialNum.equals(item.getSerialNo())) {
-//                        numberPickingComfirePresent.getWMSRF_PK_UpdateSoSerial(item);
-//                        return;
-//                    }
-//                }
-//            } else {
-//                //搜索非序列号商品
-//                setViewData(item);
-//                return;
-//            }
-//        }
-//        //商品不存在列表
-//        showMsg("该商品不存在拣货集合中！");
-//        if (serialDetailList.size() != 0) {
-//            numberPickingComfirePresent.getRfSavePickLog(serialDetailList.get(0).getSoNo(), skuCode);
-//        } else {
-//            numberPickingComfirePresent.getRfSavePickLog(getSoNo(), skuCode);
-//        }
+        if (isConfirm==false){
+            pickingNumber.setText("1");
+            pickingNumber.setEnabled(true);
+            btn_confirm.setEnabled(true);
+            location.setText(detailArray.get(0).getLocCode());
+            specifications.setText(detailArray.get(0).getDef5());
+            articleNumber.setText(detailArray.get(0).getDef4());
+            return;
+        }else{
+            for (SerialDetailRequest request :detailArray){
+                num += Integer.parseInt(request.getQtyUnpkEa());
+            }
+            //把当次扫描的结果 添加到集合里
+            serialDetailInitList.addAll(detailArray);
+            pickedNum.setText(num+"");//更新已扫描数量
+            serialNumber.clearFocus();
+            serialNumber.requestFocus();
+            showMsg("拣货成功！");
+        }
         initView();
-        playErrorSoundPool();
     }
 
     @Override

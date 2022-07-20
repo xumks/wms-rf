@@ -38,13 +38,11 @@ public class TransferPickingPresenter extends BasePresenter {
 
     private ArrayList<ItemEntity> EscoJsonToItemEntityList(ArrayList<EscoEntity> codeMasterList) {
         ArrayList<ItemEntity> itemEntityList = new ArrayList<>();
-
         if (codeMasterList != null && codeMasterList.size() > 0) {
             for (EscoEntity codeMaster : codeMasterList) {
                 itemEntityList.add(new ItemEntity(codeMaster.getOrgId(),codeMaster.getEscoCompanyName(), codeMaster.getEscoCompanyNo()));
             }
         }
-
         return itemEntityList;
     }
 
@@ -113,12 +111,17 @@ public class TransferPickingPresenter extends BasePresenter {
                 });
     }
 
-    public void getWMSRF_PK_RFTransferPk(String isScan,String orgId,String whId) {
+    public void getWMSRF_PK_RFTransferPk(String isScan,String orgId,String whId,String pickingNum) {
         String currentSerialNumber = iTransfersPickingActivityView.getSerialNumber();
+        if (TextUtils.isEmpty(pickingNum)) {
+            iTransfersPickingActivityView.showMsg("请输入拣货数");
+            return;
+        }
         if (TextUtils.isEmpty(orgId)) {
             iTransfersPickingActivityView.showMsg("请选择调入基地！");
             return;
-        }   if (TextUtils.isEmpty(whId)) {
+        }
+        if (TextUtils.isEmpty(whId)) {
             iTransfersPickingActivityView.showMsg("请选择调入仓库！");
             return;
         }
@@ -129,14 +132,15 @@ public class TransferPickingPresenter extends BasePresenter {
 
         String moveInWhCode = iTransfersPickingActivityView.getMoveInWhCode();//调入仓库编码
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("isScan", isScan);//是否 通过扫描or点确认按钮
+        jsonObject.put("isScan", isScan);// 通过扫描or点确认按钮
         jsonObject.put("qrCode", currentSerialNumber);//二维码
-        jsonObject.put("serailNo", Utils.getSerialNum(currentSerialNumber));
+        jsonObject.put("serialNo", Utils.getSerialNum(currentSerialNumber));
         boolean isEqual = TextUtils.equals(currentSerialNumber, Utils.getProductCode(currentSerialNumber));
         jsonObject.put("skuCode", isEqual ? "" : Utils.getProductCode(currentSerialNumber));
         jsonObject.put("moveInWhCode", moveInWhCode);
         jsonObject.put("moveInOrgId", orgId);
         jsonObject.put("moveInProjectId", whId);
+        jsonObject.put("qty", Double.parseDouble(pickingNum));//拣货数量
 //        jsonObject.put("allocWh", isEqual ? "" : Utils.getProductCode(currentSerialNumber));
         HttpRequest.postString(ApiServer.RFTransferpk, jsonObject)
                 .subscribe(new BaseObserver<String>(iTransfersPickingActivityView) {
