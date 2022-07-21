@@ -296,6 +296,12 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             articleNumber.setText(detailArray.get(0).getDef4());
             return;
         }else{
+            pickingNumber.setText("1");
+            pickingNumber.setEnabled(false);
+            btn_confirm.setEnabled(false);
+            location.setText(detailArray.get(0).getLocCode());
+            specifications.setText(detailArray.get(0).getDef5());
+            articleNumber.setText(detailArray.get(0).getDef4());
             for (SerialDetailRequest request :detailArray){
                 num += Integer.parseInt(request.getQtyUnpkEa());
             }
@@ -306,7 +312,6 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             serialNumber.requestFocus();
             showMsg("拣货成功！");
         }
-        initView();
     }
 
     @Override
