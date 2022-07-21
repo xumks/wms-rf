@@ -306,7 +306,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             serialNumber.requestFocus();
             showMsg("拣货成功！");
         }else{
-            pickingNumber.setText(Utils.getGoodsQuantity(getSerialNumber()) + "");
+            pickingNumber.setText(Utils.getGoodsQuantity(getSerialNumber()).intValue() + "");
             pickingNumber.setEnabled(true);
             btn_confirm.setEnabled(true);
             location.setText(detailArray.get(0).getLocCode());
