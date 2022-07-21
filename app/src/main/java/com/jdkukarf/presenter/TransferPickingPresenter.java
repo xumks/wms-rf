@@ -115,18 +115,22 @@ public class TransferPickingPresenter extends BasePresenter {
         String currentSerialNumber = iTransfersPickingActivityView.getSerialNumber();
         if (TextUtils.isEmpty(pickingNum)) {
             iTransfersPickingActivityView.showMsg("请输入拣货数");
+            iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(orgId)) {
             iTransfersPickingActivityView.showMsg("请选择调入基地！");
+            iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(whId)) {
             iTransfersPickingActivityView.showMsg("请选择调入仓库！");
+            iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(currentSerialNumber)) {
             iTransfersPickingActivityView.showMsg("请扫描或输入序列号！");
+            iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }
 
