@@ -296,15 +296,17 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             articleNumber.setText(detailArray.get(0).getDef4());
             return;
         }else{
-            pickingNumber.setText("1");
+            int thisnum = 0;
             pickingNumber.setEnabled(false);
             btn_confirm.setEnabled(false);
             location.setText(detailArray.get(0).getLocCode());
             specifications.setText(detailArray.get(0).getDef5());
             articleNumber.setText(detailArray.get(0).getDef4());
             for (SerialDetailRequest request :detailArray){
-                num += Integer.parseInt(request.getQtyUnpkEa());
+                num += Integer.parseInt(request.getQtyUnpkEa());//当次页面 总拣货数量
+                thisnum += Integer.parseInt(request.getQtyUnpkEa()); //本次接口返回的 拣货成功的数量。用于本次成功展示
             }
+            pickingNumber.setText(thisnum);
             //把当次扫描的结果 添加到集合里
             serialDetailInitList.addAll(detailArray);
             pickedNum.setText(num+"");//更新已扫描数量
