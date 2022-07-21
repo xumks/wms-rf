@@ -287,16 +287,10 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             showMsg("获取数据异常！");
             return;
         }
-        if (isConfirm==false){
-            pickingNumber.setText("1");
-            pickingNumber.setEnabled(true);
-            btn_confirm.setEnabled(true);
-            location.setText(detailArray.get(0).getLocCode());
-            specifications.setText(detailArray.get(0).getDef5());
-            articleNumber.setText(detailArray.get(0).getDef4());
-            return;
-        }else{
-            pickingNumber.setText("1");
+        if (isConfirm){
+            if(TextUtils.isEmpty(pickingNumber.getText())){
+                pickingNumber.setText("1");
+            }
             pickingNumber.setEnabled(false);
             btn_confirm.setEnabled(false);
             location.setText(detailArray.get(0).getLocCode());
@@ -311,6 +305,13 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             serialNumber.clearFocus();
             serialNumber.requestFocus();
             showMsg("拣货成功！");
+        }else{
+            pickingNumber.setText(Utils.getGoodsQuantity(getSerialNumber()) + "");
+            pickingNumber.setEnabled(true);
+            btn_confirm.setEnabled(true);
+            location.setText(detailArray.get(0).getLocCode());
+            specifications.setText(detailArray.get(0).getDef5());
+            articleNumber.setText(detailArray.get(0).getDef4());
         }
     }
 
