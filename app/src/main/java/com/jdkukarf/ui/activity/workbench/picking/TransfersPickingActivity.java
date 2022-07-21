@@ -306,7 +306,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
                 num += Integer.parseInt(request.getQtyUnpkEa());//当次页面 总拣货数量
                 thisnum += Integer.parseInt(request.getQtyUnpkEa()); //本次接口返回的 拣货成功的数量。用于本次成功展示
             }
-            pickingNumber.setText(thisnum);
+            pickingNumber.setText(thisnum+"");
             //把当次扫描的结果 添加到集合里
             serialDetailInitList.addAll(detailArray);
             pickedNum.setText(num+"");//更新已扫描数量
