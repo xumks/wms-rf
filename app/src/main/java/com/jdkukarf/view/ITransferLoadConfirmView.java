@@ -89,4 +89,9 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
      * 获取仓库
      */
     String getWhId();
+
+    /**
+     * 默认选中当前基地
+     */
+    void setDefaultBase();
 }

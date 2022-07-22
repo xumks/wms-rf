@@ -698,4 +698,20 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     public String getWhId() {
         return this.whCode;
     }
+
+    public void setDefaultBase() {
+        // 获取当前仓库
+        String defaultWareHouseId = Utils.getDefaultWareHouseId(TransferLoadConfirmActivity.this);
+        String[] orgIdAndWareHouseId = defaultWareHouseId.split("_");
+        if (orgIdAndWareHouseId != null && orgIdAndWareHouseId.length > 0) {
+            String userOrgId = orgIdAndWareHouseId[0];
+
+            for (ItemEntity item : baseList) {
+                if (userOrgId.equals(item.getCode())) {
+                    tv_trbase.setText(item.getTitle());
+                    baseCode = item.getCode();
+                }
+            }
+        }
+    }
 }
