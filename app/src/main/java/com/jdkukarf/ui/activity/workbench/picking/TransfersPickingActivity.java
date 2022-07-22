@@ -7,7 +7,6 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -25,13 +24,11 @@ import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.SerialDetailRequest;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.TransferPickingPresenter;
-import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadConfirmActivity;
 import com.jdkukarf.view.ITransfersPickingActivityView;
 import com.jdkukarf.widget.CleanEditText;
 import com.jdkukarf.widget.ListSelectDialog;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -355,7 +352,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             for (ItemEntity item : moveInbaseList) {
                 if (userOrgId.equals(item.getId())) {
                     tv_trbase.setText(item.getTitle());
-                    orgId = item.getCode();
+                    orgId = item.getId();
                 }
             }
         }
