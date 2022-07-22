@@ -63,6 +63,9 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
 
                         // 下拉框赋值
                         iTransferLoadConfirmView.initBaseSelectData(baseList);
+
+                        // 基地下拉框设置默认值
+                        iTransferLoadConfirmView.setDefaultBase();
                     }
 
                     @Override
