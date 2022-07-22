@@ -636,6 +636,9 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                 } else {
                     tv_trwh.setText(itemEntityListNew.get(position).getTitle());
                     whCode = itemEntityListNew.get(position).getCode();
+
+                    // 聚焦到序列号输入框
+                    requestSerialNumFocus();
                 }
                 dialog.dismiss();
             }
