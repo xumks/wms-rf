@@ -376,6 +376,13 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             return;
         }
 
+        if(TextUtils.isEmpty(getQty().toString()) || !(getQty() instanceof Integer)){
+            showMsg("您输入的数量有误！");
+            setQty(1);
+            playErrorSoundPool();
+            return;
+        }
+
         // 当只扫描托盘号时，不管是序列号或非序列号直接保存
         if (TextUtils.isEmpty(getSerialNumber()) && !TextUtils.isEmpty(getTrayNo())) {
             addFlag = true;
