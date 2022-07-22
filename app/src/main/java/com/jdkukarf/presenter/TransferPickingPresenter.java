@@ -75,6 +75,9 @@ public class TransferPickingPresenter extends BasePresenter {
                         });
                         // 下拉框赋值
                         iTransfersPickingActivityView.initBaseSelectData(EscoJsonToItemEntityList(codeMasterList));
+
+                        // 基地下拉框设置默认值
+                        iTransfersPickingActivityView.setDefaultBase();
                     }
 
                     @Override

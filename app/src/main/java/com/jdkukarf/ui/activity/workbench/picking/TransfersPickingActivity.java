@@ -25,6 +25,7 @@ import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.SerialDetailRequest;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.TransferPickingPresenter;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadConfirmActivity;
 import com.jdkukarf.view.ITransfersPickingActivityView;
 import com.jdkukarf.widget.CleanEditText;
 import com.jdkukarf.widget.ListSelectDialog;
@@ -340,6 +341,23 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
         super.onDestroy();
         if (mBroadcastReceiver != null) {
             unregisterReceiver(mBroadcastReceiver);
+        }
+    }
+
+    @Override
+    public void setDefaultBase() {
+        // 获取当前仓库
+        String defaultWareHouseId = Utils.getDefaultWareHouseId(TransfersPickingActivity.this);
+        String[] orgIdAndWareHouseId = defaultWareHouseId.split("_");
+        if (orgIdAndWareHouseId != null && orgIdAndWareHouseId.length > 0) {
+            String userOrgId = orgIdAndWareHouseId[0];
+
+            for (ItemEntity item : moveInbaseList) {
+                if (userOrgId.equals(item.getId())) {
+                    tv_trbase.setText(item.getTitle());
+                    orgId = item.getCode();
+                }
+            }
         }
     }
 }

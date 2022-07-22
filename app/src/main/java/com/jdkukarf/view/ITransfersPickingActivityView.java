@@ -27,4 +27,9 @@ public interface ITransfersPickingActivityView extends IBaseNetView {
     void scanSerialNext(String body);
 
     void requestFocus();
+
+    /**
+     * 默认选中当前基地
+     */
+    void setDefaultBase();
 }
