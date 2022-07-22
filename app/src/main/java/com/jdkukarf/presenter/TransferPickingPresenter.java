@@ -136,6 +136,12 @@ public class TransferPickingPresenter extends BasePresenter {
             iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }
+        // 拣货数不能为空，或小于等于0
+        if (TextUtils.isEmpty(pickingNum) || Double.parseDouble(pickingNum) <= 0) {
+            iTransfersPickingActivityView.showMsg("请正确输入拣货数！");
+            iTransfersPickingActivityView.playErrorSoundPool();
+            return;
+        }
 
         String moveInWhCode = iTransfersPickingActivityView.getMoveInWhCode();//调入仓库编码
         JSONObject jsonObject = new JSONObject();
