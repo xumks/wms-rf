@@ -93,6 +93,8 @@
                     android:enabled="false"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
                     android:textColorHint="@color/text_color_hint"/>
             </LinearLayout>
 
