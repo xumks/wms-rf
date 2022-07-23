@@ -210,6 +210,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
     public void showListSelectWhDialog(final List<ItemEntity> itemEntityList) {
         if (orgId == "") {
             showMsg("请先选择调入基地");
+            playErrorSoundPool();
             return;
         }
         ArrayList<ItemEntity> showList = new ArrayList<>();
@@ -275,42 +276,43 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
         JSONObject jsonObject = JSON.parseObject(body);
         Boolean isConfirm = jsonObject.getBoolean("confirm");
         String serialDetail = jsonObject.getString("serialDetail");
-        int   returnCode = jsonObject.getInteger("returnCode");
+        int returnCode = jsonObject.getInteger("returnCode");
         List<SerialDetailRequest> detailArray = JSON.parseArray(serialDetail, SerialDetailRequest.class);
         if (returnCode!=0){
             showMsg("请求失败！");
+            playErrorSoundPool();
             return;
         }
         if (detailArray.size()<1){
             showMsg("获取数据异常！");
+            playErrorSoundPool();
             return;
         }
-        if (isConfirm==false){
-            pickingNumber.setText("1");
-            pickingNumber.setEnabled(true);
-            btn_confirm.setEnabled(true);
-            location.setText(detailArray.get(0).getLocCode());
-            specifications.setText(detailArray.get(0).getDef5());
-            articleNumber.setText(detailArray.get(0).getDef4());
-            return;
-        }else{
-            int thisnum = 0;
+        if (isConfirm){
+            if(TextUtils.isEmpty(pickingNumber.getText())){
+                pickingNumber.setText("1");
+            }
             pickingNumber.setEnabled(false);
             btn_confirm.setEnabled(false);
             location.setText(detailArray.get(0).getLocCode());
             specifications.setText(detailArray.get(0).getDef5());
             articleNumber.setText(detailArray.get(0).getDef4());
             for (SerialDetailRequest request :detailArray){
-                num += Integer.parseInt(request.getQtyUnpkEa());//当次页面 总拣货数量
-                thisnum += Integer.parseInt(request.getQtyUnpkEa()); //本次接口返回的 拣货成功的数量。用于本次成功展示
+                num += Integer.parseInt(request.getQtyUnpkEa());
             }
-            pickingNumber.setText(thisnum+"");
             //把当次扫描的结果 添加到集合里
             serialDetailInitList.addAll(detailArray);
             pickedNum.setText(num+"");//更新已扫描数量
             serialNumber.clearFocus();
             serialNumber.requestFocus();
             showMsg("拣货成功！");
+        }else{
+            pickingNumber.setText(Utils.getGoodsQuantity(getSerialNumber()).intValue() + "");
+            pickingNumber.setEnabled(true);
+            btn_confirm.setEnabled(true);
+            location.setText(detailArray.get(0).getLocCode());
+            specifications.setText(detailArray.get(0).getDef5());
+            articleNumber.setText(detailArray.get(0).getDef4());
         }
     }
 
