@@ -337,6 +337,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
         if (mBroadcastReceiver != null) {
             unregisterReceiver(mBroadcastReceiver);
         }
+        serialDetailInitList.clear();
     }
 
     @Override
