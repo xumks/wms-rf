@@ -358,4 +358,9 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             }
         }
     }
+
+    @Override
+    public boolean isPlaySoundPool() {
+        return true;
+    }
 }
