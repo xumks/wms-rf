@@ -247,6 +247,12 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
         return serialNoQty.getText().toString().trim();
     }
 
+    // 获取装车数
+    @Override
+    public void setQty(Integer qty) {
+        serialNoQty.setText(qty + "");
+    }
+
     @Override
     public void enableQty(){
         serialNoQty.setEnabled(true);

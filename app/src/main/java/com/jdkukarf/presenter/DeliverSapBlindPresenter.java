@@ -124,7 +124,7 @@ public class DeliverSapBlindPresenter extends BasePresenter {
         HttpParams params = new HttpParams();
         params.put("cfgKey", cfgKey);
 
-        List<String> soTypes = Arrays.asList("AO_KZZCK_SAP", "AO_DELIVERY", "AO_TRAN_SAP_NM", "AO_PREPOSE");
+        List<String> soTypes = Arrays.asList("AO_KZZCK_SAP", "AO_DELIVERY", "AO_TRAN_SAP_NM", "AO_PREPOSE","AO_KJDDB");
 
         HttpRequest.getString(ApiServer.SYS_CODE_MATER_URL, params)
                 .subscribe(new NormalObserver<String>(iDeliverSapBlindView) {
@@ -139,11 +139,10 @@ public class DeliverSapBlindPresenter extends BasePresenter {
                         // 2021-12-31 yuxueqing  -------start
                         // 去除'跨组织调出'选项
                         // 去除物流前置计划3中订单类型  2022-04-12
+                        // 去除跨基地调拨 2022-07-23 yuxueqing
                         if("SYS_WM_SO_TYPE".equals(cfgKey)){
                             for (int i = 0; i < codeMasterList.size(); i++) {
-                                if(!TextUtils.isEmpty(codeMasterList.get(i).getCode())
-                                        && !soTypes.contains(codeMasterList.get(i).getCode())){
-//                                    codeMasterList.remove(i);
+                                if(!TextUtils.isEmpty(codeMasterList.get(i).getCode()) && !soTypes.contains(codeMasterList.get(i).getCode())){
                                     newCodeMasterList.add(codeMasterList.get(i));
                                 }
                             }

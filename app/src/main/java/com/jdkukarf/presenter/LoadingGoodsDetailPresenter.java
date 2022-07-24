@@ -56,6 +56,7 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
                             addFlag = !addFlag;
                             // 非序列号管理
                             iLoadingGoodsDetailView.enableQty();
+                            iLoadingGoodsDetailView.setQty(Utils.getGoodsQuantity(iLoadingGoodsDetailView.getSerialNo()).intValue());
                             boolean qtyIsEnable = iLoadingGoodsDetailView.getQtyIsEnable();
                             if (addFlag && qtyIsEnable) {
                                 SkuDetailEntity skuDetailEntity = JSON.parseObject(JSON.parseObject(body).getString("skuDetails"), SkuDetailEntity.class);

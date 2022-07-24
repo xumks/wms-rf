@@ -56,16 +56,12 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     CleanEditText ed_project;
     @BindView(R.id.btn_confirm)
     Button btn_confirm;
-
-
     @BindView(R.id.blind_move_type)
     TextView blind_move_type;
-
     @BindView(R.id.tv_orderSubType)
     TextView tv_orderSubType;
     @BindView(R.id.ed_bind_cost_center)
     CleanEditText ed_bind_cost_center;
-
     @BindView(R.id.blind_move_out_wh)
     TextView move_out_wh;
     @BindView(R.id.blind_move_in_wh)

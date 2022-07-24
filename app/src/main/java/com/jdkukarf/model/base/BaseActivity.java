@@ -4,6 +4,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.Window;
@@ -39,7 +40,7 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
     private TextView tv_toolBar_title;
     private SoundPoolUtil soundPoolUtil;
     Unbinder unbinder;
-
+    private final String TAG = "BASE_ACTIVITY";
     @Override
     protected void onDestroy() {
         super.onDestroy();
@@ -58,6 +59,7 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
         initView();
         initData();
         setListener();
+        Log.i(TAG, "当前启动的Activity名称为: " + getClass().getSimpleName());
     }
 
     protected abstract int initContentView();
