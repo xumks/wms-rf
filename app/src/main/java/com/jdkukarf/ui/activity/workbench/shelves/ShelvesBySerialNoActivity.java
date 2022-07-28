@@ -79,11 +79,14 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_confirm://确认接口
-                if (!TextUtils.isEmpty(getLocCode()) && !getLocCode().equals(getPaLoc())) {
-                    showAddConfirmDialog();
-                } else {
-                    shelvesBySerialNoPresenter.confirmShelves();
-                }
+
+                shelvesBySerialNoPresenter.confirmShelves();
+
+                // if (!TextUtils.isEmpty(getLocCode()) && !getLocCode().equals(getPaLoc())) {
+                //     showAddConfirmDialog();
+                // } else {
+                //     shelvesBySerialNoPresenter.confirmShelves();
+                // }
                 break;
         }
     }
