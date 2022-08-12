@@ -107,6 +107,36 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="5dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="@string/transferredBase"
+                    android:textColor="@color/text_color_hint"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tv_trbase"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/ed_select_line"
+                    android:drawableRight="@mipmap/icon_bottom"
+                    android:drawablePadding="5dp"
+                    android:enabled="true"
+                    android:padding="5dp"
+                    android:text="请选择调入基地"
+                    android:textColor="@color/text_color"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginTop="5sp">
 
@@ -126,7 +156,7 @@
                     android:drawablePadding="10dp"
                     android:drawableRight="@mipmap/icon_bottom"
                     android:padding="5dp"
-                    android:text="@string/selectPlease"
+                    android:text="请选择调入仓库"
                     android:textColor="@color/text_color"
                     android:textSize="18sp" />
             </LinearLayout>
