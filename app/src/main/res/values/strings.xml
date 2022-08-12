@@ -238,5 +238,8 @@
     <string name="load_no">装车单号：</string>
     <string name="load_confirm">装车确认</string>
 
+    <string name="po_no">销售单号：</string>
+    <string name="po_line_no">销售单行号：</string>
+
 
 </resources>
