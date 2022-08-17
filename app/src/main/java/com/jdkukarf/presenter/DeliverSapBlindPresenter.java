@@ -9,6 +9,9 @@ import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
 import com.jdkukarf.model.entity.EsCompany;
 import com.jdkukarf.model.entity.ItemEntity;
+import com.jdkukarf.model.entity.SerialDetailNewEntity;
+import com.jdkukarf.model.util.ResultUtils;
+import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
 import com.jdkukarf.model.util.okgohttp.NormalObserver;
 import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
@@ -115,9 +118,38 @@ public class DeliverSapBlindPresenter extends BasePresenter {
         jsonObject.put("mobileReason",iDeliverSapBlindView.getMoveType());
         jsonObject.put("transferredWh",iDeliverSapBlindView.getMoveOutWhCode());//  调出仓库
 
-        iDeliverSapBlindView.startDeliverBlindDetail(jsonObject.toJSONString().trim());
+        // 如果是外贸仓，移动原因必填
+        this.checkParamWhenIsWm(jsonObject);
+//        iDeliverSapBlindView.startDeliverBlindDetail(jsonObject.toJSONString().trim());
     }
 
+    /**
+     * 如果是外贸仓，移动原因必填
+     *checkParamWhenIsWm
+     * @param params
+     */
+    private void checkParamWhenIsWm(JSONObject params) {
+
+        HttpRequest.postString(ApiServer.checkParamWhenIsWm, params)
+                .subscribe(new BaseObserver<String>(iDeliverSapBlindView) {
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iDeliverSapBlindView.startDeliverBlindDetail(params.toJSONString().trim());
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iDeliverSapBlindView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iDeliverSapBlindView.playErrorSoundPool();
+                    }
+                });
+    }
 
 
     public void getSysDicInfo(String cfgKey){
