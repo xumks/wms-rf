@@ -29,7 +29,7 @@ public class Adapter_TrayInfo_Add extends BaseQuickAdapter<Object, BaseViewHolde
     protected void convert(final BaseViewHolder helper, final Object item) {
         if (item instanceof SerialDetailNewEntity) {
             helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));//序号
-            helper.setText(R.id.trayNo, "托盘号：" + ((SerialDetailNewEntity) item).getTraceId());
+            helper.setText(R.id.trayNo, ((SerialDetailNewEntity) item).getTraceId());
             helper.getView(R.id.remove).setEnabled(isRemove);
         } else {
             helper.setGone(R.id.tv_serialTitle, true);
