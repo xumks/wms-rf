@@ -361,6 +361,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
 
     @Override
     public boolean isPlaySoundPool() {
+        this.requestFocus();
         return true;
     }
 }
