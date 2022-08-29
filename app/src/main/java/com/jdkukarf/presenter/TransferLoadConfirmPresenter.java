@@ -147,7 +147,8 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iTransferLoadConfirmView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iTransferLoadConfirmView.requestTrayNoFocus();
+                        iTransferLoadConfirmView.requestFocus();
+
                         String resultData = ResultUtils.getResultData(body);
 
                         List<JSONObject> list = JSON.parseObject(resultData, List.class);

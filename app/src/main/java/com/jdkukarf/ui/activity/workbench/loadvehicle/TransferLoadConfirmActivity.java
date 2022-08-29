@@ -735,4 +735,18 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             }
         }
     }
+
+    /**
+     * 获取焦点,序列号为空时，聚焦托盘号上；托盘号为空时聚焦序列号上；都不为空时，聚焦托盘号上
+     */
+    @Override
+    public void requestFocus() {
+        String trayNo = getTrayNo();
+        String serialNumber = getSerialNumber();
+        if(!TextUtils.isEmpty(serialNumber) && TextUtils.isEmpty(trayNo)){
+            requestSerialNumFocus();
+        }else {
+            requestTrayNoFocus();
+        }
+    }
 }
