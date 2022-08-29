@@ -376,7 +376,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             return;
         }
 
-        if(TextUtils.isEmpty(getQty().toString()) || !(getQty() instanceof Integer)){
+        if (TextUtils.isEmpty(getQty().toString()) || !(getQty() instanceof Integer)) {
             showMsg("您输入的数量有误！");
             setQty(1);
             playErrorSoundPool();
@@ -414,14 +414,25 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         adapter.addData(entity);
         numberCounts.setText("" + getAdaptSumQty());
 
+        List<Object> trayInfoAdapterAddData = new ArrayList<>();
+
         List<Object> trayInfoAdapterDataList = trayInfoAdapter.getData();
         if (trayInfoAdapterDataList != null && trayInfoAdapterDataList.size() > 0) {
+            Boolean traceIsExistsFlag = false;
             for (Object obj : trayInfoAdapterDataList) {
                 SerialDetailNewEntity item = (SerialDetailNewEntity) obj;
-                if (!TextUtils.isEmpty(entity.getTraceId()) && !entity.getTraceId().equals(item.getTraceId())) {
-                    trayInfoAdapter.addData(entity);
-                    trayCounts.setText(trayInfoAdapter.getData().size() + "");
+                if (!TextUtils.isEmpty(entity.getTraceId()) && entity.getTraceId().equals(item.getTraceId())) {
+                    traceIsExistsFlag = traceIsExistsFlag || true;
                 }
+            }
+
+            if (!traceIsExistsFlag) {
+                trayInfoAdapterAddData.add(entity);
+            }
+
+            if (trayInfoAdapterAddData != null && trayInfoAdapterAddData.size() > 0) {
+                trayInfoAdapter.addData(trayInfoAdapterAddData);
+                trayCounts.setText(trayInfoAdapter.getData().size() + "");
             }
         } else {
             if (!TextUtils.isEmpty(entity.getTraceId())) {
