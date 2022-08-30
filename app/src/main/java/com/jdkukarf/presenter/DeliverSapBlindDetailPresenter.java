@@ -31,6 +31,7 @@ public class DeliverSapBlindDetailPresenter extends BasePresenter {
         jsonObject.put("serialNo", Utils.getSerialNum(iDeliverSapBlindDetailView.getSerialNunber())); //序列号
         boolean isEqual = TextUtils.equals(iDeliverSapBlindDetailView.getSerialNunber(),Utils.getProductCode(iDeliverSapBlindDetailView.getSerialNunber()));
         jsonObject.put("skuCode", isEqual?"":Utils.getProductCode(iDeliverSapBlindDetailView.getSerialNunber())); //商品
+        jsonObject.put("workNo",Utils.getWorkCode(iDeliverSapBlindDetailView.getSerialNunber()));
 
 
         /**

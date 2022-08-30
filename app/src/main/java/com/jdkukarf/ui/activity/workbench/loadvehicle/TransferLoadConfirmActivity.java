@@ -194,8 +194,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
                 //删除后台数据
                 SerialDetailNewEntity data = (SerialDetailNewEntity) adapter.getData().get(position);
-                long jobId = data.getJobId();
-                transferLoadConfirmPresenter.removeTransferLoadSerialByPk(jobId, position);
+                transferLoadConfirmPresenter.removeTransferLoadSerialByPk(data, position);
             }
         });
         // 删除托盘信息
@@ -210,7 +209,6 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                 }
 
                 transferLoadConfirmPresenter.removeTrayInfoSerialByTrayNo(data, position);
-
             }
         });
         // 扫描装载号后自动聚焦到序列号框
@@ -394,22 +392,23 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
 
     @Override
     public void addAdapterData(SerialDetailNewEntity entity) {
-        List<Object> list = adapter.getData();
-        if (list != null && list.size() > 0 && entity != null && !entity.isSerial()) {
-            List<SerialDetailNewEntity> items = new ArrayList<>();
-            for (int i = 0; i < list.size(); i++) {
-                Object item = list.get(i);
-                SerialDetailNewEntity one = (SerialDetailNewEntity) item;
-                if (entity.getSkuCode().equals(one.getSkuCode())) {
-                    Double qty = one.qty + entity.qty;
-                    one.setQty(qty);
-                    list.set(i, one);
-                    adapter.setData(i, one);
-                    numberCounts.setText("" + getAdaptSumQty());
-                    return;
-                }
-            }
-        }
+//        List<Object> list = adapter.getData();
+//        Boolean addFlag = false;
+//        if (list != null && list.size() > 0 && entity != null && !entity.isSerial()) {
+//            for (int i = 0; i < list.size(); i++) {
+//                Object item = list.get(i);
+//                SerialDetailNewEntity one = (SerialDetailNewEntity) item;
+//                if (!entity.isSerial() && entity.getSkuCode().equals(one.getSkuCode())) {
+//                    Double qty = one.qty + entity.qty;
+//                    one.setQty(qty);
+//                    list.set(i, one);
+//                    adapter.setData(i, one);
+//                    numberCounts.setText("" + getAdaptSumQty());
+//                    addFlag = true;
+//                    break;
+//                }
+//            }
+//        }
 
         adapter.addData(entity);
         numberCounts.setText("" + getAdaptSumQty());
@@ -503,8 +502,8 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     }
 
     @Override
-    public void removeTrayAdaptDataByIds(Set<String> traceIds) {
-        if (traceIds.isEmpty()) {
+    public void removeTrayAdaptDataByIds(String traceId,Boolean flag) {
+        if (TextUtils.isEmpty(traceId)) {
             return;
         }
 
@@ -515,10 +514,20 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             return;
         }
 
+        // 如果商品明细中还有这个托盘，则托盘不删除，否则删除托盘号
+        if(!flag){
+            for (Object obj : adapterData) {
+                SerialDetailNewEntity item = (SerialDetailNewEntity) obj;
+                if (!TextUtils.isEmpty(item.getTraceId()) && traceId.equals(item.getTraceId())) {
+                    return;
+                }
+            }
+        }
+
         int traceCount = 0;
         for (Object obj : adapterData) {
             SerialDetailNewEntity item = (SerialDetailNewEntity) obj;
-            if (!TextUtils.isEmpty(item.getTraceId()) && traceIds.contains(item.getTraceId())) {
+            if (!TextUtils.isEmpty(item.getTraceId()) && traceId.equals(item.getTraceId())) {
                 traceCount += 1;
             }
         }
@@ -535,9 +544,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         List<SerialDetailNewEntity> trayAdaptData = new ArrayList<>();
         for (Object obj : list) {
             SerialDetailNewEntity item = (SerialDetailNewEntity) obj;
-            if (TextUtils.isEmpty(item.getTraceId())) {
-                trayAdaptData.add(item);
-            } else if (!TextUtils.isEmpty(item.getTraceId()) && !traceIds.contains(item.getTraceId())) {
+            if (!TextUtils.isEmpty(item.getTraceId()) && !traceId.equals(item.getTraceId())) {
                 trayAdaptData.add(item);
             }
         }
@@ -547,8 +554,12 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             trayCounts.setText("" + 0);
             return;
         }
+        trayInfoAdapter = new Adapter_TrayInfo_Add(this);
+        mTrayInfoRecycleView.setAdapter(trayInfoAdapter);
 
-        trayInfoAdapter.setNewData(Collections.singletonList(trayAdaptData));
+        for (SerialDetailNewEntity item : trayAdaptData) {
+            trayInfoAdapter.addData(item);
+        }
         trayCounts.setText("" + trayInfoAdapter.getData().size());
     }
 
@@ -733,6 +744,20 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                     baseCode = item.getCode();
                 }
             }
+        }
+    }
+
+    /**
+     * 获取焦点,序列号为空时，聚焦托盘号上；托盘号为空时聚焦序列号上；都不为空时，聚焦托盘号上
+     */
+    @Override
+    public void requestFocus() {
+        String trayNo = getTrayNo();
+        String serialNumber = getSerialNumber();
+        if (!TextUtils.isEmpty(serialNumber) && TextUtils.isEmpty(trayNo)) {
+            requestSerialNumFocus();
+        } else {
+            requestTrayNoFocus();
         }
     }
 }
