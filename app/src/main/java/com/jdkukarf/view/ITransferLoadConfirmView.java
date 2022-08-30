@@ -64,7 +64,7 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
 
     void removeSkuAdaptData(String traceId);
 
-    void removeTrayAdaptDataByIds(Set<String> traceIds);
+    void removeTrayAdaptDataByIds(String traceId,Boolean flag);
 
     /**
      * 初始化仓库下拉列表

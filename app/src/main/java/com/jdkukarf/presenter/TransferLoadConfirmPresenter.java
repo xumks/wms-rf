@@ -181,7 +181,9 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
     }
 
     // 通过主键删除调拨装车序列号表数据
-    public void removeTransferLoadSerialByPk(Long jobId, int position) {
+    public void removeTransferLoadSerialByPk(SerialDetailNewEntity data, int position) {
+        long jobId = data.getJobId();
+
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("jobId", jobId);
 
@@ -189,13 +191,13 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iTransferLoadConfirmView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        iTransferLoadConfirmView.requestFocus();
                         iTransferLoadConfirmView.showMsg("序列号移除成功");
                         iTransferLoadConfirmView.removeAdaptData(position);
 
-                        String resultData = ResultUtils.getResultData(body);
-                        Set<String> traceIds = JSON.parseObject(resultData, Set.class);
+                        String traceId = data.getTraceId();
 
-                        iTransferLoadConfirmView.removeTrayAdaptDataByIds(traceIds);
+                        iTransferLoadConfirmView.removeTrayAdaptDataByIds(traceId,false);
                     }
 
                     @Override
@@ -256,7 +258,6 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
         jsonObject.put("trayNo", trayNo);
         jsonObject.put("ldNo", ldNo);
 
-
         HttpRequest.postString(ApiServer.removeTransferLoadSerialByTrayNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iTransferLoadConfirmView) {
                     @Override
@@ -265,6 +266,7 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
 
                         iTransferLoadConfirmView.removeSkuAdaptData(data.getTraceId());
                         iTransferLoadConfirmView.removeTrayAdaptData(position);
+                        iTransferLoadConfirmView.requestFocus();
                     }
 
                     @Override
