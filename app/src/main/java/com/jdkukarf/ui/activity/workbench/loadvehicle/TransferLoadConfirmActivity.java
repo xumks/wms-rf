@@ -555,6 +555,9 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             return;
         }
         trayInfoAdapter = new Adapter_TrayInfo_Add(this);
+
+        mTrayInfoRecycleView.setItemAnimator(new DefaultItemAnimator());
+        mTrayInfoRecycleView.setLayoutManager(trayInfoLayoutManager);
         mTrayInfoRecycleView.setAdapter(trayInfoAdapter);
 
         for (SerialDetailNewEntity item : trayAdaptData) {
