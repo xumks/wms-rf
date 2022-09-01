@@ -556,6 +556,9 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         }
         trayInfoAdapter = new Adapter_TrayInfo_Add(this);
 
+        trayInfoLayoutManager = new LinearLayoutManager(this);
+        trayInfoLayoutManager.setOrientation(RecyclerView.VERTICAL);
+
         mTrayInfoRecycleView.setItemAnimator(new DefaultItemAnimator());
         mTrayInfoRecycleView.setLayoutManager(trayInfoLayoutManager);
         mTrayInfoRecycleView.setAdapter(trayInfoAdapter);
