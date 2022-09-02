@@ -130,15 +130,17 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             }
         });
 
-        adapter = new Adapter_TransferLoad_Add(this);
+        initSkuAdataper();
+
+        initTrayAdataper();
+
+        serialNumber.setText("");
+        numberCounts.setText("0");
+        ldNo = "";
+    }
+
+    private void initTrayAdataper() {
         trayInfoAdapter = new Adapter_TrayInfo_Add(this);
-
-        layoutManager = new LinearLayoutManager(this);
-        layoutManager.setOrientation(RecyclerView.VERTICAL);
-
-        mRecyclerView.setItemAnimator(new DefaultItemAnimator());
-        mRecyclerView.setLayoutManager(layoutManager);
-        mRecyclerView.setAdapter(adapter);
 
         trayInfoLayoutManager = new LinearLayoutManager(this);
         trayInfoLayoutManager.setOrientation(RecyclerView.VERTICAL);
@@ -146,10 +148,17 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         mTrayInfoRecycleView.setItemAnimator(new DefaultItemAnimator());
         mTrayInfoRecycleView.setLayoutManager(trayInfoLayoutManager);
         mTrayInfoRecycleView.setAdapter(trayInfoAdapter);
+    }
 
-        serialNumber.setText("");
-        numberCounts.setText("0");
-        ldNo = "";
+    private void initSkuAdataper() {
+        adapter = new Adapter_TransferLoad_Add(this);
+
+        layoutManager = new LinearLayoutManager(this);
+        layoutManager.setOrientation(RecyclerView.VERTICAL);
+
+        mRecyclerView.setItemAnimator(new DefaultItemAnimator());
+        mRecyclerView.setLayoutManager(layoutManager);
+        mRecyclerView.setAdapter(adapter);
     }
 
     @Override
@@ -182,7 +191,6 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
                         || i == EditorInfo.IME_ACTION_DONE) {
-                    requestSerialNumFocus();
                     setAdapterData(false);
                 }
                 return true;
@@ -192,6 +200,9 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         adapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
+                if (adapter.getData().get(position) == null) {
+                    return;
+                }
                 //删除后台数据
                 SerialDetailNewEntity data = (SerialDetailNewEntity) adapter.getData().get(position);
                 transferLoadConfirmPresenter.removeTransferLoadSerialByPk(data, position);
@@ -201,6 +212,9 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         trayInfoAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
+                if (trayInfoAdapter.getData().get(position) == null) {
+                    return;
+                }
                 SerialDetailNewEntity data = (SerialDetailNewEntity) trayInfoAdapter.getData().get(position);
                 if (data == null) {
                     showMsg("删除失败");
@@ -447,8 +461,15 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         if (list != null && list.size() > 0) {
             for (int i = 0; i < list.size(); i++) {
                 Object item = list.get(i);
-                SerialDetailNewEntity one = (SerialDetailNewEntity) item;
-                sumQty = ArithUtil.add(sumQty, one.getQty());
+                if (item instanceof List) {
+                    List<SerialDetailNewEntity> items = (List<SerialDetailNewEntity>) item;
+                    for (SerialDetailNewEntity serialDetailNewEntity : items) {
+                        sumQty = ArithUtil.add(sumQty, serialDetailNewEntity.getQty());
+                    }
+                } else {
+                    SerialDetailNewEntity one = (SerialDetailNewEntity) item;
+                    sumQty = ArithUtil.add(sumQty, one.getQty());
+                }
             }
         }
 
@@ -476,21 +497,36 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
 
         List<SerialDetailNewEntity> skuAdaptData = new ArrayList<>();
         for (Object obj : list) {
-            SerialDetailNewEntity item = (SerialDetailNewEntity) obj;
-            if (TextUtils.isEmpty(item.getTraceId())) {
-                skuAdaptData.add(item);
-            } else if (!TextUtils.isEmpty(item.getTraceId()) && !traceId.equals(item.getTraceId())) {
-                skuAdaptData.add(item);
+            if (obj instanceof List) {
+                List<SerialDetailNewEntity> entities = (List<SerialDetailNewEntity>) obj;
+                for (SerialDetailNewEntity item : entities) {
+                    if (TextUtils.isEmpty(item.getTraceId())) {
+                        skuAdaptData.add(item);
+                    } else if (!TextUtils.isEmpty(item.getTraceId()) && !traceId.equals(item.getTraceId())) {
+                        skuAdaptData.add(item);
+                    }
+                }
+            } else {
+                SerialDetailNewEntity item = (SerialDetailNewEntity) obj;
+                if (TextUtils.isEmpty(item.getTraceId())) {
+                    skuAdaptData.add(item);
+                } else if (!TextUtils.isEmpty(item.getTraceId()) && !traceId.equals(item.getTraceId())) {
+                    skuAdaptData.add(item);
+                }
             }
         }
 
+        adapter.setNewData(new ArrayList());
+
         if (skuAdaptData.isEmpty()) {
-            adapter.setNewData(null);
             numberCounts.setText("" + 0);
             return;
         }
 
-        adapter.setNewData(Collections.singletonList(skuAdaptData));
+        for (SerialDetailNewEntity skuAdaptDatum : skuAdaptData) {
+            adapter.addData(skuAdaptDatum);
+        }
+
         numberCounts.setText("" + getAdaptSumQty());
     }
 
@@ -502,7 +538,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
     }
 
     @Override
-    public void removeTrayAdaptDataByIds(String traceId,Boolean flag) {
+    public void removeTrayAdaptDataByIds(String traceId, Boolean flag) {
         if (TextUtils.isEmpty(traceId)) {
             return;
         }
@@ -515,7 +551,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         }
 
         // 如果商品明细中还有这个托盘，则托盘不删除，否则删除托盘号
-        if(!flag){
+        if (!flag) {
             for (Object obj : adapterData) {
                 SerialDetailNewEntity item = (SerialDetailNewEntity) obj;
                 if (!TextUtils.isEmpty(item.getTraceId()) && traceId.equals(item.getTraceId())) {
@@ -549,19 +585,12 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             }
         }
 
+        trayInfoAdapter.setNewData(new ArrayList<>());
+
         if (trayAdaptData.isEmpty()) {
-            trayInfoAdapter.setNewData(null);
             trayCounts.setText("" + 0);
             return;
         }
-        trayInfoAdapter = new Adapter_TrayInfo_Add(this);
-
-        trayInfoLayoutManager = new LinearLayoutManager(this);
-        trayInfoLayoutManager.setOrientation(RecyclerView.VERTICAL);
-
-        mTrayInfoRecycleView.setItemAnimator(new DefaultItemAnimator());
-        mTrayInfoRecycleView.setLayoutManager(trayInfoLayoutManager);
-        mTrayInfoRecycleView.setAdapter(trayInfoAdapter);
 
         for (SerialDetailNewEntity item : trayAdaptData) {
             trayInfoAdapter.addData(item);
