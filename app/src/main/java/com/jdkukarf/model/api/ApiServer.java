@@ -410,4 +410,7 @@ public class ApiServer {
     public static String removeTransferLoadSerialByTrayNo = "rfweb/rfController/transferLoadController/removeLoadSerialNoByTrayNo.shtml";
     //调拨装车-装车确认
     public static String confirmTransferLd = "rfweb/rfController/transferLoadController/confirmTransferLd.shtml";
+
+    //SAP杂发-检查参数
+    public static String checkParamWhenIsWm = "rfweb/rfController/checkParamWhenIsWm.shtml";
 }

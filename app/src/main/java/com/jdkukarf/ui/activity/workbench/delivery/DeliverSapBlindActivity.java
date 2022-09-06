@@ -12,6 +12,7 @@ import com.jakewharton.rxbinding2.view.RxView;
 import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.entity.EsCompany;
 import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.RfCostCenterEntity;
 import com.jdkukarf.model.entity.RfSeleteDetailEntity;
@@ -19,6 +20,7 @@ import com.jdkukarf.model.entity.RfU9WhCodeEntity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.DeliverSapBlindPresenter;
 import com.jdkukarf.ui.activity.workbench.goods.NoSingleBlindSelectActivity;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadConfirmActivity;
 import com.jdkukarf.view.IDeliverSapBlindView;
 import com.jdkukarf.widget.CleanEditText;
 import com.jdkukarf.widget.ListSelectDialog;
@@ -66,6 +68,9 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     TextView move_out_wh;
     @BindView(R.id.blind_move_in_wh)
     TextView move_in_wh;
+    // 调入基地
+    @BindView(R.id.tv_trbase)
+    TextView tv_trbase;
 
     private String moveOutWhCode;
     private String moveInWhCode;
@@ -93,6 +98,11 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     private List<ItemEntity> moveInWhList = new ArrayList<ItemEntity>();
     private List<ItemEntity> moveOutWhList = new ArrayList<ItemEntity>();
     private final String[] showWareHouses = {"163", "203", "221", "261", "201", "202", "241", "242", "282", "522", "523", "502", "662", "382"};
+
+    // 基地下拉框数据
+    private List<ItemEntity> baseList = new ArrayList<ItemEntity>();
+    // 选中的调入基地
+    private String baseCode = "";
 
     @Override
     public boolean isPlaySoundPool() {
@@ -169,7 +179,8 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
 //        moveInWhList.add(new ItemEntity("不良品仓","1600"));
 //        moveInWhList.add(new ItemEntity("成品返工仓","1202"));
 
-
+        // 获取调入基地下拉框数据
+        deliverSapBlindPresenter.getBaseSelectBox();
     }
 
     @SuppressLint("CheckResult")
@@ -215,21 +226,31 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
                     }
                 });
 
-        RxView.clicks(move_in_wh)
-                .throttleFirst(300, TimeUnit.MILLISECONDS)
-                .subscribe(new Consumer<Object>() {
-                    @Override
-                    public void accept(Object o) throws Exception {
-                        showMoveInTypeListSelectDialog(moveInWhList);
-                    }
-                });
-
         RxView.clicks(btn_confirm)
                 .throttleFirst(1, TimeUnit.SECONDS)
                 .subscribe(new Consumer<Object>() {
                     @Override
                     public void accept(Object o) throws Exception {
                         deliverSapBlindPresenter.getRfCreateBlindShips();
+                    }
+                });
+
+        RxView.clicks(move_in_wh)
+                .throttleFirst(300, TimeUnit.MILLISECONDS)
+                .subscribe(new Consumer<Object>() {
+                    @Override
+                    public void accept(Object o) throws Exception {
+//                        showMoveInTypeListSelectDialog(moveInWhList);
+                        showListWhSelectDialog(moveInWhList);
+                    }
+                });
+
+        RxView.clicks(tv_trbase)
+                .throttleFirst(300, TimeUnit.MILLISECONDS)
+                .subscribe(new Consumer<Object>() {
+                    @Override
+                    public void accept(Object o) throws Exception {
+                        showListBaseSelectDialog(baseList);
                     }
                 });
     }
@@ -288,6 +309,30 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
 
             }
         }
+    }
+
+    // 选择调入基地
+    public void showListBaseSelectDialog(final List<ItemEntity> itemEntityList) {
+        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入基地", itemEntityList);
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
+                if (TextUtils.isEmpty(itemEntityList.get(position).getCode()) || TextUtils.isEmpty(itemEntityList.get(position).getTitle())) {
+                    showMsg("基地配置有误！");
+                } else {
+                    if (!baseCode.equals(itemEntityList.get(position).getCode())) {
+                        tv_trbase.setText(itemEntityList.get(position).getTitle());
+                        baseCode = itemEntityList.get(position).getCode();
+
+                        moveInWhCode = "";
+                        move_in_wh.setText("请选择调入仓库");
+                    }
+                }
+                dialog.dismiss();
+            }
+        });
+        dialog.show();
     }
 
     public void showListSelectDialog(final List<ItemEntity> itemEntityList) {
@@ -454,5 +499,86 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
 
 
         return null;
+    }
+
+    public void setDefaultBase() {
+        // 获取当前仓库
+        String defaultWareHouseId = Utils.getDefaultWareHouseId(DeliverSapBlindActivity.this);
+        String[] orgIdAndWareHouseId = defaultWareHouseId.split("_");
+        if (orgIdAndWareHouseId != null && orgIdAndWareHouseId.length > 0) {
+            String userOrgId = orgIdAndWareHouseId[0];
+
+            for (ItemEntity item : baseList) {
+                if (userOrgId.equals(item.getCode())) {
+                    tv_trbase.setText(item.getTitle());
+                    baseCode = item.getCode();
+                }
+            }
+        }
+    }
+
+    /**
+     * 初始化基地下拉框
+     *
+     * @param esCompanyList
+     */
+    @Override
+    public void initBaseSelectData(ArrayList<EsCompany> esCompanyList) {
+        ArrayList<ItemEntity> list = new ArrayList<>();
+
+        for (EsCompany esCompany : esCompanyList) {
+            ItemEntity itemEntity = new ItemEntity();
+            itemEntity.setCode(esCompany.getOrgId());
+            itemEntity.setTitle(esCompany.getEscoCompanyName());
+            list.add(itemEntity);
+        }
+
+        baseList = list;
+    }
+
+    // 选择调入仓库
+    public void showListWhSelectDialog(final List<ItemEntity> itemEntityList) {
+        if (TextUtils.isEmpty(baseCode) || baseList == null || baseList.size() < 1) {
+            return;
+        }
+        List<ItemEntity> itemEntityListNew = filterByBaseCode(itemEntityList);
+
+        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入仓库", itemEntityListNew);
+        dialog.setCanceledOnTouchOutside(false);
+
+        dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
+                if (itemEntityListNew.get(position).getCode().lastIndexOf("_") == -1) {
+                    showMsg("sap库存地点配置错误！");
+                } else {
+                    move_in_wh.setText(itemEntityListNew.get(position).getTitle());
+                    moveInWhCode = itemEntityListNew.get(position).getCode();
+                }
+                dialog.dismiss();
+            }
+        });
+        dialog.show();
+    }
+
+    private List<ItemEntity> filterByBaseCode(List<ItemEntity> itemEntityList) {
+        if (TextUtils.isEmpty(baseCode) || baseList == null || baseList.size() < 1) {
+            return new ArrayList<ItemEntity>();
+        }
+
+        ArrayList<ItemEntity> list = new ArrayList<>();
+        for (ItemEntity item : itemEntityList) {
+            // 获取当前仓库
+            String defaultWareHouseId = item.getCode();
+            String[] orgIdAndWareHouseId = defaultWareHouseId.split("_");
+            if (orgIdAndWareHouseId != null && orgIdAndWareHouseId.length > 0) {
+                String userOrgId = orgIdAndWareHouseId[0];
+                if (userOrgId.equals(baseCode)) {
+                    list.add(item);
+                }
+            }
+        }
+
+        return list;
     }
 }

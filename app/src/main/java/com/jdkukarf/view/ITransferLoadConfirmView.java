@@ -64,7 +64,7 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
 
     void removeSkuAdaptData(String traceId);
 
-    void removeTrayAdaptDataByIds(Set<String> traceIds);
+    void removeTrayAdaptDataByIds(String traceId,Boolean flag);
 
     /**
      * 初始化仓库下拉列表
@@ -94,4 +94,9 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
      * 默认选中当前基地
      */
     void setDefaultBase();
+
+    /**
+     * 获取焦点,序列号为空时，聚焦托盘号上；托盘号为空时聚焦序列号上；都不为空时，聚焦托盘号上
+     */
+    void requestFocus();
 }
