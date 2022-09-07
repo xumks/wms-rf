@@ -219,8 +219,8 @@ public class ApiServer {
     public static String RfScanAppointNo = "rfweb/rfController/RfScanAppointNo.shtml";
     //装车完成按钮
     public static String RFLoadConfirm = "rfweb/rfController/RFLoadConfirm.shtml";
-
-
+    //调拨拣货接口
+    public static String RFTransferpk = "rfweb/rfController/rfTransferPk.shtml";
     /**
      * 移库接口
      **/
@@ -278,6 +278,11 @@ public class ApiServer {
      * 获取字典
      */
     public static String SYS_CODE_MATER_URL = "rfweb/popWinController/getCodeMaster.shtml";
+
+    /**
+     * 获取基地
+     */
+    public static String RF_GET_BASE = "inbweb/oaUserController/queryEsCompany.shtml";
 
     /**
      * 获取成本中心
@@ -428,4 +433,7 @@ public class ApiServer {
     public static String removeTransferLoadSerialByTrayNo = "rfweb/rfController/transferLoadController/removeLoadSerialNoByTrayNo.shtml";
     //调拨装车-装车确认
     public static String confirmTransferLd = "rfweb/rfController/transferLoadController/confirmTransferLd.shtml";
+
+    //SAP杂发-检查参数
+    public static String checkParamWhenIsWm = "rfweb/rfController/checkParamWhenIsWm.shtml";
 }

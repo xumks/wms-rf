@@ -1,5 +1,7 @@
 package com.jdkukarf.model.util.okgohttp;
 
+import android.util.Log;
+
 import com.alibaba.fastjson.JSON;
 import com.jdkukarf.model.api.ApiServer;
 import com.lzy.okgo.OkGo;
@@ -20,6 +22,7 @@ import io.reactivex.schedulers.Schedulers;
 public class HttpRequest {
 
     public static Observable<Response<String>> getString(String url, HttpParams params){
+        Log.e("getStringurl",ApiServer.HostUrl + url); //请求参数打印
         Observable<Response<String>> responseObservable = null;
         try {
             responseObservable = OkGo.<String>get(ApiServer.HostUrl + url)
@@ -36,6 +39,7 @@ public class HttpRequest {
     }
 
     public static Observable<Response<String>> getString(String url){
+        Log.e("getStringurl",ApiServer.HostUrl + url);//请求参数打印
         Observable<Response<String>> responseObservable = null;
         try {
             responseObservable = OkGo.<String>get(ApiServer.HostUrl + url)
@@ -51,6 +55,8 @@ public class HttpRequest {
     }
 
     public static Observable<Response<String>> postString(String url, JSON json){
+        Log.e("postStringurl",ApiServer.HostUrl + url);
+        Log.e("请求参数params",json.toString());
         HttpParams params = new HttpParams();
         params.put("data", json.toString().replaceAll("\\\\n",""));
         Observable<Response<String>> responseObservable = null;
@@ -87,6 +93,7 @@ public class HttpRequest {
     }
 
     public static Observable<Response<String>> postString(String url, Object object){
+        Log.e("postStringurl",ApiServer.HostUrl + url);
         HttpParams params = new HttpParams();
         params.put("data", JSON.toJSONString(object));
         Observable<Response<String>> responseObservable = null;
@@ -106,6 +113,7 @@ public class HttpRequest {
     }
 
     public static Observable<Response<String>> postString(String url){
+        Log.e("postStringurl",ApiServer.HostUrl + url);
         Observable<Response<String>> responseObservable = null;
         try {
             responseObservable = OkGo.<String>post(ApiServer.HostUrl + url)

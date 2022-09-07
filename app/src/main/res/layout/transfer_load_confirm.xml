@@ -15,6 +15,7 @@
             android:background="@android:color/white"
             android:orientation="vertical"
             android:padding="5dp">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -33,12 +34,74 @@
                     android:id="@+id/ed_loadNo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:enabled="false"
                     android:hint=""
                     android:imeOptions="actionDone"
-                    android:enabled="false"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
                     android:textColorHint="@color/text_color_hint" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="5dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="@string/transferredBase"
+                    android:textColor="@color/text_color_hint"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tv_trbase"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/ed_select_line"
+                    android:drawableRight="@mipmap/icon_bottom"
+                    android:drawablePadding="5dp"
+                    android:enabled="true"
+                    android:gravity="right"
+                    android:padding="5dp"
+                    android:text="请选择调入基地"
+                    android:textColor="@color/text_color"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="5dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="@string/transferredWarehouse"
+                    android:textColor="@color/text_color_hint"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tv_trwh"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/ed_select_line"
+                    android:drawableRight="@mipmap/icon_bottom"
+                    android:drawablePadding="5dp"
+                    android:enabled="true"
+                    android:gravity="right"
+                    android:padding="5dp"
+                    android:text="请选择调入仓库"
+                    android:textColor="@color/text_color"
+                    android:textSize="18sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -61,16 +124,15 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/hint_scan_input"
                     android:imeOptions="actionDone"
-                    android:selectAllOnFocus="true"
-                    android:singleLine="true"
-                    android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint"
-                    android:nextFocusDown="@id/ed_logisticsNo"
-                    android:nextFocusForward="@id/ed_logisticsNo"
                     android:nextFocusLeft="@id/ed_logisticsNo"
                     android:nextFocusRight="@id/ed_logisticsNo"
                     android:nextFocusUp="@id/ed_logisticsNo"
-                    />
+                    android:nextFocusDown="@id/ed_logisticsNo"
+                    android:nextFocusForward="@id/ed_logisticsNo"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:textColor="@color/text_color"
+                    android:textColorHint="@color/text_color_hint" />
             </LinearLayout>
 
             <LinearLayout
@@ -93,30 +155,30 @@
                     android:layout_weight="1"
                     android:hint="@string/hint_scan_input"
                     android:imeOptions="actionDone"
+                    android:nextFocusLeft="@id/serialNumber"
+                    android:nextFocusRight="@id/serialNumber"
+                    android:nextFocusUp="@id/serialNumber"
+                    android:nextFocusDown="@id/serialNumber"
+                    android:nextFocusForward="@id/serialNumber"
                     android:selectAllOnFocus="true"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint"
-                    android:nextFocusDown="@id/serialNumber"
-                    android:nextFocusForward="@id/serialNumber"
-                    android:nextFocusLeft="@id/serialNumber"
-                    android:nextFocusRight="@id/serialNumber"
-                    android:nextFocusUp="@id/serialNumber"/>
+                    android:textColorHint="@color/text_color_hint" />
 
                 <com.jdkukarf.widget.CleanEditText
                     android:id="@+id/serialNoQty"
                     android:layout_width="10dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:enabled="false"
-                    android:hint="@string/hint_scan_qty"
-                    android:gravity="center"
-                    android:text="@string/one"
-                    android:imeOptions="actionDone"
-                    android:selectAllOnFocus="true"
                     android:background="@drawable/ed_select_line"
-                    android:singleLine="true"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:hint="@string/hint_scan_qty"
+                    android:imeOptions="actionDone"
                     android:inputType="number"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:text="@string/one"
                     android:textColor="@color/text_color"
                     android:textColorHint="@color/text_color_hint" />
             </LinearLayout>
@@ -141,71 +203,16 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/hint_scan_input"
                     android:imeOptions="actionDone"
+                    android:nextFocusLeft="@id/ed_trayNo"
+                    android:nextFocusRight="@id/ed_trayNo"
+                    android:nextFocusUp="@id/ed_trayNo"
+                    android:nextFocusDown="@id/ed_trayNo"
+                    android:nextFocusForward="@id/ed_trayNo"
                     android:selectAllOnFocus="true"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint"
-                    android:nextFocusDown="@id/ed_trayNo"
-                    android:nextFocusForward="@id/ed_trayNo"
-                    android:nextFocusLeft="@id/ed_trayNo"
-                    android:nextFocusRight="@id/ed_trayNo"
-                    android:nextFocusUp="@id/ed_trayNo"/>
+                    android:textColorHint="@color/text_color_hint" />
             </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="160dp"
-                android:layout_height="30dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="0dp"
-                android:paddingRight="0dp"
-                android:paddingLeft="0dp"
-                android:orientation="horizontal"
-                android:gravity="left"
-                android:background="@drawable/border1">
-
-                <Button
-                    android:id="@+id/skuInfo"
-                    android:layout_width="5dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginBottom="1dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/border1"
-                    android:fitsSystemWindows="true"
-                    android:paddingLeft="0dp"
-                    android:paddingRight="0dp"
-                    android:text="商品明细"
-                    android:textColor="@android:color/black"
-                    android:textSize="12dp" />
-
-                <Button
-                    android:id="@+id/trayInfo"
-                    android:layout_width="5dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginBottom="0dp"
-                    android:layout_marginRight="1dp"
-                    android:paddingRight="0dp"
-                    android:paddingLeft="0dp"
-                    android:layout_weight="1"
-                    android:text="托盘信息"
-                    android:fitsSystemWindows="true"
-                    android:textColor="@android:color/white"
-                    android:background="@color/text_color_hint"
-                    android:textSize="12dp"/>
-            </LinearLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recycleView"
-                android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:background="@drawable/ed_select_line" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/trayInfoRecycleView"
-                android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:visibility="gone"
-                android:background="@drawable/ed_select_line" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -225,8 +232,8 @@
                     android:layout_width="60dp"
                     android:layout_height="wrap_content"
                     android:background="@android:drawable/editbox_background_normal"
-                    android:inputType="number"
                     android:gravity="center"
+                    android:inputType="number"
                     android:text="@string/zero"
                     android:textSize="18sp" />
 
@@ -241,8 +248,8 @@
                     android:layout_width="60dp"
                     android:layout_height="wrap_content"
                     android:background="@android:drawable/editbox_background_normal"
-                    android:inputType="number"
                     android:gravity="center"
+                    android:inputType="number"
                     android:text="@string/zero"
                     android:textSize="18sp" />
             </LinearLayout>
@@ -253,35 +260,105 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:layout_marginBottom="0dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp">
+
             <Button
                 android:id="@+id/add"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="0dp"
-                android:layout_marginBottom="0dp"
                 android:layout_marginLeft="5dp"
+                android:layout_marginTop="0dp"
                 android:layout_marginRight="5dp"
+                android:layout_marginBottom="0dp"
                 android:layout_weight="1"
-                android:enabled="false"
                 android:background="@drawable/btn_selector_blue"
+                android:enabled="false"
                 android:text="@string/comfire"
                 android:textColor="@android:color/white"
-                android:textSize="16sp"/>
+                android:textSize="16sp" />
 
             <Button
                 android:id="@+id/comfireReceive"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="0dp"
-                android:layout_marginBottom="0dp"
                 android:layout_marginLeft="5dp"
+                android:layout_marginTop="0dp"
                 android:layout_marginRight="5dp"
+                android:layout_marginBottom="0dp"
                 android:layout_weight="1"
                 android:background="@drawable/btn_selector_blue"
                 android:text="@string/load_confirm"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="160dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="0dp"
+            android:background="@drawable/border1"
+            android:gravity="left"
+            android:orientation="horizontal"
+            android:paddingLeft="0dp"
+            android:paddingRight="0dp"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp">
+
+            <Button
+                android:id="@+id/skuInfo"
+                android:layout_width="5dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="0dp"
+                android:layout_marginBottom="1dp"
+                android:layout_weight="1"
+                android:background="@drawable/border1"
+                android:fitsSystemWindows="true"
+                android:paddingLeft="0dp"
+                android:paddingRight="0dp"
+                android:text="商品明细"
+                android:textColor="@android:color/black"
+                android:textSize="12dp" />
+
+            <Button
+                android:id="@+id/trayInfo"
+                android:layout_width="5dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="1dp"
+                android:layout_marginBottom="0dp"
+                android:layout_weight="1"
+                android:background="@color/text_color_hint"
+                android:fitsSystemWindows="true"
+                android:paddingLeft="0dp"
+                android:paddingRight="0dp"
+                android:text="托盘信息"
+                android:textColor="@android:color/white"
+                android:textSize="12dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:layout_marginBottom="20dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycleView"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="@drawable/ed_select_line" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/trayInfoRecycleView"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="@drawable/ed_select_line"
+                android:visibility="gone" />
+
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

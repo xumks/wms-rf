@@ -139,6 +139,7 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
         TextView tv_serial_no = bluetoothPrintView.findViewById(R.id.tv_serial_no);//序列号
         TextView tv_loc_code = bluetoothPrintView.findViewById(R.id.tv_loc_code);//库位
         TextView tv_zone = bluetoothPrintView.findViewById(R.id.tv_zone);//库区
+        TextView tv_serialno_lastfour = bluetoothPrintView.findViewById(R.id.tv_serialno_lastfour);//序列号后四位
 
         SerialDetailEntity entity = new SerialDetailEntity();
         entity.setSerialNo(Utils.getSerialNum(getSerialNumber()));//序列号
@@ -150,6 +151,7 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
         tv_serial_no.setText(entity.getSerialNo());
         tv_loc_code.setText(entity.getLocCode());
         tv_zone.setText(entity.getZone());
+        tv_serialno_lastfour.setText(entity.getSerialNo().substring(entity.getSerialNo().length()-6));
 
         //将view转成Bitmap进行打印
         Bitmap bmp = Utils.view2Bitmap(bluetoothPrintView);

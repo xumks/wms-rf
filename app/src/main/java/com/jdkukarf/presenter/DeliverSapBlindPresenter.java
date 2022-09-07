@@ -7,7 +7,11 @@ import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
+import com.jdkukarf.model.entity.EsCompany;
 import com.jdkukarf.model.entity.ItemEntity;
+import com.jdkukarf.model.entity.SerialDetailNewEntity;
+import com.jdkukarf.model.util.ResultUtils;
+import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
 import com.jdkukarf.model.util.okgohttp.NormalObserver;
 import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
@@ -114,9 +118,38 @@ public class DeliverSapBlindPresenter extends BasePresenter {
         jsonObject.put("mobileReason",iDeliverSapBlindView.getMoveType());
         jsonObject.put("transferredWh",iDeliverSapBlindView.getMoveOutWhCode());//  调出仓库
 
-        iDeliverSapBlindView.startDeliverBlindDetail(jsonObject.toJSONString().trim());
+        // 如果是外贸仓，移动原因必填
+        this.checkParamWhenIsWm(jsonObject);
+//        iDeliverSapBlindView.startDeliverBlindDetail(jsonObject.toJSONString().trim());
     }
 
+    /**
+     * 如果是外贸仓，移动原因必填
+     *checkParamWhenIsWm
+     * @param params
+     */
+    private void checkParamWhenIsWm(JSONObject params) {
+
+        HttpRequest.postString(ApiServer.checkParamWhenIsWm, params)
+                .subscribe(new BaseObserver<String>(iDeliverSapBlindView) {
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iDeliverSapBlindView.startDeliverBlindDetail(params.toJSONString().trim());
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iDeliverSapBlindView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iDeliverSapBlindView.playErrorSoundPool();
+                    }
+                });
+    }
 
 
     public void getSysDicInfo(String cfgKey){
@@ -124,7 +157,7 @@ public class DeliverSapBlindPresenter extends BasePresenter {
         HttpParams params = new HttpParams();
         params.put("cfgKey", cfgKey);
 
-        List<String> soTypes = Arrays.asList("AO_KZZCK_SAP", "AO_DELIVERY", "AO_TRAN_SAP_NM", "AO_PREPOSE");
+        List<String> soTypes = Arrays.asList("AO_KZZCK_SAP", "AO_DELIVERY", "AO_TRAN_SAP_NM", "AO_PREPOSE","AO_KJDDB");
 
         HttpRequest.getString(ApiServer.SYS_CODE_MATER_URL, params)
                 .subscribe(new NormalObserver<String>(iDeliverSapBlindView) {
@@ -139,11 +172,10 @@ public class DeliverSapBlindPresenter extends BasePresenter {
                         // 2021-12-31 yuxueqing  -------start
                         // 去除'跨组织调出'选项
                         // 去除物流前置计划3中订单类型  2022-04-12
+                        // 去除跨基地调拨 2022-07-23 yuxueqing
                         if("SYS_WM_SO_TYPE".equals(cfgKey)){
                             for (int i = 0; i < codeMasterList.size(); i++) {
-                                if(!TextUtils.isEmpty(codeMasterList.get(i).getCode())
-                                        && !soTypes.contains(codeMasterList.get(i).getCode())){
-//                                    codeMasterList.remove(i);
+                                if(!TextUtils.isEmpty(codeMasterList.get(i).getCode()) && !soTypes.contains(codeMasterList.get(i).getCode())){
                                     newCodeMasterList.add(codeMasterList.get(i));
                                 }
                             }
@@ -199,6 +231,71 @@ public class DeliverSapBlindPresenter extends BasePresenter {
 
     }
 
+    // 调入基地 下拉框
+    public void getBaseSelectBox() {
+        HttpParams params = new HttpParams();
 
+        HttpRequest.getString(ApiServer.RF_GET_BASE, params)
+                .subscribe(new NormalObserver<String>(iDeliverSapBlindView) {
 
+                    @Override
+                    protected void onSuccees(String body) {
+                        if (TextUtils.isEmpty(body)) {
+                            iDeliverSapBlindView.showMsg("未获取到基地数据");
+                            return;
+                        }
+
+                        JSONObject bodyJsonObject = JSON.parseObject(body);
+                        Boolean isSuccess = bodyJsonObject.getBoolean("isSuccess");
+                        if (!isSuccess) {
+                            iDeliverSapBlindView.showMsg("未获取到基地数据");
+                            return;
+                        }
+
+                        ArrayList<EsCompany> baseList = JSON.parseObject(bodyJsonObject.getString("message"), new TypeReference<ArrayList<EsCompany>>() {
+                        });
+
+                        // 下拉框赋值
+                        iDeliverSapBlindView.initBaseSelectData(baseList);
+
+                        // 基地下拉框设置默认值
+                        iDeliverSapBlindView.setDefaultBase();
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iDeliverSapBlindView.playErrorSoundPool();
+                    }
+                });
+    }
+
+    // 调入仓库 下拉框
+    public void getWhSelectBox() {
+        HttpParams params = new HttpParams();
+        params.put("cfgKey", "SAP_WM_WH_DIC");
+
+        HttpRequest.getString(ApiServer.SYS_CODE_MATER_URL, params)
+                .subscribe(new NormalObserver<String>(iDeliverSapBlindView) {
+
+                    @Override
+                    protected void onSuccees(String body) {
+                        if (TextUtils.isEmpty(body)) {
+                            iDeliverSapBlindView.showMsg("未获取到仓库数据");
+                            return;
+                        }
+                        ArrayList<CodeMaster> codeMasterList = JSON.parseObject(body, new TypeReference<ArrayList<CodeMaster>>() {
+                        });
+
+                        // 下拉框赋值
+//                        iDeliverSapBlindView.initWhSelectData(tranJsonToItemEntityList(codeMasterList));
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iDeliverSapBlindView.playErrorSoundPool();
+                    }
+                });
+    }
 }

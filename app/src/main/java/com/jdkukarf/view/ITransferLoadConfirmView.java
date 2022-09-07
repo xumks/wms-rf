@@ -1,7 +1,10 @@
 package com.jdkukarf.view;
 
+import com.jdkukarf.model.entity.EsCompany;
+import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 
+import java.util.ArrayList;
 import java.util.Set;
 
 public interface ITransferLoadConfirmView extends IBaseNetView {
@@ -42,7 +45,7 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
     public void setSerialDetailEntity(SerialDetailNewEntity serialDetailEntity);
 
     // 非序列号管理产品，手动向适配器加入数据
-    void addAdapterDataManual(SerialDetailNewEntity serialDetailEntity,Boolean addFlag);
+    void addAdapterDataManual(SerialDetailNewEntity serialDetailEntity, Boolean addFlag);
 
     // 获取数量
     public Integer getQty();
@@ -61,5 +64,39 @@ public interface ITransferLoadConfirmView extends IBaseNetView {
 
     void removeSkuAdaptData(String traceId);
 
-    void removeTrayAdaptDataByIds(Set<String> traceIds);
+    void removeTrayAdaptDataByIds(String traceId,Boolean flag);
+
+    /**
+     * 初始化仓库下拉列表
+     *
+     * @param itemEntityList
+     */
+    void initWhSelectData(ArrayList<ItemEntity> itemEntityList);
+
+    /**
+     * 初始化基地下拉列表
+     *
+     * @param esCompanyList
+     */
+    void initBaseSelectData(ArrayList<EsCompany> esCompanyList);
+
+    /**
+     * 获取基地
+     */
+    String getBaseId();
+
+    /**
+     * 获取仓库
+     */
+    String getWhId();
+
+    /**
+     * 默认选中当前基地
+     */
+    void setDefaultBase();
+
+    /**
+     * 获取焦点,序列号为空时，聚焦托盘号上；托盘号为空时聚焦序列号上；都不为空时，聚焦托盘号上
+     */
+    void requestFocus();
 }

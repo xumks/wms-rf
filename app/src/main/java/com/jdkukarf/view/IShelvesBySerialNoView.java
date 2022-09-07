@@ -17,4 +17,6 @@ public interface IShelvesBySerialNoView extends IBaseNetView {
     void cleanDate();
 
     void requestFocus();
+
+    void showAddConfirmDialog();
 }

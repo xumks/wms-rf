@@ -65,6 +65,11 @@ public class Adapter_Move extends BaseQuickAdapter<Object, BaseViewHolder> {
                     helper.setText(R.id.lotNum, ((TransferDetailEntity) item).getLotNum());//批次号
                     helper.setText(R.id.qtyAvailable, ((TransferDetailEntity) item).getQtyAvailable().toString().trim());//可用数量
 
+                    helper.setText(R.id.poNo, ((TransferDetailEntity) item).getLotAtt08().toString().trim());//销售单号
+                    helper.setText(R.id.poLineNo, ((TransferDetailEntity) item).getLotAtt09().toString().trim());//销售单行号
+                    helper.setText(R.id.ownerCode, ((TransferDetailEntity) item).getOwnerCode().toString().trim());//货主
+                    helper.setText(R.id.modelNo, ((TransferDetailEntity) item).getLotAtt05().toString().trim());//番号
+
                     helper.addOnClickListener(R.id.btn_choose);
                     break;
             }
