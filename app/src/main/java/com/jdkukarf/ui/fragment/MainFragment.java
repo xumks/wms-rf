@@ -12,6 +12,7 @@ import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.MenuFirstEntity;
 import com.jdkukarf.model.entity.MenuSecondEntity;
 import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.presenter.TaskCancelPresenter;
 import com.jdkukarf.ui.activity.home.HomePageActivity;
 import com.jdkukarf.ui.activity.workbench.allocation.LogisticNoAllocationActivity;
 import com.jdkukarf.ui.activity.workbench.allocation.WaveNoAllocationActivity;
@@ -62,11 +63,15 @@ import com.jdkukarf.ui.activity.workbench.picking.PackagingReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.picking.TransfersPickingActivity;
 import com.jdkukarf.ui.activity.workbench.quality.QcQualityTestingActivity;
 import com.jdkukarf.ui.activity.workbench.shelves.ShelvesBySerialNoActivity;
+import com.jdkukarf.ui.activity.workbench.stock.AGVInterfaceActivity;
+import com.jdkukarf.ui.activity.workbench.stock.ExceptionTaskActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PalletChangeActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PalletMoveActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PalletPickingActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PrepareGoodsShelvesActivity;
+import com.jdkukarf.ui.activity.workbench.stock.PutGoodsGoActivity;
 import com.jdkukarf.ui.activity.workbench.stock.StockSearchActivity;
+import com.jdkukarf.ui.activity.workbench.stock.TaskCancelActivity;
 import com.jdkukarf.ui.adapter.Adapter_Home_Common;
 import com.jdkukarf.widget.DividerNotBottomDecoration;
 import com.jdkukarf.widget.ListSelectDialog;
@@ -327,6 +332,24 @@ public class MainFragment extends BaseFragment {
             case "595605":
                 entitys.add(new ItemEntity("备货移库", PalletMoveActivity.class));
                 break;
+
+            case "595800":
+                entitys.add(new ItemEntity("AGV交接", AGVInterfaceActivity.class));
+                break;
+//            case "595100":
+//                entitys.add(new ItemEntity("装车下楼", PutGoodsGoActivity.class));
+//                break;
+            case "595099":
+                entitys.add(new ItemEntity("任务取消", TaskCancelActivity.class));
+                break;
+            case "595098":
+                entitys.add(new ItemEntity("AGV过度区异常件", ExceptionTaskActivity.class));
+                break;
+
+            case "595606":
+                entitys.add(new ItemEntity("装车下楼", PutGoodsGoActivity.class));
+                break;
+
             case "595094":
                 entitys.add(new ItemEntity(CANCEL_LOAD_VEHICLE, CancelLoadVehicleActivity.class));
                 break;
