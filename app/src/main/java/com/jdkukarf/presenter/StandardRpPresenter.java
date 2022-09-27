@@ -1,5 +1,7 @@
 package com.jdkukarf.presenter;
 
+import android.text.TextUtils;
+
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
@@ -22,21 +24,21 @@ public class StandardRpPresenter extends BasePresenter {
         this.iStandardRPView = iStandardRPView;
     }
 
-    private ArrayList<ItemEntity> tranJsonToItemEntityList(ArrayList<CodeMaster> codeMasterList) {
-        ArrayList<ItemEntity> itemEntityList = new ArrayList<>();
-
-        if (codeMasterList != null && codeMasterList.size() > 0) {
-            for (CodeMaster codeMaster : codeMasterList) {
-                itemEntityList.add(new ItemEntity(codeMaster.getName(), codeMaster.getCode()));
-            }
-        }
-
-        return itemEntityList;
-    }
-
     //下一步
     public void nextStep() {
+        String rpNo = iStandardRPView.getRpNo();
+        String rpTaskId = iStandardRPView.getRpTaskId();
+        String rpPlanNo = iStandardRPView.getRpPlanNo();
+
+        if(TextUtils.isEmpty(rpNo) && TextUtils.isEmpty(rpTaskId) && TextUtils.isEmpty(rpPlanNo)){
+            iStandardRPView.showMsg("请填写补货号！");
+            return;
+        }
+
         JSONObject jsonObject = new JSONObject();
+        jsonObject.put("rpNo", rpNo);
+        jsonObject.put("rpId", rpTaskId);
+        jsonObject.put("rpPlanNo", rpPlanNo);
 
         HttpRequest.postString(ApiServer.WMSRF_RP_QueryTask, jsonObject)
                 .subscribe(new BaseObserver<String>(iStandardRPView) {

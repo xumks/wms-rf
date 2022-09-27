@@ -30,6 +30,12 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
     // 补货单号
     @BindView(R.id.ed_rpNo)
     CleanEditText ed_rpNo;
+    // 补货任务id
+    @BindView(R.id.ed_rpTaskId)
+    CleanEditText ed_rpTaskId;
+    // 补货计划单号
+    @BindView(R.id.ed_rpPlanNo)
+    CleanEditText ed_rpPlanNo;
     // 下一步
     @BindView(R.id.btn_next)
     Button btn_next;
@@ -114,5 +120,35 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
                 ed_rpNo.requestFocus();
             }
         });
+    }
+
+    /**
+     * 获取补货单号
+     *
+     * @return
+     */
+    @Override
+    public String getRpNo() {
+        return ed_rpNo.getText().toString().trim();
+    }
+
+    /**
+     * 获取补货任务id
+     *
+     * @return
+     */
+    @Override
+    public String getRpTaskId() {
+        return ed_rpTaskId.getText().toString().trim();
+    }
+
+    /**
+     * 获取补货计划单号
+     *
+     * @return
+     */
+    @Override
+    public String getRpPlanNo() {
+        return ed_rpPlanNo.getText().toString().trim();
     }
 }

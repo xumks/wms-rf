@@ -439,4 +439,6 @@ public class ApiServer {
 
     //标准补货
     public static String WMSRF_RP_QueryTask = "rfweb/rfController/WMSRF_RP_QueryTask.shtml";
+    //标准补货-确认补货
+    public static String WMSRF_RP_SaveTask = "rfweb/rfController/WMSRF_RP_SaveTask.shtml";
 }

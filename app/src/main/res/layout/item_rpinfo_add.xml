@@ -91,7 +91,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="货主：" />
+                android:text="货        主：" />
 
             <TextView
                 android:id="@+id/tv_shipper"
@@ -102,7 +102,7 @@
         </LinearLayout>
 
         <!--批次号-->
-        <LinearLayout
+<!--        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/small_margin"
@@ -121,10 +121,10 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 tools:text="LOT20180707727822" />
-        </LinearLayout>
+        </LinearLayout>-->
 
         <!--包装规格-->
-        <LinearLayout
+<!--        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/small_margin"
@@ -143,42 +143,22 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 tools:text="1/10/100" />
-        </LinearLayout>
+        </LinearLayout>-->
 
         <!--包装单位、补货数-->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/small_margin"
-            android:layout_marginTop="@dimen/small_margin"
+            android:gravity="center"
             android:orientation="horizontal">
-
-            <!--包装单位-->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1">
-
-                <TextView
-                    android:layout_width="90dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:text="包装单位：" />
-
-                <TextView
-                    android:id="@+id/tv_packing_unit"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    tools:text="EA" />
-
-            </LinearLayout>
 
             <!--计划补货数-->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="90dp"
@@ -191,20 +171,50 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
                     tools:text="10" />
+            </LinearLayout>
+
+            <!--补货数-->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="补货数:" />
+
+                <com.jdkukarf.widget.CleanDecimalEditText
+                    android:id="@+id/cet_replenish_good_num"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:digits="1234567890."
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:paddingHorizontal="@dimen/dp_4"
+                    android:paddingVertical="@dimen/edittext_padding_vertical"
+                    android:layout_weight="5"
+                    android:singleLine="true"
+                    app:decimal="5" />
 
             </LinearLayout>
         </LinearLayout>
 
         <!--包装单位、补货数-->
-        <LinearLayout
+<!--        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/small_margin"
             android:layout_marginVertical="@dimen/small_margin"
             android:orientation="horizontal">
 
-            <!--包装单位-->
+            &lt;!&ndash;包装单位&ndash;&gt;
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -237,7 +247,7 @@
 
             </LinearLayout>
 
-            <!--补货数-->
+            &lt;!&ndash;补货数&ndash;&gt;
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -265,21 +275,21 @@
                     app:decimal="5" />
 
             </LinearLayout>
-        </LinearLayout>
+        </LinearLayout>-->
 
         <!--源库位-->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/small_margin"
+            android:gravity="center"
             android:orientation="horizontal">
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_weight="4"
-                android:text="源库位:" />
+                android:text="源  库  位：" />
 
             <TextView
                 android:id="@+id/tv_source_sink_location"
@@ -287,16 +297,14 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="6"
-                tools:text="A01010101" />
+                android:text="A01010101" />
 
             <com.jdkukarf.widget.CleanEditText
                 android:id="@+id/cet_source_sink_location"
-                android:layout_width="0dp"
+                android:layout_width="100dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_marginLeft="@dimen/small_margin"
                 android:layout_weight="3"
-                android:background="@drawable/bg_input_login"
                 android:paddingHorizontal="@dimen/dp_4"
                 android:singleLine="true" />
         </LinearLayout>
@@ -306,13 +314,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/small_margin"
-            android:layout_marginTop="@dimen/small_margin">
+            android:gravity="center"
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_weight="4"
                 android:text="源跟踪号:" />
 
             <TextView
@@ -325,12 +333,10 @@
 
             <com.jdkukarf.widget.CleanEditText
                 android:id="@+id/cet_source_tracking_no"
-                android:layout_width="0dp"
+                android:layout_width="100dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_marginLeft="@dimen/small_margin"
                 android:layout_weight="3"
-                android:background="@drawable/bg_input_login"
                 android:paddingHorizontal="@dimen/dp_4"
                 android:singleLine="true" />
         </LinearLayout>
@@ -341,13 +347,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/small_margin"
-            android:layout_marginTop="@dimen/small_margin">
+            android:gravity="center"
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_weight="4"
                 android:text="目标库位：" />
 
             <TextView
@@ -360,12 +366,10 @@
 
             <com.jdkukarf.widget.CleanEditText
                 android:id="@+id/cet_target_library"
-                android:layout_width="0dp"
+                android:layout_width="100dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_marginLeft="@dimen/small_margin"
                 android:layout_weight="3"
-                android:background="@drawable/bg_input_login"
                 android:paddingHorizontal="@dimen/dp_4"
                 android:singleLine="true" />
         </LinearLayout>
@@ -376,14 +380,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/small_margin"
-            android:layout_marginTop="@dimen/small_margin">
-
+            android:gravity="center"
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_weight="4"
                 android:text="目标跟踪号：" />
 
             <TextView
@@ -396,44 +399,14 @@
 
             <com.jdkukarf.widget.CleanEditText
                 android:id="@+id/cet_target_tracking_no"
-                android:layout_width="0dp"
+                android:layout_width="100dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:layout_marginLeft="@dimen/small_margin"
                 android:layout_weight="3"
-                android:background="@drawable/bg_input_login"
-                android:imeOptions="actionDone"
                 android:paddingHorizontal="@dimen/dp_4"
                 android:singleLine="true" />
         </LinearLayout>
 
-        <!--跟踪号-->
-        <LinearLayout
-            android:id="@+id/llyt_ex_tracking_no"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/small_margin"
-            android:layout_marginTop="@dimen/small_margin">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:layout_weight="4"
-                android:text="跟踪号:" />
-
-
-            <com.jdkukarf.widget.CleanEditText
-                android:id="@+id/cet_ex_tracking_no"
-                android:layout_width="90dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:layout_weight="9"
-                android:background="@drawable/bg_input_login"
-                android:imeOptions="actionDone"
-                android:paddingHorizontal="@dimen/dp_4"
-                android:singleLine="true" />
-        </LinearLayout>
 
         <RelativeLayout
             android:id="@+id/rlyt_bottom"

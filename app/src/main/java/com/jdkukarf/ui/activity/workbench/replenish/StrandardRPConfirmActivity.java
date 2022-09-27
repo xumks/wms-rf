@@ -1,15 +1,17 @@
 package com.jdkukarf.ui.activity.workbench.replenish;
 
+import static java.math.BigDecimal.ROUND_FLOOR;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewParent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.LinearSnapHelper;
@@ -17,24 +19,28 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
-import com.jdkukarf.model.entity.SerialDetailNewEntity;
+import com.jdkukarf.model.request.SaveTaskRequest;
+import com.jdkukarf.model.response.PackageConfigsBean;
 import com.jdkukarf.model.response.QueryTaskResponse;
+import com.jdkukarf.model.util.CalculateUtils;
+import com.jdkukarf.model.util.SPUtils;
 import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.presenter.StandardRpConfirmPresenter;
 import com.jdkukarf.ui.adapter.Adapter_RPInfo_Add;
 import com.jdkukarf.view.IStandardRPConfirmView;
+import com.jdkukarf.widget.CleanDecimalEditText;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import butterknife.BindView;
+import butterknife.OnClick;
 
 /**
  * 标准补货-详情
@@ -47,14 +53,17 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
     TextView tvNumberSecond;
     @BindView(R.id.recyclerview)
     RecyclerView mRecyclerView;
+    @BindView(R.id.comfireReceive)
+    Button comfireReceive;
 
     private Adapter_RPInfo_Add adapterRpInfoAdd;
     private LinearLayoutManager layoutManager;
     private LinearSnapHelper snapHelper;//整个水平滑动
     private int currentPosition = 0;//当前显示的position
-    private QueryTaskResponse queryTaskResponse;
+    private QueryTaskResponse queryTaskResponse;//获取的补货明细
 
     private Map<String, QueryTaskResponse.TaskDetailResponseBean> map = new LinkedHashMap<>();
+    private StandardRpConfirmPresenter standardRpConfirmPresenter;
 
     @Override
     protected int initContentView() {
@@ -89,6 +98,91 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
             }
         });
 
+
+    }
+
+    @OnClick({R.id.comfireReceive})
+    void onClick(View v) {
+        switch (v.getId()) {
+            case R.id.comfireReceive: {// 补货确认
+                saveTask();
+                break;
+            }
+        }
+    }
+
+    private void saveTask() {
+        SaveTaskRequest saveTaskRequest = getSaveTaskRequest();
+        if (saveTaskRequest == null) {
+            return;
+        }
+        standardRpConfirmPresenter.saveTask(saveTaskRequest);
+    }
+
+    private SaveTaskRequest getSaveTaskRequest() {
+        int currentUom = 0;//包装单位当前选中的pos
+        String[] values;//包装单位值数组
+        int decimalQuantity = SPUtils.getSharedIntData(Constants.DECIMAL_QUANTITY, getApplicationContext());
+
+        List<QueryTaskResponse> adapterRpInfoAddData = JSON.parseArray(JSON.toJSONString(adapterRpInfoAdd.getData()), QueryTaskResponse.class);
+        List<QueryTaskResponse.TaskDetailResponseBean> taskDetailResponse = adapterRpInfoAddData.get(0).getTaskDetailResponse();
+        QueryTaskResponse.TaskDetailResponseBean taskDetailResponseBean = taskDetailResponse.get(0);
+        SaveTaskRequest saveTaskRequest = null;
+
+        View view = snapHelper.findSnapView(layoutManager);
+
+        CleanDecimalEditText cetReplenishGoodNum = view.findViewById(R.id.cet_replenish_good_num);
+        EditText cetSourceSinkLocation = view.findViewById(R.id.cet_source_sink_location);
+        EditText cetSourceTrackingNo = view.findViewById(R.id.cet_source_tracking_no);
+        EditText cetTargetLibrary = view.findViewById(R.id.cet_target_library);
+        EditText cetTargetTrackingNo = view.findViewById(R.id.cet_target_tracking_no);
+//        Spinner spinner = view.findViewById(R.id.spinner_packing_unit);
+        currentUom = 0;
+
+        Double planEa = taskDetailResponseBean.getQtyRpEa();
+        Double tempEa = CalculateUtils.stringToDouble(cetReplenishGoodNum.toString()) * taskDetailResponseBean.getPackageConfigs().get(currentUom).getContainerValue();
+
+        if (TextUtils.isEmpty(cetReplenishGoodNum.getText().toString().trim())) {
+            Utils.showLongToast(getApplicationContext(), "请输入补货数");
+            return null;
+        } else if (planEa < tempEa) {
+            Utils.showLongToast(getApplicationContext(), "补货数不能大于计划补货数");
+            cetReplenishGoodNum.requestFocus();
+        } else if (TextUtils.isEmpty(cetSourceSinkLocation.getText().toString().trim())) {
+            Utils.showLongToast(getApplicationContext(), "请先扫描或输入源库位");
+            cetSourceSinkLocation.requestFocus();
+            return null;
+        } else if (!cetSourceSinkLocation.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getFmLoc())) {
+            Utils.showLongToast(getApplicationContext(), "输入源库位必须与计划源库位一致");
+            cetSourceSinkLocation.requestFocus();
+            return null;
+        } else if (!TextUtils.isEmpty(cetSourceTrackingNo.getText().toString().trim()) && !cetSourceTrackingNo.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getFmId())) {
+            Utils.showLongToast(getApplicationContext(), "输入源跟踪号必须与计划源跟踪号一致");
+            cetSourceTrackingNo.requestFocus();
+            return null;
+        } else if (TextUtils.isEmpty(cetTargetLibrary.getText().toString().trim())) {
+            Utils.showLongToast(getApplicationContext(), "请先扫描或输入目标库位");
+            cetTargetLibrary.requestFocus();
+            return null;
+        } else if (!cetTargetLibrary.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getToLoc())) {
+            Utils.showLongToast(getApplicationContext(), "输入目标库位必须与计划目标库位一致");
+            cetTargetLibrary.requestFocus();
+            return null;
+        } else if (!TextUtils.isEmpty(cetTargetTrackingNo.getText().toString().trim()) && !cetTargetTrackingNo.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getToId())) {
+            Utils.showLongToast(getApplicationContext(), "输入目标跟踪号必须与计划目标跟踪号一致");
+            cetTargetTrackingNo.requestFocus();
+            return null;
+        } else {
+            saveTaskRequest = JSONObject.toJavaObject(JSONObject.parseObject(JSONObject.toJSON(queryTaskResponse.getTaskDetailResponse().get(0)).toString().trim()), SaveTaskRequest.class);
+            saveTaskRequest.setToUom(queryTaskResponse.getTaskDetailResponse().get(0).getPackageConfigs().get(currentUom).getPackageCode());
+            saveTaskRequest.setToUomDesc(queryTaskResponse.getTaskDetailResponse().get(0).getPackageConfigs().get(currentUom).getPackageName());
+            saveTaskRequest.setUom(queryTaskResponse.getTaskDetailResponse().get(0).getPackageConfigs().get(currentUom).getPackageCode());
+            values = judgeNum(cetReplenishGoodNum.getText().toString().trim(), currentUom, queryTaskResponse.getTaskDetailResponse().get(0).getPackageConfigs());
+            saveTaskRequest.setToQtyRpUom(Double.parseDouble(values[currentUom]));
+            Double valueEA = CalculateUtils.stringToDouble(values[currentUom]) * queryTaskResponse.getTaskDetailResponse().get(0).getPackageConfigs().get(currentUom).getContainerValue();
+            saveTaskRequest.setToQtyRpEa(Double.parseDouble(CalculateUtils.keepDecimal(valueEA,decimalQuantity)));
+        }
+        return saveTaskRequest;
     }
 
     @Override
@@ -133,7 +227,6 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         }
 
         queryTaskResponse = JSONObject.toJavaObject(JSONObject.parseObject(JSONObject.toJSON(rpInfoStr).toString().trim()), QueryTaskResponse.class);
-
 
         for (int i = 0; i < queryTaskResponse.getTaskDetailResponse().size(); i++) {
             map.put("position_" + i, queryTaskResponse.getTaskDetailResponse().get(i));
@@ -183,13 +276,14 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         }
     }
 
-    /**
-     * 获取当前显示的position
-     */
-    private void getPosition() {
-        View view = snapHelper.findSnapView(layoutManager);
-        TextView tvPageNumber = view.findViewById(R.id.tv_page_number);
-        String pageNumber = tvPageNumber.getText().toString().trim();
-        currentPosition = Integer.parseInt(pageNumber.substring(0, pageNumber.indexOf("/"))) - 1;
+    private String[] judgeNum(String inputValue, int spinnerPos, List<PackageConfigsBean> packageConfigsBeen) {
+        String[] values = new String[packageConfigsBeen.size()];
+        BigDecimal inputBigDecimal = new BigDecimal(inputValue);
+        BigDecimal valueEA = inputBigDecimal.multiply(BigDecimal.valueOf(packageConfigsBeen.get(spinnerPos).getContainerValue()));
+        for (int pos = 0; pos < values.length; pos++) {
+//            values[pos] = "" + CalculateUtils.keepDecimal(Double.parseDouble(valueEA.divide(BigDecimal.valueOf(packageConfigsBeen.get(pos).getContainerValue()), decimalQuantity, ROUND_FLOOR).toString().trim()), decimalQuantity);
+        }
+
+        return values;
     }
 }
