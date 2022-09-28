@@ -54,6 +54,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
+                android:ellipsize="end"
+                android:singleLine="true"
                 tools:text="SHOPID9292902" />
         </LinearLayout>
 
@@ -76,6 +78,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
+                android:ellipsize="end"
+                android:singleLine="true"
                 tools:text="燕窝" />
         </LinearLayout>
 
@@ -98,6 +102,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
+                android:ellipsize="end"
+                android:singleLine="true"
                 tools:text="燕之屋" />
         </LinearLayout>
 
@@ -184,7 +190,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="80dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:text="补货数:" />
@@ -302,7 +308,7 @@
             <com.jdkukarf.widget.CleanEditText
                 android:id="@+id/cet_source_sink_location"
                 android:layout_width="100dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="3"
                 android:paddingHorizontal="@dimen/dp_4"
@@ -334,7 +340,7 @@
             <com.jdkukarf.widget.CleanEditText
                 android:id="@+id/cet_source_tracking_no"
                 android:layout_width="100dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="3"
                 android:paddingHorizontal="@dimen/dp_4"
@@ -367,7 +373,7 @@
             <com.jdkukarf.widget.CleanEditText
                 android:id="@+id/cet_target_library"
                 android:layout_width="100dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="3"
                 android:paddingHorizontal="@dimen/dp_4"
@@ -400,7 +406,7 @@
             <com.jdkukarf.widget.CleanEditText
                 android:id="@+id/cet_target_tracking_no"
                 android:layout_width="100dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="3"
                 android:paddingHorizontal="@dimen/dp_4"
@@ -432,7 +438,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:layout_marginRight="5dp"
+                android:layout_marginRight="10dp"
                 android:layout_toLeftOf="@id/tv_page_number"
                 android:background="@drawable/bg_arrow_left"
                 android:paddingRight="25dp" />
@@ -442,7 +448,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:layout_marginLeft="5dp"
+                android:layout_marginLeft="10dp"
                 android:layout_toRightOf="@id/tv_page_number"
                 android:background="@drawable/bg_arrow_right"
                 android:paddingLeft="15dp" />
