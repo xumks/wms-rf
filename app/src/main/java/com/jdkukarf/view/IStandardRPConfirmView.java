@@ -7,4 +7,6 @@ public interface IStandardRPConfirmView extends IBaseNetView {
     void toLastPage();
 
     void playErrorSoundPool();
+
+    void playSuccessfulSoundPool();
 }

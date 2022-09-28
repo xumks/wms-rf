@@ -22,16 +22,19 @@ public class StandardRpConfirmPresenter extends BasePresenter {
 
     /**
      * 补货确认
+     *
      * @param saveTaskRequest
      */
     public void saveTask(SaveTaskRequest saveTaskRequest) {
+        JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(saveTaskRequest));
 
-
-        HttpRequest.postString(ApiServer.WMSRF_RP_SaveTask, JSON.parseObject(JSON.toJSONString(saveTaskRequest)))
+        HttpRequest.postString(ApiServer.WMSRF_RP_SaveTask, jsonObject)
                 .subscribe(new BaseObserver<String>(iStandardRPConfirmView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
-
+                        iStandardRPConfirmView.showMsg("补货成功");
+                        iStandardRPConfirmView.playSuccessfulSoundPool();
+                        iStandardRPConfirmView.toLastPage();
                     }
 
                     @Override

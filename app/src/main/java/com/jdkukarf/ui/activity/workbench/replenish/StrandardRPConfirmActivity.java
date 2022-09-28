@@ -5,11 +5,9 @@ import static java.math.BigDecimal.ROUND_FLOOR;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.DefaultItemAnimator;
@@ -64,6 +62,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
 
     private Map<String, QueryTaskResponse.TaskDetailResponseBean> map = new LinkedHashMap<>();
     private StandardRpConfirmPresenter standardRpConfirmPresenter;
+    int decimalQuantity;
 
     @Override
     protected int initContentView() {
@@ -74,11 +73,14 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
     public void initView() {
         initAdataper();
         initAdataperData();
+        decimalQuantity = SPUtils.getSharedIntData(Constants.DECIMAL_QUANTITY, getApplicationContext());
     }
 
     @Override
     public void initData() {
         setToolBarTitle("标准补货-详情");
+
+        standardRpConfirmPresenter = new StandardRpConfirmPresenter(this);
     }
 
     @Override
@@ -122,7 +124,6 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
     private SaveTaskRequest getSaveTaskRequest() {
         int currentUom = 0;//包装单位当前选中的pos
         String[] values;//包装单位值数组
-        int decimalQuantity = SPUtils.getSharedIntData(Constants.DECIMAL_QUANTITY, getApplicationContext());
 
         List<QueryTaskResponse> adapterRpInfoAddData = JSON.parseArray(JSON.toJSONString(adapterRpInfoAdd.getData()), QueryTaskResponse.class);
         List<QueryTaskResponse.TaskDetailResponseBean> taskDetailResponse = adapterRpInfoAddData.get(0).getTaskDetailResponse();
@@ -180,7 +181,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
             values = judgeNum(cetReplenishGoodNum.getText().toString().trim(), currentUom, queryTaskResponse.getTaskDetailResponse().get(0).getPackageConfigs());
             saveTaskRequest.setToQtyRpUom(Double.parseDouble(values[currentUom]));
             Double valueEA = CalculateUtils.stringToDouble(values[currentUom]) * queryTaskResponse.getTaskDetailResponse().get(0).getPackageConfigs().get(currentUom).getContainerValue();
-            saveTaskRequest.setToQtyRpEa(Double.parseDouble(CalculateUtils.keepDecimal(valueEA,decimalQuantity)));
+            saveTaskRequest.setToQtyRpEa(Double.parseDouble(CalculateUtils.keepDecimal(valueEA, decimalQuantity)));
         }
         return saveTaskRequest;
     }
@@ -195,8 +196,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
      */
     @Override
     public void toLastPage() {
-        initView();
-        //回到调拨装车确认前页面
+        //回到前一个页面
         Bundle bundle = new Bundle();
         bundle.putString(Constants.BROADCAST_CODE, "clean");
         Intent i = new Intent(Constants.BROADCAST_ACTION);
@@ -281,7 +281,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         BigDecimal inputBigDecimal = new BigDecimal(inputValue);
         BigDecimal valueEA = inputBigDecimal.multiply(BigDecimal.valueOf(packageConfigsBeen.get(spinnerPos).getContainerValue()));
         for (int pos = 0; pos < values.length; pos++) {
-//            values[pos] = "" + CalculateUtils.keepDecimal(Double.parseDouble(valueEA.divide(BigDecimal.valueOf(packageConfigsBeen.get(pos).getContainerValue()), decimalQuantity, ROUND_FLOOR).toString().trim()), decimalQuantity);
+            values[pos] = "" + CalculateUtils.keepDecimal(Double.parseDouble(valueEA.divide(BigDecimal.valueOf(packageConfigsBeen.get(pos).getContainerValue()), decimalQuantity, ROUND_FLOOR).toString().trim()), decimalQuantity);
         }
 
         return values;
