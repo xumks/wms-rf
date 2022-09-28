@@ -90,10 +90,12 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
                 case R.id.iv_arrow_left:
                     resetAdapterData(currentPosition - 1);
                     currentPosition -= 1;
+                    adapterRpInfoAdd.setCurrentPosition(currentPosition);
                     break;
                 case R.id.iv_arrow_right:
                     resetAdapterData(currentPosition + 1);
                     currentPosition += 1;
+                    adapterRpInfoAdd.setCurrentPosition(currentPosition);
                     break;
                 default:
                     break;
