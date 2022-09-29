@@ -11,6 +11,15 @@ public class ReceiveGoodEntity implements Serializable {
     private String asnNo;       //入库单号
     private String receiptNo;       //送货单号
     private String ownerCode;   //货主编号
+    private String isScanPallet;   //是否扫描托盘码
+
+    public String getIsScanPallet() {
+        return isScanPallet;
+    }
+
+    public void setIsScanPallet(String isScanPallet) {
+        this.isScanPallet = isScanPallet;
+    }
 
     public String getTraceId() {
         return traceId;
