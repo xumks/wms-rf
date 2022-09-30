@@ -233,12 +233,18 @@ public class ReceiveGoodAddSapPresenter extends BasePresenter {
         jsonObject.put("flage", "Y");
         jsonObject.put("traceId", "");
         jsonObject.put("serialNos", iReceiveGoodAddSapView.getAdapterData());
+        jsonObject.put("scanPallet", entity.getIsScanPallet());
         HttpRequest.postString(ApiServer.WMSRF_RC_CreateSerialByAsnNoAndSerialNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iReceiveGoodAddSapView) {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iReceiveGoodAddSapView.setTrackNo(JSON.parseObject(body).getString("traceId"));//新的跟踪单号
+                        //扫描托盘码收货，不自动填充跟踪号
+                        if(TextUtils.equals("Y",entity.getIsScanPallet())){
+                            iReceiveGoodAddSapView.setTrackNo("");
+                        }else{
+                            iReceiveGoodAddSapView.setTrackNo(JSON.parseObject(body).getString("traceId"));//新的跟踪单号
+                        }
                         iReceiveGoodAddSapView.showMsg(JSON.parseObject(body).getString("returnMessage"));
                         iReceiveGoodAddSapView.clearAdapter();//清除界面数据
 
