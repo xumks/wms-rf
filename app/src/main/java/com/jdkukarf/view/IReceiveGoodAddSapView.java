@@ -44,6 +44,10 @@ public interface IReceiveGoodAddSapView extends IBaseNetView {
 
     void setPallet(String serialNum);
 
+    void setScanPallet(String scanPallet);
+
+    void getTrackNoFocused();
+
     void setReceiptNo(String receiptNo);
 
     void setCheckBoxVisibility(int v);

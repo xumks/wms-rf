@@ -20,6 +20,8 @@ public interface IReceiveGoodAddView extends IBaseNetView {
 
     void setTrackNo(String traceId);
 
+    void setScanPallet(String scanPallet);
+
     void setCountText(int s);
 
     void setPalletText(int s);
@@ -27,6 +29,8 @@ public interface IReceiveGoodAddView extends IBaseNetView {
     void setPalletFocusable(boolean b);
 
     void setTrackNoFocusable(boolean b);
+
+    void getTrackNoFocused();
 
     boolean getPalletFocused();
 

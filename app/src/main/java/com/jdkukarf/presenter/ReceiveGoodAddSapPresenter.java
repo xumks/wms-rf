@@ -53,11 +53,21 @@ public class ReceiveGoodAddSapPresenter extends BasePresenter {
         iReceiveGoodAddSapView.setCountText(R.string.palletCount);
         iReceiveGoodAddSapView.setReceiptNoFocusable(false);              //模式下不可编辑
         iReceiveGoodAddSapView.setPalletFocusable(false);              //模式下不可编辑
-        iReceiveGoodAddSapView.setTrackNoFocusable(false);             //模式下不可编辑
         iReceiveGoodAddSapView.setReceiptNo(entity.getReceiptNo());       //送货单号
         iReceiveGoodAddSapView.setPallet(entity.getAsnNo());       //入库单号
-        iReceiveGoodAddSapView.setTrackNo(entity.getTraceId());    //跟踪号
         iReceiveGoodAddSapView.setCheckBoxVisibility(View.VISIBLE);
+
+        //是否扫描托盘码收货
+        if(TextUtils.equals("Y",entity.getIsScanPallet())){
+            iReceiveGoodAddSapView.setTrackNoFocusable(true);
+            iReceiveGoodAddSapView.setScanPallet(entity.getIsScanPallet());
+            iReceiveGoodAddSapView.getTrackNoFocused();
+        }else{
+            //跟踪号
+            iReceiveGoodAddSapView.setTrackNo(entity.getTraceId());
+            //正常模式下不可编辑
+            iReceiveGoodAddSapView.setTrackNoFocusable(false);
+        }
         return activity.getResources().getString(R.string.num_receive);
     }
 
@@ -223,12 +233,18 @@ public class ReceiveGoodAddSapPresenter extends BasePresenter {
         jsonObject.put("flage", "Y");
         jsonObject.put("traceId", "");
         jsonObject.put("serialNos", iReceiveGoodAddSapView.getAdapterData());
+        jsonObject.put("scanPallet", entity.getIsScanPallet());
         HttpRequest.postString(ApiServer.WMSRF_RC_CreateSerialByAsnNoAndSerialNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iReceiveGoodAddSapView) {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iReceiveGoodAddSapView.setTrackNo(JSON.parseObject(body).getString("traceId"));//新的跟踪单号
+                        //扫描托盘码收货，不自动填充跟踪号
+                        if(TextUtils.equals("Y",entity.getIsScanPallet())){
+                            iReceiveGoodAddSapView.setTrackNo("");
+                        }else{
+                            iReceiveGoodAddSapView.setTrackNo(JSON.parseObject(body).getString("traceId"));//新的跟踪单号
+                        }
                         iReceiveGoodAddSapView.showMsg(JSON.parseObject(body).getString("returnMessage"));
                         iReceiveGoodAddSapView.clearAdapter();//清除界面数据
 
@@ -370,9 +386,11 @@ public class ReceiveGoodAddSapPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         JSONObject jsonObject = JSONObject.parseObject(body);
                         String traceId = jsonObject.getString("traceId");//跟踪单号
+                        String isScanPallet = jsonObject.getString("isScanPallet");//是否扫描托盘码
                         String wareHouseBill = iReceiveGoodAddSapView.getPallet();//入库单号
                         tempEntity.setAsnNo(wareHouseBill);
                         tempEntity.setTraceId(traceId);
+                        tempEntity.setIsScanPallet(isScanPallet);
                         iReceiveGoodAddSapView.startActivity(code);
                     }
 

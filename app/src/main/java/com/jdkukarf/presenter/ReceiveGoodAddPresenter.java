@@ -45,6 +45,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
         entity = JSON.parseObject(data, ReceiveGoodEntity.class);
         switch (type) {
             case ReceiveGoodActivity.CODE_100: {
+                iReceiveGoodAddView.setTrackNoFocusable(false);
                 return activity.getResources().getString(R.string.num_add);
             }
             case ReceiveGoodActivity.CODE_200: {
@@ -57,9 +58,17 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
                 iReceiveGoodAddView.setPalletText(R.string.warehouseBill);
                 iReceiveGoodAddView.setCountText(R.string.palletCount);
                 iReceiveGoodAddView.setPalletFocusable(false);              //采集模式下不可编辑
-                iReceiveGoodAddView.setTrackNoFocusable(false);             //采集模式下不可编辑
                 iReceiveGoodAddView.setPallet(entity.getAsnNo());       //入库单号
-                iReceiveGoodAddView.setTrackNo(entity.getTraceId());    //跟踪号
+
+                // 是否扫描托盘码参数为Y，跟踪号可输入
+                if(TextUtils.equals("Y",entity.getIsScanPallet())){
+                    iReceiveGoodAddView.setTrackNoFocusable(true);
+                    iReceiveGoodAddView.getTrackNoFocused();
+                    iReceiveGoodAddView.setScanPallet(entity.getIsScanPallet());
+                }else{
+                    iReceiveGoodAddView.setTrackNoFocusable(false);             //采集模式下不可编辑
+                    iReceiveGoodAddView.setTrackNo(entity.getTraceId());    //跟踪号
+                }
                 iReceiveGoodAddView.setCheckBoxVisibility(View.VISIBLE);
                 return activity.getResources().getString(R.string.num_collection);
             }
@@ -229,12 +238,18 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
         jsonObject.put("flage", "Y");
         jsonObject.put("traceId", "");
         jsonObject.put("serialNos", iReceiveGoodAddView.getAdapterData());
+        jsonObject.put("scanPallet", entity.getIsScanPallet());
         HttpRequest.postString(ApiServer.WMSRF_RC_CreateSerialByAsnNoAndSerialNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iReceiveGoodAddView) {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iReceiveGoodAddView.setTrackNo(JSON.parseObject(body).getString("traceId"));//新的跟踪单号
+                        //扫描托盘码收货，不自动填充跟踪号
+                        if(TextUtils.equals("Y",entity.getIsScanPallet())){
+                            iReceiveGoodAddView.setTrackNo("");
+                        }else{
+                            iReceiveGoodAddView.setTrackNo(JSON.parseObject(body).getString("traceId"));//新的跟踪单号
+                        }
                         iReceiveGoodAddView.showMsg(JSON.parseObject(body).getString("returnMessage"));
                         iReceiveGoodAddView.clearAdapter();//清除界面数据
                     }

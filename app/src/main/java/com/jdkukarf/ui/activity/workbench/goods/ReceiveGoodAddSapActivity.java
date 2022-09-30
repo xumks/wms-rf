@@ -85,6 +85,7 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
     private LinearLayoutManager layoutManager;
     private ReceiveGoodAddSapPresenter receiveGoodAddSapPresenter;
     private String title;
+    private String scanPallet;
 
     Dialog dialog;
 
@@ -198,6 +199,13 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
             playErrorSoundPool();
             return;
         }
+
+        if (TextUtils.equals("Y", scanPallet) && TextUtils.isEmpty(getTrackNo())) {
+            showMsg("请先扫描跟踪号（托盘码）！");
+            serialNumber.setText("");
+            return;
+        }
+
         if (cb_serialRemove.isChecked()) {
             for (int i = 0; i < adapter.getData().size(); i++) {
                 if (adapter.getData().get(i) instanceof SerialDetailEntity) {
@@ -323,6 +331,22 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
     @Override
     public void setPallet(String s) {
         pallet.setText(s);
+    }
+
+    @Override
+    public void setScanPallet(String scanPallet) {
+        this.scanPallet = scanPallet;
+    }
+
+    @Override
+    public void getTrackNoFocused() {
+        trackNo.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                trackNo.clearFocus();
+                trackNo.requestFocus();
+            }
+        }, 200);
     }
 
     @Override
