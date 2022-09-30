@@ -62,6 +62,7 @@ import com.jdkukarf.ui.activity.workbench.picking.PackagingDispatchActivity;
 import com.jdkukarf.ui.activity.workbench.picking.PackagingReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.picking.TransfersPickingActivity;
 import com.jdkukarf.ui.activity.workbench.quality.QcQualityTestingActivity;
+import com.jdkukarf.ui.activity.workbench.replenish.StrandardRPActivity;
 import com.jdkukarf.ui.activity.workbench.shelves.ShelvesBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.stock.AGVInterfaceActivity;
 import com.jdkukarf.ui.activity.workbench.stock.ExceptionTaskActivity;
@@ -383,6 +384,9 @@ public class MainFragment extends BaseFragment {
             case "595039":
                 entitys.add(new ItemEntity("调拨拣货", TransfersPickingActivity.class));
                 break;
+            case "595061":
+                entitys.add(new ItemEntity("标准补货", StrandardRPActivity.class));
+                break;
         }
     }
 
@@ -447,6 +451,11 @@ public class MainFragment extends BaseFragment {
             case "595400":
                 item.setTitle("非园区仓完工");
                 item.setStatus(Constants.NOT_BASE_WH);
+                dataList.add(item);
+                break;
+            case "595060":
+                item.setTitle("补货");
+                item.setStatus(Constants.REPLENISH_GOODS);
                 dataList.add(item);
                 break;
         }

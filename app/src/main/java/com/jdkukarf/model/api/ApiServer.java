@@ -436,4 +436,9 @@ public class ApiServer {
 
     //SAP杂发-检查参数
     public static String checkParamWhenIsWm = "rfweb/rfController/checkParamWhenIsWm.shtml";
+
+    //标准补货
+    public static String WMSRF_RP_QueryTask = "rfweb/rfController/WMSRF_RP_QueryTask.shtml";
+    //标准补货-确认补货
+    public static String WMSRF_RP_SaveTask = "rfweb/rfController/WMSRF_RP_SaveTask.shtml";
 }

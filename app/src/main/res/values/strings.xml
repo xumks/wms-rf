@@ -267,5 +267,8 @@
     <string name="redoTask">重新生成任务</string>
     <string name="selectAll">选择全部</string>
 
+    <!-- 标准补货 -->
+    <string name="completed_number">已完成数</string>
+    <string name="total_number">总任务数</string>
 
 </resources>

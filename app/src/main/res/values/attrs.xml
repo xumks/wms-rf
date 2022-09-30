@@ -95,4 +95,7 @@
         <attr name="pickerview_lineSpacingMultiplier" format="float"/>
     </declare-styleable>
 
+    <declare-styleable name="KeepDecimalEditText">
+        <attr name="decimal" format="integer"></attr>
+    </declare-styleable>
 </resources>
