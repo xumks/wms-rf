@@ -3,6 +3,7 @@ package com.jdkukarf.ui.adapter;
 import static java.math.BigDecimal.ROUND_FLOOR;
 
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.View;
@@ -126,7 +127,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (!cetSourceSinkLocation.getText().toString().trim().equals(item.getFmLoc())) {
-//                    showToast(R.string.input_source_sink_location_should_same);
+                    Utils.showLongToast(mContext.getApplicationContext(), "输入源库位必须与计划源库位一致！");
                 } else {
                     cetSourceTrackingNo.requestFocus();
                 }
@@ -140,7 +141,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (!TextUtils.isEmpty(cetSourceTrackingNo.getText().toString().trim()) && !cetSourceTrackingNo.getText().toString().trim().equals(item.getFmId())) {
-//                    showToast(R.string.input_source_tracking_no_should_same);
+                    Utils.showLongToast(mContext.getApplicationContext(), "输入源跟踪号必须与计划源跟踪号一致！");
                 } else {
                     cetTargetLibrary.requestFocus();
                 }
@@ -154,9 +155,9 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (!cetTargetLibrary.getText().toString().trim().equals(item.getToLoc())) {
-//                    showToast(R.string.input_target_library_should_same);
+                    Utils.showLongToast(mContext.getApplicationContext(), "输入目标库位必须与计划目标库位一致！");
                 } else {
-                    cetTargetTrackingNo.requestFocus();
+//                    cetTargetTrackingNo.requestFocus();
                 }
                 return true;
             }
@@ -168,7 +169,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (!TextUtils.isEmpty(cetTargetTrackingNo.getText().toString().trim()) && !cetTargetTrackingNo.getText().toString().trim().equals(item.getToId())) {
-//                    showToast(R.string.input_target_tracking_no_should_same);
+                    Utils.showLongToast(mContext.getApplicationContext(), "输入目标跟踪号必须与计划目标跟踪号一致！");
                     return true;
                 }
                 return false;

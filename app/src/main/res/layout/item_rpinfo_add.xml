@@ -200,7 +200,9 @@
                     android:layout_width="40dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
+                    android:gravity="center"
                     android:digits="1234567890."
+                    android:selectAllOnFocus="true"
                     android:imeOptions="actionNext"
                     android:inputType="numberDecimal"
                     android:paddingHorizontal="@dimen/dp_4"
@@ -311,9 +313,15 @@
                 android:layout_width="100dp"
                 android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
+                android:nextFocusLeft="@id/cet_source_sink_location"
+                android:nextFocusRight="@id/cet_source_sink_location"
+                android:nextFocusUp="@id/cet_source_sink_location"
+                android:nextFocusDown="@id/cet_source_sink_location"
+                android:nextFocusForward="@id/cet_source_sink_location"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
                 android:layout_weight="3"
-                android:paddingHorizontal="@dimen/dp_4"
-                android:singleLine="true" />
+                android:paddingHorizontal="@dimen/dp_4" />
         </LinearLayout>
 
         <!--源跟踪号-->
@@ -343,6 +351,7 @@
                 android:layout_width="100dp"
                 android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
+                android:selectAllOnFocus="true"
                 android:layout_weight="3"
                 android:paddingHorizontal="@dimen/dp_4"
                 android:singleLine="true" />
@@ -376,6 +385,12 @@
                 android:layout_width="100dp"
                 android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
+                android:nextFocusLeft="@id/cet_target_library"
+                android:nextFocusRight="@id/cet_target_library"
+                android:nextFocusUp="@id/cet_target_library"
+                android:nextFocusDown="@id/cet_target_library"
+                android:nextFocusForward="@id/cet_target_library"
+                android:selectAllOnFocus="true"
                 android:layout_weight="3"
                 android:paddingHorizontal="@dimen/dp_4"
                 android:singleLine="true" />
@@ -409,17 +424,16 @@
                 android:layout_width="100dp"
                 android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
+                android:selectAllOnFocus="true"
                 android:layout_weight="3"
                 android:paddingHorizontal="@dimen/dp_4"
                 android:singleLine="true" />
         </LinearLayout>
 
-
         <RelativeLayout
             android:id="@+id/rlyt_bottom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-
             android:paddingBottom="@dimen/padding3"
             android:paddingTop="@dimen/padding3">
 
