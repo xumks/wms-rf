@@ -207,6 +207,7 @@
                     android:paddingVertical="@dimen/edittext_padding_vertical"
                     android:layout_weight="5"
                     android:singleLine="true"
+                    android:textColor="@color/black"
                     app:decimal="5" />
 
             </LinearLayout>

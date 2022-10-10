@@ -54,10 +54,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
         helper.setText(R.id.tv_commodity_code, item.getSkuCode());//商品编码
         helper.setText(R.id.tv_goods_name, item.getSkuName());//商品名称
         helper.setText(R.id.tv_shipper, item.getOwnerName());//货主名称
-//        helper.setText(R.id.tv_batch_number, item.getLotNum());//批次号
-//        helper.setText(R.id.tv_packing_specification, item.getCdpaFormat());//包装规格
-//        helper.setText(R.id.tv_packing_unit, item.getUom());//包装单位
-            helper.setText(R.id.tv_plan_replenish_good_num, CalculateUtils.keepDecimal(item.getQtyRpUom(), decimalQuantity));//计划ea数
+        helper.setText(R.id.tv_plan_replenish_good_num, CalculateUtils.keepDecimal(item.getQtyRpUom(), decimalQuantity));//计划ea数
         helper.setText(R.id.tv_source_sink_location, item.getFmLoc());//源库位
         helper.setText(R.id.tv_source_tracking_no, item.getFmId());//源跟踪号
         helper.setGone(R.id.tv_target_library, true);//目标库位
@@ -75,7 +72,6 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             helper.setGone(R.id.iv_arrow_right, false);
         }
 
-
         final List<String> uomList = new ArrayList<>();
 
         for (int i = 0; i < queryTaskResponse.getTaskDetailResponse().get(0).getPackageConfigs().size(); i++) {
@@ -89,27 +85,17 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
 
         //计划补货数
         final CleanDecimalEditText cetReplenishGoodNum = helper.getView(R.id.cet_replenish_good_num);
-        //包装单位下拉框
-//        final AppCompatSpinner spinner = helper.getView(R.id.spinner_packing_unit);
 
         //计划补货数
         values = judgeNum(item.getQtyRpUom().toString().trim(), currentUom, item.getPackageConfigs());
         cetReplenishGoodNum.setText(values[currentUom]);
-//        cetReplenishGoodNum.setOnInputEditText(new KeepDecimalEditText.ICallBack() {
-//            @Override
-//            public void onInputEditText(String str) {
-//                currentUom = spinner.getSelectedItemPosition();
-//                if (!TextUtils.isEmpty(cetReplenishGoodNum.getText().toString().trim())) {
-//                    Double planEa = item.getQtyRpEa();
-//                    Double tempEa = CalculateUtils.stringToDouble(str) * item.getPackageConfigs().get(currentUom).getContainerValue();
-//                    if (planEa < tempEa) {
-//                        Utils.showLongToast(mContext.getApplicationContext(), "补货数不能大于计划补货数");
-//                    } else {
-//                        values = judgeNum(str, currentUom, item.getPackageConfigs());
-//                    }
-//                }
-//            }
-//        });
+        String isSerial = item.getIsSerial();
+
+        // 如果是序列号管理，补货数不能修改
+        if ("Y".equals(isSerial)) {
+            cetReplenishGoodNum.setEnabled(false);
+        }
+
         cetReplenishGoodNum.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
@@ -124,31 +110,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
         //包装单位下拉框
         ArrayAdapter<String> packageAdapter = new ArrayAdapter<String>(mContext, R.layout.layout_spinner_item, uomList);
         packageAdapter.setDropDownViewResource(R.layout.simple_spinner_dropdown_item);
-//        spinner.setAdapter(packageAdapter);
-//        spinner.setSelection(currentUom);
-//        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-//            @Override
-//            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-//                currentUom = i;
-//
-//                if (!TextUtils.isEmpty(cetReplenishGoodNum.getText().toString().trim())) {
-//                    //判断是否输入小数
-//                    boolean isInputDecimal = !mContext.getResources().getStringArray(R.array.formatCode)[3].equals(item.getFormatCode());
-//                    cetReplenishGoodNum.setChangeDecimal(isInputDecimal);
-//
-//                    cetReplenishGoodNum.setDefaultDecimal(decimalQuantity);
-//
-//                    cetReplenishGoodNum.setText(values[currentUom]);
-//                }
-//            }
-//
-//            @Override
-//            public void onNothingSelected(AdapterView<?> adapterView) {
-//
-//            }
-//        });
-//
-        //源库位
+
         final EditText cetSourceSinkLocation = helper.getView(R.id.cet_source_sink_location);
         //源跟踪号
         final EditText cetSourceTrackingNo = helper.getView(R.id.cet_source_tracking_no);
@@ -243,10 +205,6 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
         }
 
         return values;
-    }
-
-    public interface addEditChangeListener {
-        void addEditChange(int position,String num);
     }
 
     public int getCurrentPosition() {

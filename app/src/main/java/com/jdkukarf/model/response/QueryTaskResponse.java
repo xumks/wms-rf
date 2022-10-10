@@ -49,6 +49,7 @@ public class QueryTaskResponse implements Serializable {
         private String skuCode;
         private String zoneCode;
         private String status;
+        private String isSerial;
         /**
          * packageCode : EA
          * containerValue : 1
@@ -281,6 +282,13 @@ public class QueryTaskResponse implements Serializable {
             this.packageConfigs = packageConfigs;
         }
 
+        public String getIsSerial() {
+            return isSerial;
+        }
+
+        public void setIsSerial(String isSerial) {
+            this.isSerial = isSerial;
+        }
     }
 
     public Long getTotalNumber() {
