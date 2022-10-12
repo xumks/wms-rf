@@ -32,6 +32,9 @@ public class LoadingNoPrintDetailPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        if(TextUtils.isEmpty(iLoadingNoPrintDetailView.getLoadingNo())) {
+                            iLoadingNoPrintDetailView.setPrintData(body);
+                        }
                         iLoadingNoPrintDetailView.scan(true,body);
                     }
 
@@ -45,6 +48,27 @@ public class LoadingNoPrintDetailPresenter extends BasePresenter {
                     public void onError(Throwable e) {
                         super.onError(e);
                         iLoadingNoPrintDetailView.scan(false,null);
+                    }
+                });
+    }
+
+    public void RfPrintLabelScanLogisticNo(){
+        if (TextUtils.isEmpty(iLoadingNoPrintDetailView.getLoadingNo())){
+            iLoadingNoPrintDetailView.showMsg("请扫描或输入装载号！");
+            return;
+        }
+
+        JSONObject params = new JSONObject();
+        params.put("logisticNo", iLoadingNoPrintDetailView.getLoadingNo());
+        params.put("serialNumber", "");
+
+        HttpRequest.postString(ApiServer.RfPrintLabelScanLogisticNo, params)
+                .subscribe(new BaseObserver<String>(iLoadingNoPrintDetailView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iLoadingNoPrintDetailView.setPrintData(body);
+                        iLoadingNoPrintDetailView.requestFocus();
                     }
                 });
     }
