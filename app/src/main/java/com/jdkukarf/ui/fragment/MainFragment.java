@@ -56,6 +56,7 @@ import com.jdkukarf.ui.activity.workbench.move.TransferStandardBatchActivity;
 import com.jdkukarf.ui.activity.workbench.picking.BoxLabelPrintActivity;
 import com.jdkukarf.ui.activity.workbench.picking.FirstPackActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintActivity;
+import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintDetailActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingRecordActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingActivity;
 import com.jdkukarf.ui.activity.workbench.picking.PackagingDispatchActivity;
@@ -297,7 +298,7 @@ public class MainFragment extends BaseFragment {
                 entitys.add(new ItemEntity("调入分配", TransferAllocationActivity.class));
                 break;
             case "595036":
-                entitys.add(new ItemEntity("面单打印", LoadingNoPrintActivity.class));
+                entitys.add(new ItemEntity("面单打印", LoadingNoPrintDetailActivity.class));
                 break;
             case "595209":
                 entitys.add(new ItemEntity("研发件收货", DevelopmentPartActivity.class));
