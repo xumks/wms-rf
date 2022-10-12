@@ -267,5 +267,15 @@
     <string name="redoTask">重新生成任务</string>
     <string name="selectAll">选择全部</string>
 
+    <!--自动更新相关  start-->
+    <string name="update_download_finish">下载完成</string>
+    <string name="update_download_start">开始下载</string>
+    <string name="update_download_failed">下载失败</string>
+    <string name="update_download_progressing">正在下载</string>
+    <string name="apkUrl">https://kuka-wms-update.oss-cn-hangzhou.aliyuncs.com/WMSCPF/WMSJDC.apk</string>
+    <string name="apkVer">https://kuka-wms-update.oss-cn-hangzhou.aliyuncs.com/WMSCPF/ver.properties</string>
+
+    <string name="apkFile">/KukaAppUpdate/WMSJDC.apk</string>
+    <!--自动更新相关  end-->
 
 </resources>

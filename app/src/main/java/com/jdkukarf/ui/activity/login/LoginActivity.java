@@ -1,7 +1,13 @@
 package com.jdkukarf.ui.activity.login;
 
 import android.annotation.SuppressLint;
+import android.app.ProgressDialog;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.AdapterView;
@@ -9,6 +15,9 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.Toast;
+
+import androidx.annotation.RequiresApi;
 
 import com.alibaba.fastjson.JSON;
 import com.jakewharton.rxbinding2.view.RxView;
@@ -21,15 +30,21 @@ import com.jdkukarf.model.base.BaseNoToolBarActivity;
 import com.jdkukarf.model.entity.DataEntity;
 import com.jdkukarf.model.util.AppLanguageUtil;
 import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.model.util.updateUtil.UpdateService;
 import com.jdkukarf.presenter.LoginPresenter;
 import com.jdkukarf.ui.activity.home.HomePageActivity;
 import com.jdkukarf.view.ILoginView;
 import com.tencent.bugly.beta.Beta;
 
+import org.json.JSONException;
+
+import java.text.ParseException;
+import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.pedant.SweetAlert.SweetAlertDialog;
 import io.reactivex.functions.Consumer;
 
 /**
@@ -49,7 +64,9 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
     Button btnLogin;
     @BindView(R.id.spinner_language)
     Spinner spinnerLanguage;
+
     private LoginPresenter loginPresenter;
+    public static ProgressDialog progressdialog; //自动更新下载进度条
 
     @Override
     protected void onStart() {
@@ -86,7 +103,8 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
             txtPassword.setText("");
         }
 
-        setLanguage(Utils.getIntValue(LoginActivity.this,Constants.LANGUAGE_CODE));
+        setLanguage(Utils.getIntValue(LoginActivity.this, Constants.LANGUAGE_CODE));
+        checkVersion();
     }
 
     @SuppressLint("CheckResult")
@@ -113,7 +131,7 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
         spinnerLanguage.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (position != Utils.getIntValue(LoginActivity.this,Constants.LANGUAGE_CODE)) {
+                if (position != Utils.getIntValue(LoginActivity.this, Constants.LANGUAGE_CODE)) {
                     // 设置语言
                     if (position == 0) {
                         Constants.SYSTEM_LANGUAGE = "zh";
@@ -223,5 +241,139 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 }
             }
         });
+    }
+
+    private void checkVersion() {
+        loginPresenter.checkVersion();
+    }
+
+    public void apkDownload(String data) {
+        int loc_Code = Utils.getVersionCode(this);
+        Log.e("getVersionCode", Utils.getVersionCode(this) + "");
+        try {
+            org.json.JSONObject json = new org.json.JSONObject(data);
+            //线上版本
+            String online_ver = json.get("version").toString();
+            String must = "0";
+            try {
+                must = json.get("must").toString();
+            } catch (JSONException e) {
+                Log.e("是否强制更新", "未配置");
+                must = null;
+            }
+
+            String startDataTimeStr = "";
+            try {
+                startDataTimeStr = json.get("start_dateTime").toString();
+            } catch (JSONException e) {
+                Log.e("更新启动时间", "格式不正确或未配置");
+                startDataTimeStr = "2022-10-15 23:59:59";
+            }
+
+            // 服务器指定更新时间>当前时间，则不更新,配置的格式不正确，则立马生效
+            Date startDataTime;
+            try {
+                startDataTime = Utils.stringToDate(startDataTimeStr, "yyyy-MM-dd HH:mm:ss");
+            } catch (ParseException e) {
+                e.printStackTrace();
+                startDataTime =  new Date();
+            }
+
+            Date nowDateTime = new Date();
+            boolean after = startDataTime.after(nowDateTime);
+            if (after) {
+                return;
+            }
+
+            String[] splitVersion_online = new String[0];
+            if (online_ver.contains("-")) {
+                splitVersion_online = online_ver.split("-");
+            }
+            if (splitVersion_online.length < 2) {
+                Toast.makeText(this, "版本错误，请联系IT部门", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            int online_code = Integer.parseInt(splitVersion_online[1]);
+
+            Log.e("Version 当前", loc_Code + "-- 线上" + online_code);
+            if (loc_Code >= online_code) {
+//                Toasty.success(context, "已是最新版本").show();
+                return;
+            } else {
+                String finalMust = must;
+                new SweetAlertDialog(this, SweetAlertDialog.NORMAL_TYPE)
+                        .setTitleText("检测到新版本，请更新程序！")
+                        .setCancelText("取消")
+                        .setConfirmText("立即更新")
+                        .showCancelButton(true)
+                        .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
+                            @Override
+                            public void onClick(final SweetAlertDialog sDialog) {
+                                boolean haveInstallPermission;
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) { //版本
+                                    //先判断是否有安装未知来源应用的权限
+                                    haveInstallPermission = getPackageManager().canRequestPackageInstalls();
+                                    if (!haveInstallPermission) {
+                                        //弹框提示用户手动打开
+                                        sDialog.dismiss();
+                                        toInstallPermissionSettingIntent();
+                                        return;
+                                    } else {
+                                        sDialog.dismiss();
+                                        startService();
+                                    }
+                                } else {
+                                    sDialog.dismiss();
+                                    startService();
+                                }
+                            }
+                        })
+                        .setCancelClickListener(new SweetAlertDialog.OnSweetClickListener() {
+                            @Override
+                            public void onClick(SweetAlertDialog sDialog) {
+                                if ("1".equals(finalMust)) {
+                                    finish();
+                                }
+                                sDialog.dismiss();
+                            }
+                        })
+                        .show();
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    private void startService() {
+        Intent intent = new Intent(LoginActivity.this, UpdateService.class);
+        intent.putExtra("apkUrl", getResources().getString(R.string.apkUrl));
+        startService(intent);
+        Toast.makeText(this, "下载安装中，请等待", Toast.LENGTH_SHORT).show();
+
+        progressdialog = new ProgressDialog(this);
+        progressdialog.setTitle("新版本下载");
+        progressdialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
+        progressdialog.setProgress(0);
+        progressdialog.setCancelable(false); //设置返回键 失效
+        progressdialog.show();
+    }
+
+    /**
+     * 开启安装未知来源权限
+     */
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void toInstallPermissionSettingIntent() {
+        Uri packageURI = Uri.parse("package:" + getPackageName());
+        Intent intent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, packageURI);
+        startActivityForResult(intent, 0);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode == RESULT_OK && requestCode == 0) {
+            startService();
+        }
     }
 }
