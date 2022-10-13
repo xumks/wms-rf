@@ -1,8 +1,12 @@
 package com.jdkukarf.ui.activity.workbench.move;
 
 import android.content.Intent;
+import android.text.TextUtils;
+import android.view.KeyEvent;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.TextView;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
@@ -69,6 +73,20 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
 
     @Override
     protected void setListener() {
+        skuName.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
+                    if (getFmLoc().isEmpty()) {
+                        showMsg("请输入源库位！");
+                        return false;
+                    }
+                    //跳转SKU查询页面
+                    transferStandardPresenter.getProductList(getFmLoc().trim());
+                }
+                return false;
+            }
+        });
     }
 
     @OnClick({R.id.btn_skuName, R.id.btn_ebcuNameCn, R.id.btn_confirm,})
@@ -107,6 +125,7 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
                 break;
         }
     }
+
 
     /**
      * 跳转商品详情页面
