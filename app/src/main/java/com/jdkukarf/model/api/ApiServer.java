@@ -377,6 +377,10 @@ public class ApiServer {
     public static String WMSRF_TL_GetInvBySerialNo = "rfweb/rfController/WMSRF_TL_GetInvBySerialNo.shtml";
     // 组托回库--回车确认
     public static String WMSRF_TL_SaveWmInvStockBySerialNo = "rfweb/rfController/WMSRF_TL_SaveWmInvStockBySerialNo.shtml";
+    // 装车-提升机口异常-页面数据展示
+    public static String getToBeExceHandleTaskWork = "rfweb/rfController/getToBeExceHandleTaskWork.shtml";
+    // 装车-提升机口异常-异常处理
+    public static String execHandle = "rfweb/rfController/execHandle.shtml";
 
     /**
      * 分配

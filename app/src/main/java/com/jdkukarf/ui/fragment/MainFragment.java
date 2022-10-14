@@ -46,6 +46,7 @@ import com.jdkukarf.ui.activity.workbench.inventory.InventoryExcelActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventorySearchActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryTrackingBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.ElevatorPortAbnormalActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.ReturnLocationPalletActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferBySerialNoActivity;
@@ -382,6 +383,9 @@ public class MainFragment extends BaseFragment {
                 break;
             case "595039":
                 entitys.add(new ItemEntity("调拨拣货", TransfersPickingActivity.class));
+                break;
+            case "595608":
+                entitys.add(new ItemEntity("提升机口异常", ElevatorPortAbnormalActivity.class));
                 break;
         }
     }
