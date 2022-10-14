@@ -334,6 +334,10 @@ public class ApiServer {
     public static String WMSRF_MOVE_QueryTraying = "rfweb/rfController/WMSRF_MOVE_QueryTraying.shtml";
     // 备货移库确认
     public static String WMSRF_MOVE_updateLocStock = "rfweb/rfController/WMSRF_MOVE_updateLocStock.shtml";
+    // 备货-备货标签-识别托盘
+    public static String WMSRF_DC_queryDetailStock = "rfweb/rfController/WMSRF_DC_queryDetailStock.shtml";
+    // 备货-备货标签-打印
+    public static String WMSRF_DC_StockLabelPrint = "rfweb/rfController/WMSRF_DC_StockLabelPrint.shtml";
 
     //扫描托盘码（rf页面新增识别托盘框）：
     public static String WMSRF_AGV_QueryTraying =  "rfweb/rfController/WMSRF_AGV_QueryTraying.shtml";

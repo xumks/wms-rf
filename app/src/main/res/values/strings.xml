@@ -275,4 +275,5 @@
     <string name="abnormal_results">异形结果：</string>
     <string name="elevator_task">提升机任务：</string>
     <string name="abnormal_handling">异常处理</string>
+    <string name="package_num">包装件数：</string>
 </resources>
