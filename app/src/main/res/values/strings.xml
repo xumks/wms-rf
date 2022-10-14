@@ -272,4 +272,7 @@
     <string name="job_type">作业类型：</string>
     <string name="start_point">起始点：</string>
     <string name="destination_point">目的点：</string>
+    <string name="abnormal_results">异形结果：</string>
+    <string name="elevator_task">提升机任务：</string>
+    <string name="abnormal_handling">异常处理</string>
 </resources>

@@ -775,6 +775,15 @@
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
 
+        <!-- 提升机口异常 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.ElevatorPortAbnormalActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileProvider"

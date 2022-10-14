@@ -381,6 +381,10 @@ public class ApiServer {
     public static String getToBeCanceledTaskWork = "rfweb/rfController/getToBeCanceledTaskWork.shtml";
     // 装车-异常任务取消-下一步-任务取消
     public static String cancelTaskWork = "rfweb/rfController/cancelTaskWork.shtml";
+    // 装车-提升机口异常-页面数据展示
+    public static String getToBeExceHandleTaskWork = "rfweb/rfController/getToBeExceHandleTaskWork.shtml";
+    // 装车-提升机口异常-异常处理
+    public static String execHandle = "rfweb/rfController/execHandle.shtml";
 
     /**
      * 分配
