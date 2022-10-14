@@ -70,6 +70,7 @@ import com.jdkukarf.ui.activity.workbench.stock.PalletMoveActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PalletPickingActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PrepareGoodsShelvesActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PutGoodsGoActivity;
+import com.jdkukarf.ui.activity.workbench.stock.StockLabelActivity;
 import com.jdkukarf.ui.activity.workbench.stock.StockSearchActivity;
 import com.jdkukarf.ui.activity.workbench.stock.TaskCancelActivity;
 import com.jdkukarf.ui.adapter.Adapter_Home_Common;
@@ -382,6 +383,9 @@ public class MainFragment extends BaseFragment {
                 break;
             case "595039":
                 entitys.add(new ItemEntity("调拨拣货", TransfersPickingActivity.class));
+                break;
+            case "595801":
+                entitys.add(new ItemEntity("备货标签", StockLabelActivity.class));
                 break;
         }
     }
