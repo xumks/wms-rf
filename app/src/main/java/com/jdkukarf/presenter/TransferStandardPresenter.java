@@ -5,6 +5,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SaveMovementRequest;
 import com.jdkukarf.model.entity.TransferDetailEntity;
+import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
 import com.jdkukarf.view.ITransferStandardView;
@@ -21,9 +22,10 @@ public class TransferStandardPresenter extends BasePresenter {
     }
 
     public void getProductList(String locationCode) {
+        String skuCode = Utils.getProductCode(iTransferStandardView.getSkuName());
 
         JSONObject jsonObject = new JSONObject();
-//        jsonObject.put("skuCode", skuCode);
+        jsonObject.put("skuCode", skuCode);
         jsonObject.put("locationCode", locationCode);
         jsonObject.put("traceId", "*");
         HttpRequest.postString(ApiServer.queryMovement, jsonObject)
