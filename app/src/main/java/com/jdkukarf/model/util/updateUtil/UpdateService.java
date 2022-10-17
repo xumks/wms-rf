@@ -38,7 +38,7 @@ public class UpdateService extends Service {
     private Notification notification;
     String channel_id = "com.jdkukarf.pip";
     String channel_name = "新版本下载";
-    String description = "/KukaAppUpdate/WMSCPF.apk";//新版本路径
+    String description = "/KukaAppUpdate/WMSJDC.apk";//新版本路径
 
     @Override
     public void onCreate() {

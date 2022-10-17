@@ -18,7 +18,7 @@ import com.lzy.okgo.model.HttpParams;
  * Description:
  */
 public class LoginPresenter extends BasePresenter {
-    private String verurl = "https://kuka-wms-update.oss-cn-hangzhou.aliyuncs.com/WMSCPF/ver.properties";   //阿里云 配置文件的地址
+    private String verurl = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/ver.properties";   //阿里云 配置文件的地址
 
     private ILoginView iLoginView;
 
