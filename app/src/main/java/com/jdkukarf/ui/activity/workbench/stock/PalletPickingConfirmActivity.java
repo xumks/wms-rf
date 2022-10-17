@@ -73,6 +73,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
     public static final String TAG = "码盘拣货";
     public long time;
     public long startTime;
+    public boolean isFirst = true;
 
     @Override
     public boolean isPlaySoundPool() {
@@ -88,12 +89,9 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
     public void initView() {
         serialNumber.setEnabled(true);
 
-        getWindow().getDecorView().post(new Runnable() {
-            public void run() {
-                serialNumber.clearFocus();
-                serialNumber.requestFocus();
-            }
-        });
+        focus(isFirst);
+        isFirst = false;
+
         setToolBarTitle(getResources().getString(R.string.pallet_picking_comfire));
         storehouse.setEnabled(false);
         norms.setEnabled(false);
@@ -336,6 +334,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
 
         if (seriallMap.get(currentSerialNumber) != null) {
             showMsg("该序列号已扫描过了！");
+            serialNumber.setEnabled(true);
             playErrorSoundPool();
             return;
         }
@@ -396,6 +395,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
 
         if (seriallMap.get(currentSerialNumber) != null) {
             showMsg("该序列号已扫描过了！");
+            serialNumber.setEnabled(true);
             playErrorSoundPool();
             return;
         }

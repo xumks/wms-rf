@@ -334,6 +334,10 @@ public class ApiServer {
     public static String WMSRF_MOVE_QueryTraying = "rfweb/rfController/WMSRF_MOVE_QueryTraying.shtml";
     // 备货移库确认
     public static String WMSRF_MOVE_updateLocStock = "rfweb/rfController/WMSRF_MOVE_updateLocStock.shtml";
+    // 备货-备货标签-识别托盘
+    public static String WMSRF_DC_queryDetailStock = "rfweb/rfController/WMSRF_DC_queryDetailStock.shtml";
+    // 备货-备货标签-打印
+    public static String WMSRF_DC_StockLabelPrint = "rfweb/rfController/WMSRF_DC_StockLabelPrint.shtml";
 
     //扫描托盘码（rf页面新增识别托盘框）：
     public static String WMSRF_AGV_QueryTraying =  "rfweb/rfController/WMSRF_AGV_QueryTraying.shtml";
@@ -377,6 +381,14 @@ public class ApiServer {
     public static String WMSRF_TL_GetInvBySerialNo = "rfweb/rfController/WMSRF_TL_GetInvBySerialNo.shtml";
     // 组托回库--回车确认
     public static String WMSRF_TL_SaveWmInvStockBySerialNo = "rfweb/rfController/WMSRF_TL_SaveWmInvStockBySerialNo.shtml";
+    // 装车-异常任务取消-下一步-数据查询
+    public static String getToBeCanceledTaskWork = "rfweb/rfController/getToBeCanceledTaskWork.shtml";
+    // 装车-异常任务取消-下一步-任务取消
+    public static String cancelTaskWork = "rfweb/rfController/cancelTaskWork.shtml";
+    // 装车-提升机口异常-页面数据展示
+    public static String getToBeExceHandleTaskWork = "rfweb/rfController/getToBeExceHandleTaskWork.shtml";
+    // 装车-提升机口异常-异常处理
+    public static String execHandle = "rfweb/rfController/execHandle.shtml";
 
     /**
      * 分配

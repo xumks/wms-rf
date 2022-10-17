@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.jdkukarf">
+    package="com.jdkukarf" >
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
@@ -24,7 +24,7 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="GoogleAppIndexingWarning"
-        tools:replace="android:icon, android:allowBackup">
+        tools:replace="android:icon, android:allowBackup" >
         <!-- android9闪退 -->
         <uses-library
             android:name="org.apache.http.legacy"
@@ -42,7 +42,7 @@
         <activity
             android:name=".ui.activity.login.LoginActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.Full">
+            android:theme="@style/Theme.AppCompat.Full" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -759,18 +759,49 @@
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
 
-<!--        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileProvider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/provider_paths"
-                />
-        </provider>-->
+        <!-- AGV异常任务取消 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.ExceptionTaskCancelActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- AGV异常任务详情 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.ExceptionTaskCancelDetailActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 提升机口异常 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.ElevatorPortAbnormalActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 备货标签打印 -->
+        <activity
+            android:name=".ui.activity.workbench.stock.StockLabelActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 备货标签打印详情 -->
+        <activity
+            android:name=".ui.activity.workbench.stock.StockLabelDetailActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
 
         <service android:name=".model.util.updateUtil.UpdateService" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="com.jdkukarf.fileProvider"

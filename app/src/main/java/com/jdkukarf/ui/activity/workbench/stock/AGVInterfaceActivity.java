@@ -5,6 +5,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import com.alibaba.fastjson.JSONObject;
@@ -189,10 +190,12 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
                         showMsg("您扫描的识别托盘有误！");
+                        focus(etSerialNo);
                         return false;
                     }
                     etSerialNo.requestFocus();
                     agvInterfacePresenter.queryTrayCode(AGVInterfaceActivity.this, true, false);
+                    focus(etInterCode);
                 }
                 return false;
             }
@@ -209,6 +212,7 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
 
                     agvInterfacePresenter.queryTrayCode(AGVInterfaceActivity.this, true, false);
 //                    etPalletCode.requestFocus();
+                    focus(etInterCode);
                 }
                 return false;
             }
@@ -339,5 +343,15 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
     @Override
     public void setLogisticNo(String logisticNo) {
         this.logisticNo = logisticNo;
+    }
+
+    private void focus(EditText editText){
+        editText.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                editText.clearFocus();
+                editText.requestFocus();
+            }
+        },100);
     }
 }

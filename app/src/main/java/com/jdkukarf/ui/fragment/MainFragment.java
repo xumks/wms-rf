@@ -56,7 +56,6 @@ import com.jdkukarf.ui.activity.workbench.move.TransferStandardBatchActivity;
 import com.jdkukarf.ui.activity.workbench.picking.BoxLabelPrintActivity;
 import com.jdkukarf.ui.activity.workbench.picking.FirstPackActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintActivity;
-import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintDetailActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingRecordActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingActivity;
 import com.jdkukarf.ui.activity.workbench.picking.PackagingDispatchActivity;
@@ -299,7 +298,7 @@ public class MainFragment extends BaseFragment {
                 entitys.add(new ItemEntity("调入分配", TransferAllocationActivity.class));
                 break;
             case "595036":
-                entitys.add(new ItemEntity("面单打印", LoadingNoPrintDetailActivity.class));
+                entitys.add(new ItemEntity("面单打印", LoadingNoPrintActivity.class));
                 break;
             case "595209":
                 entitys.add(new ItemEntity("研发件收货", DevelopmentPartActivity.class));
@@ -387,6 +386,15 @@ public class MainFragment extends BaseFragment {
                 break;
             case "595061":
                 entitys.add(new ItemEntity("标准补货", StrandardRPActivity.class));
+                break;
+            case "595607":
+                entitys.add(new ItemEntity("AGV异常任务取消", ExceptionTaskCancelActivity.class));
+                break;
+            case "595608":
+                entitys.add(new ItemEntity("提升机口异常", ElevatorPortAbnormalActivity.class));
+                break;
+            case "595801":
+                entitys.add(new ItemEntity("备货标签", StockLabelActivity.class));
                 break;
         }
     }
