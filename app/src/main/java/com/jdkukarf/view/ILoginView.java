@@ -20,4 +20,5 @@ public interface ILoginView extends IBaseNetView {
 
     void finish();
 
+    void apkDownload(String data);
 }
