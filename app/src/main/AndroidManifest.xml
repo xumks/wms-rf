@@ -772,7 +772,7 @@
         <service android:name=".model.util.updateUtil.UpdateService" />
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.jdkukarf.pip.fileprovider"
+            android:authorities="com.jdkukarf.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

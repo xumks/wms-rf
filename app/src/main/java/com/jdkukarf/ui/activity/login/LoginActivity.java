@@ -1,8 +1,12 @@
 package com.jdkukarf.ui.activity.login;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -17,7 +21,10 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import com.alibaba.fastjson.JSON;
 import com.jakewharton.rxbinding2.view.RxView;
@@ -68,10 +75,15 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
     private LoginPresenter loginPresenter;
     public static ProgressDialog progressdialog; //自动更新下载进度条
 
+    String[] permissions = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+    private int REQUEST_PERMISSION_CODE = 1000;
+    private AlertDialog alertDialog;
+
     @Override
     protected void onStart() {
         super.onStart();
         Beta.checkUpgrade(false, true);
+        requestPermission();
     }
 
     @Override
@@ -376,4 +388,57 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
             startService();
         }
     }
+
+    private void requestPermission() {
+        if (Build.VERSION.SDK_INT >= 23) {
+            if (ContextCompat.checkSelfPermission(LoginActivity.this,
+                    permissions[0])
+                    == PackageManager.PERMISSION_GRANTED) {
+                //授予权限
+                Log.i("requestPermission:", "用户之前已经授予了权限！");
+            } else {
+                //未获得权限
+                Log.i("requestPermission:", "未获得权限，现在申请！");
+                requestPermissions(permissions
+                        , REQUEST_PERMISSION_CODE);
+            }
+        }
+
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == REQUEST_PERMISSION_CODE) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Log.i("onPermissionsResult:", "权限" + permissions[0] + "申请成功");
+                // permission was granted, yay! Do the
+                // contacts-related task you need to do.
+//                exportExcel(InventoryExcelActivity.this, filePath, null);
+            } else {
+                Log.i("onPermissionsResult:", "用户拒绝了权限申请");
+                AlertDialog.Builder builder = new AlertDialog.Builder(LoginActivity.this);
+                builder.setTitle("permission")
+                        .setMessage("点击允许才可以使用我们的app哦")
+                        .setPositiveButton("去允许", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int id) {
+                                if (alertDialog != null && alertDialog.isShowing()) {
+                                    alertDialog.dismiss();
+                                }
+                                ActivityCompat.requestPermissions(LoginActivity.this,
+                                        new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1);
+                            }
+                        });
+                alertDialog = builder.create();
+                alertDialog.setCanceledOnTouchOutside(false);
+                alertDialog.show();
+                // permission denied, boo! Disable the
+                // functionality that depends on this permission.
+            }
+        }
+    }
+
 }

@@ -36,7 +36,7 @@ public class UpdateService extends Service {
     private String filePath;
     private NotificationManager notificationManager;
     private Notification notification;
-    String channel_id = "com.jdkukarf.pip";
+    String channel_id = "com.jdkukarf";
     String channel_name = "新版本下载";
     String description = "/KukaAppUpdate/WMSJDC.apk";//新版本路径
 
@@ -180,7 +180,7 @@ public class UpdateService extends Service {
         //版本在7.0以上是不能直接通过uri访问的ACTION_MANAGE_UNKNOWN_APP_SOURCES
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) { //版本>24
             //参数1 上下文, 参数2 Provider主机地址和清单文件中保持一致   参数3 共享的文件
-            Uri apkUri = FileProvider.getUriForFile(getApplicationContext(), "com.jdkukarf.pip.fileprovider", apkFile);
+            Uri apkUri = FileProvider.getUriForFile(getApplicationContext(), "com.jdkukarf.fileprovider", apkFile);
             //添加这一句表示对目标应用临时授权该Uri所代表的文件
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             Log.e("installApk", Build.VERSION.SDK_INT + "  版本>24  " + apkUri);
