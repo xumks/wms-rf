@@ -267,6 +267,10 @@
     <string name="redoTask">重新生成任务</string>
     <string name="selectAll">选择全部</string>
 
+    <!-- 标准补货 -->
+    <string name="completed_number">已完成数</string>
+    <string name="total_number">总任务数</string>
+
     <!--自动更新相关  start-->
     <string name="update_download_finish">下载完成</string>
     <string name="update_download_start">开始下载</string>
