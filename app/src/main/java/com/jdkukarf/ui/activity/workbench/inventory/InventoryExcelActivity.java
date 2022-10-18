@@ -258,7 +258,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         demoBeanList.add(data);
 
 
-        String[] title = {"库位", "条码", "时间"};
+        String[] title = {"条码", "库位", "时间"};
 
         ExcelUtils.saveExcel(InventoryExcelActivity.this, filePath, sheetName, title, demoBeanList);
 
@@ -307,7 +307,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         String excelFileName = "/checkgoods.xlsx";
         filePath = filePath + excelFileName;
         String sheetName = "demoSheetName";
-        String[] title = {"库位", "条码", "时间"};
+        String[] title = {"条码", "库位", "时间"};
 
         List<InventoryExcelEntity> demoBeanList = new ArrayList<>();
         demoBeanList.add(data);
@@ -334,7 +334,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         String excelFileName = "/checkgoods.xlsx";
         filePath = filePath + excelFileName;
         String sheetName = "demoSheetName";
-        String[] title = {"库位", "条码", "时间"};
+        String[] title = {"条码", "库位", "时间"};
 
         Constants.currentTime = new Date().getTime();
         Log.d("跟单","存储excel开始时间："+ Constants.currentTime);
