@@ -109,4 +109,9 @@ public abstract class BaseNoToolBarActivity extends BaseSwipeBackActivity implem
     public void cancle(int id, DialogInterface dialog) {
         dialog.dismiss();
     }
+
+    @Override
+    public void toZSK(String text, String url) {
+
+    }
 }

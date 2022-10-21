@@ -144,7 +144,8 @@ public abstract class BaseObserver<T> implements Observer<Response<T>> {
             if (t.getReturnCode() == 302) {
                 mBaseNetView.toLogin(t.getReturnMessage());
             } else {
-                mBaseNetView.showMsg(t.getReturnMessage());
+                mBaseNetView.toZSK("",t.getReturnMessage());
+//                mBaseNetView.showMsg(t.getReturnMessage());
             }
         } else if (!TextUtils.isEmpty(t.getMessage())) {
             mBaseNetView.showMsg(t.getMessage());

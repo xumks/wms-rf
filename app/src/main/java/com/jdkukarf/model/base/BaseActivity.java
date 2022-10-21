@@ -1,7 +1,9 @@
 package com.jdkukarf.model.base;
 
+import android.app.Activity;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -16,14 +18,20 @@ import com.jdkukarf.model.util.SoundPoolUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.NetUtils;
 import com.jdkukarf.ui.activity.login.LoginActivity;
+import com.jdkukarf.ui.activity.personal.WebViewActivity;
 import com.jdkukarf.view.IBaseNetView;
 import com.jdkukarf.view.interfaces.AlertDialogListener;
+import com.jdkukarf.widget.InfoDialog;
 import com.jdkukarf.widget.ProgressDialogHandler;
 import com.jdkukarf.widget.ToolBarHelper;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.Toolbar;
+
+import java.util.Timer;
+import java.util.TimerTask;
+
 import butterknife.ButterKnife;
 import butterknife.Unbinder;
 
@@ -192,5 +200,43 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
     @Override
     public void cancle(int id, DialogInterface dialog) {
         dialog.dismiss();
+    }
+
+    @Override
+    public void toZSK(String text,String url) {
+        Activity ac = this;
+        InfoDialog dialog = new InfoDialog(this, text, url);
+//        dialog.setCancelButtonClickListener(new DialogInterface.OnClickListener() {
+//            @Override
+//            public void onClick(DialogInterface dialog, int which) {
+//                WebViewActivity.toWebViewActivity(ac,null,"https://www.baidu.com");
+//                dialog.dismiss();
+//            }
+//        });
+        dialog.setTitle("报错编码："+"0001");
+        dialog.setContent(url);
+        dialog.setConfirmButtonText("查看解决方案");
+        dialog.setConfirmButtonClickListener(new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                Uri uri = Uri.parse("https://confuence-sso.kukahome.com/pages/viewpage.action?pageId=28585644");
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                startActivity(intent);
+//                WebViewActivity.toWebViewActivity(ac,null,"https://finance.eastmoney.com/a/202208112477743667.html");
+////                WebViewActivity.toWebViewActivity(ac,null,"https://wiki-sso.kukahome.com/plugins/servlet/mobile?contentId=25769495#content/view/25769495");
+                dialog.dismiss();
+            }
+        });
+        dialog.setCancelButtonVisible(false);
+        dialog.show();
+
+        final Timer t = new Timer();
+        t.schedule(new TimerTask() {
+            public void run() {
+                dialog.dismiss();
+                t.cancel();
+            }
+        }, 3000);
+
     }
 }
