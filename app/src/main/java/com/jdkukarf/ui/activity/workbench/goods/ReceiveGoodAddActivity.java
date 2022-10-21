@@ -80,6 +80,7 @@ public class ReceiveGoodAddActivity extends BaseActivity implements IReceiveGood
     private ReceiveGoodAddPresenter receiveGoodAddPresenter;
     private String title;
     private String logisticNo;
+    private String scanPallet;
 
     @Override
     public boolean isPlaySoundPool() {
@@ -139,7 +140,11 @@ public class ReceiveGoodAddActivity extends BaseActivity implements IReceiveGood
                         showMsg("请先识别托盘！");
                         serialNumber.setText("");
                         return false;
-
+                    }
+                    if (TextUtils.equals("Y", scanPallet) && TextUtils.isEmpty(getTrackNo()) && CODE_300 == Integer.parseInt(getIntent().getStringExtra("type"))) {
+                        showMsg("请先扫描托盘码！");
+                        serialNumber.setText("");
+                        return false;
                     }
                     receiveGoodAddPresenter.setScanValue();
                 }
@@ -167,7 +172,11 @@ public class ReceiveGoodAddActivity extends BaseActivity implements IReceiveGood
                     showMsg("请先识别托盘！");
                     serialNumber.setText("");
                     return;
-
+                }
+                if (TextUtils.equals("Y", scanPallet) && TextUtils.isEmpty(getTrackNo()) && CODE_300 == Integer.parseInt(getIntent().getStringExtra("type"))) {
+                    showMsg("请先扫描跟踪号（托盘码）！");
+                    serialNumber.setText("");
+                    return;
                 }
                 receiveGoodAddPresenter.setScanValue();
                 break;
@@ -267,6 +276,11 @@ public class ReceiveGoodAddActivity extends BaseActivity implements IReceiveGood
     }
 
     @Override
+    public void setScanPallet(String scanPallet) {
+        this.scanPallet = scanPallet;
+    }
+
+    @Override
     public void setCountText(int s) {
         countText.setText(s);
     }
@@ -289,6 +303,17 @@ public class ReceiveGoodAddActivity extends BaseActivity implements IReceiveGood
     @Override
     public boolean getPalletFocused() {
         return pallet.isFocused();
+    }
+
+    @Override
+    public void getTrackNoFocused() {
+        trackNoLayout.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                trackNoLayout.clearFocus();
+                trackNoLayout.requestFocus();
+            }
+        }, 200);
     }
 
     @Override

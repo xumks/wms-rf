@@ -112,10 +112,12 @@ public class ReceiveGoodsSapPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         JSONObject jsonObject = JSONObject.parseObject(body);
                         String traceId = jsonObject.getString("traceId");//跟踪单号
+                        String isScanPallet = jsonObject.getString("isScanPallet");//是否扫描托盘码
                         String wareHouseBill = iReceiveGoodsView.getWarehouseBill();//入库单号
                         String receiveBill = iReceiveGoodsView.getReceiveBill();//送货单号
                         entity.setAsnNo(wareHouseBill);
                         entity.setTraceId(traceId);
+                        entity.setIsScanPallet(isScanPallet);
                         entity.setReceiptNo(receiveBill);
                         iReceiveGoodsView.startActivity(code);
                     }

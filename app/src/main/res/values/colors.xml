@@ -308,4 +308,9 @@
 
     <color name="black">#000000</color><!--黑色 -->
 
+    <color name="colorLoginInputBg">#cecece</color>
+    <color name="colorReceiveSelectedInner">#ed781b</color>
+    <color name="colorReceiveDivide">#F4F4F4</color>
+    <color name="colorReceiveUnSelectedInner">#b3b3b3</color>
+    <color name="colorReceiveContent">#323232</color>
 </resources>

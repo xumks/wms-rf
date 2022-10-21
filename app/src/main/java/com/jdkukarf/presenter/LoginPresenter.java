@@ -7,6 +7,7 @@ import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.NormalObserver;
 import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
 import com.jdkukarf.view.ILoginView;
 import com.lzy.okgo.model.HttpParams;
@@ -17,6 +18,7 @@ import com.lzy.okgo.model.HttpParams;
  * Description:
  */
 public class LoginPresenter extends BasePresenter {
+    private String verurl = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/ver.properties";   //阿里云 配置文件的地址
 
     private ILoginView iLoginView;
 
@@ -92,4 +94,23 @@ public class LoginPresenter extends BasePresenter {
                 });
 
     }
+
+    /**
+     * 检测更新
+     */
+    public void checkVersion() {
+        HttpRequest.getString(verurl)
+                .subscribe(new NormalObserver<String>(iLoginView) {
+                    @Override
+                    protected void onSuccees(String result) {
+                        iLoginView.apkDownload(result);
+                    }
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                    }
+                });
+
+    }
+
+
 }

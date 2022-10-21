@@ -74,9 +74,9 @@ public class ExcelUtils {
                 if (title != null && title.length > 0) {
                     for (int pos = 0; pos < size; pos++) {
                         if (pos == 0) {
-                            inventoryExcelEntity.setLocation(title[pos]);
-                        } else if (pos == 1) {
                             inventoryExcelEntity.setGoods(title[pos]);
+                        } else if (pos == 1) {
+                            inventoryExcelEntity.setLocation(title[pos]);
                         } else if (pos == 2) {
                             inventoryExcelEntity.setDate(title[pos]);
                         }
@@ -111,9 +111,9 @@ public class ExcelUtils {
                     for (int j = 0; j < size; j++) {
                         cell = row.createCell(j);
                         if (j == 0) {
-                            cell.setCellValue(item.getLocation());
-                        } else if (j == 1) {
                             cell.setCellValue(item.getGoods());
+                        } else if (j == 1) {
+                            cell.setCellValue(item.getLocation());
                         } else if (j == 2) {
                             cell.setCellValue(item.getDate());
                         }
@@ -201,9 +201,9 @@ public class ExcelUtils {
                 for (int j = 0; j < physicalNumberOfCells; j++) {
                     cell = row1.getCell(j);
                     if (j == 0) {
-                        item.setLocation(cell.getStringCellValue());
-                    } else if (j == 1) {
                         item.setGoods(cell.getStringCellValue());
+                    } else if (j == 1) {
+                        item.setLocation(cell.getStringCellValue());
                     } else if (j == 2) {
                         item.setDate(cell.getStringCellValue());
                     }

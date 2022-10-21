@@ -759,15 +759,75 @@
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
 
+        <!-- AGV异常任务取消 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.ExceptionTaskCancelActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- AGV异常任务详情 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.ExceptionTaskCancelDetailActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 提升机口异常 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.ElevatorPortAbnormalActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 备货标签打印 -->
+        <activity
+            android:name=".ui.activity.workbench.stock.StockLabelActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 备货标签打印详情 -->
+        <activity
+            android:name=".ui.activity.workbench.stock.StockLabelDetailActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <service android:name=".model.util.updateUtil.UpdateService" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileProvider"
+            android:authorities="com.jdkukarf.fileProvider"
             android:exported="false"
-            android:grantUriPermissions="true" >
+            android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/provider_paths" />
+                android:resource="@xml/filepaths" />
         </provider>
+
+        <!-- 标准补货 -->
+        <activity
+            android:name=".ui.activity.workbench.replenish.StrandardRPActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 标准补货-详情 -->
+        <activity
+            android:name=".ui.activity.workbench.replenish.StrandardRPConfirmActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
     </application>
 
 </manifest>

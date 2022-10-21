@@ -31,8 +31,8 @@ import cn.bertsir.zbar.utils.QRUtils;
 import io.reactivex.functions.Consumer;
 
 public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadingNoPrintDetailView {
-    @BindView(R.id.tv_loadingNo)
-    TextView tv_loadingNo;
+    @BindView(R.id.ed_loadingNo)
+    com.jdkukarf.widget.CleanEditText ed_loadingNo;
     @BindView(R.id.ed_barcode)
     com.jdkukarf.widget.CleanEditText ed_barcode;
     @BindView(R.id.tv_print_num_total_num)
@@ -79,11 +79,12 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         bluetoothPrintUtil = new BluetoothPrintUtil();
         bluetoothPrintUtil.setInitBluetooth(false);
 
-        rfPrintLabelScanSerialNumberEntity = JSON.parseObject(getIntent().getStringExtra("rfPrintLabelScanSerialNumberEntity"), RfPrintLabelScanSerialNumberEntity.class);
-        tv_loadingNo.setText(getIntent().getStringExtra("logisticNo"));
-        tv_address.setText(rfPrintLabelScanSerialNumberEntity.getConsigneeAddress());
-        tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
-        tv_print_num_total_num.setText(printNo + "/" + rfPrintLabelScanSerialNumberEntity.getTotalNumber());
+        // modified by yuxueqing on 2022-10-11 废弃，https://wiki-sso.kukahome.com/pages/viewpage.action?pageId=28600168
+//        rfPrintLabelScanSerialNumberEntity = JSON.parseObject(getIntent().getStringExtra("rfPrintLabelScanSerialNumberEntity"), RfPrintLabelScanSerialNumberEntity.class);
+//        tv_loadingNo.setText(getIntent().getStringExtra("logisticNo"));
+//        tv_address.setText(rfPrintLabelScanSerialNumberEntity.getConsigneeAddress());
+//        tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
+//        tv_print_num_total_num.setText(printNo + "/" + rfPrintLabelScanSerialNumberEntity.getTotalNumber());
         btn_print.setEnabled(false);
     }
 
@@ -119,6 +120,17 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
             }
         });
 
+        //RF扫描调用事件
+        ed_loadingNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
+                    loadingNoPrintDetailPresenter.RfPrintLabelScanLogisticNo();
+                }
+                return false;
+            }
+        });
+
         RxTextView.textChanges(ed_barcode)
                 .subscribe(new Consumer<CharSequence>() {
                     @Override
@@ -144,7 +156,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
 
     @Override
     public String getLoadingNo() {
-        return tv_loadingNo.getText().toString().trim();
+        return ed_loadingNo.getText().toString().trim();
     }
 
     @Override
@@ -163,7 +175,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
             rfPrintLabelScanSerialNumberEntity.setModel(current.getModel());
             rfPrintLabelScanSerialNumberEntity.setSpecifications(current.getSpecifications());
             rfPrintLabelScanSerialNumberEntity.setOutDate(current.getOutDate());
-            rfPrintLabelScanSerialNumberEntity.setFatherSpecifications(TextUtils.isEmpty(current.getFatherSpecifications())?"":current.getFatherSpecifications());
+            rfPrintLabelScanSerialNumberEntity.setFatherSpecifications(TextUtils.isEmpty(current.getFatherSpecifications()) ? "" : current.getFatherSpecifications());
             setGoodsData(rfPrintLabelScanSerialNumberEntity);
 
             print();
@@ -196,9 +208,9 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         tv_modelNo.setText(rfPrintLabelScanSerialNumberEntity.getModelNo());
         tv_goods_no.setText(rfPrintLabelScanSerialNumberEntity.getItemNo());
         tv_type.setText(rfPrintLabelScanSerialNumberEntity.getModel());
-        tv_specs.setText((TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())?"":rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())
+        tv_specs.setText((TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getFatherSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())
                 + "/"
-                + (TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getSpecifications())?"":rfPrintLabelScanSerialNumberEntity.getSpecifications()));
+                + (TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getSpecifications()));
         tv_outdate.setText(rfPrintLabelScanSerialNumberEntity.getOutDate());
 
         img_qrCode.setImageBitmap(QRUtils.getInstance().createBarcode(LoadingNoPrintDetailActivity.this, getLoadingNo(), 250, 50));
@@ -225,8 +237,29 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         tv_modelNo.setText(rfPrintLabelScanSerialNumberEntity.getModelNo());
         tv_goods_no.setText(rfPrintLabelScanSerialNumberEntity.getItemNo());
         tv_type.setText(rfPrintLabelScanSerialNumberEntity.getModel());
-        tv_specs.setText((TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())?"":rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())
+        tv_specs.setText((TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getFatherSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())
                 + "/"
-                + (TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getSpecifications())?"":rfPrintLabelScanSerialNumberEntity.getSpecifications()));
+                + (TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getSpecifications()));
+    }
+
+    /**
+     * 设置打印数据
+     *
+     * @param body
+     */
+    @Override
+    public void setPrintData(String body) {
+        rfPrintLabelScanSerialNumberEntity = JSON.parseObject(body, RfPrintLabelScanSerialNumberEntity.class);
+        if(TextUtils.isEmpty(getLoadingNo())){
+            setLoadingNo(rfPrintLabelScanSerialNumberEntity.getLogisticNo());
+        }
+        tv_address.setText(rfPrintLabelScanSerialNumberEntity.getConsigneeAddress());
+        tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
+        tv_print_num_total_num.setText(printNo + "/" + rfPrintLabelScanSerialNumberEntity.getTotalNumber());
+    }
+
+    @Override
+    public void setLoadingNo(String loadingNo) {
+        ed_loadingNo.setText(loadingNo);
     }
 }

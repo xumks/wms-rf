@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/small_margin"
+        android:background="@drawable/bg_input_login"
+        android:orientation="vertical"
+        android:paddingVertical="@dimen/small_margin">
+
+
+        <!--补货任务ID-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="补货任务ID:" />
+
+            <TextView
+                android:id="@+id/tv_replenish_good_task_id"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                tools:text="MV201809110007" />
+        </LinearLayout>
+
+        <!--商品编码-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:layout_marginTop="@dimen/small_margin"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="商品编码：" />
+
+            <TextView
+                android:id="@+id/tv_commodity_code"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:ellipsize="end"
+                android:singleLine="true"
+                tools:text="SHOPID9292902" />
+        </LinearLayout>
+
+        <!--商品名称-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:layout_marginTop="@dimen/small_margin"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="商品名称：" />
+
+            <TextView
+                android:id="@+id/tv_goods_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:ellipsize="end"
+                android:singleLine="true"
+                tools:text="燕窝" />
+        </LinearLayout>
+
+        <!--货主-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:layout_marginTop="@dimen/small_margin"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="货        主：" />
+
+            <TextView
+                android:id="@+id/tv_shipper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:ellipsize="end"
+                android:singleLine="true"
+                tools:text="燕之屋" />
+        </LinearLayout>
+
+        <!--批次号-->
+<!--        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:layout_marginTop="@dimen/small_margin"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="批次号：" />
+
+            <TextView
+                android:id="@+id/tv_batch_number"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                tools:text="LOT20180707727822" />
+        </LinearLayout>-->
+
+        <!--包装规格-->
+<!--        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:layout_marginTop="@dimen/small_margin"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="包装规格：" />
+
+            <TextView
+                android:id="@+id/tv_packing_specification"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                tools:text="1/10/100" />
+        </LinearLayout>-->
+
+        <!--包装单位、补货数-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <!--计划补货数-->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="90dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="计划补货数：" />
+
+                <TextView
+                    android:id="@+id/tv_plan_replenish_good_num"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
+                    tools:text="10" />
+            </LinearLayout>
+
+            <!--补货数-->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="补货数:" />
+
+                <com.jdkukarf.widget.CleanDecimalEditText
+                    android:id="@+id/cet_replenish_good_num"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:gravity="center"
+                    android:digits="1234567890."
+                    android:selectAllOnFocus="true"
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:paddingHorizontal="@dimen/dp_4"
+                    android:paddingVertical="@dimen/edittext_padding_vertical"
+                    android:layout_weight="5"
+                    android:singleLine="true"
+                    android:textColor="@color/black"
+                    app:decimal="5" />
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <!--包装单位、补货数-->
+<!--        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:layout_marginVertical="@dimen/small_margin"
+            android:orientation="horizontal">
+
+            &lt;!&ndash;包装单位&ndash;&gt;
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="90dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="包装单位：" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginRight="@dimen/small_margin"
+                    android:background="@drawable/bg_input_login">
+
+                    <Spinner
+                        android:id="@+id/spinner_packing_unit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:entries="@array/null_list"
+                        android:padding="@dimen/small_margin"
+                        android:textColor="@color/colorReceiveContent"
+                        android:textCursorDrawable="@null"
+                        android:textSize="16sp"
+                        android:background="@drawable/bg_spinner" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            &lt;!&ndash;补货数&ndash;&gt;
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="90dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="补货数:" />
+
+                <com.jdkukarf.widget.CleanDecimalEditText
+                    android:id="@+id/cet_replenish_good_num"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:background="@drawable/bg_input_login"
+                    android:digits="1234567890."
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:paddingHorizontal="@dimen/dp_4"
+                    android:paddingVertical="@dimen/edittext_padding_vertical"
+                    android:singleLine="true"
+                    app:decimal="5" />
+
+            </LinearLayout>
+        </LinearLayout>-->
+
+        <!--源库位-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="源  库  位：" />
+
+            <TextView
+                android:id="@+id/tv_source_sink_location"
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="6"
+                android:text="A01010101" />
+
+            <com.jdkukarf.widget.CleanEditText
+                android:id="@+id/cet_source_sink_location"
+                android:layout_width="100dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:nextFocusLeft="@id/cet_source_sink_location"
+                android:nextFocusRight="@id/cet_source_sink_location"
+                android:nextFocusUp="@id/cet_source_sink_location"
+                android:nextFocusDown="@id/cet_source_sink_location"
+                android:nextFocusForward="@id/cet_source_sink_location"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:layout_weight="3"
+                android:paddingHorizontal="@dimen/dp_4" />
+        </LinearLayout>
+
+        <!--源跟踪号-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="源跟踪号:" />
+
+            <TextView
+                android:id="@+id/tv_source_tracking_no"
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="6"
+                android:text="TRA201809110022" />
+
+            <com.jdkukarf.widget.CleanEditText
+                android:id="@+id/cet_source_tracking_no"
+                android:layout_width="100dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:selectAllOnFocus="true"
+                android:layout_weight="3"
+                android:paddingHorizontal="@dimen/dp_4"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <!--目标库位-->
+        <LinearLayout
+            android:id="@+id/llyt_target_library"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="目标库位：" />
+
+            <TextView
+                android:id="@+id/tv_target_library"
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="6"
+                android:text="A01010101" />
+
+            <com.jdkukarf.widget.CleanEditText
+                android:id="@+id/cet_target_library"
+                android:layout_width="100dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:nextFocusLeft="@id/cet_target_library"
+                android:nextFocusRight="@id/cet_target_library"
+                android:nextFocusUp="@id/cet_target_library"
+                android:nextFocusDown="@id/cet_target_library"
+                android:nextFocusForward="@id/cet_target_library"
+                android:selectAllOnFocus="true"
+                android:layout_weight="3"
+                android:paddingHorizontal="@dimen/dp_4"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <!--目标跟踪号-->
+        <LinearLayout
+            android:id="@+id/llyt_target_tracking_no"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="目标跟踪号：" />
+
+            <TextView
+                android:id="@+id/tv_target_tracking_no"
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="6"
+                tools:text="TRA201809110022" />
+
+            <com.jdkukarf.widget.CleanEditText
+                android:id="@+id/cet_target_tracking_no"
+                android:layout_width="100dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:selectAllOnFocus="true"
+                android:layout_weight="3"
+                android:paddingHorizontal="@dimen/dp_4"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/rlyt_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/padding3"
+            android:paddingTop="@dimen/padding3">
+
+            <TextView
+                android:id="@+id/tv_page_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:background="@drawable/ba_pick_goods_page_number"
+                android:gravity="center"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                tools:text="2/10" />
+
+            <ImageView
+                android:id="@+id/iv_arrow_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginRight="10dp"
+                android:layout_toLeftOf="@id/tv_page_number"
+                android:background="@drawable/bg_arrow_left"
+                android:paddingRight="25dp" />
+
+            <ImageView
+                android:id="@+id/iv_arrow_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="10dp"
+                android:layout_toRightOf="@id/tv_page_number"
+                android:background="@drawable/bg_arrow_right"
+                android:paddingLeft="15dp" />
+        </RelativeLayout>
+    </LinearLayout>
+</ScrollView>

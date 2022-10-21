@@ -267,5 +267,28 @@
     <string name="redoTask">重新生成任务</string>
     <string name="selectAll">选择全部</string>
 
+    <!-- 标准补货 -->
+    <string name="completed_number">已完成数</string>
+    <string name="total_number">总任务数</string>
 
+    <!--自动更新相关  start-->
+    <string name="update_download_finish">下载完成</string>
+    <string name="update_download_start">开始下载</string>
+    <string name="update_download_failed">下载失败</string>
+    <string name="update_download_progressing">正在下载</string>
+    <string name="apkUrl">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/WMSJDC.apk</string>
+    <string name="apkVer">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/ver.properties</string>
+
+    <string name="apkFile">/KukaAppUpdate/WMSJDC.apk</string>
+    <!--自动更新相关  end-->
+
+    <string name="task_cancel">任务取消</string>
+    <string name="job_number">作业编号：</string>
+    <string name="job_type">作业类型：</string>
+    <string name="start_point">起始点：</string>
+    <string name="destination_point">目的点：</string>
+    <string name="abnormal_results">异形结果：</string>
+    <string name="elevator_task">提升机任务：</string>
+    <string name="abnormal_handling">异常处理</string>
+    <string name="package_num">包装件数：</string>
 </resources>

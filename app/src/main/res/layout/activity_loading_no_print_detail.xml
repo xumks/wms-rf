@@ -28,13 +28,31 @@
                     android:text="@string/loadingNo"
                     android:textSize="18sp" />
 
-                <TextView
-                    android:id="@+id/tv_loadingNo"
+<!--                <TextView-->
+<!--                    android:id="@+id/tv_loadingNo"-->
+<!--                    android:layout_width="0dp"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_weight="3"-->
+<!--                    android:textSize="18sp"-->
+<!--                    tools:text="4127" />-->
+
+                <com.jdkukarf.widget.CleanEditText
+                    android:id="@+id/ed_loadingNo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="3"
-                    android:textSize="18sp"
-                    tools:text="4127" />
+                    android:hint="@string/hint_scan_input"
+                    android:imeOptions="actionDone"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:textColor="@color/text_color"
+                    android:textColorHint="@color/text_color_hint"
+                    android:nextFocusDown="@id/ed_loadingNo"
+                    android:nextFocusForward="@id/ed_loadingNo"
+                    android:nextFocusLeft="@id/ed_loadingNo"
+                    android:nextFocusRight="@id/ed_loadingNo"
+                    android:nextFocusUp="@id/ed_loadingNo"
+                    android:nextClusterForward="@id/ed_loadingNo"/>
             </LinearLayout>
 
             <!--条码-->

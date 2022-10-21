@@ -46,6 +46,9 @@ public class Constants {
     public static final String LOAD_VEHICLE = "LOAD_VEHICLE";
     public static final String ALLOCATION = "ALLOCATION";
     public static final String NOT_BASE_WH = "NOT_BASE_WH";//非园区仓完工
+    public static final String REPLENISH_GOODS = "REPLENISH_GOODS";//补货
+    //数量
+    public static final String DECIMAL_QUANTITY = "DECIMAL_QUANTITY" ;
 
     public static final int BLUETOOTH_CODE = 1111;//打开蓝牙
 
@@ -79,7 +82,7 @@ public class Constants {
     public static List<String> REPLACESKU;
 
     //测试环境
-    public static String HostUrlTest = "http://47.99.55.72:8080/rf_web/";
+    public static String HostUrlTest = "http://10.5.164.31:4445/wms-web/";
         public static String HostUrlUat = "http://uat-wms.k8s.kukasofa.com:8080/wms-web/";
     //生产环境
     public static String HostUrlProduction = "https://wms.kukasofa.com/wms-web/";

@@ -46,6 +46,8 @@ import com.jdkukarf.ui.activity.workbench.inventory.InventoryExcelActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventorySearchActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryTrackingBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.ElevatorPortAbnormalActivity;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.ExceptionTaskCancelActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.ReturnLocationPalletActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferBySerialNoActivity;
@@ -56,12 +58,14 @@ import com.jdkukarf.ui.activity.workbench.move.TransferStandardBatchActivity;
 import com.jdkukarf.ui.activity.workbench.picking.BoxLabelPrintActivity;
 import com.jdkukarf.ui.activity.workbench.picking.FirstPackActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintActivity;
+import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintDetailActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingRecordActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingActivity;
 import com.jdkukarf.ui.activity.workbench.picking.PackagingDispatchActivity;
 import com.jdkukarf.ui.activity.workbench.picking.PackagingReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.picking.TransfersPickingActivity;
 import com.jdkukarf.ui.activity.workbench.quality.QcQualityTestingActivity;
+import com.jdkukarf.ui.activity.workbench.replenish.StrandardRPActivity;
 import com.jdkukarf.ui.activity.workbench.shelves.ShelvesBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.stock.AGVInterfaceActivity;
 import com.jdkukarf.ui.activity.workbench.stock.ExceptionTaskActivity;
@@ -70,6 +74,7 @@ import com.jdkukarf.ui.activity.workbench.stock.PalletMoveActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PalletPickingActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PrepareGoodsShelvesActivity;
 import com.jdkukarf.ui.activity.workbench.stock.PutGoodsGoActivity;
+import com.jdkukarf.ui.activity.workbench.stock.StockLabelActivity;
 import com.jdkukarf.ui.activity.workbench.stock.StockSearchActivity;
 import com.jdkukarf.ui.activity.workbench.stock.TaskCancelActivity;
 import com.jdkukarf.ui.adapter.Adapter_Home_Common;
@@ -297,7 +302,7 @@ public class MainFragment extends BaseFragment {
                 entitys.add(new ItemEntity("调入分配", TransferAllocationActivity.class));
                 break;
             case "595036":
-                entitys.add(new ItemEntity("面单打印", LoadingNoPrintActivity.class));
+                entitys.add(new ItemEntity("面单打印", LoadingNoPrintDetailActivity.class));
                 break;
             case "595209":
                 entitys.add(new ItemEntity("研发件收货", DevelopmentPartActivity.class));
@@ -383,6 +388,18 @@ public class MainFragment extends BaseFragment {
             case "595039":
                 entitys.add(new ItemEntity("调拨拣货", TransfersPickingActivity.class));
                 break;
+            case "595061":
+                entitys.add(new ItemEntity("标准补货", StrandardRPActivity.class));
+                break;
+            case "595607":
+                entitys.add(new ItemEntity("AGV异常任务取消", ExceptionTaskCancelActivity.class));
+                break;
+            case "595608":
+                entitys.add(new ItemEntity("提升机口异常", ElevatorPortAbnormalActivity.class));
+                break;
+            case "595801":
+                entitys.add(new ItemEntity("备货标签", StockLabelActivity.class));
+                break;
         }
     }
 
@@ -447,6 +464,11 @@ public class MainFragment extends BaseFragment {
             case "595400":
                 item.setTitle("非园区仓完工");
                 item.setStatus(Constants.NOT_BASE_WH);
+                dataList.add(item);
+                break;
+            case "595060":
+                item.setTitle("补货");
+                item.setStatus(Constants.REPLENISH_GOODS);
                 dataList.add(item);
                 break;
         }
