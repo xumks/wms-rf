@@ -393,7 +393,8 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         for (Integer pos : pickNoMap.keySet()) {
             SerialDetailRequest item = serialDetailInitList.get(pos);
             if ("Y".equals(item.getIsSerial())) {//判断是否是序列号商品
-                if (TextUtils.isEmpty(item.getSerialNo())) {//商品中的序列号为空
+                // 如果是分配到套前缀的，则当成分配到库位的处理，即新增出库序列号信息
+                if (TextUtils.isEmpty(item.getSerialNo()) || !TextUtils.isEmpty(item.getParentSerialNo())) {//商品中的序列号为空
                     numberPickingComfirePresent.getWMSRF_PK_GetInvBySerialNo(item);
                     return;
                 } else {

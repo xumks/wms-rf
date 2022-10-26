@@ -18,6 +18,7 @@ public class SerialDetailRequest extends BaseEntity {
     public String traceId ; //跟踪号
     public String lotAtt05;//番号
     public String ownerCode;//货主
+    private String parentSerialNo;//父序列号
 
     public String getSoNo() {
         return soNo;
@@ -113,5 +114,13 @@ public class SerialDetailRequest extends BaseEntity {
 
     public void setOwnerCode(String ownerCode) {
         this.ownerCode = ownerCode;
+    }
+
+    public String getParentSerialNo() {
+        return parentSerialNo;
+    }
+
+    public void setParentSerialNo(String parentSerialNo) {
+        this.parentSerialNo = parentSerialNo;
     }
 }
