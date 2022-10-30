@@ -71,9 +71,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
 
     @Override
     public void initView() {
-        initAdataper();
-        initAdataperData();
-        decimalQuantity = SPUtils.getSharedIntData(Constants.DECIMAL_QUANTITY, getApplicationContext());
+
     }
 
     @Override
@@ -81,6 +79,11 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         setToolBarTitle("标准补货-详情");
 
         standardRpConfirmPresenter = new StandardRpConfirmPresenter(this);
+
+        decimalQuantity = SPUtils.getSharedIntData(Constants.DECIMAL_QUANTITY, getApplicationContext());
+
+        initAdataper();
+        initPageData();
     }
 
     @Override
@@ -207,7 +210,8 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         Utils.start_Activity(this, StrandardRPActivity.class);
     }
 
-    private void initAdataper() {
+    @Override
+    public void initAdataper() {
         adapterRpInfoAdd = new Adapter_RPInfo_Add(this);
 
         layoutManager = new LinearLayoutManager(this);
@@ -221,8 +225,16 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         snapHelper.attachToRecyclerView(this.mRecyclerView);
     }
 
-    private void initAdataperData() {
-        String rpInfoStr = getIntent().getSerializableExtra("inParam").toString();
+    @Override
+    public void initPageData(){
+        String jsonObjectStr = getIntent().getSerializableExtra("inParam").toString();
+        standardRpConfirmPresenter.getRpTasks(jsonObjectStr);
+    }
+
+    @Override
+    public void initAdataperData(String rpInfoStr) {
+//        String rpInfoStr = getIntent().getSerializableExtra("inParam").toString();
+
         if (TextUtils.isEmpty(rpInfoStr)) {
             showMsg("未获取到补货信息！");
             return;
@@ -230,6 +242,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
 
         queryTaskResponse = JSONObject.toJavaObject(JSONObject.parseObject(JSONObject.toJSON(rpInfoStr).toString().trim()), QueryTaskResponse.class);
 
+        map = new LinkedHashMap<>();
         for (int i = 0; i < queryTaskResponse.getTaskDetailResponse().size(); i++) {
             map.put("position_" + i, queryTaskResponse.getTaskDetailResponse().get(i));
         }

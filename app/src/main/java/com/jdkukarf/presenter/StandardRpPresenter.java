@@ -2,6 +2,7 @@ package com.jdkukarf.presenter;
 
 import android.text.TextUtils;
 
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
@@ -44,25 +45,27 @@ public class StandardRpPresenter extends BasePresenter {
         jsonObject.put("skuCode", skuCode);
         jsonObject.put("targetLoc", targetLoc);
 
-        HttpRequest.postString(ApiServer.WMSRF_RP_QueryTask, jsonObject)
-                .subscribe(new BaseObserver<String>(iStandardRPView) {
-                    @Override
-                    protected void onSucceesBaseBean(String body) {
+        iStandardRPView.openConfirmActivity(JSON.toJSONString(jsonObject));//进入到装车确认页面
 
-                        iStandardRPView.openConfirmActivity(body);//进入到装车确认页面
-                    }
-
-                    @Override
-                    protected void onCodeError(ResponseBaseBean t) {
-                        super.onCodeError(t);
-                        iStandardRPView.playErrorSoundPool();
-                    }
-
-                    @Override
-                    public void onError(Throwable e) {
-                        super.onError(e);
-                        iStandardRPView.playErrorSoundPool();
-                    }
-                });
+//        HttpRequest.postString(ApiServer.WMSRF_RP_QueryTask, jsonObject)
+//                .subscribe(new BaseObserver<String>(iStandardRPView) {
+//                    @Override
+//                    protected void onSucceesBaseBean(String body) {
+//
+//                        iStandardRPView.openConfirmActivity(body);//进入到装车确认页面
+//                    }
+//
+//                    @Override
+//                    protected void onCodeError(ResponseBaseBean t) {
+//                        super.onCodeError(t);
+//                        iStandardRPView.playErrorSoundPool();
+//                    }
+//
+//                    @Override
+//                    public void onError(Throwable e) {
+//                        super.onError(e);
+//                        iStandardRPView.playErrorSoundPool();
+//                    }
+//                });
     }
 }

@@ -1,5 +1,8 @@
 package com.jdkukarf.presenter;
 
+import android.text.TextUtils;
+import android.util.Log;
+
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
@@ -20,6 +23,38 @@ public class StandardRpConfirmPresenter extends BasePresenter {
         this.iStandardRPConfirmView = iStandardRPConfirmView;
     }
 
+    public void getRpTasks(String jsonObjectStr) {
+        if (TextUtils.isEmpty(jsonObjectStr)) {
+            Log.e("getRpTasks", "未获取到补货任务");
+            iStandardRPConfirmView.showMsg("未获取到补货任务");
+            return;
+        }
+
+        JSONObject jsonObject = JSON.parseObject(jsonObjectStr);
+
+        HttpRequest.postString(ApiServer.WMSRF_RP_QueryTask, jsonObject)
+                .subscribe(new BaseObserver<String>(iStandardRPConfirmView) {
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iStandardRPConfirmView.initAdataperData(body);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iStandardRPConfirmView.playErrorSoundPool();
+                        iStandardRPConfirmView.toLastPage();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iStandardRPConfirmView.playErrorSoundPool();
+                        iStandardRPConfirmView.toLastPage();
+                    }
+                });
+    }
+
     /**
      * 补货确认
      *
@@ -34,7 +69,8 @@ public class StandardRpConfirmPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iStandardRPConfirmView.showMsg("补货成功");
                         iStandardRPConfirmView.playSuccessfulSoundPool();
-                        iStandardRPConfirmView.toLastPage();
+//                        iStandardRPConfirmView.toLastPage();
+                        iStandardRPConfirmView.initPageData();
                     }
 
                     @Override
