@@ -29,9 +29,11 @@ public class StandardRpPresenter extends BasePresenter {
         String rpNo = iStandardRPView.getRpNo();
         String rpTaskId = iStandardRPView.getRpTaskId();
         String rpPlanNo = iStandardRPView.getRpPlanNo();
+        String skuCode = iStandardRPView.getSkuCode();
+        String targetLoc = iStandardRPView.getTargetLoc();
 
-        if(TextUtils.isEmpty(rpNo) && TextUtils.isEmpty(rpTaskId) && TextUtils.isEmpty(rpPlanNo)){
-            iStandardRPView.showMsg("请填写补货号！");
+        if(TextUtils.isEmpty(rpNo) && TextUtils.isEmpty(rpTaskId) && TextUtils.isEmpty(rpPlanNo) && TextUtils.isEmpty(skuCode) && TextUtils.isEmpty(targetLoc)){
+            iStandardRPView.showMsg("请输入查询条件！");
             return;
         }
 
@@ -39,6 +41,8 @@ public class StandardRpPresenter extends BasePresenter {
         jsonObject.put("rpNo", rpNo);
         jsonObject.put("rpId", rpTaskId);
         jsonObject.put("rpPlanNo", rpPlanNo);
+        jsonObject.put("skuCode", skuCode);
+        jsonObject.put("targetLoc", targetLoc);
 
         HttpRequest.postString(ApiServer.WMSRF_RP_QueryTask, jsonObject)
                 .subscribe(new BaseObserver<String>(iStandardRPView) {

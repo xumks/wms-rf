@@ -6,7 +6,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.TextView;
 
 import com.jakewharton.rxbinding2.view.RxView;
 import com.jdkukarf.R;
@@ -27,6 +31,12 @@ import io.reactivex.functions.Consumer;
  * Created by jonny on 2022-09-20
  */
 public class StrandardRPActivity extends BaseActivity implements IStandardRPView {
+    // 目标库位
+    @BindView(R.id.ed_targetLoc)
+    CleanEditText ed_targetLoc;
+    // 物料编码
+    @BindView(R.id.ed_skuCode)
+    CleanEditText ed_skuCode;
     // 补货单号
     @BindView(R.id.ed_rpNo)
     CleanEditText ed_rpNo;
@@ -86,6 +96,7 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
     @SuppressLint("CheckResult")
     @Override
     protected void setListener() {
+        // 点击下一步
         RxView.clicks(btn_next)
                 .throttleFirst(1, TimeUnit.SECONDS)
                 .subscribe(new Consumer<Object>() {
@@ -95,19 +106,63 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
                         standardRpPresenter.nextStep();
                     }
                 });
+
+        // 扫描二维码
+        ed_skuCode.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+                if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP)) || i == EditorInfo.IME_ACTION_DONE) {
+                    // 获取到二维码上的物料编码填充到物料编码输入框里
+                    setSkuCodeFrmQrCode();
+
+                    // 聚焦到目标库位输入框里
+                    setTargetLocNoFocus();
+                }
+                return true;
+            }
+        });
+
+        // 扫描目标库位
+        ed_targetLoc.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+                if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP)) || i == EditorInfo.IME_ACTION_DONE) {
+
+                }
+                return true;
+            }
+        });
     }
 
-    @Override
-    public void openConfirmActivity(String body) {
-        Utils.start_Activity(StrandardRPActivity.this, StrandardRPConfirmActivity.class, "inParam", body);
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        if (mBroadcastReceiver != null) {
-            unregisterReceiver(mBroadcastReceiver);
+    /**
+     * 获取到二维码上的物料编码填充到物料编码输入框里
+     */
+    private void setSkuCodeFrmQrCode() {
+        if (TextUtils.isEmpty(getSkuCode())) {
+            showMsg("请扫描二维码");
+            return;
         }
+
+        String skuCode = Utils.getProductCode(getSkuCode());
+        // 如果扫的是一维码则提示扫描二维码
+        if (getSkuCode().equals(skuCode)) {
+            showMsg("请扫描二维码");
+            return;
+        }
+
+        ed_skuCode.setText(skuCode);
+    }
+
+    /**
+     * 目标库位获取焦点
+     */
+    @Override
+    public void setTargetLocNoFocus() {
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                ed_targetLoc.requestFocus();
+            }
+        });
     }
 
     /**
@@ -150,5 +205,38 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
     @Override
     public String getRpPlanNo() {
         return ed_rpPlanNo.getText().toString().trim();
+    }
+
+    /**
+     * 获取物料编码
+     *
+     * @return
+     */
+    @Override
+    public String getSkuCode() {
+        return ed_skuCode.getText().toString().trim();
+    }
+
+    /**
+     * 获取目标库位
+     *
+     * @return
+     */
+    @Override
+    public String getTargetLoc() {
+        return ed_targetLoc.getText().toString().trim();
+    }
+
+    @Override
+    public void openConfirmActivity(String body) {
+        Utils.start_Activity(StrandardRPActivity.this, StrandardRPConfirmActivity.class, "inParam", body);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mBroadcastReceiver != null) {
+            unregisterReceiver(mBroadcastReceiver);
+        }
     }
 }
