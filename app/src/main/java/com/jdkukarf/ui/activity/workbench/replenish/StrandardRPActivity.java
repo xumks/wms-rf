@@ -83,8 +83,8 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
     public void initView() {
         setToolBarTitle("标准补货");
 
-        // 补货单号获取焦点
-        this.setRpNoFocus();
+        // 目标库位输入框获取焦点
+        this.setTargetLocNoFocus();
     }
 
     @Override
@@ -116,7 +116,7 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
                     setSkuCodeFrmQrCode();
 
                     // 聚焦到目标库位输入框里
-                    setTargetLocNoFocus();
+//                    setTargetLocNoFocus();
                 }
                 return true;
             }
