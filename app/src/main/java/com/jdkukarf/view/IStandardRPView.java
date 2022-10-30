@@ -7,7 +7,15 @@ public interface IStandardRPView extends IBaseNetView {
 
     void openConfirmActivity(String body);
 
+    /**
+     * 目标库位获取焦点
+     */
     void setTargetLocNoFocus();
+
+    /**
+     * 物料编码获取焦点
+     */
+    void setSkuCodeNoFocus();
 
     /**
      * 聚焦到补货单号上

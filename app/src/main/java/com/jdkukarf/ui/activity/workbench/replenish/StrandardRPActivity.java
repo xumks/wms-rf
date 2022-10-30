@@ -127,7 +127,8 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP)) || i == EditorInfo.IME_ACTION_DONE) {
-
+                    // 聚焦到物料编码输入框里
+                    setSkuCodeNoFocus();
                 }
                 return true;
             }
@@ -145,10 +146,10 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
 
         String skuCode = Utils.getProductCode(getSkuCode());
         // 如果扫的是一维码则提示扫描二维码
-        if (getSkuCode().equals(skuCode)) {
-            showMsg("请扫描二维码");
-            return;
-        }
+//        if (getSkuCode().equals(skuCode)) {
+//            showMsg("请扫描二维码");
+//            return;
+//        }
 
         ed_skuCode.setText(skuCode);
     }
@@ -161,6 +162,18 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
         getWindow().getDecorView().post(new Runnable() {
             public void run() {
                 ed_targetLoc.requestFocus();
+            }
+        });
+    }
+
+    /**
+     * 物料编码获取焦点
+     */
+    @Override
+    public void setSkuCodeNoFocus() {
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                ed_skuCode.requestFocus();
             }
         });
     }
