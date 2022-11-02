@@ -228,6 +228,10 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
     @Override
     public void initPageData(){
         String jsonObjectStr = getIntent().getSerializableExtra("inParam").toString();
+        if(TextUtils.isEmpty(jsonObjectStr)){
+            toLastPage();
+            return;
+        }
         standardRpConfirmPresenter.getRpTasks(jsonObjectStr);
     }
 
@@ -237,10 +241,16 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
 
         if (TextUtils.isEmpty(rpInfoStr)) {
             showMsg("未获取到补货信息！");
+            toLastPage();
             return;
         }
 
         queryTaskResponse = JSONObject.toJavaObject(JSONObject.parseObject(JSONObject.toJSON(rpInfoStr).toString().trim()), QueryTaskResponse.class);
+        if (null == queryTaskResponse) {
+            showMsg("未获取到补货信息！");
+            toLastPage();
+            return;
+        }
 
         map = new LinkedHashMap<>();
         for (int i = 0; i < queryTaskResponse.getTaskDetailResponse().size(); i++) {

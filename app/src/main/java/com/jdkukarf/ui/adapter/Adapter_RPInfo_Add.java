@@ -157,7 +157,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
                 if (!cetTargetLibrary.getText().toString().trim().equals(item.getToLoc())) {
                     Utils.showLongToast(mContext.getApplicationContext(), "输入目标库位必须与计划目标库位一致！");
                 } else {
-//                    cetTargetTrackingNo.requestFocus();
+                    cetTargetTrackingNo.requestFocus();
                 }
                 return true;
             }
