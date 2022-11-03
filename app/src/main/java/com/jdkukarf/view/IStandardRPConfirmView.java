@@ -9,4 +9,14 @@ public interface IStandardRPConfirmView extends IBaseNetView {
     void playErrorSoundPool();
 
     void playSuccessfulSoundPool();
+
+    /**
+     * 初始化适配器数据
+     * @param data
+     */
+    void initAdataperData(String data);
+
+    void initPageData();
+
+    void initAdataper();
 }

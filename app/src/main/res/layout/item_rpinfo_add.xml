@@ -352,6 +352,11 @@
                 android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
                 android:selectAllOnFocus="true"
+                android:nextFocusLeft="@id/cet_source_sink_location"
+                android:nextFocusRight="@id/cet_source_sink_location"
+                android:nextFocusUp="@id/cet_source_sink_location"
+                android:nextFocusDown="@id/cet_source_sink_location"
+                android:nextFocusForward="@id/cet_source_sink_location"
                 android:layout_weight="3"
                 android:paddingHorizontal="@dimen/dp_4"
                 android:singleLine="true" />
@@ -425,6 +430,11 @@
                 android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
                 android:selectAllOnFocus="true"
+                android:nextFocusLeft="@id/cet_source_sink_location"
+                android:nextFocusRight="@id/cet_source_sink_location"
+                android:nextFocusUp="@id/cet_source_sink_location"
+                android:nextFocusDown="@id/cet_source_sink_location"
+                android:nextFocusForward="@id/cet_source_sink_location"
                 android:layout_weight="3"
                 android:paddingHorizontal="@dimen/dp_4"
                 android:singleLine="true" />
