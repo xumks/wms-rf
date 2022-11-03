@@ -35,6 +35,7 @@ public class LoadingNoPrintDetailPresenter extends BasePresenter {
 //                        if(TextUtils.isEmpty(iLoadingNoPrintDetailView.getLoadingNo())) {
 //                            iLoadingNoPrintDetailView.setPrintData(body);
 //                        }
+                        iLoadingNoPrintDetailView.setPrintData(body);
                         iLoadingNoPrintDetailView.scan(true,body);
                     }
 

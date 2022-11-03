@@ -250,9 +250,9 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
     @Override
     public void setPrintData(String body) {
         rfPrintLabelScanSerialNumberEntity = JSON.parseObject(body, RfPrintLabelScanSerialNumberEntity.class);
-        if(TextUtils.isEmpty(getLoadingNo())){
-            setLoadingNo(rfPrintLabelScanSerialNumberEntity.getLogisticNo());
-        }
+//        if(TextUtils.isEmpty(getLoadingNo())){
+//            setLoadingNo(rfPrintLabelScanSerialNumberEntity.getLogisticNo());
+//        }
         tv_address.setText(rfPrintLabelScanSerialNumberEntity.getConsigneeAddress());
         tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
         tv_print_num_total_num.setText(printNo + "/" + rfPrintLabelScanSerialNumberEntity.getTotalNumber());
