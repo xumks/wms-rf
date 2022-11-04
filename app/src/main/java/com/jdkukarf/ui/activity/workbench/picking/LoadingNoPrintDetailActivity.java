@@ -144,7 +144,6 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
                 });
     }
 
-
     public void requestFocus() {
         ed_barcode.postDelayed(new Runnable() {
             @Override
@@ -201,7 +200,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         TextView tv_outdate = bluetoothPrintView.findViewById(R.id.tv_outdate);//出库日期
 
         tv_containerNumber.setText(Html.fromHtml("<strong><font>顾家家居</font></strong>"));
-        tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLoadingNo() + "</font></strong>"));
+        tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
         tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
         tv_logistics_companies.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getLicensePlateNumber() + "</font></strong>"));
         tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
