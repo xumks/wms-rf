@@ -6,6 +6,17 @@ public interface IStandardRPView extends IBaseNetView {
     void playErrorSoundPool();
 
     void openConfirmActivity(String body);
+
+    /**
+     * 目标库位获取焦点
+     */
+    void setTargetLocNoFocus();
+
+    /**
+     * 物料编码获取焦点
+     */
+    void setSkuCodeNoFocus();
+
     /**
      * 聚焦到补货单号上
      * @return
@@ -27,4 +38,16 @@ public interface IStandardRPView extends IBaseNetView {
      * @return
      */
     String getRpPlanNo();
+
+    /**
+     * 获取物料编码
+     * @return
+     */
+    String getSkuCode();
+
+    /**
+     * 获取目标库位
+     * @return
+     */
+    String getTargetLoc();
 }

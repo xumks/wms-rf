@@ -32,9 +32,10 @@ public class LoadingNoPrintDetailPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        if(TextUtils.isEmpty(iLoadingNoPrintDetailView.getLoadingNo())) {
-                            iLoadingNoPrintDetailView.setPrintData(body);
-                        }
+//                        if(TextUtils.isEmpty(iLoadingNoPrintDetailView.getLoadingNo())) {
+//                            iLoadingNoPrintDetailView.setPrintData(body);
+//                        }
+                        iLoadingNoPrintDetailView.setPrintData(body);
                         iLoadingNoPrintDetailView.scan(true,body);
                     }
 

@@ -60,6 +60,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
     private int printNo = 0;
     private BluetoothPrintUtil bluetoothPrintUtil;
     private RfPrintLabelScanSerialNumberEntity rfPrintLabelScanSerialNumberEntity;
+    private String logisticNo = "";
 
     @Override
     protected int initContentView() {
@@ -143,7 +144,6 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
                 });
     }
 
-
     public void requestFocus() {
         ed_barcode.postDelayed(new Runnable() {
             @Override
@@ -200,7 +200,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         TextView tv_outdate = bluetoothPrintView.findViewById(R.id.tv_outdate);//出库日期
 
         tv_containerNumber.setText(Html.fromHtml("<strong><font>顾家家居</font></strong>"));
-        tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLoadingNo() + "</font></strong>"));
+        tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
         tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
         tv_logistics_companies.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getLicensePlateNumber() + "</font></strong>"));
         tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
@@ -213,7 +213,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
                 + (TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getSpecifications()));
         tv_outdate.setText(rfPrintLabelScanSerialNumberEntity.getOutDate());
 
-        img_qrCode.setImageBitmap(QRUtils.getInstance().createBarcode(LoadingNoPrintDetailActivity.this, getLoadingNo(), 250, 50));
+        img_qrCode.setImageBitmap(QRUtils.getInstance().createBarcode(LoadingNoPrintDetailActivity.this, getLogisticNo(), 250, 50));
         //将view转成Bitmap进行打印
         Bitmap bmp = Utils.view2Bitmap(bluetoothPrintView);
         bluetoothPrintUtil.initBluetoothDevice(this, bmp);
@@ -250,8 +250,10 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
     @Override
     public void setPrintData(String body) {
         rfPrintLabelScanSerialNumberEntity = JSON.parseObject(body, RfPrintLabelScanSerialNumberEntity.class);
-        if(TextUtils.isEmpty(getLoadingNo())){
-            setLoadingNo(rfPrintLabelScanSerialNumberEntity.getLogisticNo());
+        if (TextUtils.isEmpty(getLoadingNo())) {
+            setLogisticNo(rfPrintLabelScanSerialNumberEntity.getLogisticNo());
+        } else {
+            setLogisticNo(getLoadingNo());
         }
         tv_address.setText(rfPrintLabelScanSerialNumberEntity.getConsigneeAddress());
         tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
@@ -261,5 +263,13 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
     @Override
     public void setLoadingNo(String loadingNo) {
         ed_loadingNo.setText(loadingNo);
+    }
+
+    public String getLogisticNo() {
+        return logisticNo;
+    }
+
+    public void setLogisticNo(String logisticNo) {
+        this.logisticNo = logisticNo;
     }
 }
