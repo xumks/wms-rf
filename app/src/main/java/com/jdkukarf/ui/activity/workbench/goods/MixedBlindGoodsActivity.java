@@ -70,6 +70,10 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
     @BindView(R.id.ll_locationg)
     LinearLayout ll_locationg;
 
+    // 番号
+    @BindView(R.id.ed_modelNo)
+    CleanEditText ed_modelNo;
+
     private int resultCode = 0;
     private String selectTitle = "";
     private OwnerDetailResponseEntity supplier;
@@ -140,6 +144,9 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
                             new BasicNameValuePair("ownerCode", getOwnerCode()),
                             new BasicNameValuePair("skuCode", Utils.getProductCode(getSkuCode())),
                             new BasicNameValuePair("title", "选择商品编码"));
+
+                    // 自动从二维码上获取番号，并填入到番号的输入框中
+                    setModelNo(Utils.getModelNo(getSkuCode()));
                 }
                 return false;
             }
@@ -295,6 +302,14 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
     public void startMixedBlindHome() {
         Utils.start_Activity(this, MixedBlindHomeActivity.class);
         showMsg("收货成功！");
+    }
+
+    public String getModelNo() {
+        return ed_modelNo.getText().toString();
+    }
+
+    public void setModelNo(String modelNo) {
+        ed_modelNo.setText(modelNo.trim());
     }
 
 }
