@@ -35,12 +35,16 @@ public class TransferStandardPresenter extends BasePresenter {
                         List<TransferDetailEntity> productList = JSON.parseArray(
                                 JSON.parseObject(body).getString("skuDetailResponse"), TransferDetailEntity.class);
                         if (productList.size() > 0) {
+                            // 如果只有一个商品信息则直接选中
+                            if(productList.size() == 1){
+                                iTransferStandardView.setReturnInfo(productList.get(0));
+                                return;
+                            }
                             iTransferStandardView.goToSkuActivity(productList);
                         } else {
                             iTransferStandardView.showMsg("商品查询相关数据为空！");
                         }
                     }
-
                 });
     }
 
