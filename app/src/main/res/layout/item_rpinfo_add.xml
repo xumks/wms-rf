@@ -178,6 +178,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:textSize="16sp"
+                    android:textStyle="bold"
                     android:textColor="@color/black"
                     tools:text="10" />
             </LinearLayout>
@@ -208,6 +209,7 @@
                     android:paddingHorizontal="@dimen/dp_4"
                     android:paddingVertical="@dimen/edittext_padding_vertical"
                     android:layout_weight="5"
+                    android:textStyle="bold"
                     android:singleLine="true"
                     android:textColor="@color/black"
                     app:decimal="5" />
@@ -305,6 +307,8 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
+                android:textSize="18sp"
+                android:textStyle="bold"
                 android:layout_weight="6"
                 android:text="A01010101" />
 
@@ -318,6 +322,7 @@
                 android:nextFocusUp="@id/cet_source_sink_location"
                 android:nextFocusDown="@id/cet_source_sink_location"
                 android:nextFocusForward="@id/cet_source_sink_location"
+                android:textSize="18sp"
                 android:selectAllOnFocus="true"
                 android:singleLine="true"
                 android:layout_weight="3"
@@ -343,6 +348,8 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
+                android:textSize="18sp"
+                android:textStyle="bold"
                 android:layout_weight="6"
                 android:text="TRA201809110022" />
 
@@ -351,6 +358,7 @@
                 android:layout_width="100dp"
                 android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
+                android:textSize="18sp"
                 android:selectAllOnFocus="true"
                 android:nextFocusLeft="@id/cet_source_tracking_no"
                 android:nextFocusRight="@id/cet_source_tracking_no"
@@ -382,6 +390,8 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
+                android:textSize="18sp"
+                android:textStyle="bold"
                 android:layout_weight="6"
                 android:text="A01010101" />
 
@@ -389,6 +399,7 @@
                 android:id="@+id/cet_target_library"
                 android:layout_width="100dp"
                 android:layout_height="40dp"
+                android:textSize="18sp"
                 android:layout_gravity="center_vertical"
                 android:nextFocusLeft="@id/cet_target_library"
                 android:nextFocusRight="@id/cet_target_library"
@@ -421,6 +432,8 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
+                android:textSize="18sp"
+                android:textStyle="bold"
                 android:layout_weight="6"
                 tools:text="TRA201809110022" />
 
@@ -428,6 +441,7 @@
                 android:id="@+id/cet_target_tracking_no"
                 android:layout_width="100dp"
                 android:layout_height="40dp"
+                android:textSize="18sp"
                 android:layout_gravity="center_vertical"
                 android:selectAllOnFocus="true"
                 android:nextFocusLeft="@id/cet_target_tracking_no"

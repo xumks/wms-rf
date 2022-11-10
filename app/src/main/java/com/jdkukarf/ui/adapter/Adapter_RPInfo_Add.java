@@ -129,7 +129,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
                 if (!cetSourceSinkLocation.getText().toString().trim().equals(item.getFmLoc())) {
                     Utils.showLongToast(mContext.getApplicationContext(), "输入源库位必须与计划源库位一致！");
                 } else {
-                    cetSourceTrackingNo.requestFocus();
+                    cetTargetLibrary.requestFocus();
                 }
                 return true;
             }
