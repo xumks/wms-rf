@@ -76,6 +76,7 @@ public class MixedBlindGoodsPresenter extends BasePresenter {
         jsonObject.put("supplierCode", iMixedBlindGoodsView.getSupplierCode());// 供应商
         jsonObject.put("carrierCode", iMixedBlindGoodsView.getCarrierCode());// 承运商
         jsonObject.put("TraceId", iMixedBlindGoodsView.getTraceId());// 跟踪号
+        jsonObject.put("modelNo", iMixedBlindGoodsView.getModelNo());// 番号
 
         HttpRequest.postString(ApiServer.SaveAsnDetail, jsonObject)
                 .subscribe(new BaseObserver<String>(iMixedBlindGoodsView) {
@@ -84,6 +85,7 @@ public class MixedBlindGoodsPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iMixedBlindGoodsView.cleanViewSelectTraceId(JSON.parseObject(body).getString("traceId"));
                         iMixedBlindGoodsView.showMsg("添加成功！");
+                        iMixedBlindGoodsView.setModelNo(null);
                     }
                 });
     }
