@@ -154,7 +154,10 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         } else if (planEa < tempEa) {
             Utils.showLongToast(getApplicationContext(), "补货数不能大于计划补货数");
             cetReplenishGoodNum.requestFocus();
-        } else if (TextUtils.isEmpty(cetSourceSinkLocation.getText().toString().trim())) {
+        }
+        // modified by yuxueqing on 2022/11/14
+        // 源跟踪号为*，则源库位不能为空
+        else if (TextUtils.isEmpty(cetSourceSinkLocation.getText().toString().trim()) && "*".equals(cetSourceTrackingNo.getText().toString().trim())) {
             Utils.showLongToast(getApplicationContext(), "请先扫描或输入源库位");
             cetSourceSinkLocation.requestFocus();
             return null;
