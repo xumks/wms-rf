@@ -48,6 +48,17 @@
             app:layout_constraintTop_toBottomOf="@+id/view_line" />
 
         <TextView
+            android:id="@+id/textView01"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginTop="5dp"
+            android:text="@string/project"
+            android:textColor="@color/text_color"
+            android:textSize="18sp"
+            app:layout_constraintTop_toBottomOf="@+id/view_line" />
+
+        <TextView
             android:id="@+id/textView1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
