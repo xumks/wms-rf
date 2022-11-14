@@ -7,15 +7,16 @@ package com.jdkukarf.model.entity;
 public class SerialDetailRequest extends BaseEntity {
 
     public String soNo; //出库单号
-    public String allocId ; //分配ID
-    public String serialNo ; //序列号
-    public String locCode ; //库位
-    public String def5 ; //规格
-    public String def4 ; //货号
-    public String isSerial ; //是否序列号齐套商品
-    public String skuCode ; //商品代码
-    public String qtyUnpkEa ; //任务拣货数据
-    public String traceId ; //跟踪号
+    public String allocId; //分配ID
+    public String serialNo; //序列号
+    public String locCode; //库位
+    public String def5; //规格
+    public String def4; //货号
+    public String isSerial; //是否序列号齐套商品
+    public String skuCode; //商品代码
+    public String skuName; //商品名称
+    public String qtyUnpkEa; //任务拣货数据
+    public String traceId; //跟踪号
     public String lotAtt05;//番号
     public String ownerCode;//货主
     private String parentSerialNo;//父序列号
@@ -122,5 +123,13 @@ public class SerialDetailRequest extends BaseEntity {
 
     public void setParentSerialNo(String parentSerialNo) {
         this.parentSerialNo = parentSerialNo;
+    }
+
+    public String getSkuName() {
+        return skuName;
+    }
+
+    public void setSkuName(String skuName) {
+        this.skuName = skuName;
     }
 }

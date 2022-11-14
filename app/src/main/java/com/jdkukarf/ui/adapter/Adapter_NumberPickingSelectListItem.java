@@ -20,6 +20,8 @@ public class Adapter_NumberPickingSelectListItem extends BaseQuickAdapter<Serial
         helper.setText(R.id.tv_orderNo, "货号：" + item.getDef4() + "/" + item.getSkuCode());
         helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">序列号：</font>" +
                 item.getSerialNo()));
+        helper.setText(R.id.textView01, Html.fromHtml("<font color=\"#999999\">商品名称：</font>" +
+                item.getSkuName()));
         helper.setText(R.id.textView1, Html.fromHtml("<font color=\"#999999\">番号：</font>" +
                 (item.getLotAtt05() == null ? "" : item.getLotAtt05())));
         helper.setText(R.id.textView2, Html.fromHtml("<font color=\"#999999\">库位：</font>" +
