@@ -142,6 +142,8 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         EditText cetSourceTrackingNo = view.findViewById(R.id.cet_source_tracking_no);
         EditText cetTargetLibrary = view.findViewById(R.id.cet_target_library);
         EditText cetTargetTrackingNo = view.findViewById(R.id.cet_target_tracking_no);
+        //计划源跟踪号
+        TextView planSourceTrackingNo = view.findViewById(R.id.tv_source_tracking_no);
 //        Spinner spinner = view.findViewById(R.id.spinner_packing_unit);
         currentUom = 0;
 
@@ -156,12 +158,15 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
             cetReplenishGoodNum.requestFocus();
         }
         // modified by yuxueqing on 2022/11/14
-        // 源跟踪号为*，则源库位不能为空
-        else if (TextUtils.isEmpty(cetSourceSinkLocation.getText().toString().trim()) && "*".equals(cetSourceTrackingNo.getText().toString().trim())) {
+        // 计划源跟踪号为*，则源库位不能为空
+        else if (TextUtils.isEmpty(cetSourceSinkLocation.getText().toString().trim()) && "*".equals(planSourceTrackingNo.getText().toString().trim())) {
             Utils.showLongToast(getApplicationContext(), "请先扫描或输入源库位");
             cetSourceSinkLocation.requestFocus();
             return null;
-        } else if (!cetSourceSinkLocation.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getFmLoc())) {
+        }
+        // modified by yuxueqing on 2022/11/14
+        // 计划源跟踪号为*，则源库位不能为空
+        else if ("*".equals(planSourceTrackingNo.getText().toString().trim()) && !cetSourceSinkLocation.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getFmLoc())) {
             Utils.showLongToast(getApplicationContext(), "输入源库位必须与计划源库位一致");
             cetSourceSinkLocation.requestFocus();
             return null;

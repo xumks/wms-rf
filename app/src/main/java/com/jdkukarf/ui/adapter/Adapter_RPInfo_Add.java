@@ -112,6 +112,9 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
         ArrayAdapter<String> packageAdapter = new ArrayAdapter<String>(mContext, R.layout.layout_spinner_item, uomList);
         packageAdapter.setDropDownViewResource(R.layout.simple_spinner_dropdown_item);
 
+        //计划源跟踪号
+        final TextView tvSourceTrackingNo = helper.getView(R.id.tv_source_tracking_no);
+
         final EditText cetSourceSinkLocation = helper.getView(R.id.cet_source_sink_location);
         //源跟踪号
         final EditText cetSourceTrackingNo = helper.getView(R.id.cet_source_tracking_no);
