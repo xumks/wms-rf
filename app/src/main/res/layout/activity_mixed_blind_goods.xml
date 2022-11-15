@@ -213,6 +213,7 @@
                     android:layout_height="match_parent"
                     android:gravity="left"
                     android:layout_weight="1"
+                    android:layout_marginTop="9sp"
                     android:textColor="@color/text_color"
                     android:textColorHint="@color/text_color_hint"
                     android:textSize="18sp"/>
