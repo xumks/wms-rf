@@ -106,6 +106,7 @@ public class MixedBlindGoodsPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        iMixedBlindGoodsView.setModelNo(null);
                         iMixedBlindGoodsView.startMixedBlindHome();
                     }
                 });
