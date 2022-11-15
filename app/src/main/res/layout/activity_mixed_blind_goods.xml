@@ -207,17 +207,16 @@
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp"/>
 
-                <com.jdkukarf.widget.CleanEditText
+                <TextView
                     android:id="@+id/ed_modelNo"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
+                    android:gravity="left"
                     android:layout_weight="1"
-                    android:enabled="false"
-                    android:selectAllOnFocus="true"
-                    android:hint="@string/hint_scan_input"
-                    android:singleLine="true"
                     android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint" />
+                    android:textColorHint="@color/text_color_hint"
+                    android:textSize="18sp"/>
+
             </LinearLayout>
 
             <LinearLayout

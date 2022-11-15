@@ -72,7 +72,7 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
 
     // 番号
     @BindView(R.id.ed_modelNo)
-    CleanEditText ed_modelNo;
+    TextView ed_modelNo;
 
     private int resultCode = 0;
     private String selectTitle = "";
@@ -143,6 +143,8 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
 
                     // 自动从二维码上获取番号，并填入到番号的输入框中
                     setModelNo(Utils.getModelNo(getSkuCode()));
+                    //
+                    setNewNumberOnFocus();
 
                     Utils.start_ActivityForResult(MixedBlindGoodsActivity.this, NoSingleBlindSelectActivity.class, Constants.COMMODITY_CODE,
                             new BasicNameValuePair("ownerCode", getOwnerCode()),
@@ -313,6 +315,17 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
 
     public void setModelNo(String modelNo) {
         ed_modelNo.setText(modelNo);
+    }
+
+    /**
+     * 件数输入框获取焦点
+     */
+    public void setNewNumberOnFocus(){
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                ed_newNumber.requestFocus();
+            }
+        });
     }
 
 }
