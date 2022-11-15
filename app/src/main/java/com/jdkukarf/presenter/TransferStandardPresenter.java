@@ -23,9 +23,11 @@ public class TransferStandardPresenter extends BasePresenter {
 
     public void getProductList(String locationCode) {
         String skuCode = Utils.getProductCode(iTransferStandardView.getSkuName());
+        String modelNo = Utils.getModelNo(iTransferStandardView.getSkuName());
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("skuCode", skuCode);
+        jsonObject.put("modelNo", modelNo);
         jsonObject.put("locationCode", locationCode);
         jsonObject.put("traceId", "*");
         HttpRequest.postString(ApiServer.queryMovement, jsonObject)
