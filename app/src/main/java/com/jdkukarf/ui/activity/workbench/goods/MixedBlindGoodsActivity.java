@@ -142,9 +142,7 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
 
                     // 自动从二维码上获取番号，并填入到番号的输入框中
-                    if(TextUtils.isEmpty(getModelNo())){
-                        setModelNo(Utils.getModelNo(getSkuCode()));
-                    }
+                    setModelNo(Utils.getModelNo(getSkuCode()));
 
                     Utils.start_ActivityForResult(MixedBlindGoodsActivity.this, NoSingleBlindSelectActivity.class, Constants.COMMODITY_CODE,
                             new BasicNameValuePair("ownerCode", getOwnerCode()),
@@ -189,9 +187,7 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
             resultCode = Constants.COMMODITY_CODE;
             selectTitle = "选择商品编码";
             // 输入商品编码没有回车点选择时，则从二维码上取出番号并填入番号输入框里
-            if(TextUtils.isEmpty(getModelNo())){
-                setModelNo(Utils.getModelNo(getSkuCode()));
-            }
+            setModelNo(Utils.getModelNo(getSkuCode()));
         } else if (v.getId() == R.id.btn_queryMaterials) {//查询料号
             resultCode = Constants.QUERYMATERIALS_CODE;
             selectTitle = "查询料号";
