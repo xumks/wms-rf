@@ -157,6 +157,12 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
         }
     }
 
+    @Override
+    public void fillData(TransferDetailEntity entity){
+        returnDetailEntity = entity;
+        setReturnInfo(entity);
+    }
+
     //设置页面回返数据
     @Override
     public void setReturnInfo(TransferDetailEntity entity) {

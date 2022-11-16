@@ -25,4 +25,6 @@ public interface ITransferStandardView extends IBaseNetView {
     String getOwnerCode();
 
     void setReturnInfo(TransferDetailEntity entity);
+
+    void fillData(TransferDetailEntity entity);
 }

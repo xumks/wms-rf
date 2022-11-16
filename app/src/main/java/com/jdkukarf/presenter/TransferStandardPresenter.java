@@ -39,7 +39,7 @@ public class TransferStandardPresenter extends BasePresenter {
                         if (productList.size() > 0) {
                             // 如果只有一个商品信息则直接选中
                             if(productList.size() == 1){
-                                iTransferStandardView.setReturnInfo(productList.get(0));
+                                iTransferStandardView.fillData(productList.get(0));
                                 return;
                             }
                             iTransferStandardView.goToSkuActivity(productList);
