@@ -234,9 +234,9 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
     }
 
     @Override
-    public void initPageData(){
+    public void initPageData() {
         String jsonObjectStr = getIntent().getSerializableExtra("inParam").toString();
-        if(TextUtils.isEmpty(jsonObjectStr)){
+        if (TextUtils.isEmpty(jsonObjectStr)) {
             toLastPage();
             return;
         }
@@ -318,5 +318,10 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         }
 
         return values;
+    }
+
+    @Override
+    public Adapter_RPInfo_Add getAdapterRpInfoAdd() {
+        return adapterRpInfoAdd;
     }
 }

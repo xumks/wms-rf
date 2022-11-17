@@ -1,5 +1,7 @@
 package com.jdkukarf.view;
 
+import com.jdkukarf.ui.adapter.Adapter_RPInfo_Add;
+
 /**
  * Created by jonny on 2022-09-27
  */
@@ -12,6 +14,7 @@ public interface IStandardRPConfirmView extends IBaseNetView {
 
     /**
      * 初始化适配器数据
+     *
      * @param data
      */
     void initAdataperData(String data);
@@ -19,4 +22,6 @@ public interface IStandardRPConfirmView extends IBaseNetView {
     void initPageData();
 
     void initAdataper();
+
+    Adapter_RPInfo_Add getAdapterRpInfoAdd();
 }

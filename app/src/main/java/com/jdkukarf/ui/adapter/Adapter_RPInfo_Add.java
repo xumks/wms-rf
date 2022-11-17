@@ -129,10 +129,12 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
         cetSourceSinkLocation.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
-                if (!cetSourceSinkLocation.getText().toString().trim().equals(item.getFmLoc())) {
+                if ("*".equals(tvSourceTrackingNo.getText().toString().trim()) && !cetSourceSinkLocation.getText().toString().trim().equals(item.getFmLoc())) {
                     Utils.showLongToast(mContext.getApplicationContext(), "输入源库位必须与计划源库位一致！");
-                } else {
+                } else if ("*".equals(tvSourceTrackingNo.getText().toString().trim())) {
                     cetTargetLibrary.requestFocus();
+                } else {
+                    cetSourceTrackingNo.requestFocus();
                 }
                 return true;
             }
