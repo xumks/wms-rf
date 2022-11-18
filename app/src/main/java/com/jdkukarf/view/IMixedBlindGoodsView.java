@@ -23,4 +23,8 @@ public interface IMixedBlindGoodsView extends IBaseNetView {
     void cleanViewSelectTraceId(String traceId);
 
     void startMixedBlindHome();
+
+    String getModelNo();
+
+    void setModelNo(String modelNo);
 }

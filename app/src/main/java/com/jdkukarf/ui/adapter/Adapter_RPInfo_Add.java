@@ -112,6 +112,9 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
         ArrayAdapter<String> packageAdapter = new ArrayAdapter<String>(mContext, R.layout.layout_spinner_item, uomList);
         packageAdapter.setDropDownViewResource(R.layout.simple_spinner_dropdown_item);
 
+        //计划源跟踪号
+        final TextView tvSourceTrackingNo = helper.getView(R.id.tv_source_tracking_no);
+
         final EditText cetSourceSinkLocation = helper.getView(R.id.cet_source_sink_location);
         //源跟踪号
         final EditText cetSourceTrackingNo = helper.getView(R.id.cet_source_tracking_no);
@@ -126,8 +129,10 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
         cetSourceSinkLocation.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
-                if (!cetSourceSinkLocation.getText().toString().trim().equals(item.getFmLoc())) {
+                if ("*".equals(tvSourceTrackingNo.getText().toString().trim()) && !cetSourceSinkLocation.getText().toString().trim().equals(item.getFmLoc())) {
                     Utils.showLongToast(mContext.getApplicationContext(), "输入源库位必须与计划源库位一致！");
+                } else if ("*".equals(tvSourceTrackingNo.getText().toString().trim())) {
+                    cetTargetLibrary.requestFocus();
                 } else {
                     cetSourceTrackingNo.requestFocus();
                 }

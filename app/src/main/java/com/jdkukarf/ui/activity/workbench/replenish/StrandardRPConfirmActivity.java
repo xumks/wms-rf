@@ -142,6 +142,8 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         EditText cetSourceTrackingNo = view.findViewById(R.id.cet_source_tracking_no);
         EditText cetTargetLibrary = view.findViewById(R.id.cet_target_library);
         EditText cetTargetTrackingNo = view.findViewById(R.id.cet_target_tracking_no);
+        //计划源跟踪号
+        TextView planSourceTrackingNo = view.findViewById(R.id.tv_source_tracking_no);
 //        Spinner spinner = view.findViewById(R.id.spinner_packing_unit);
         currentUom = 0;
 
@@ -154,11 +156,17 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         } else if (planEa < tempEa) {
             Utils.showLongToast(getApplicationContext(), "补货数不能大于计划补货数");
             cetReplenishGoodNum.requestFocus();
-        } else if (TextUtils.isEmpty(cetSourceSinkLocation.getText().toString().trim())) {
+        }
+        // modified by yuxueqing on 2022/11/14
+        // 计划源跟踪号为*，则源库位不能为空
+        else if (TextUtils.isEmpty(cetSourceSinkLocation.getText().toString().trim()) && "*".equals(planSourceTrackingNo.getText().toString().trim())) {
             Utils.showLongToast(getApplicationContext(), "请先扫描或输入源库位");
             cetSourceSinkLocation.requestFocus();
             return null;
-        } else if (!cetSourceSinkLocation.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getFmLoc())) {
+        }
+        // modified by yuxueqing on 2022/11/14
+        // 计划源跟踪号为*，则源库位不能为空
+        else if ("*".equals(planSourceTrackingNo.getText().toString().trim()) && !cetSourceSinkLocation.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getFmLoc())) {
             Utils.showLongToast(getApplicationContext(), "输入源库位必须与计划源库位一致");
             cetSourceSinkLocation.requestFocus();
             return null;
@@ -226,9 +234,9 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
     }
 
     @Override
-    public void initPageData(){
+    public void initPageData() {
         String jsonObjectStr = getIntent().getSerializableExtra("inParam").toString();
-        if(TextUtils.isEmpty(jsonObjectStr)){
+        if (TextUtils.isEmpty(jsonObjectStr)) {
             toLastPage();
             return;
         }
@@ -310,5 +318,10 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         }
 
         return values;
+    }
+
+    @Override
+    public Adapter_RPInfo_Add getAdapterRpInfoAdd() {
+        return adapterRpInfoAdd;
     }
 }

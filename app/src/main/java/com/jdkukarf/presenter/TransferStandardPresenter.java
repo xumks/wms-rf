@@ -23,9 +23,11 @@ public class TransferStandardPresenter extends BasePresenter {
 
     public void getProductList(String locationCode) {
         String skuCode = Utils.getProductCode(iTransferStandardView.getSkuName());
+        String modelNo = Utils.getModelNo(iTransferStandardView.getSkuName());
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("skuCode", skuCode);
+        jsonObject.put("modelNo", modelNo);
         jsonObject.put("locationCode", locationCode);
         jsonObject.put("traceId", "*");
         HttpRequest.postString(ApiServer.queryMovement, jsonObject)
@@ -35,12 +37,16 @@ public class TransferStandardPresenter extends BasePresenter {
                         List<TransferDetailEntity> productList = JSON.parseArray(
                                 JSON.parseObject(body).getString("skuDetailResponse"), TransferDetailEntity.class);
                         if (productList.size() > 0) {
+                            // 如果只有一个商品信息则直接选中
+                            if(productList.size() == 1){
+                                iTransferStandardView.fillData(productList.get(0));
+                                return;
+                            }
                             iTransferStandardView.goToSkuActivity(productList);
                         } else {
                             iTransferStandardView.showMsg("商品查询相关数据为空！");
                         }
                     }
-
                 });
     }
 

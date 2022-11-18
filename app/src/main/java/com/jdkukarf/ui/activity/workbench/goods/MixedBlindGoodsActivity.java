@@ -70,6 +70,10 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
     @BindView(R.id.ll_locationg)
     LinearLayout ll_locationg;
 
+    // 番号
+    @BindView(R.id.ed_modelNo)
+    TextView ed_modelNo;
+
     private int resultCode = 0;
     private String selectTitle = "";
     private OwnerDetailResponseEntity supplier;
@@ -136,6 +140,12 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
+
+                    // 自动从二维码上获取番号，并填入到番号的输入框中
+                    setModelNo(Utils.getModelNo(getSkuCode()));
+                    //
+                    setNewNumberOnFocus();
+
                     Utils.start_ActivityForResult(MixedBlindGoodsActivity.this, NoSingleBlindSelectActivity.class, Constants.COMMODITY_CODE,
                             new BasicNameValuePair("ownerCode", getOwnerCode()),
                             new BasicNameValuePair("skuCode", Utils.getProductCode(getSkuCode())),
@@ -178,6 +188,8 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
         } else if (v.getId() == R.id.btn_commodityCode) {//商品编码选择
             resultCode = Constants.COMMODITY_CODE;
             selectTitle = "选择商品编码";
+            // 输入商品编码没有回车点选择时，则从二维码上取出番号并填入番号输入框里
+            setModelNo(Utils.getModelNo(getSkuCode()));
         } else if (v.getId() == R.id.btn_queryMaterials) {//查询料号
             resultCode = Constants.QUERYMATERIALS_CODE;
             selectTitle = "查询料号";
@@ -295,6 +307,25 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
     public void startMixedBlindHome() {
         Utils.start_Activity(this, MixedBlindHomeActivity.class);
         showMsg("收货成功！");
+    }
+
+    public String getModelNo() {
+        return ed_modelNo.getText().toString();
+    }
+
+    public void setModelNo(String modelNo) {
+        ed_modelNo.setText(modelNo);
+    }
+
+    /**
+     * 件数输入框获取焦点
+     */
+    public void setNewNumberOnFocus(){
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                ed_newNumber.requestFocus();
+            }
+        });
     }
 
 }

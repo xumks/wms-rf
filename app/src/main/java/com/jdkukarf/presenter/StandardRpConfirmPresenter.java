@@ -69,7 +69,12 @@ public class StandardRpConfirmPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iStandardRPConfirmView.showMsg("补货成功");
                         iStandardRPConfirmView.playSuccessfulSoundPool();
-//                        iStandardRPConfirmView.toLastPage();
+//
+                        // 如果只有一个任务则不初始化页面了
+                        if (iStandardRPConfirmView.getAdapterRpInfoAdd().isMax() && iStandardRPConfirmView.getAdapterRpInfoAdd().isMin()) {
+                            iStandardRPConfirmView.toLastPage();
+                            return;
+                        }
                         iStandardRPConfirmView.initPageData();
                     }
 
