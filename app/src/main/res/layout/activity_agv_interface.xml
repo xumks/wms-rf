@@ -164,7 +164,8 @@
                 android:imeOptions="actionDone"
                 android:padding="5dp"
                 android:selectAllOnFocus="true"
-                android:singleLine="true" />
+                android:singleLine="true"
+                android:enabled="false"/>
         </androidx.appcompat.widget.LinearLayoutCompat>
 
         <androidx.appcompat.widget.LinearLayoutCompat
@@ -186,7 +187,8 @@
                 android:layout_height="wrap_content"
                 android:textSize="18sp"
                 android:layout_marginLeft="@dimen/dp_20"
-                android:layout_gravity="center_vertical"/>
+                android:layout_gravity="center_vertical"
+                android:enabled="false"/>
 
         </androidx.appcompat.widget.LinearLayoutCompat>
 
