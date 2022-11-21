@@ -21,6 +21,11 @@ public class TransferStandardPresenter extends BasePresenter {
         this.iTransferStandardView = iTransferStandardView;
     }
 
+    /**
+     *
+     * @param locationCode
+     * @param frmClick true 来自点击选择按钮
+     */
     public void getProductList(String locationCode,boolean frmClick) {
         String skuCode = Utils.getProductCode(iTransferStandardView.getSkuName());
         String modelNo = Utils.getModelNo(iTransferStandardView.getSkuName());
