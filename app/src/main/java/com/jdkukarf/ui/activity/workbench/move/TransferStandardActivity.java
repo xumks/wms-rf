@@ -82,7 +82,7 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
                         return false;
                     }
                     //跳转SKU查询页面
-                    transferStandardPresenter.getProductList(getFmLoc().trim());
+                    transferStandardPresenter.getProductList(getFmLoc().trim(),false);
                 }
                 return false;
             }
@@ -98,7 +98,7 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
                     return;
                 }
                 //跳转SKU查询页面
-                transferStandardPresenter.getProductList(getFmLoc().trim());
+                transferStandardPresenter.getProductList(getFmLoc().trim(),true);
                 break;
             case R.id.btn_ebcuNameCn://货主选择
                 Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.SHIPPER_CODE,
