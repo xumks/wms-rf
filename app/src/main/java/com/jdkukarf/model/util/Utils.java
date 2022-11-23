@@ -362,7 +362,12 @@ public class Utils {
         for (String str : serialNums) {
             if (str.contains("(03)")) {
                 try {
-                    goodsQuantity = Double.valueOf(str.substring(str.indexOf(")") + 1));
+                    String qtyStr = str.substring(str.indexOf(")") + 1);
+                    if (TextUtils.isEmpty(qtyStr)) {
+                        goodsQuantity = 1.0;
+                    } else {
+                        goodsQuantity = Double.valueOf(str.substring(str.indexOf(")") + 1));
+                    }
                 } catch (Exception e) {
                     goodsQuantity = Double.valueOf(str.substring(str.indexOf(")") + 1, str.indexOf("(", 2)));
                 }
