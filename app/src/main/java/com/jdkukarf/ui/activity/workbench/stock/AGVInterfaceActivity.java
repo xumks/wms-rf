@@ -180,6 +180,7 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
     @Override
     protected void initData() {
         agvInterfacePresenter = new AGVInterfacePresenter(this);
+        agvInterfacePresenter.cleanUpdateLocStockRequest();
     }
 
     @Override
