@@ -6,6 +6,7 @@ import android.view.View;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONException;
+import com.google.zxing.common.StringUtils;
 import com.jdkukarf.global.App;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.exception.BaseException;
@@ -144,8 +145,12 @@ public abstract class BaseObserver<T> implements Observer<Response<T>> {
             if (t.getReturnCode() == 302) {
                 mBaseNetView.toLogin(t.getReturnMessage());
             } else {
-                mBaseNetView.toZSK("",t.getReturnMessage());
-//                mBaseNetView.showMsg(t.getReturnMessage());
+                if(TextUtils.isEmpty(t.getErrorCode())){
+                    mBaseNetView.showMsg(t.getReturnMessage());
+                }else{
+                    mBaseNetView.toZSK(t.getErrorCode(),t.getReturnMessage(),t.getPageId());
+                }
+
             }
         } else if (!TextUtils.isEmpty(t.getMessage())) {
             mBaseNetView.showMsg(t.getMessage());

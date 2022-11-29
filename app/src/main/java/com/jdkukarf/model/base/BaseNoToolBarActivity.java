@@ -111,7 +111,7 @@ public abstract class BaseNoToolBarActivity extends BaseSwipeBackActivity implem
     }
 
     @Override
-    public void toZSK(String text, String url) {
+    public void toZSK(String code ,String message ,String pageId ) {
 
     }
 }

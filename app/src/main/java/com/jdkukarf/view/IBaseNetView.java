@@ -16,5 +16,5 @@ public interface IBaseNetView {
 
     void toLogin(String msg);
 
-    void    toZSK(String text ,String url);
+    void toZSK(String code ,String message ,String pageId );
 }

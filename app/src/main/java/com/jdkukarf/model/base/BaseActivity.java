@@ -203,9 +203,9 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
     }
 
     @Override
-    public void toZSK(String text,String url) {
+    public void toZSK(String code ,String message ,String pageId) {
         Activity ac = this;
-        InfoDialog dialog = new InfoDialog(this, text, url);
+        InfoDialog dialog = new InfoDialog(this, message,"");
 //        dialog.setCancelButtonClickListener(new DialogInterface.OnClickListener() {
 //            @Override
 //            public void onClick(DialogInterface dialog, int which) {
@@ -213,13 +213,13 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
 //                dialog.dismiss();
 //            }
 //        });
-        dialog.setTitle("报错编码："+"0001");
-        dialog.setContent(url);
+        dialog.setTitle("报错编码："+code);
+        dialog.setContent(message);
         dialog.setConfirmButtonText("查看解决方案");
         dialog.setConfirmButtonClickListener(new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                Uri uri = Uri.parse("https://confuence-sso.kukahome.com/pages/viewpage.action?pageId=28585644");
+                Uri uri = Uri.parse("https://confuence-sso.kukahome.com/pages/viewpage.action?pageId="+pageId);
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
                 startActivity(intent);
 //                WebViewActivity.toWebViewActivity(ac,null,"https://finance.eastmoney.com/a/202208112477743667.html");
