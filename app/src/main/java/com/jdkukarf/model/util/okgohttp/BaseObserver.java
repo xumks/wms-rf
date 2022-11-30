@@ -142,13 +142,13 @@ public abstract class BaseObserver<T> implements Observer<Response<T>> {
      */
     protected void onCodeError(ResponseBaseBean t) {
         if (!TextUtils.isEmpty(t.getReturnMessage())) {
-            if (t.getReturnCode() == 302) {
+            if (t.getReturnCode() == 302) { //特殊符
                 mBaseNetView.toLogin(t.getReturnMessage());
             } else {
-                if(TextUtils.isEmpty(t.getErrorCode())){
-                    mBaseNetView.showMsg(t.getReturnMessage());
-                }else{
+                if(!TextUtils.isEmpty(t.getErrorCode())&&!TextUtils.isEmpty(t.getPageId())){ //errorcode 不为空 且pageId不为空 用dialog弹框
                     mBaseNetView.toZSK(t.getErrorCode(),t.getReturnMessage(),t.getPageId());
+                }else{ //普通的Toast弹框
+                    mBaseNetView.showMsg(t.getReturnMessage());
                 }
 
             }

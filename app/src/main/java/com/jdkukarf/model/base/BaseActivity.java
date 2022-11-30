@@ -206,7 +206,7 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
     public void toZSK(String code ,String message ,String pageId) {
         Activity ac = this;
         InfoDialog dialog = new InfoDialog(this, message,"");
-//        dialog.setCancelButtonClickListener(new DialogInterface.OnClickListener() {
+//        dialog.setCancelButtonClickListener(new DialogInterface.OnClickListener() { //取消不需要
 //            @Override
 //            public void onClick(DialogInterface dialog, int which) {
 //                WebViewActivity.toWebViewActivity(ac,null,"https://www.baidu.com");
@@ -219,17 +219,18 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
         dialog.setConfirmButtonClickListener(new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
+                //跳转到浏览器
                 Uri uri = Uri.parse("https://confuence-sso.kukahome.com/pages/viewpage.action?pageId="+pageId);
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
                 startActivity(intent);
-//                WebViewActivity.toWebViewActivity(ac,null,"https://finance.eastmoney.com/a/202208112477743667.html");
-////                WebViewActivity.toWebViewActivity(ac,null,"https://wiki-sso.kukahome.com/plugins/servlet/mobile?contentId=25769495#content/view/25769495");
+                //跳转APP内部webview
+//               WebViewActivity.toWebViewActivity(ac,null,""https://confuence-sso.kukahome.com/pages/viewpage.action?pageId="+pageId");
                 dialog.dismiss();
             }
         });
         dialog.setCancelButtonVisible(false);
         dialog.show();
-
+        // 三秒后弹框隐藏
         final Timer t = new Timer();
         t.schedule(new TimerTask() {
             public void run() {
