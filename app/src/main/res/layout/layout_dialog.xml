@@ -38,14 +38,15 @@
         <LinearLayout
             android:layout_width="fill_parent"
             android:layout_height="45dp"
-            android:orientation="horizontal" >
+            android:orientation="horizontal"
+            android:background="@drawable/bottom_btn">
 
             <Button
                 android:id="@+id/cancel_btn"
                 android:layout_width="fill_parent"
                 android:layout_height="fill_parent"
                 android:layout_weight="1"
-                android:background="@drawable/dialog_button_1"
+                android:background="@drawable/bottom_btn"
                 android:text="@string/cancel" />
 
             <LinearLayout
@@ -58,7 +59,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="fill_parent"
                 android:layout_weight="1"
-                android:background="@drawable/dialog_button_2"
+                android:background="@drawable/bottom_btn"
                 android:text="@string/confirm" />
         </LinearLayout>
     </LinearLayout>
