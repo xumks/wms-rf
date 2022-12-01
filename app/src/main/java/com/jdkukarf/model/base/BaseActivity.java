@@ -228,7 +228,6 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
                 dialog.dismiss();
             }
         });
-        dialog.setCancelButtonVisible(false);
         dialog.show();
         // 三秒后弹框隐藏
         final Timer t = new Timer();
