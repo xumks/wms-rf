@@ -61,6 +61,9 @@ public class AGVInterfacePresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iAgvInterfaceView.cleanData();
                         iAgvInterfaceView.requestFocus();
+
+                        cleanUpdateLocStockRequest();
+
                         iAgvInterfaceView.showMsg("移动成功！");
                     }
 
@@ -231,5 +234,18 @@ public class AGVInterfacePresenter extends BasePresenter {
 //                        iAgvInterfaceView.setPalletCode("");
                     }
                 });
+    }
+
+    public void cleanUpdateLocStockRequest(){
+        iAgvInterfaceView.setAreaCode("");
+        iAgvInterfaceView.setPalletCode("");
+        iAgvInterfaceView.setLogisticNo("");
+        iAgvInterfaceView.setToLocCode("");
+        iAgvInterfaceView.setToZoneCode("");
+        iAgvInterfaceView.setToZoneFloor("");
+        iAgvInterfaceView.setLocCode("");
+        iAgvInterfaceView.setZoneCode("");
+        iAgvInterfaceView.setZoneFloor("");
+        iAgvInterfaceView.setSerialNo("");
     }
 }

@@ -269,10 +269,19 @@ public class MixedSapBlindNoSingleActivity extends BaseActivity implements IMixe
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 tv_warehouseType.setText(itemEntityList.get(position).getTitle());
                 asnType = itemEntityList.get(position).getCode();
+                disableCostCenter(asnType);
                 dialog.dismiss();
             }
         });
         dialog.show();
+    }
+
+    public void disableCostCenter(String asnType) {
+        if ("OI".equals(asnType)) {
+            ed_mix_bind_cost_center.setEnabled(false);
+        } else {
+            ed_mix_bind_cost_center.setEnabled(true);
+        }
     }
 
     public void showListSubOrderSelectDialog(final List<ItemEntity> itemEntityList) {

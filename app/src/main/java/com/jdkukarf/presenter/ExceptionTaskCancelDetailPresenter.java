@@ -8,6 +8,7 @@ import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.GetToBeCanceledTaskWorkEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
 import com.jdkukarf.view.IExceptionTaskCancelDetailView;
 
 import java.util.ArrayList;
@@ -48,9 +49,21 @@ public class ExceptionTaskCancelDetailPresenter extends BasePresenter {
 
                     @Override
                     public void onError(Throwable e) {
-                        super.onError(e);
                         if (isPartOperate) {
+                            iExceptionTaskCancelDetailView.close();
                             iExceptionTaskCancelDetailView.showMsg("操作成功！");
+                        } else {
+                            super.onError(e);
+                        }
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        if (isPartOperate) {
+                            iExceptionTaskCancelDetailView.close();
+                            iExceptionTaskCancelDetailView.showMsg("操作成功！");
+                        } else {
+                            super.onCodeError(t);
                         }
                     }
                 });

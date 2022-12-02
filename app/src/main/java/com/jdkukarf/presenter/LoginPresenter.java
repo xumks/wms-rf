@@ -88,7 +88,7 @@ public class LoginPresenter extends BasePresenter {
 
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {
-                        iLoginView.showMsg(t.getMessagesAsString());
+                        iLoginView.showMsg(t.getReturnMessage());
                     }
 
                 });
