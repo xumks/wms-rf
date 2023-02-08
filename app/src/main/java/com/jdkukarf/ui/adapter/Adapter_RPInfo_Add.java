@@ -40,7 +40,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
     private int currentUom = 0;//包装单位当前选中的pos
     private String[] values;//包装单位值数组
     private int decimalQuantity;
-    private int currentPosition = 0;//当前显示的position
+    private int currentPosition = 1;//当前显示的position
 
     public Adapter_RPInfo_Add(Context context) {
         super(R.layout.item_rpinfo_add);
@@ -181,7 +181,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             }
         });
 
-        helper.setText(R.id.tv_page_number, (currentPosition + 1) + "/" + (queryTaskResponse.getTotalNumber() - queryTaskResponse.getCompleteNumber()));
+        helper.setText(R.id.tv_page_number, (currentPosition ) + "/" + (queryTaskResponse.getTotalNumber() - queryTaskResponse.getCompleteNumber()));
         helper.addOnClickListener(R.id.iv_arrow_right);
         helper.addOnClickListener(R.id.iv_arrow_left);
     }

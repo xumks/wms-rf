@@ -57,7 +57,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
     private Adapter_RPInfo_Add adapterRpInfoAdd;
     private LinearLayoutManager layoutManager;
     private LinearSnapHelper snapHelper;//整个水平滑动
-    private int currentPosition = 0;//当前显示的position
+    private int currentPosition = 1;//当前显示的position
     private QueryTaskResponse queryTaskResponse;//获取的补货明细
 
     private Map<String, QueryTaskResponse.TaskDetailResponseBean> map = new LinkedHashMap<>();
@@ -83,7 +83,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         decimalQuantity = SPUtils.getSharedIntData(Constants.DECIMAL_QUANTITY, getApplicationContext());
 
         initAdataper();
-        initPageData();
+        initPageData(true);
     }
 
     @Override
@@ -91,14 +91,16 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         adapterRpInfoAdd.setOnItemChildClickListener((adapter, view, position) -> {
             switch (view.getId()) {
                 case R.id.iv_arrow_left:
-                    resetAdapterData(currentPosition - 1);
+//                    resetAdapterData(currentPosition - 1);
                     currentPosition -= 1;
                     adapterRpInfoAdd.setCurrentPosition(currentPosition);
+                    initPageData(false);
                     break;
                 case R.id.iv_arrow_right:
-                    resetAdapterData(currentPosition + 1);
+//                    resetAdapterData(currentPosition + 1);
                     currentPosition += 1;
                     adapterRpInfoAdd.setCurrentPosition(currentPosition);
+                    initPageData(false);
                     break;
                 default:
                     break;
@@ -234,13 +236,17 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
     }
 
     @Override
-    public void initPageData() {
+    public void initPageData(boolean resetPosition) {
         String jsonObjectStr = getIntent().getSerializableExtra("inParam").toString();
         if (TextUtils.isEmpty(jsonObjectStr)) {
             toLastPage();
             return;
         }
-        standardRpConfirmPresenter.getRpTasks(jsonObjectStr);
+        if (resetPosition) {
+            currentPosition = 1;
+            adapterRpInfoAdd.setCurrentPosition(currentPosition);
+        }
+        standardRpConfirmPresenter.getRpTasks(jsonObjectStr, currentPosition);
     }
 
     @Override
@@ -260,17 +266,50 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
             return;
         }
 
-        map = new LinkedHashMap<>();
-        for (int i = 0; i < queryTaskResponse.getTaskDetailResponse().size(); i++) {
-            map.put("position_" + i, queryTaskResponse.getTaskDetailResponse().get(i));
-        }
+//        map = new LinkedHashMap<>();
+//        for (int i = 0; i < queryTaskResponse.getTaskDetailResponse().size(); i++) {
+//            map.put("position_" + i, queryTaskResponse.getTaskDetailResponse().get(i));
+//        }
+
+        adapterRpInfoAdd.setNewData(new ArrayList<>());
+        adapterRpInfoAdd.addData(queryTaskResponse);
 
         tvNumberFirst.setText(queryTaskResponse.getTotalNumber().toString().trim());
         tvNumberSecond.setText(queryTaskResponse.getCompleteNumber().toString().trim());
 
-        this.resetAdapterData(0);
+        int currentPage = queryTaskResponse.getCurrentPage();
+        int totalNumber = queryTaskResponse.getTotalNumber().intValue();
+        int completeNumber = queryTaskResponse.getCompleteNumber().intValue();
+        // 需要执行的补货任务数
+        int needRpNumber = totalNumber - completeNumber;
+
+        // 如果需要needRpNumber==1，则不显示上下页按钮
+        if (needRpNumber == 1) {
+            adapterRpInfoAdd.setMin(true);
+            adapterRpInfoAdd.setMax(true);
+            return;
+        }
+        // 如果 当前页不是第一页，且当前页不是最后一页，则上下页按钮都显示
+        else if (currentPage > 1 && currentPage < needRpNumber) {
+            adapterRpInfoAdd.setMin(false);
+            adapterRpInfoAdd.setMax(false);
+            return;
+        }
+        // 如果 当前页不是第一页，且当前页是最后一页，则显示上页按钮，不显示下页按钮
+        else if (currentPage > 1 && currentPage == needRpNumber) {
+            adapterRpInfoAdd.setMin(false);
+            adapterRpInfoAdd.setMax(true);
+            return;
+        }
+        // 如果 当前页是第一页，且当前页不是最后一页，则显示下页按钮
+        else if (currentPage == 1 && currentPage < needRpNumber) {
+            adapterRpInfoAdd.setMin(true);
+            adapterRpInfoAdd.setMax(false);
+            return;
+        }
     }
 
+    @Deprecated
     public void resetAdapterData(int position) {
         QueryTaskResponse tmp = queryTaskResponse;
 
@@ -278,6 +317,10 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         responseList.add(map.get("position_" + position));
 
         tmp.setTaskDetailResponse(responseList);
+
+        // 如果不是第一页，则从后台重新获取数据
+
+
         adapterRpInfoAdd.setNewData(new ArrayList<>());
         adapterRpInfoAdd.addData(tmp);
 
