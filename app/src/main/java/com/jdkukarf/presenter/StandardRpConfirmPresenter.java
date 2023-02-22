@@ -23,7 +23,7 @@ public class StandardRpConfirmPresenter extends BasePresenter {
         this.iStandardRPConfirmView = iStandardRPConfirmView;
     }
 
-    public void getRpTasks(String jsonObjectStr) {
+    public void getRpTasks(String jsonObjectStr, int currentPosition) {
         if (TextUtils.isEmpty(jsonObjectStr)) {
             Log.e("getRpTasks", "未获取到补货任务");
             iStandardRPConfirmView.showMsg("未获取到补货任务");
@@ -31,6 +31,8 @@ public class StandardRpConfirmPresenter extends BasePresenter {
         }
 
         JSONObject jsonObject = JSON.parseObject(jsonObjectStr);
+        jsonObject.put("currentPage",currentPosition);
+        jsonObject.put("limitCount",1);
 
         HttpRequest.postString(ApiServer.WMSRF_RP_QueryTask, jsonObject)
                 .subscribe(new BaseObserver<String>(iStandardRPConfirmView) {
@@ -75,7 +77,7 @@ public class StandardRpConfirmPresenter extends BasePresenter {
                             iStandardRPConfirmView.toLastPage();
                             return;
                         }
-                        iStandardRPConfirmView.initPageData();
+                        iStandardRPConfirmView.initPageData(true);
                     }
 
                     @Override

@@ -13,6 +13,8 @@ public class QueryTaskResponse implements Serializable {
 
     private Long completeNumber;
 
+    private int currentPage;
+
     public List<TaskDetailResponseBean> getTaskDetailResponse() {
         return taskDetailResponse;
     }
@@ -305,5 +307,13 @@ public class QueryTaskResponse implements Serializable {
 
     public void setCompleteNumber(Long completeNumber) {
         this.completeNumber = completeNumber;
+    }
+
+    public int getCurrentPage() {
+        return currentPage;
+    }
+
+    public void setCurrentPage(int currentPage) {
+        this.currentPage = currentPage;
     }
 }
