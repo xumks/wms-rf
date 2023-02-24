@@ -19,7 +19,7 @@ public interface IStandardRPConfirmView extends IBaseNetView {
      */
     void initAdataperData(String data);
 
-    void initPageData(boolean resetPosition);
+    void initPageData(boolean resetPosition,int addOrSub);
 
     void initAdataper();
 
