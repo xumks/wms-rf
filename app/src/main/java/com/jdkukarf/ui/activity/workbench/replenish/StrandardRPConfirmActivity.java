@@ -83,7 +83,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         decimalQuantity = SPUtils.getSharedIntData(Constants.DECIMAL_QUANTITY, getApplicationContext());
 
         initAdataper();
-        initPageData(true);
+        initPageData(true,0);
     }
 
     @Override
@@ -94,13 +94,13 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
 //                    resetAdapterData(currentPosition - 1);
                     currentPosition -= 1;
                     adapterRpInfoAdd.setCurrentPosition(currentPosition);
-                    initPageData(false);
+                    initPageData(false,0);
                     break;
                 case R.id.iv_arrow_right:
 //                    resetAdapterData(currentPosition + 1);
                     currentPosition += 1;
                     adapterRpInfoAdd.setCurrentPosition(currentPosition);
-                    initPageData(false);
+                    initPageData(false,0);
                     break;
                 default:
                     break;
@@ -236,7 +236,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
     }
 
     @Override
-    public void initPageData(boolean resetPosition) {
+    public void initPageData(boolean resetPosition,int addOrSub) {
         String jsonObjectStr = getIntent().getSerializableExtra("inParam").toString();
         if (TextUtils.isEmpty(jsonObjectStr)) {
             toLastPage();
@@ -246,6 +246,12 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
             currentPosition = 1;
             adapterRpInfoAdd.setCurrentPosition(currentPosition);
         }
+
+        if(addOrSub != 0) {
+            currentPosition += addOrSub;
+            adapterRpInfoAdd.setCurrentPosition(currentPosition);
+        }
+
         standardRpConfirmPresenter.getRpTasks(jsonObjectStr, currentPosition);
     }
 

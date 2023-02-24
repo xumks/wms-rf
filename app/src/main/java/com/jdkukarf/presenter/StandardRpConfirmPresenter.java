@@ -77,7 +77,8 @@ public class StandardRpConfirmPresenter extends BasePresenter {
                             iStandardRPConfirmView.toLastPage();
                             return;
                         }
-                        iStandardRPConfirmView.initPageData(true);
+
+                        iStandardRPConfirmView.initPageData(false,-1);
                     }
 
                     @Override
