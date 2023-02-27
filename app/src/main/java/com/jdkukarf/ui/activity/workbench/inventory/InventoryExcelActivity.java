@@ -378,7 +378,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
 
             // 如果文件文件大小超过400K，则重命名原来文件，并重新创建文件
             double filesSize = FileUtil.getFileOrFilesSize(filePath, 2);
-            if (BigDecimal.valueOf(filesSize).subtract(BigDecimal.valueOf(500d)).doubleValue() >= 0d) {
+            if (BigDecimal.valueOf(filesSize).subtract(BigDecimal.valueOf(300d)).doubleValue() >= 0d) {
                 // 重命名原来文件，并重新创建文件
                 FileUtil.changeFileName(filePath);
             }
