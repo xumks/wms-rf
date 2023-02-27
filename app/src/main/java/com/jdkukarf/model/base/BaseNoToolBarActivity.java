@@ -1,7 +1,9 @@
 package com.jdkukarf.model.base;
 
+import android.app.Activity;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Window;
 
@@ -12,9 +14,14 @@ import com.jdkukarf.model.util.okgohttp.NetUtils;
 import com.jdkukarf.ui.activity.login.LoginActivity;
 import com.jdkukarf.view.IBaseNetView;
 import com.jdkukarf.view.interfaces.AlertDialogListener;
+import com.jdkukarf.widget.InfoDialog;
 import com.jdkukarf.widget.ProgressDialogHandler;
 
 import androidx.annotation.Nullable;
+
+import java.util.Timer;
+import java.util.TimerTask;
+
 import butterknife.ButterKnife;
 import butterknife.Unbinder;
 
@@ -108,5 +115,42 @@ public abstract class BaseNoToolBarActivity extends BaseSwipeBackActivity implem
     @Override
     public void cancle(int id, DialogInterface dialog) {
         dialog.dismiss();
+    }
+
+    @Override
+    public void toZSK(String code ,String message ,String pageId ) {
+        InfoDialog dialog = new InfoDialog(this, message,"");
+//        dialog.setCancelButtonClickListener(new DialogInterface.OnClickListener() { //取消不需要
+//            @Override
+//            public void onClick(DialogInterface dialog, int which) {
+//                WebViewActivity.toWebViewActivity(ac,null,"https://www.baidu.com");
+//                dialog.dismiss();
+//            }
+//        });
+        dialog.setTitle("报错编码："+code);
+        dialog.setContent(message);
+        dialog.setConfirmButtonText("查看解决方案");
+        dialog.setConfirmButtonClickListener(new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                //跳转到浏览器
+                Uri uri = Uri.parse("https://confuence-sso.kukahome.com/pages/viewpage.action?pageId="+pageId);
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                startActivity(intent);
+                //跳转APP内部webview
+//               WebViewActivity.toWebViewActivity(ac,null,""https://confuence-sso.kukahome.com/pages/viewpage.action?pageId="+pageId");
+                dialog.dismiss();
+            }
+        });
+        dialog.setCancelButtonVisible(false);
+        dialog.show();
+        // 三秒后弹框隐藏
+        final Timer t = new Timer();
+        t.schedule(new TimerTask() {
+            public void run() {
+                dialog.dismiss();
+                t.cancel();
+            }
+        }, 3000);
     }
 }

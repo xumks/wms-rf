@@ -276,6 +276,9 @@
         <!-- android:screenOrientation="portrait" -->
         <!-- android:theme="@style/activityFinish" -->
         <!-- android:windowSoftInputMode="adjustUnspecified|stateHidden" /> -->
+
+        <activity
+            android:name=".ui.activity.personal.WebViewActivity" />
         <activity
             android:name=".ui.activity.workbench.picking.TransfersPickingActivity"
             android:configChanges="orientation|keyboardHidden"
