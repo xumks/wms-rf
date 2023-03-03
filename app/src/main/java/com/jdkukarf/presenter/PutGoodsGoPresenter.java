@@ -43,10 +43,38 @@ public class PutGoodsGoPresenter extends BasePresenter {
                 });
     }
 
+    public void rfQueryLoadOrder(IPutGoodsGoView iPutGoodsGoView, boolean isSerialNo, boolean isJump) {
+        String palletCode = iPutGoodsGoView.getPalletCode();
+        if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
+            iPutGoodsGoView.showMsg("您扫描的预约单号有误！");
+            return;
+        }
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("appointNo", palletCode);
+        HttpRequest.postString(ApiServer.rfQueryLoadOrder, jsonObject)
+                .subscribe(new BaseObserver<String>(iPutGoodsGoView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        queryTraying(iPutGoodsGoView, isSerialNo, isJump);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iPutGoodsGoView.requestFocus();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iPutGoodsGoView.requestFocus();
+                    }
+                });
+    }
 
     public void queryTraying(IPutGoodsGoView iPutGoodsGoView, boolean isSerialNo, boolean isJump) {
-
-
         String palletCode = iPutGoodsGoView.getPalletCode();
         if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
             iPutGoodsGoView.showMsg("您扫描的预约单号有误！");
@@ -59,46 +87,11 @@ public class PutGoodsGoPresenter extends BasePresenter {
             return;
         }
 
-//        JSONObject jsonObject = new JSONObject();
-//        jsonObject.put("loadPort", isSerialNo ? loadPort: "");
-//        jsonObject.put("trayCode", isSerialNo ? "" : palletCode);
-//        HttpRequest.postString(ApiServer.WMSRF_MOVE_QueryTraying, jsonObject)
-//                .subscribe(new BaseObserver<String>(iPutGoodsGoView) {
-//
-//                    @Override
-//                    protected void onSucceesBaseBean(String body) {
-//                        tracyCodeByRequest = JSON.parseObject(body).getString("trayCode");
-//                        iPutGoodsGoView.setPalletCode(tracyCodeByRequest);
-//
-//                        if (TextUtils.isEmpty(tracyCodeByRequest)) {
-//                            iPutGoodsGoView.showMsg("托盘码不能为空！");
-//                            return;
-//                        }
-//
-//                        iPutGoodsGoView.showList(JSON.parseObject(body, QueryTrayingResponseEntity.class));
-//
-//                        if (!isSerialNo) {
-//                            iPutGoodsGoView.setSerialNo("");
-//
-//                            if (isJump) {
-//                                JSONArray jsonArray = JSON.parseObject(body).getJSONArray("invLotLocStockDetail");
-//                                judgeSuccess(JSON.parseObject(body), jsonArray);
-//                            }
-//                        }
-//                    }
-//
-//                    @Override
-//                    protected void onCodeError(ResponseBaseBean t) {
-//                        super.onCodeError(t);
-//                        iPutGoodsGoView.setPalletCode("");
-//                    }
-//                });
-
         Utils.start_Activity(putGoodsGoActivity, PutGoodsTaskActivity.class,
                 Utils.getBasicNameValuePair("palletCode", iPutGoodsGoView.getPalletCode()),
                 Utils.getBasicNameValuePair("loadPort", iPutGoodsGoView.getLoadPort()),
                 Utils.getBasicNameValuePair("loadPortName", iPutGoodsGoView.getLoadPortName())
-                );
+        );
 
     }
 

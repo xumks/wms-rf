@@ -453,4 +453,7 @@ public class ApiServer {
     public static String WMSRF_RP_QueryTask = "rfweb/rfController/WMSRF_RP_QueryTask.shtml";
     //标准补货-确认补货
     public static String WMSRF_RP_SaveTask = "rfweb/rfController/WMSRF_RP_SaveTask.shtml";
+
+    // 装车下楼-扫描预约单生成装车顺序
+    public static String rfQueryLoadOrder = "rfweb/rfController/rfQueryLoadOrder.shtml";
 }
