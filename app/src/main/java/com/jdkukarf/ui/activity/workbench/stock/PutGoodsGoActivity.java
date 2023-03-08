@@ -14,14 +14,12 @@ import com.alibaba.fastjson.JSONObject;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jdkukarf.R;
 import com.jdkukarf.global.App;
-import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.PutGoodsGoPresenter;
 import com.jdkukarf.ui.activity.login.LoginActivity;
-import com.jdkukarf.ui.activity.workbench.picking.NumberPickingComfireActivity;
 import com.jdkukarf.view.IPutGoodsGoView;
 import com.jdkukarf.widget.CleanEditText;
 import com.jdkukarf.widget.ListSelectDialog;
@@ -61,15 +59,14 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
         setToolBarTitle("装车下楼");
         showList(null);
 
-        if(App.isDebug)
-        {
+        if (App.isDebug) {
             etBookOrder.setText("20210923004");
         }
     }
 
     @Override
     protected void initData() {
-        putGoodsGoPresenter = new PutGoodsGoPresenter(this,this);
+        putGoodsGoPresenter = new PutGoodsGoPresenter(this, this);
         putGoodsGoPresenter.getWMSRF_RC_QuerySelectBox();
     }
 
@@ -85,7 +82,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
                         return false;
                     }
                     tv_loadingPort.requestFocus();
-                    putGoodsGoPresenter.queryTraying(PutGoodsGoActivity.this,false,false);
+                    putGoodsGoPresenter.rfQueryLoadOrder(PutGoodsGoActivity.this, false, false);
                 }
                 return false;
             }
@@ -106,12 +103,12 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
         });
     }
 
-    @OnClick({R.id.btn_confirm,R.id.btn_clean,R.id.tv_loadingPort})
+    @OnClick({R.id.btn_confirm, R.id.btn_clean, R.id.tv_loadingPort})
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_confirm://确认接口
 //                putGoodsGoPresenter.updateLocStock();
-                putGoodsGoPresenter.queryTraying(PutGoodsGoActivity.this,false,true);
+                putGoodsGoPresenter.queryTraying(PutGoodsGoActivity.this, false, true);
                 break;
             case R.id.btn_clean://
                 etBookOrder.setText("");
@@ -134,7 +131,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 tv_loadingPort.setText(itemEntityList.get(position).getName());
                 loadPortCode = itemEntityList.get(position).getCode();
-                loadPortName= itemEntityList.get(position).getName();
+                loadPortName = itemEntityList.get(position).getName();
                 dialog.dismiss();
             }
         });
@@ -169,12 +166,12 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
         }
         this.body = body;
         String loadPort = JSON.parseObject(body).getString("loadPort");//装车口编码
-        if(!TextUtils.isEmpty(loadPort)){
+        if (!TextUtils.isEmpty(loadPort)) {
             setBtnNextEnable(true);
             setBtnConfirmEnable(true);
             String temp = loadPort;
             for (ItemEntity itemEntity : itemEntityList) {
-                if(itemEntity.getCode().equals(loadPort)){
+                if (itemEntity.getCode().equals(loadPort)) {
                     temp = itemEntity.getName();
                     loadPortCode = itemEntity.getCode();
                     break;
@@ -182,7 +179,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
             }
             tv_loadingPort.setText(temp);
             loadPortCode = loadPort;
-        }else {
+        } else {
             showMsg("请选择装车口！");
             tv_loadingPort.setText("请选择装车口");
             setBtnNextEnable(false);

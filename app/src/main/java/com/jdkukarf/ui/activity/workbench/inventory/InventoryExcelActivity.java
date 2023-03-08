@@ -20,11 +20,13 @@ import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.InventoryExcelEntity;
 import com.jdkukarf.model.util.ExcelUtils;
+import com.jdkukarf.model.util.FileUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.view.interfaces.AlertDialogListener;
 import com.jdkukarf.widget.CleanEditText;
 
 import java.io.File;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -35,6 +37,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 
@@ -74,15 +77,16 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         Utils utils = new Utils();
         utils.setDialogListener(this);
         Long currentTime = new Date().getTime();
-        Log.d("跟单","读取excel+展示："+ (currentTime - Constants.currentTime));
+        Log.d("跟单", "读取excel+展示：" + (currentTime - Constants.currentTime));
         Constants.currentTime = currentTime;
-        Log.d("跟单","初始化跟单时间："+ currentTime);
+        Log.d("跟单", "初始化跟单时间：" + currentTime);
     }
 
     @Override
     protected void onStart() {
         super.onStart();
         requestPermission(null);
+        getOriginalDataFileSize(filePath);
         getOriginalData(filePath);
     }
 
@@ -113,7 +117,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 requestFocusGoods();
                 Constants.currentTime = new Date().getTime();
-                Log.d("跟单","扫描初始化时间："+ Constants.currentTime);
+                Log.d("跟单", "扫描初始化时间：" + Constants.currentTime);
 
                 if (TextUtils.isEmpty(getLocation())) {
                     showMsg("请扫描或输入库位条码！");
@@ -275,7 +279,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         });
     }
 
-    private void scanOperate(InventoryExcelEntity data){
+    private void scanOperate(InventoryExcelEntity data) {
         if (data == null) {
             return;
         } else if (map.get(data.getLocation() + ";" + getGoods()) != null) {
@@ -286,16 +290,16 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
 
         printNum++;
         scanList.add(data);
-        if (scanList.size() == maxOnePrint){
+        if (scanList.size() == maxOnePrint) {
             printList.addAll(scanList);
             scanList.clear();
-            writeExcel(filePath,printList,null);
+            writeExcel(filePath, printList, null);
         }
         tv_scan_num.setText(String.format(getString(R.string.already_can_num), String.valueOf(printNum)));
         map.put(getLocation() + ";" + getGoods(), getLocation());
     }
 
-    private void scanOperate(String filePath,InventoryExcelEntity data){
+    private void scanOperate(String filePath, InventoryExcelEntity data) {
         if (data == null) {
             return;
         } else if (map.get(data.getLocation() + ";" + getGoods()) != null) {
@@ -322,22 +326,22 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
                 map.put(getLocation() + ";" + getGoods(), getLocation());
 
                 Long currentTime = new Date().getTime();
-                Log.d("跟单","存储excel时间："+ (currentTime - Constants.currentTime));
+                Log.d("跟单", "存储excel时间：" + (currentTime - Constants.currentTime));
                 Constants.currentTime = currentTime;
-                Log.d("跟单","存储excel结束时间："+ currentTime);
+                Log.d("跟单", "存储excel结束时间：" + currentTime);
             }
         });
 
     }
 
-    private void writeExcel( String filePath, List<InventoryExcelEntity> demoBeanList,DialogInterface dialog){
+    private void writeExcel(String filePath, List<InventoryExcelEntity> demoBeanList, DialogInterface dialog) {
         String excelFileName = "/checkgoods.xlsx";
         filePath = filePath + excelFileName;
         String sheetName = "demoSheetName";
         String[] title = {"条码", "库位", "时间"};
 
         Constants.currentTime = new Date().getTime();
-        Log.d("跟单","存储excel开始时间："+ Constants.currentTime);
+        Log.d("跟单", "存储excel开始时间：" + Constants.currentTime);
 
         ExcelUtils.saveExcel(InventoryExcelActivity.this, filePath, sheetName, title, demoBeanList);
 
@@ -345,15 +349,43 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
             @Override
             public void run() {
                 Long currentTime = new Date().getTime();
-                Log.d("跟单","存储excel时间："+ (currentTime - Constants.currentTime));
+                Log.d("跟单", "存储excel时间：" + (currentTime - Constants.currentTime));
                 Constants.currentTime = currentTime;
-                Log.d("跟单","存储excel结束时间："+ currentTime);
+                Log.d("跟单", "存储excel结束时间：" + currentTime);
                 printList.clear();
                 if (null != dialog) {
                     dialog.dismiss();
                 }
             }
         });
+    }
+
+    private void getOriginalDataFileSize(String filePath) {
+        try {
+
+            File file = new File(filePath);
+            // 如果文件不存在则不检查文件大小
+            if (!file.exists()) {
+                return;
+            }
+
+            String excelFileName = "/checkgoods.xlsx";
+            filePath = filePath + excelFileName;
+
+            if (!new File(filePath).exists()) {
+                return;
+            }
+
+            // 如果文件文件大小超过400K，则重命名原来文件，并重新创建文件
+            double filesSize = FileUtil.getFileOrFilesSize(filePath, 2);
+            if (BigDecimal.valueOf(filesSize).subtract(BigDecimal.valueOf(300d)).doubleValue() >= 0d) {
+                // 重命名原来文件，并重新创建文件
+                FileUtil.changeFileName(filePath);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            Log.e("获取文件大小","获取失败");
+        }
     }
 
     private void getOriginalData(String filePath) {
@@ -419,7 +451,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
     public void comfire(int id, DialogInterface dialog) {
         super.onBackPressed();
         scanList.addAll(printList);
-        writeExcel(filePath,scanList,dialog);
+        writeExcel(filePath, scanList, dialog);
         dialog.dismiss();
     }
 

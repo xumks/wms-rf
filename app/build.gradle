@@ -7,8 +7,8 @@ android {
         applicationId "com.jdkukarf"
         minSdkVersion 16
         targetSdkVersion 28
-        versionCode 189
-        versionName "1.01.89T_${versionTime()}"
+        versionCode 190
+        versionName "1.01.90T_${versionTime()}"
 
         // Enabling multidex support.
         multiDexEnabled true

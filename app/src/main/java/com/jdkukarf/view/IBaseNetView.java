@@ -15,4 +15,6 @@ public interface IBaseNetView {
     boolean getIsNet();
 
     void toLogin(String msg);
+
+    void toZSK(String code ,String message ,String pageId );
 }

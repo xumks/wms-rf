@@ -18,7 +18,8 @@ public class ResponseBaseBean{
     private int exeFlag;
     private String messagesAsString;//虚拟登录失败提示信息
     private String isPull;//扫描商品收货、序列号收货，错误的时候用来判断状态。
-
+    private String errorCode;
+    private String pageId;
     public int getReturnCode() {
         return returnCode;
     }
@@ -89,5 +90,21 @@ public class ResponseBaseBean{
 
     public void setIsPull(String isPull) {
         this.isPull = isPull;
+    }
+
+    public String getErrorCode() {
+        return errorCode;
+    }
+
+    public void setErrorCode(String errorCode) {
+        this.errorCode = errorCode;
+    }
+
+    public String getPageId() {
+        return pageId;
+    }
+
+    public void setPageId(String pageId) {
+        this.pageId = pageId;
     }
 }
