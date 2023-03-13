@@ -72,6 +72,18 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
         prepareGoodsShelvesPresenter = new PrepareGoodsShelvesPresenter(this);
     }
 
+    /**
+     * 备货库位获取焦点
+     */
+    public void setEtPrepareGoodsLocationOnFocus(){
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                etPrepareGoodsLocation.clearFocus();
+                etPrepareGoodsLocation.requestFocus();
+            }
+        });
+    }
+
     @Override
     protected void setListener() {
         etSerialNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
@@ -82,7 +94,9 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
                         showMsg("您扫描的识别托盘有误！");
                         return false;
                     }
-                    etPrepareGoodsLocation.requestFocus();
+
+                    // 使备货库位获取焦点
+                    setEtPrepareGoodsLocationOnFocus();
                     prepareGoodsShelvesPresenter.queryTraying(true);
                 }
                 return false;
@@ -97,7 +111,9 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
                         showMsg("您扫描的托盘码有误！");
                         return false;
                     }
-                    etPrepareGoodsLocation.requestFocus();
+
+                    // 使备货库位获取焦点
+                    setEtPrepareGoodsLocationOnFocus();
                     prepareGoodsShelvesPresenter.queryTraying(false);
                 }
                 return false;
@@ -112,7 +128,9 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
                         showMsg("您扫描的备货库位有误！");
                         return false;
                     }
-                    etPrepareGoodsLocation.requestFocus();
+
+                    // 使备货库位获取焦点
+                    setEtPrepareGoodsLocationOnFocus();
                 }
                 return false;
             }
