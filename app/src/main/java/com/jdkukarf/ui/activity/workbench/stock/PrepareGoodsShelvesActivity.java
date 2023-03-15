@@ -75,6 +75,7 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
     /**
      * 备货库位获取焦点
      */
+    @Override
     public void setEtPrepareGoodsLocationOnFocus(){
         getWindow().getDecorView().post(new Runnable() {
             public void run() {
@@ -96,7 +97,7 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
                     }
 
                     // 使备货库位获取焦点
-                    setEtPrepareGoodsLocationOnFocus();
+//                    setEtPrepareGoodsLocationOnFocus();
                     prepareGoodsShelvesPresenter.queryTraying(true);
                 }
                 return false;
@@ -113,7 +114,7 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
                     }
 
                     // 使备货库位获取焦点
-                    setEtPrepareGoodsLocationOnFocus();
+//                    setEtPrepareGoodsLocationOnFocus();
                     prepareGoodsShelvesPresenter.queryTraying(false);
                 }
                 return false;
@@ -182,7 +183,22 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
 
     @Override
     public void requestFocus() {
-        etSerialNo.requestFocus();
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                etSerialNo.clearFocus();
+                etSerialNo.requestFocus();
+            }
+        });
+    }
+
+    @Override
+    public void requestEtPalletCodeFocus() {
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                etPalletCode.clearFocus();
+                etPalletCode.requestFocus();
+            }
+        });
     }
 
     @Override

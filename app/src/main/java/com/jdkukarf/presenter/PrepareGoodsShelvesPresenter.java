@@ -89,12 +89,20 @@ public class PrepareGoodsShelvesPresenter extends BasePresenter {
                             return;
                         }
 
+                        // 使备货库位获取焦点
+                        iPrepareGoodsShelvesView.setEtPrepareGoodsLocationOnFocus();
+
                         iPrepareGoodsShelvesView.showList(JSON.parseObject(body, QueryTrayingResponseEntity.class));
                     }
 
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {
                         super.onCodeError(t);
+                        if (isQuerySerialNo) {
+                            iPrepareGoodsShelvesView.requestFocus();
+                        } else {
+                            iPrepareGoodsShelvesView.requestEtPalletCodeFocus();
+                        }
                         iPrepareGoodsShelvesView.showList(null);
                     }
                 });

@@ -19,4 +19,11 @@ public interface IPrepareGoodsShelvesView extends IBaseNetView {
     void requestFocus();
 
     void showList(QueryTrayingResponseEntity queryTrayingResponseEntity);
+
+    /**
+     * 备货库位获取焦点
+     */
+    void setEtPrepareGoodsLocationOnFocus();
+
+    void requestEtPalletCodeFocus();
 }
