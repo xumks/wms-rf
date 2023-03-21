@@ -83,6 +83,11 @@
                 android:background="@drawable/ed_select_line"
                 android:hint="@string/hint_scan_input"
                 android:imeOptions="actionDone"
+                android:nextFocusLeft="@id/et_prepare_goods_location"
+                android:nextFocusRight="@id/et_prepare_goods_location"
+                android:nextFocusUp="@id/et_prepare_goods_location"
+                android:nextFocusDown="@id/et_prepare_goods_location"
+                android:nextFocusForward="@id/et_prepare_goods_location"
                 android:padding="5dp"
                 android:selectAllOnFocus="true"
                 android:singleLine="true" />

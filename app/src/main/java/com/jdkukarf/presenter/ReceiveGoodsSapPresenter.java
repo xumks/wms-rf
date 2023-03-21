@@ -50,8 +50,7 @@ public class ReceiveGoodsSapPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iReceiveGoodsView.setWarehouseBill(
-                                JSON.parseObject(body).getString("asnNo"));
+                        iReceiveGoodsView.setWarehouseBill(JSON.parseObject(body).getString("asnNo"));
                         if (code != 400) {
                             startActivity(code);
                         }

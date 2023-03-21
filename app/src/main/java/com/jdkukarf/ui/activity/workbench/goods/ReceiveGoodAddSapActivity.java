@@ -136,6 +136,16 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
                         showMsg("请扫描或输入序列号！");
                         return false;
                     }
+
+                    // 序列号一定要(01)开头
+                    if (!TextUtils.isEmpty(getSerialNumber())) {
+                        String serialNum = getSerialNumber();
+                        if (!"(01)".equals(serialNum.substring(0,4))) {
+                            showMsg("请扫描或输入序列号二维码！");
+                            return false;
+                        }
+                    }
+
                     if (TextUtils.isEmpty(getTrackNo()) && CODE_100 == Integer.parseInt(getIntent().getStringExtra("type"))) {
                         showMsg("请先识别托盘！");
                         serialNumber.setText("");
