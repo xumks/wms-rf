@@ -4,13 +4,13 @@ public interface IShelvesBySerialNoView extends IBaseNetView {
 
     String getSerialNo();
 
-    String getTraceId();
+//    String getTraceId();
 
     String getLocCode();
 
     String getPaLoc();
 
-    void setTraceId(String traceId);
+//    void setTraceId(String traceId);
 
     void setLocCode(String locCode);
 

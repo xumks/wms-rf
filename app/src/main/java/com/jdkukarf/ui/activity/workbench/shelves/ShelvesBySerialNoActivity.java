@@ -8,12 +8,22 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.recyclerview.widget.DefaultItemAnimator;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jdkukarf.R;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.ShelvesBySerialNoPresenter;
+import com.jdkukarf.ui.adapter.Adapter_ReceiveGood_Add;
+import com.jdkukarf.ui.adapter.Adapter_ShelvesBySerialNo_Add;
 import com.jdkukarf.view.IShelvesBySerialNoView;
 import com.jdkukarf.widget.CleanEditText;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -25,15 +35,19 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
 
     @BindView(R.id.serialNo)
     CleanEditText serialNo; //序列号
-    @BindView(R.id.traceId)
-    CleanEditText traceId; //跟踪号
+//    @BindView(R.id.traceId)
+//    CleanEditText traceId; //跟踪号
     @BindView(R.id.locCode)
     CleanEditText locCode; //推荐库位
     @BindView(R.id.paLoc)
     CleanEditText paLoc; //上架库位
     @BindView(R.id.btn_confirm)
     Button btn_confirm; //上架确认-按钮
+    @BindView(R.id.recycleView)
+    RecyclerView mRecyclerView;
 
+    private Adapter_ShelvesBySerialNo_Add adapter;
+    private LinearLayoutManager layoutManager;
     private ShelvesBySerialNoPresenter shelvesBySerialNoPresenter;
 
     @Override
@@ -46,6 +60,17 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
         setToolBarTitle("扫描序列号上架");
         Utils utils = new Utils();
         utils.setDialogListener(this);
+
+        adapter = new Adapter_ShelvesBySerialNo_Add(this);
+        layoutManager = new LinearLayoutManager(this);
+        layoutManager.setOrientation(RecyclerView.VERTICAL);
+        mRecyclerView.setItemAnimator(new DefaultItemAnimator());
+        mRecyclerView.setLayoutManager(layoutManager);
+        mRecyclerView.setAdapter(adapter);
+
+        List<Object> list = new ArrayList();
+        list.add(new Object());
+        adapter.setNewData(list);
     }
 
     @Override
@@ -66,11 +91,18 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
                     paLoc.requestFocus();
 
                     //置空填充数据
-                    traceId.setText("");
+//                    traceId.setText("");
                     locCode.setText("");
                     shelvesBySerialNoPresenter.queryBySerialNo();
                 }
                 return false;
+            }
+        });
+
+        adapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
+            @Override
+            public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
+                adapter.remove(position);
             }
         });
     }
@@ -96,10 +128,10 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
         return serialNo.getText().toString().trim();
     }
 
-    @Override
-    public String getTraceId() {
-        return traceId.getText().toString().trim();
-    }
+//    @Override
+//    public String getTraceId() {
+//        return traceId.getText().toString().trim();
+//    }
 
     @Override
     public String getLocCode() {
@@ -111,10 +143,10 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
         return paLoc.getText().toString().trim();
     }
 
-    @Override
-    public void setTraceId(String traceId) {
-        this.traceId.setText(traceId);
-    }
+//    @Override
+//    public void setTraceId(String traceId) {
+//        this.traceId.setText(traceId);
+//    }
 
     @Override
     public void setLocCode(String locCode) {
@@ -125,7 +157,7 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     @Override
     public void cleanDate() {
         serialNo.setText("");
-        traceId.setText("");
+//        traceId.setText("");
         locCode.setText("");
         paLoc.setText("");
     }

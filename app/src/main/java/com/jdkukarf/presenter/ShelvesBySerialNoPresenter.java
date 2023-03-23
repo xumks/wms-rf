@@ -23,13 +23,13 @@ public class ShelvesBySerialNoPresenter extends BasePresenter {
             iShelvesBySerialNoView.showMsg("请输入上架库位");
             return;
         }
-        if (iShelvesBySerialNoView.getTraceId().isEmpty()) {
-            iShelvesBySerialNoView.showMsg("未查询到识别托盘对应的跟踪号");
-            return;
-        }
+//        if (iShelvesBySerialNoView.getTraceId().isEmpty()) {
+//            iShelvesBySerialNoView.showMsg("未查询到识别托盘对应的跟踪号");
+//            return;
+//        }
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("paLoc", iShelvesBySerialNoView.getPaLoc());
-        jsonObject.put("traceId", iShelvesBySerialNoView.getTraceId());
+//        jsonObject.put("traceId", iShelvesBySerialNoView.getTraceId());
         HttpRequest.postString(ApiServer.savePutAwayTaskByTraceID, jsonObject)
                 .subscribe(new BaseObserver<String>(iShelvesBySerialNoView) {
 
@@ -58,7 +58,7 @@ public class ShelvesBySerialNoPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iShelvesBySerialNoView.setTraceId(JSON.parseObject(body).getString("traceId"));
+//                        iShelvesBySerialNoView.setTraceId(JSON.parseObject(body).getString("traceId"));
                         iShelvesBySerialNoView.setLocCode(JSON.parseObject(body).getString("locCode"));
                     }
 
