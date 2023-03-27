@@ -39,7 +39,15 @@
                     android:hint="@string/hint_scan_input"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint"/>
+                    android:textColorHint="@color/text_color_hint"
+                    android:selectAllOnFocus="true"
+                    android:enabled="true"
+                    android:nextFocusDown="@id/serialNo"
+                    android:nextFocusForward="@id/serialNo"
+                    android:nextFocusLeft="@id/serialNo"
+                    android:nextFocusRight="@id/serialNo"
+                    android:nextFocusUp="@id/serialNo"
+                    />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView

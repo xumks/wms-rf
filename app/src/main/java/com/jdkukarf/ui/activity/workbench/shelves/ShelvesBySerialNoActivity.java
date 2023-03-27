@@ -2,6 +2,7 @@ package com.jdkukarf.ui.activity.workbench.shelves;
 
 import android.content.DialogInterface;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -12,12 +13,12 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.alibaba.fastjson.JSON;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.jdkukarf.R;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.ShelvesBySerialNoPresenter;
-import com.jdkukarf.ui.adapter.Adapter_ReceiveGood_Add;
 import com.jdkukarf.ui.adapter.Adapter_ShelvesBySerialNo_Add;
 import com.jdkukarf.view.IShelvesBySerialNoView;
 import com.jdkukarf.widget.CleanEditText;
@@ -35,8 +36,6 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
 
     @BindView(R.id.serialNo)
     CleanEditText serialNo; //序列号
-//    @BindView(R.id.traceId)
-//    CleanEditText traceId; //跟踪号
     @BindView(R.id.locCode)
     CleanEditText locCode; //推荐库位
     @BindView(R.id.paLoc)
@@ -58,6 +57,9 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     @Override
     protected void initView() {
         setToolBarTitle("扫描序列号上架");
+
+        requestFocus();
+
         Utils utils = new Utils();
         utils.setDialogListener(this);
 
@@ -67,10 +69,6 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
         mRecyclerView.setItemAnimator(new DefaultItemAnimator());
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setAdapter(adapter);
-
-        List<Object> list = new ArrayList();
-        list.add(new Object());
-        adapter.setNewData(list);
     }
 
     @Override
@@ -88,10 +86,8 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
                         showMsg("请扫描或输入序列号！");
                         return false;
                     }
-                    paLoc.requestFocus();
 
                     //置空填充数据
-//                    traceId.setText("");
                     locCode.setText("");
                     shelvesBySerialNoPresenter.queryBySerialNo();
                 }
@@ -113,25 +109,45 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
             case R.id.btn_confirm://确认接口
 
                 shelvesBySerialNoPresenter.confirmShelves();
-
-                // if (!TextUtils.isEmpty(getLocCode()) && !getLocCode().equals(getPaLoc())) {
-                //     showAddConfirmDialog();
-                // } else {
-                //     shelvesBySerialNoPresenter.confirmShelves();
-                // }
                 break;
         }
+    }
+
+    @Override
+    public void addAdapterData(String data) {
+        requestFocus();
+
+        String traceId = null;
+        try {
+            traceId = JSON.parseObject(data).getString("traceId");
+        } catch (Exception e) {
+            Log.d("序列号上架：", "addAdapterData: " + data + "解析错误");
+            showMsg("解析数据报错，请重试！");
+            return;
+        }
+        if (TextUtils.isEmpty(traceId)) {
+            showMsg("未获取到跟踪号");
+            return;
+        }
+
+        for (Object item : adapter.getData()) {
+            if (item instanceof String) {
+                String traceIdSaved = ((String) item);
+                if (traceId.equals(traceIdSaved)) {
+                    showMsg("该跟踪号已存在列表！");
+                    playErrorSoundPool();
+                    return;
+                }
+            }
+        }
+
+        adapter.addData(traceId);
     }
 
     @Override
     public String getSerialNo() {
         return serialNo.getText().toString().trim();
     }
-
-//    @Override
-//    public String getTraceId() {
-//        return traceId.getText().toString().trim();
-//    }
 
     @Override
     public String getLocCode() {
@@ -143,11 +159,6 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
         return paLoc.getText().toString().trim();
     }
 
-//    @Override
-//    public void setTraceId(String traceId) {
-//        this.traceId.setText(traceId);
-//    }
-
     @Override
     public void setLocCode(String locCode) {
         this.locCode.setText(locCode);
@@ -157,14 +168,20 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     @Override
     public void cleanDate() {
         serialNo.setText("");
-//        traceId.setText("");
         locCode.setText("");
         paLoc.setText("");
+        adapter.setNewData(new ArrayList());
     }
 
     @Override
     public void requestFocus() {
-        serialNo.requestFocus();
+        serialNo.setEnabled(true);
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                serialNo.clearFocus();
+                serialNo.requestFocus();
+            }
+        });
     }
 
     @Override
@@ -177,5 +194,15 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     @Override
     public void comfire(int id, DialogInterface dialog) {
         shelvesBySerialNoPresenter.confirmShelves();
+    }
+
+    @Override
+    public List<Object> getAdapterData() {
+        return adapter.getData();
+    }
+
+    @Override
+    public boolean isPlaySoundPool() {
+        return true;
     }
 }

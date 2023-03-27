@@ -1,5 +1,7 @@
 package com.jdkukarf.view;
 
+import java.util.List;
+
 public interface IShelvesBySerialNoView extends IBaseNetView {
 
     String getSerialNo();
@@ -19,4 +21,10 @@ public interface IShelvesBySerialNoView extends IBaseNetView {
     void requestFocus();
 
     void showAddConfirmDialog();
+
+    void addAdapterData(String data);
+
+    List<Object> getAdapterData();
+
+    void playErrorSoundPool();
 }
