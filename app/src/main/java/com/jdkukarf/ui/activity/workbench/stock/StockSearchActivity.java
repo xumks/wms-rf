@@ -47,7 +47,7 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     CleanEditText etSerialNo;
 
     ArrayList<CustomTabEntity> tabs = new ArrayList<>();
-    String[] titles = new String[]{"按托查","按单查", "按库位查"};
+    String[] titles = new String[]{"按托查", "按单查", "按库位查"};
 
     private StockSearchPresenter stockSearchPresenter;
 
@@ -113,7 +113,12 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_next://下一步
-                stockSearchPresenter.query(true);
+                boolean isSerial = false;
+                if (!TextUtils.isEmpty(getSerialNo())) {
+                    isSerial = true;
+                }
+
+                stockSearchPresenter.query(isSerial);
                 break;
         }
     }
@@ -159,14 +164,6 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
                 Utils.getBasicNameValuePair("body", JSON.toJSONString(jsonObject)));
     }
 
-    @Override
-    public void goToTrayDetail(JSONObject jsonObject) {
-        Utils.start_Activity(this, StockSearchDetailActivity.class,
-                Utils.getBasicNameValuePair("type", getSelectTab()),
-                Utils.getBasicNameValuePair("content", getContent()),
-                Utils.getBasicNameValuePair("body", JSON.toJSONString(jsonObject)));
-    }
-
     // 识别托盘获取焦点
     public void setScanPalletOnFocus() {
         getWindow().getDecorView().post(new Runnable() {
@@ -182,4 +179,9 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
         return etSerialNo.getText().toString().trim();
     }
 
+    @Override
+    public void goToDetailPallet(JSONObject jsonObject) {
+        Utils.start_Activity(this, StockSearchDetailPalletActivity.class,
+                Utils.getBasicNameValuePair("body", JSONObject.toJSONString(jsonObject)));
+    }
 }

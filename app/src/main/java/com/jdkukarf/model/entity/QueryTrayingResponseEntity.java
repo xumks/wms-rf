@@ -23,6 +23,7 @@ public class QueryTrayingResponseEntity extends BaseEntity {
     private int returnCode;
     private String returnMessage;
     private String trayCode;
+    private Double caseQtyAll;
     private List<InvLotLocStockDetailBean> invLotLocStockDetail;
 
     public String getLoadPort() {
@@ -81,6 +82,14 @@ public class QueryTrayingResponseEntity extends BaseEntity {
         this.trayCode = trayCode;
     }
 
+    public Double getCaseQtyAll() {
+        return caseQtyAll;
+    }
+
+    public void setCaseQtyAll(Double caseQtyAll) {
+        this.caseQtyAll = caseQtyAll;
+    }
+
     public List<InvLotLocStockDetailBean> getInvLotLocStockDetail() {
         return invLotLocStockDetail;
     }
@@ -101,6 +110,7 @@ public class QueryTrayingResponseEntity extends BaseEntity {
         private String serialNo;
         private String skuCode;
         private String skuName;
+        private Double caseQty;
 
         public Double getQty() {
             return qty;
@@ -132,6 +142,14 @@ public class QueryTrayingResponseEntity extends BaseEntity {
 
         public void setSkuName(String skuName) {
             this.skuName = skuName;
+        }
+
+        public Double getCaseQty() {
+            return caseQty;
+        }
+
+        public void setCaseQty(Double caseQty) {
+            this.caseQty = caseQty;
         }
     }
 }

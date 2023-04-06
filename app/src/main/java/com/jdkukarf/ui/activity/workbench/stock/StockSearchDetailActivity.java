@@ -92,7 +92,7 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
     private void setDataView() {
         switch (type) {
             case "0":
-                setTrayNoView();
+
                 break;
             case "1":
                 setLogisticNoView();
@@ -104,7 +104,6 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
     }
 
     private void setLogisticNoView() {
-        loadVehicleBtnLayout.setVisibility(View.GONE);
         tvLabel.setText(getString(R.string.loading_no));
         tvContent.setText(jsonObject.getString("logisticNo"));
         llytLoadingPort.setVisibility(View.VISIBLE);
@@ -118,7 +117,6 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
     }
 
     private void setLocCodeView() {
-        loadVehicleBtnLayout.setVisibility(View.GONE);
         tvLabel.setText(getString(R.string.location));
         tvContent.setText(jsonObject.getString("locCode"));
         llytLoadingPort.setVisibility(View.GONE);
@@ -132,18 +130,7 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
     }
 
     private void setTrayNoView() {
-        loadVehicleBtnLayout.setVisibility(View.VISIBLE);
-        tvLabel.setText(getString(R.string.loading_no));
-        tvContent.setText(jsonObject.getString("logisticNo"));
-        llytLoadingPort.setVisibility(View.VISIBLE);
-        tvLoadingPort.setText(jsonObject.getString("loadPort"));
-        tvPalletNumber.setText(jsonObject.getString("trayQty"));
-        tvnum.setText(jsonObject.getString("qtyAll"));
-        tvCaseQtyAll.setText(jsonObject.getString("caseQty"));
 
-        initAdapter();
-        showList(JSON.parseArray(
-                jsonObject.getString("sUinvLotLocStockDetail"), StockSearchItemEntity.class));
     }
 
     @Override

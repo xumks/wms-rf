@@ -6,9 +6,11 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
+import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
 import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
+import com.jdkukarf.ui.activity.workbench.stock.StockSearchDetailPalletActivity;
 import com.jdkukarf.view.IStockSearchView;
 
 public class StockSearchPresenter extends BasePresenter {
@@ -105,12 +107,7 @@ public class StockSearchPresenter extends BasePresenter {
                             return;
                         }
 
-                        JSONArray jsonArray = JSON.parseObject(body).getJSONArray("wmsrf_su2_invLotLocStockDetail_responses");
-                        if (null == jsonArray || jsonArray.size() == 0) {
-                            iStockSearchView.showMsg(jsonObject.getString("returnMessage"));
-                            return;
-                        }
-                        iStockSearchView.goToTrayNoDetail(jsonObject);
+                        queryDetailStock(tracyCodeByRequest);
                     }
 
                     @Override
@@ -119,6 +116,31 @@ public class StockSearchPresenter extends BasePresenter {
                         iStockSearchView.playErrorSoundPool();
                     }
                 });
+    }
+
+    public void queryDetailStock(String palletCode) {
+        if (null == palletCode || palletCode.isEmpty()) {
+            iStockSearchView.showMsg("托盘码不能为空！");
+            return;
+        }
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("trayCode", palletCode);
+        HttpRequest.postString(ApiServer.WMSRF_SU_queryDetailStock, jsonObject)
+                .subscribe(new BaseObserver<String>(iStockSearchView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        JSONArray jsonArray = JSON.parseObject(body).getJSONArray("invLotLocStockDetail");
+                        if (null == jsonArray || jsonArray.size() == 0) {
+                            iStockSearchView.showMsg(jsonObject.getString("returnMessage"));
+                            return;
+                        }
+                        iStockSearchView.goToDetailPallet(JSON.parseObject(body));
+                    }
+
+                });
+
     }
 
     private void judgeSuccess(JSONObject jsonObject, JSONArray jsonArray) {

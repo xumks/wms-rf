@@ -9,11 +9,16 @@ public interface IStockSearchView extends IBaseNetView{
     void setContent(String content);
 
     void goToDetail(JSONObject jsonObject);
-    void goToTrayDetail(JSONObject jsonObject);
 
     String getSerialNo();
 
     void playErrorSoundPool();
 
     void playSuccessfulSoundPool();
+
+    /**
+     * 调整到托盘详情
+     * @param jsonObject
+     */
+    void goToDetailPallet(JSONObject jsonObject);
 }
