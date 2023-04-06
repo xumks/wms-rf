@@ -16,6 +16,7 @@ public class QueryTrayingResponseEntity extends BaseEntity {
      * trayCode : test003
      */
 
+    private Double caseQtyAll;
     private String loadPort;
     private String locCodeStock;
     private String logisticNo;
@@ -96,6 +97,14 @@ public class QueryTrayingResponseEntity extends BaseEntity {
 
     public void setInvLotLocStockDetail(List<InvLotLocStockDetailBean> invLotLocStockDetail) {
         this.invLotLocStockDetail = invLotLocStockDetail;
+    }
+
+    public Double getCaseQtyAll() {
+        return caseQtyAll;
+    }
+
+    public void setCaseQtyAll(Double caseQtyAll) {
+        this.caseQtyAll = caseQtyAll;
     }
 
     public static class InvLotLocStockDetailBean implements Serializable {

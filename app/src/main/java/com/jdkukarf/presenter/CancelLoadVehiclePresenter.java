@@ -22,7 +22,7 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
         this.iCancelLoadVehicleView = iCancelLoadVehicleView;
     }
 
-    public void queryTraying(boolean isSerialNo) {
+    public void queryTraying(boolean isSerialNo, boolean isJump) {
         String title = iCancelLoadVehicleView.getName();
         String url = "";
         switch (title) {
@@ -36,6 +36,8 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
 
         String serialNo = iCancelLoadVehicleView.getSerialNo();
         String palletCode = iCancelLoadVehicleView.getPalletCode();
+        String loadingNo = iCancelLoadVehicleView.getLoadingNo();
+        String appointNo = iCancelLoadVehicleView.getAppointNo();
         if (TextUtils.isEmpty(serialNo) && isSerialNo) {
             iCancelLoadVehicleView.showMsg("您扫描的识别托盘有误！");
             return;
@@ -49,6 +51,8 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("serialNo", isSerialNo ? serialNo : "");
         jsonObject.put("trayCode", isSerialNo ? "" : palletCode);
+        jsonObject.put("logisticNo", loadingNo);
+        jsonObject.put("appointNo", appointNo);
         HttpRequest.postString(url, jsonObject)
                 .subscribe(new BaseObserver<String>(iCancelLoadVehicleView) {
 
@@ -66,7 +70,8 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
                         }
 
                         JSONArray jsonArray = JSON.parseObject(body).getJSONArray("invLotLocStockDetail");
-                        judgeSuccess(JSON.parseObject(body), jsonArray);
+
+                        judgeSuccess(JSON.parseObject(body), jsonArray, isJump);
                     }
 
                     @Override
@@ -82,12 +87,14 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
 
     }
 
-    private void judgeSuccess(JSONObject jsonObject, JSONArray jsonArray) {
+    private void judgeSuccess(JSONObject jsonObject, JSONArray jsonArray, boolean isJump) {
         if (null == jsonArray || jsonArray.size() == 0) {
             iCancelLoadVehicleView.showMsg(jsonObject.getString("returnMessage"));
             return;
         }
-        iCancelLoadVehicleView.goToDetail(jsonObject);
+        if(isJump){
+            iCancelLoadVehicleView.goToDetail(jsonObject);
+        }
 
     }
 

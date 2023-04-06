@@ -43,6 +43,8 @@ public class CancelLoadVehicleDetailActivity extends BaseActivity implements ICa
     AppCompatTextView tvLocation; //库位
     @BindView(R.id.tv_num)
     AppCompatTextView tvnum; //数量
+    @BindView(R.id.tv_case_qty_all)
+    AppCompatTextView tvCaseQtyAll; //件数
     @BindView(R.id.recyclerview)
     RecyclerView recyclerview; //item
     @BindView(R.id.btn_operate)
@@ -101,7 +103,7 @@ public class CancelLoadVehicleDetailActivity extends BaseActivity implements ICa
         String locCode = jsonObject.getString("locCode");
         tvLocation.setText(TextUtils.isEmpty(locCode) ? jsonObject.getString("locCodeStock") : locCode);
         tvnum.setText(jsonObject.getString("qtyAll"));
-
+        tvCaseQtyAll.setText(jsonObject.getString("caseQtyAll"));
         initAdapter();
         showList(JSON.parseArray(
                 jsonObject.getString("invLotLocStockDetail"), QueryTrayingResponseEntity.InvLotLocStockDetailBean.class));
@@ -156,6 +158,7 @@ public class CancelLoadVehicleDetailActivity extends BaseActivity implements ICa
                 helper.setText(R.id.tv_goods_name, item.getSkuName());
                 helper.setText(R.id.tv_serial_no, item.getSerialNo());
                 helper.setText(R.id.tv_qty, item.getQty() + "");
+                helper.setText(R.id.tv_case_qty, item.getCaseQty() + "");
             }
         };
         recyclerview.setLayoutManager(new LinearLayoutManager(this));

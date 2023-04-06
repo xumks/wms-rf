@@ -12,6 +12,8 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.appcompat.widget.LinearLayoutCompat;
+
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
@@ -34,14 +36,27 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
     CleanEditText etSerialNo; //序列号
     @BindView(R.id.et_pallet_code)
     CleanEditText etPalletCode; //托盘码
+    @BindView(R.id.et_loading_no)
+    CleanEditText etLoadingNo; //装载号
+    @BindView(R.id.et_appoint_no)
+    CleanEditText etAppointNo; //预约单号
     @BindView(R.id.btn_next)
     Button btnNext; //下一步
+    @BindView(R.id.llc_loading_no)
+    LinearLayoutCompat llcLoadingNo; //装载号显示
+    @BindView(R.id.llc_appoint_no)
+    LinearLayoutCompat llcAppointNo; //预约单号显示
 
     private CancelLoadVehiclePresenter palletMovePresenter;
     /**
      * 0:取消装车；1:释放托盘（按托）
      */
     private String title;
+
+    /**
+     * 是否扫描后跳转
+     */
+    private boolean isJump;
 
     public static final String CANCEL_LOAD_VEHICLE = "取货装车";
     public static final String CANCEL_PALLET = "释放托盘(按托)";
@@ -82,7 +97,7 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
         }
         if (!TextUtils.isEmpty(title)) {
             setToolBarTitle(title);
-            showList(null);
+            showList(null, title);
         }
     }
 
@@ -102,7 +117,7 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
                         showMsg("您扫描的识别托盘有误！");
                         return false;
                     }
-                    palletMovePresenter.queryTraying(true);
+                    palletMovePresenter.queryTraying(true, isJump);
                 }
                 return false;
             }
@@ -116,7 +131,7 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
                         showMsg("您扫描的托盘号有误！");
                         return false;
                     }
-                    palletMovePresenter.queryTraying(false);
+                    palletMovePresenter.queryTraying(false, isJump);
                 }
                 return false;
             }
@@ -127,7 +142,7 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_next://操作按钮
-                palletMovePresenter.queryTraying(false);
+                palletMovePresenter.queryTraying(false, true);
                 break;
         }
     }
@@ -143,6 +158,16 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
     }
 
     @Override
+    public String getLoadingNo() {
+        return etLoadingNo.getText().toString().trim();
+    }
+
+    @Override
+    public String getAppointNo() {
+        return etAppointNo.getText().toString().trim();
+    }
+
+    @Override
     public void setSerialNo(String serialNo) {
         etSerialNo.setText(serialNo);
     }
@@ -153,10 +178,20 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
     }
 
     @Override
+    public void setLoadingNo(String loadingNo) {
+        this.etLoadingNo.setText(loadingNo);
+    }
+
+    @Override
+    public void setAppointNo(String appointNo) {
+        this.etAppointNo.setText(appointNo);
+    }
+
+    @Override
     public void cleanData() {
         etSerialNo.setText("");
         etPalletCode.setText("");
-        showList(null);
+        showList(null, title);
     }
 
     @Override
@@ -165,7 +200,14 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
     }
 
     @Override
-    public void showList(QueryTrayingResponseEntity queryTrayingResponseEntity) {
+    public void showList(QueryTrayingResponseEntity queryTrayingResponseEntity, String title) {
+        // 释放托盘时不显示装载号和预约单号
+        if(CANCEL_PALLET.equals(title)){
+            llcLoadingNo.setVisibility(View.GONE);
+            llcAppointNo.setVisibility(View.GONE);
+            // 释放托盘扫描后自动跳转
+            isJump = true;
+        }
         if (null == queryTrayingResponseEntity) {
             setPalletCode("");
         } else {
