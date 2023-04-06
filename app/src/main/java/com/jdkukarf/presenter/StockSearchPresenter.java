@@ -5,10 +5,10 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.google.gson.JsonObject;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
 import com.jdkukarf.view.IStockSearchView;
 
 public class StockSearchPresenter extends BasePresenter {
@@ -18,13 +18,16 @@ public class StockSearchPresenter extends BasePresenter {
         this.iStockSearchView = iStockSearchView;
     }
 
-    public void query() {
+    public void query(boolean isSerialNo) {
 
         switch (iStockSearchView.getSelectTab()) {
             case 0:
-                queryStockByLogisticNo();
+                queryStockByTrayNo(isSerialNo);
                 break;
             case 1:
+                queryStockByLogisticNo();
+                break;
+            case 2:
                 queryStockByLocCode();
                 break;
             default:
@@ -45,7 +48,7 @@ public class StockSearchPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         JSONArray jsonArray = JSON.parseObject(body).getJSONArray("sUinvLotLocStockDetail");
-                        judgeSuccess(JSON.parseObject(body),jsonArray);
+                        judgeSuccess(JSON.parseObject(body), jsonArray);
                     }
 
                 });
@@ -65,19 +68,64 @@ public class StockSearchPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         JSONArray jsonArray = JSON.parseObject(body).getJSONArray("wmsrf_su2_invLotLocStockDetail_responses");
-                        judgeSuccess(JSON.parseObject(body),jsonArray);
+                        judgeSuccess(JSON.parseObject(body), jsonArray);
                     }
 
                 });
 
     }
 
-    private void judgeSuccess(JSONObject jsonObject,JSONArray jsonArray) {
-        if (null == jsonArray || jsonArray.size()==0){
+    private void queryStockByTrayNo(boolean isSerialNo) {
+        // 非空检查
+        if (TextUtils.isEmpty(iStockSearchView.getSerialNo()) && isSerialNo) {
+            iStockSearchView.showMsg("您扫描的识别托盘有误！");
+            return;
+        }
+
+        if (TextUtils.isEmpty(iStockSearchView.getContent()) && !isSerialNo) {
+            iStockSearchView.showMsg("您扫描的托盘码有误！");
+            return;
+        }
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("serailNo", isSerialNo ? iStockSearchView.getSerialNo() : "");//识别托盘
+        jsonObject.put("trayCode", isSerialNo ? "" : iStockSearchView.getContent());//托盘码
+
+        HttpRequest.postString(ApiServer.WMSRF_DC_QueryTraying, jsonObject)
+                .subscribe(new BaseObserver<String>(iStockSearchView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        String tracyCodeByRequest = JSON.parseObject(body).getString("trayCode");
+
+                        iStockSearchView.setContent(tracyCodeByRequest);
+
+                        if (TextUtils.isEmpty(tracyCodeByRequest)) {
+                            iStockSearchView.showMsg("托盘码不能为空！");
+                            return;
+                        }
+
+                        JSONArray jsonArray = JSON.parseObject(body).getJSONArray("wmsrf_su2_invLotLocStockDetail_responses");
+                        if (null == jsonArray || jsonArray.size() == 0) {
+                            iStockSearchView.showMsg(jsonObject.getString("returnMessage"));
+                            return;
+                        }
+                        iStockSearchView.goToTrayNoDetail(jsonObject);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iStockSearchView.playErrorSoundPool();
+                    }
+                });
+    }
+
+    private void judgeSuccess(JSONObject jsonObject, JSONArray jsonArray) {
+        if (null == jsonArray || jsonArray.size() == 0) {
             iStockSearchView.showMsg(jsonObject.getString("returnMessage"));
             return;
         }
         iStockSearchView.goToDetail(jsonObject);
-
     }
 }

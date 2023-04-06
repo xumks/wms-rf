@@ -64,10 +64,17 @@
                     android:textColor="@color/text_color"
                     tools:text="10-02-11"/>
             </androidx.appcompat.widget.LinearLayoutCompat>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="5dp">
 
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:id="@+id/llyt_qty"
-                android:layout_width="0dp"
+                android:layout_width="80dp"
                 android:layout_weight="2"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
@@ -83,6 +90,28 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
+                    android:textSize="18sp"
+                    android:textColor="@color/text_color"
+                    tools:text="2"/>
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/llyt_case_qty"
+                android:layout_width="wrap_content"
+                android:layout_weight="5"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/number"
+                    android:gravity="center_vertical"
+                    android:textSize="18sp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tv_case_qty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:textSize="18sp"
                     android:textColor="@color/text_color"
                     tools:text="1"/>
@@ -136,8 +165,6 @@
                 android:textColor="@color/text_color"
                 tools:text="B软床，D床垫"/>
         </androidx.appcompat.widget.LinearLayoutCompat>
-
-
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
