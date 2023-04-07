@@ -11,6 +11,8 @@ public class StockSearchItemEntity extends BaseEntity {
 
     private Double caseQty;
 
+    private String appointNo;
+
     public String getLocCode() {
         return locCode;
     }
@@ -65,5 +67,13 @@ public class StockSearchItemEntity extends BaseEntity {
 
     public void setCaseQty(Double caseQty) {
         this.caseQty = caseQty;
+    }
+
+    public String getAppointNo() {
+        return appointNo;
+    }
+
+    public void setAppointNo(String appointNo) {
+        this.appointNo = appointNo;
     }
 }

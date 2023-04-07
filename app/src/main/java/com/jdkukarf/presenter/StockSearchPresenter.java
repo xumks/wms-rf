@@ -38,12 +38,13 @@ public class StockSearchPresenter extends BasePresenter {
     }
 
     private void queryStockByLogisticNo() {
-        if (TextUtils.isEmpty(iStockSearchView.getContent())) {
-            iStockSearchView.showMsg("您扫描装载号有误！");
+        if (TextUtils.isEmpty(iStockSearchView.getContent()) && TextUtils.isEmpty(iStockSearchView.getAppointNo())) {
+            iStockSearchView.showMsg("请扫描装载号或预约单号！");
             return;
         }
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("logisticNo", iStockSearchView.getContent());
+        jsonObject.put("appointNo", iStockSearchView.getAppointNo());
         HttpRequest.postString(ApiServer.WMSRF_SU_queryStockByLogisticNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iStockSearchView) {
 

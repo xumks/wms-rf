@@ -46,6 +46,11 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     @BindView(R.id.et_serial_no)
     CleanEditText etSerialNo;
 
+    @BindView(R.id.llyt_appoint_no)
+    LinearLayoutCompat llyt_appoint_no;//label
+    @BindView(R.id.et_appoint_no)
+    CleanEditText etAppointNo;
+
     ArrayList<CustomTabEntity> tabs = new ArrayList<>();
     String[] titles = new String[]{"按托查", "按单查", "按库位查"};
 
@@ -133,10 +138,13 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
         }
 
         if (position == 1) {
+            llyt_appoint_no.setVisibility(View.VISIBLE);
             tv_label.setText(getString(R.string.loading_no));
         } else if (position == 2) {
+            llyt_appoint_no.setVisibility(View.GONE);
             tv_label.setText(getString(R.string.storehouse));
         } else if (position == 0) {
+            llyt_appoint_no.setVisibility(View.GONE);
             tv_label.setText(getString(R.string.pallet_code1));
         }
     }
@@ -161,6 +169,7 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
         Utils.start_Activity(this, StockSearchDetailActivity.class,
                 Utils.getBasicNameValuePair("type", getSelectTab()),
                 Utils.getBasicNameValuePair("content", getContent()),
+                Utils.getBasicNameValuePair("appointNo", getAppointNo()),
                 Utils.getBasicNameValuePair("body", JSON.toJSONString(jsonObject)));
     }
 
@@ -183,5 +192,10 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     public void goToDetailPallet(JSONObject jsonObject) {
         Utils.start_Activity(this, StockSearchDetailPalletActivity.class,
                 Utils.getBasicNameValuePair("body", JSONObject.toJSONString(jsonObject)));
+    }
+
+    @Override
+    public String getAppointNo() {
+        return etAppointNo.getText().toString().trim();
     }
 }

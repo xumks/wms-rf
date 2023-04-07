@@ -26,6 +26,7 @@ import androidx.appcompat.widget.AppCompatTextView;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 
@@ -63,6 +64,8 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
     private List<StockSearchItemEntity> list = new ArrayList<>();
 
     private String type;
+    private String appointNo;
+    private String content;
     private JSONObject jsonObject;
 
     @Override
@@ -82,17 +85,16 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
         Intent intent = getIntent();
         if (null != intent) {
             type = intent.getStringExtra("type");
+            appointNo = intent.getStringExtra("appointNo");
+            content = intent.getStringExtra("content");
             jsonObject = JSONObject.parseObject(intent.getStringExtra("body"));
-
             setDataView();
         }
-
     }
 
     private void setDataView() {
         switch (type) {
             case "0":
-
                 break;
             case "1":
                 setLogisticNoView();
@@ -104,10 +106,17 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
     }
 
     private void setLogisticNoView() {
-        tvLabel.setText(getString(R.string.loading_no));
-        tvContent.setText(jsonObject.getString("logisticNo"));
-        llytLoadingPort.setVisibility(View.VISIBLE);
-        tvLoadingPort.setText(jsonObject.getString("loadPort"));
+        if (!TextUtils.isEmpty(content)) {
+            tvLabel.setText(getString(R.string.loading_no));
+            tvContent.setText(jsonObject.getString("logisticNo"));
+            llytLoadingPort.setVisibility(View.VISIBLE);
+            tvLoadingPort.setText(jsonObject.getString("loadPort"));
+        } else {
+            tvLabel.setText(getString(R.string.reservation_no));
+            tvContent.setText(appointNo);
+            llytLoadingPort.setVisibility(View.GONE);
+        }
+
         tvPalletNumber.setText(jsonObject.getString("trayQty"));
         tvnum.setText(jsonObject.getString("qtyAll"));
         tvCaseQtyAll.setText(jsonObject.getString("caseQty"));
@@ -127,10 +136,6 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
         initAdapter();
         showList(JSON.parseArray(
                 jsonObject.getString("wmsrf_su2_invLotLocStockDetail_responses"), StockSearchItemEntity.class));
-    }
-
-    private void setTrayNoView() {
-
     }
 
     @Override
@@ -163,7 +168,6 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
         adapter.setNewData(this.list);
     }
 
-
     public void initAdapter() {
         adapter = new BaseQuickAdapter<StockSearchItemEntity, BaseViewHolder>(R.layout.item_goods_list_stock_search_detail, list) {
             @Override
@@ -173,13 +177,24 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
                 helper.setText(R.id.tv_case_qty, item.getCaseQty() + "");
                 helper.setText(R.id.tv_goods_type, item.getSkuType());
 
-                switch (type){
+                switch (type) {
                     case "1":
                         helper.setText(R.id.tv_label, getString(R.string.location));
                         helper.setText(R.id.tv_content, item.getLocCode());
-                        helper.getView(R.id.llyt_loading_port).setVisibility(View.GONE);
+
+                        if (!TextUtils.isEmpty(content)) {
+                            helper.getView(R.id.llyt_logistic_no).setVisibility(View.GONE);
+                            helper.getView(R.id.llyt_loading_port).setVisibility(View.GONE);
+                        } else {
+                            helper.getView(R.id.llyt_loading_port).setVisibility(View.VISIBLE);
+                            helper.setText(R.id.tv_loading_port, item.getLoadPort());
+
+                            helper.getView(R.id.llyt_logistic_no).setVisibility(View.VISIBLE);
+                            helper.setText(R.id.actv_logistic_no, item.getLogisticNo());
+                        }
                         break;
                     case "2":
+                        helper.getView(R.id.llyt_logistic_no).setVisibility(View.GONE);
                         helper.setText(R.id.tv_label, getString(R.string.loading_no));
                         helper.setText(R.id.tv_content, item.getLogisticNo());
                         helper.getView(R.id.llyt_loading_port).setVisibility(View.VISIBLE);
