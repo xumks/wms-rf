@@ -99,6 +99,16 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
             }
         });
 
+        etAppointNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                if (actionId == EditorInfo.IME_ACTION_UNSPECIFIED || actionId == EditorInfo.IME_ACTION_DONE) {
+                    stockSearchPresenter.query(false);
+                }
+                return false;
+            }
+        });
+
         etSerialNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
