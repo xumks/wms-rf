@@ -88,7 +88,7 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
                     }
 
                     //置空填充数据
-                    locCode.setText("");
+//                    locCode.setText("");
                     shelvesBySerialNoPresenter.queryBySerialNo();
                 }
                 return false;
