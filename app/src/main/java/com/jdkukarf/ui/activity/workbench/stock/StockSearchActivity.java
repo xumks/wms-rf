@@ -1,5 +1,6 @@
 package com.jdkukarf.ui.activity.workbench.stock;
 
+import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -21,6 +22,8 @@ import com.jdkukarf.widget.CleanEditText;
 import java.util.ArrayList;
 
 import androidx.appcompat.widget.AppCompatTextView;
+import androidx.appcompat.widget.LinearLayoutCompat;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 
@@ -37,8 +40,19 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     @BindView(R.id.btn_next)
     Button btn_next;//按钮
 
+    // 识别托盘
+    @BindView(R.id.scan_pallet)
+    LinearLayoutCompat scan_pallet_compat;
+    @BindView(R.id.et_serial_no)
+    CleanEditText etSerialNo;
+
+    @BindView(R.id.llyt_appoint_no)
+    LinearLayoutCompat llyt_appoint_no;//label
+    @BindView(R.id.et_appoint_no)
+    CleanEditText etAppointNo;
+
     ArrayList<CustomTabEntity> tabs = new ArrayList<>();
-    String[] titles = new String[]{"按单查询", "按库位查询"};
+    String[] titles = new String[]{"按托查", "按单查", "按库位查"};
 
     private StockSearchPresenter stockSearchPresenter;
 
@@ -66,6 +80,7 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
             public void onTabSelect(int position) {
                 selectTab(position);
                 et_content.setText("");
+                etSerialNo.setText("");
             }
 
             @Override
@@ -78,7 +93,31 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (actionId == EditorInfo.IME_ACTION_UNSPECIFIED || actionId == EditorInfo.IME_ACTION_DONE) {
-                    stockSearchPresenter.query();
+                    stockSearchPresenter.query(false);
+                }
+                return false;
+            }
+        });
+
+        etAppointNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                if (actionId == EditorInfo.IME_ACTION_UNSPECIFIED || actionId == EditorInfo.IME_ACTION_DONE) {
+                    stockSearchPresenter.query(false);
+                }
+                return false;
+            }
+        });
+
+        etSerialNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
+                    if (TextUtils.isEmpty(getSerialNo())) {
+                        showMsg("您扫描的识别托盘有误！");
+                        return false;
+                    }
+                    stockSearchPresenter.query(true);
                 }
                 return false;
             }
@@ -89,16 +128,34 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_next://下一步
-                stockSearchPresenter.query();
+                boolean isSerial = false;
+                if (!TextUtils.isEmpty(getSerialNo())) {
+                    isSerial = true;
+                }
+
+                stockSearchPresenter.query(isSerial);
                 break;
         }
     }
 
     private void selectTab(int position) {
-        if (position == 0) {
+        // 控制识别托盘那行显示、隐藏
+        if (position != 0) {
+            scan_pallet_compat.setVisibility(View.GONE);
+        } else {
+            scan_pallet_compat.setVisibility(View.VISIBLE);
+            setScanPalletOnFocus();
+        }
+
+        if (position == 1) {
+            llyt_appoint_no.setVisibility(View.VISIBLE);
             tv_label.setText(getString(R.string.loading_no));
-        } else if (position == 1) {
+        } else if (position == 2) {
+            llyt_appoint_no.setVisibility(View.GONE);
             tv_label.setText(getString(R.string.storehouse));
+        } else if (position == 0) {
+            llyt_appoint_no.setVisibility(View.GONE);
+            tv_label.setText(getString(R.string.pallet_code1));
         }
     }
 
@@ -113,10 +170,42 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     }
 
     @Override
+    public void setContent(String content) {
+        et_content.setText(content);
+    }
+
+    @Override
     public void goToDetail(JSONObject jsonObject) {
         Utils.start_Activity(this, StockSearchDetailActivity.class,
                 Utils.getBasicNameValuePair("type", getSelectTab()),
                 Utils.getBasicNameValuePair("content", getContent()),
+                Utils.getBasicNameValuePair("appointNo", getAppointNo()),
                 Utils.getBasicNameValuePair("body", JSON.toJSONString(jsonObject)));
+    }
+
+    // 识别托盘获取焦点
+    public void setScanPalletOnFocus() {
+        getWindow().getDecorView().post(new Runnable() {
+            public void run() {
+                etSerialNo.clearFocus();
+                etSerialNo.requestFocus();
+            }
+        });
+    }
+
+    @Override
+    public String getSerialNo() {
+        return etSerialNo.getText().toString().trim();
+    }
+
+    @Override
+    public void goToDetailPallet(JSONObject jsonObject) {
+        Utils.start_Activity(this, StockSearchDetailPalletActivity.class,
+                Utils.getBasicNameValuePair("body", JSONObject.toJSONString(jsonObject)));
+    }
+
+    @Override
+    public String getAppointNo() {
+        return etAppointNo.getText().toString().trim();
     }
 }

@@ -16,6 +16,53 @@
         app:tl_indicator_corner_radius="19dp"
         app:tl_tab_padding="20dp" />
 
+    <!-- 识别托盘 -->
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/scan_pallet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        android:layout_margin="@dimen/dp_10"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tv_scan_pallet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:textSize="18sp"
+            android:text="@string/scan_pallet" />
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/ed_select_line"
+            android:orientation="horizontal"
+            android:layout_gravity="center_vertical">
+
+            <com.jdkukarf.widget.CleanEditText
+                android:id="@+id/et_serial_no"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/hint_scan_input"
+                android:imeOptions="actionDone"
+                android:nextFocusDown="@id/et_serial_no"
+                android:nextFocusForward="@id/et_serial_no"
+                android:nextFocusLeft="@id/et_serial_no"
+                android:nextFocusRight="@id/et_serial_no"
+                android:nextFocusUp="@id/et_serial_no"
+                android:padding="5dp"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:textColor="@color/text_color"
+                android:textColorHint="@color/text_color_hint" />
+        </LinearLayout>
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <!-- 托盘号/装载号/库位号-->
     <androidx.appcompat.widget.LinearLayoutCompat
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -28,8 +75,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:textSize="18sp"
-            tools:text="装载号：" />
-
+            tools:text="@string/loadingNo" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -59,6 +105,51 @@
         </LinearLayout>
     </androidx.appcompat.widget.LinearLayoutCompat>
 
+    <!-- 预约单号 -->
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/llyt_appoint_no"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/dp_10"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/et_appoint_no_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:textSize="18sp"
+            android:text="@string/reservation_no" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/ed_select_line"
+            android:orientation="horizontal"
+            android:layout_gravity="center_vertical">
+
+            <com.jdkukarf.widget.CleanEditText
+                android:id="@+id/et_appoint_no"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/hint_scan_input"
+                android:imeOptions="actionDone"
+                android:nextFocusDown="@id/et_appoint_no"
+                android:nextFocusForward="@id/et_appoint_no"
+                android:nextFocusLeft="@id/et_appoint_no"
+                android:nextFocusRight="@id/et_appoint_no"
+                android:nextFocusUp="@id/et_appoint_no"
+                android:padding="5dp"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:textColor="@color/text_color"
+                android:textColorHint="@color/text_color_hint" />
+        </LinearLayout>
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <!-- 取货装车 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

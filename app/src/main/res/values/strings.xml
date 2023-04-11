@@ -64,6 +64,7 @@
     <string name="serialNotRepeat">序列号已存在</string>
     <string name="pallet">识别托盘：</string>
     <string name="trackNo">跟&#8194;踪&#8194;号：</string>
+    <string name="traceId">跟踪号：</string>
     <string name="serialNoLong">序&#8194;列&#8194;号：</string>
     <string name="asnQty">收&#8194;货&#8194;数：</string>
     <string name="serialNo">序列号：</string>
@@ -291,4 +292,10 @@
     <string name="elevator_task">提升机任务：</string>
     <string name="abnormal_handling">异常处理</string>
     <string name="package_num">包装件数：</string>
+
+
+    <string name="load_vehicle">取货装车</string>
+    <string name="pallet_status">托盘状态：</string>
+
+
 </resources>

@@ -2,6 +2,7 @@ package com.jdkukarf.ui.activity.workbench.stock;
 
 import android.content.Intent;
 import android.text.TextUtils;
+import android.view.View;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
@@ -10,7 +11,9 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import com.jdkukarf.R;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
+import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.StockSearchDetailPalletPresenter;
+import com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity;
 import com.jdkukarf.view.IStockSearchDetailPalletView;
 
 import java.util.ArrayList;
@@ -21,6 +24,7 @@ import androidx.appcompat.widget.AppCompatTextView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import butterknife.BindView;
+import butterknife.OnClick;
 
 /**
  * Description:备货查询详情--托盘
@@ -39,6 +43,13 @@ public class StockSearchDetailPalletActivity extends BaseActivity implements ISt
     AppCompatTextView tvnum; //数量
     @BindView(R.id.recyclerview)
     RecyclerView recyclerview; //item
+
+    @BindView(R.id.tv_case_qty_all)
+    AppCompatTextView caseQtyAll; // 件数
+    @BindView(R.id.tv_customer_name)
+    AppCompatTextView customerName; // 客户名称
+    @BindView(R.id.tv_pallet_status)
+    AppCompatTextView palletStatus; // 托盘状态
 
     private StockSearchDetailPalletPresenter stockSearchDetailPalletPresenter;
     private BaseQuickAdapter<QueryTrayingResponseEntity.InvLotLocStockDetailBean, BaseViewHolder> adapter;
@@ -76,6 +87,9 @@ public class StockSearchDetailPalletActivity extends BaseActivity implements ISt
         String locCode = jsonObject.getString("locCode");
         tvLocation.setText(TextUtils.isEmpty(locCode) ? jsonObject.getString("locCodeStock") : locCode);
         tvnum.setText(jsonObject.getString("qtyAll"));
+        caseQtyAll.setText(jsonObject.getString("caseQtyAll"));
+        customerName.setText(jsonObject.getString("customerName"));
+        palletStatus.setText(jsonObject.getString("trayStatus"));
 
         initAdapter();
         showList(JSON.parseArray(
@@ -84,6 +98,20 @@ public class StockSearchDetailPalletActivity extends BaseActivity implements ISt
 
     @Override
     protected void setListener() {
+    }
+
+    @OnClick({R.id.load_vehicle})
+    void onClick(View v) {
+        switch (v.getId()) {
+            case R.id.load_vehicle: {// 序列号加入
+                goToCancelLoadVehicle();
+                break;
+            }
+        }
+    }
+
+    public void goToCancelLoadVehicle() {
+        Utils.start_Activity(this, CancelLoadVehicleActivity.class, Utils.getBasicNameValuePair("title", "取货装车"));
     }
 
     @Override
@@ -101,6 +129,7 @@ public class StockSearchDetailPalletActivity extends BaseActivity implements ISt
                 helper.setText(R.id.tv_goods_name, item.getSkuName());
                 helper.setText(R.id.tv_serial_no, item.getSerialNo());
                 helper.setText(R.id.tv_qty, item.getQty() + "");
+                helper.setText(R.id.tv_case_qty, item.getCaseQty() + "");
             }
         };
         recyclerview.setLayoutManager(new LinearLayoutManager(this));

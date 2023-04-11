@@ -8,6 +8,7 @@ import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
 import com.jdkukarf.view.IShelvesBySerialNoView;
 
 public class ShelvesBySerialNoPresenter extends BasePresenter {
@@ -23,13 +24,13 @@ public class ShelvesBySerialNoPresenter extends BasePresenter {
             iShelvesBySerialNoView.showMsg("请输入上架库位");
             return;
         }
-        if (iShelvesBySerialNoView.getTraceId().isEmpty()) {
-            iShelvesBySerialNoView.showMsg("未查询到识别托盘对应的跟踪号");
-            return;
-        }
+//        if (iShelvesBySerialNoView.getTraceId().isEmpty()) {
+//            iShelvesBySerialNoView.showMsg("未查询到识别托盘对应的跟踪号");
+//            return;
+//        }
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("paLoc", iShelvesBySerialNoView.getPaLoc());
-        jsonObject.put("traceId", iShelvesBySerialNoView.getTraceId());
+        jsonObject.put("traceIds",iShelvesBySerialNoView.getAdapterData());
         HttpRequest.postString(ApiServer.savePutAwayTaskByTraceID, jsonObject)
                 .subscribe(new BaseObserver<String>(iShelvesBySerialNoView) {
 
@@ -40,6 +41,12 @@ public class ShelvesBySerialNoPresenter extends BasePresenter {
                         iShelvesBySerialNoView.showMsg("上架成功！");
                     }
 
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iShelvesBySerialNoView.requestFocus();
+                        iShelvesBySerialNoView.playErrorSoundPool();
+                    }
                 });
 
     }
@@ -58,8 +65,14 @@ public class ShelvesBySerialNoPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iShelvesBySerialNoView.setTraceId(JSON.parseObject(body).getString("traceId"));
                         iShelvesBySerialNoView.setLocCode(JSON.parseObject(body).getString("locCode"));
+                        iShelvesBySerialNoView.addAdapterData(body);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iShelvesBySerialNoView.playErrorSoundPool();
                     }
 
                 });

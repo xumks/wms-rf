@@ -9,6 +9,10 @@ public class StockSearchItemEntity extends BaseEntity {
     private String logisticNo;
     private String loadPort;
 
+    private Double caseQty;
+
+    private String appointNo;
+
     public String getLocCode() {
         return locCode;
     }
@@ -55,5 +59,21 @@ public class StockSearchItemEntity extends BaseEntity {
 
     public void setLoadPort(String loadPort) {
         this.loadPort = loadPort;
+    }
+
+    public Double getCaseQty() {
+        return caseQty;
+    }
+
+    public void setCaseQty(Double caseQty) {
+        this.caseQty = caseQty;
+    }
+
+    public String getAppointNo() {
+        return appointNo;
+    }
+
+    public void setAppointNo(String appointNo) {
+        this.appointNo = appointNo;
     }
 }
