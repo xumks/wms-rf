@@ -236,4 +236,8 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
         }
     }
 
+    @Override
+    public boolean isPlaySoundPool() {
+        return true;
+    }
 }

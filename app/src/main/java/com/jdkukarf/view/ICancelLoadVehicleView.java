@@ -30,4 +30,6 @@ public interface ICancelLoadVehicleView extends IBaseNetView {
     void goToDetail(JSONObject jsonObject);
 
     String getName();
+
+    void playErrorSoundPool();
 }
