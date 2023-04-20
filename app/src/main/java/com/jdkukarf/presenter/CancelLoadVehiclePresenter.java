@@ -40,11 +40,13 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
         String appointNo = iCancelLoadVehicleView.getAppointNo();
         if (TextUtils.isEmpty(serialNo) && isSerialNo) {
             iCancelLoadVehicleView.showMsg("您扫描的识别托盘有误！");
+            iCancelLoadVehicleView.playErrorSoundPool();
             return;
         }
 
         if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
             iCancelLoadVehicleView.showMsg("您扫描的托盘号有误！");
+            iCancelLoadVehicleView.playErrorSoundPool();
             return;
         }
 
@@ -66,6 +68,7 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
 
                         if (TextUtils.isEmpty(JSON.parseObject(body).getString("trayCode"))) {
                             iCancelLoadVehicleView.showMsg("托盘号不能为空！");
+                            iCancelLoadVehicleView.playErrorSoundPool();
                             return;
                         }
 
@@ -82,6 +85,7 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
                         }else{
                             iCancelLoadVehicleView.setSerialNo("");
                         }
+                        iCancelLoadVehicleView.playErrorSoundPool();
                     }
                 });
 
