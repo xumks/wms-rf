@@ -52,6 +52,10 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
      * 0:取消装车；1:释放托盘（按托）
      */
     private String title;
+    // 装载号
+    private String logisticNo;
+    // 预约单号
+    private String appointNo;
 
     /**
      * 是否扫描后跳转
@@ -94,10 +98,20 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
     protected void initView() {
         if (null != getIntent()) {
             title = getIntent().getStringExtra("title");
+            logisticNo = getIntent().getStringExtra("logisticNo");
+            appointNo = getIntent().getStringExtra("appointNo");
         }
         if (!TextUtils.isEmpty(title)) {
             setToolBarTitle(title);
             showList(null, title);
+        }
+
+        if (!TextUtils.isEmpty(logisticNo)) {
+            setLoadingNo(logisticNo);
+        }
+
+        if (!TextUtils.isEmpty(appointNo)) {
+            setAppointNo(appointNo);
         }
     }
 

@@ -153,7 +153,10 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
     }
 
     public void goToCancelLoadVehicle() {
-        Utils.start_Activity(this, CancelLoadVehicleActivity.class, Utils.getBasicNameValuePair("title", "取货装车"));
+        Utils.start_Activity(this, CancelLoadVehicleActivity.class,
+                Utils.getBasicNameValuePair("title", "取货装车"),
+                Utils.getBasicNameValuePair("logisticNo", content),
+                Utils.getBasicNameValuePair("appointNo", appointNo));
     }
 
     @Override
