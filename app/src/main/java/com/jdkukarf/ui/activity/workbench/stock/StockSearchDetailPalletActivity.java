@@ -81,19 +81,22 @@ public class StockSearchDetailPalletActivity extends BaseActivity implements ISt
     }
 
     private void setView() {
-        tvPalletCode.setText(jsonObject.getString("trayCode"));
-        tvLoadingNo.setText(jsonObject.getString("logisticNo"));
-        tvLoadingPort.setText(jsonObject.getString("loadPort"));
+        tvPalletCode.setText(TextUtils.isEmpty(jsonObject.getString("trayCode"))?"":jsonObject.getString("trayCode"));
+        tvLoadingNo.setText(TextUtils.isEmpty(jsonObject.getString("logisticNo"))?"":jsonObject.getString("logisticNo"));
+        tvLoadingPort.setText(TextUtils.isEmpty(jsonObject.getString("loadPort"))?"":jsonObject.getString("loadPort"));
         String locCode = jsonObject.getString("locCode");
         tvLocation.setText(TextUtils.isEmpty(locCode) ? jsonObject.getString("locCodeStock") : locCode);
-        tvnum.setText(jsonObject.getString("qtyAll"));
-        caseQtyAll.setText(jsonObject.getString("caseQtyAll"));
-        customerName.setText(jsonObject.getString("customerName"));
-        palletStatus.setText(jsonObject.getString("trayStatus"));
+        tvnum.setText(TextUtils.isEmpty(jsonObject.getString("qtyAll"))?"":jsonObject.getString("qtyAll"));
+        caseQtyAll.setText(TextUtils.isEmpty(jsonObject.getString("caseQtyAll"))?"":jsonObject.getString("caseQtyAll"));
+        customerName.setText(TextUtils.isEmpty(jsonObject.getString("customerName"))?"":jsonObject.getString("customerName"));
+        palletStatus.setText(TextUtils.isEmpty(jsonObject.getString("trayStatus"))?"":jsonObject.getString("trayStatus"));
 
         initAdapter();
-        showList(JSON.parseArray(
-                jsonObject.getString("invLotLocStockDetail"), QueryTrayingResponseEntity.InvLotLocStockDetailBean.class));
+        List<QueryTrayingResponseEntity.InvLotLocStockDetailBean> parseArray = JSON.parseArray(jsonObject.getString("invLotLocStockDetail"), QueryTrayingResponseEntity.InvLotLocStockDetailBean.class);
+
+        if (null != parseArray || parseArray.size() > 0) {
+            showList(parseArray);
+        }
     }
 
     @Override

@@ -90,10 +90,18 @@ public class StockSearchPresenter extends BasePresenter {
             return;
         }
 
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("serailNo", isSerialNo ? iStockSearchView.getSerialNo() : "");//识别托盘
-        jsonObject.put("trayCode", isSerialNo ? "" : iStockSearchView.getContent());//托盘码
+        if (isSerialNo) {
+            // 序列号
+            queryTrayBySerialNo(iStockSearchView.getSerialNo());
+        } else {
+            // 托盘号
+            queryDetailStock(iStockSearchView.getContent());
+        }
+    }
 
+    public void queryTrayBySerialNo(String serialNo){
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("serailNo", serialNo);//识别托盘
         HttpRequest.postString(ApiServer.WMSRF_DC_QueryTraying, jsonObject)
                 .subscribe(new BaseObserver<String>(iStockSearchView) {
 
@@ -127,17 +135,25 @@ public class StockSearchPresenter extends BasePresenter {
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("trayCode", palletCode);
+        jsonObject.put("trayStatusFlag", "Y");
         HttpRequest.postString(ApiServer.WMSRF_SU_queryDetailStock, jsonObject)
                 .subscribe(new BaseObserver<String>(iStockSearchView) {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        JSONArray jsonArray = JSON.parseObject(body).getJSONArray("invLotLocStockDetail");
-                        if (null == jsonArray || jsonArray.size() == 0) {
-                            iStockSearchView.showMsg(jsonObject.getString("returnMessage"));
-                            return;
-                        }
-                        iStockSearchView.goToDetailPallet(JSON.parseObject(body));
+                        JSONObject parseObject = JSON.parseObject(body);
+//                        JSONArray jsonArray = JSON.parseObject(body).getJSONArray("invLotLocStockDetail");
+//                        if (null == jsonArray || jsonArray.size() == 0) {
+//                            iStockSearchView.showMsg(parseObject.getString("returnMessage"));
+//                            return;
+//                        }
+                        iStockSearchView.goToDetailPallet(parseObject);
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iStockSearchView.playErrorSoundPool();
                     }
 
                 });
