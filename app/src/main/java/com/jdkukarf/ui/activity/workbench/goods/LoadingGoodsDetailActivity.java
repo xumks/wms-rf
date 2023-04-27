@@ -327,6 +327,11 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
         } else {
             serialDetail.setQty(1);
         }
+
+        if (serialDetail.getQty() <= 0) {
+            serialDetail.setQty(1);
+        }
+
         adapter.addData(serialDetail);
         tv_serialNumber.setText("" + adapter.getData().size());
         for (AsnDetailsEntity item : asnDetails) {
