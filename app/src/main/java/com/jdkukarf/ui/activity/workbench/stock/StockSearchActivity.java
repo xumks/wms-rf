@@ -208,4 +208,9 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     public String getAppointNo() {
         return etAppointNo.getText().toString().trim();
     }
+
+    @Override
+    public boolean isPlaySoundPool() {
+        return true;
+    }
 }
