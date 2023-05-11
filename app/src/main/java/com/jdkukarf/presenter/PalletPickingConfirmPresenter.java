@@ -89,13 +89,13 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
         jsonObject.put("ownerCode", item.getOwnerCode());
 
         Log.d(TAG,"调用WMSRF_PK_GetInvBySerialNo接口（入参处理包含工单转换）："+iPalletPickingConfirmView.getTime());
-        HttpRequest.postString(ApiServer.WMSRF_PK_GetInvBySerialNo, jsonObject)
+        HttpRequest.postString(ApiServer.WMSRF_PK_ScanSerialNoAutoConfirm, jsonObject)
                 .subscribe(new BaseObserver<String>(iPalletPickingConfirmView) {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iPalletPickingConfirmView.showMsg("拣货成功！");
-                        Log.d(TAG,"调用WMSRF_PK_GetInvBySerialNo接口（成功）："+iPalletPickingConfirmView.getTime());
+                        Log.d(TAG,"调用WMSRF_PK_ScanSerialNoAutoConfirm接口（成功）："+iPalletPickingConfirmView.getTime());
                         item.setLocCode(JSON.parseObject(body).getString("locCode"));
                         item.setDef4(JSON.parseObject(body).getString("def4"));
                         item.setDef5(JSON.parseObject(body).getString("def5"));
@@ -108,7 +108,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {
                         super.onCodeError(t);
-                        Log.d(TAG, "调用WMSRF_PK_GetInvBySerialNo接口（失败）：" + iPalletPickingConfirmView.getTime());
+                        Log.d(TAG, "调用WMSRF_PK_ScanSerialNoAutoConfirm接口（失败）：" + iPalletPickingConfirmView.getTime());
                         iPalletPickingConfirmView.initView();
                         iPalletPickingConfirmView.playErrorSoundPool();
                     }
@@ -116,7 +116,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                     @Override
                     public void onError(Throwable e) {
                         super.onError(e);
-                        Log.d(TAG,"调用WMSRF_PK_GetInvBySerialNo接口（失败）："+iPalletPickingConfirmView.getTime());
+                        Log.d(TAG,"调用WMSRF_PK_ScanSerialNoAutoConfirm接口（失败）："+iPalletPickingConfirmView.getTime());
                         iPalletPickingConfirmView.initView();
                         iPalletPickingConfirmView.playErrorSoundPool();
                     }
