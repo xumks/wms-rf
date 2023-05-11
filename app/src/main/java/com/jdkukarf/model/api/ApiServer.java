@@ -221,6 +221,8 @@ public class ApiServer {
     public static String RFLoadConfirm = "rfweb/rfController/RFLoadConfirm.shtml";
     //调拨拣货接口
     public static String RFTransferpk = "rfweb/rfController/rfTransferPk.shtml";
+    // 拣货扫描序列号，自动结单
+    public static String WMSRF_PK_ScanSerialNoAutoConfirm = "rfweb/rfController/WMSRF_PK_ScanSerialNoAutoConfirm.shtml";
     /**
      * 移库接口
      **/
