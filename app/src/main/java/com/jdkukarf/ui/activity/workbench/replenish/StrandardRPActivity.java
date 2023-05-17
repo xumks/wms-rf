@@ -50,6 +50,13 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
     @BindView(R.id.btn_next)
     Button btn_next;
 
+    // 库区范围
+    @BindView(R.id.ed_zoneOne)
+    CleanEditText ed_zoneOne;
+
+    @BindView(R.id.ed_zoneTwo)
+    CleanEditText ed_zoneTwo;
+
     private StandardRpPresenter standardRpPresenter;
 
     private BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver() {
@@ -251,5 +258,25 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
         if (mBroadcastReceiver != null) {
             unregisterReceiver(mBroadcastReceiver);
         }
+    }
+
+    /**
+     * 库区范围1
+     *
+     * @return
+     */
+    @Override
+    public String getZoneCodeOne(){
+        return ed_zoneOne.getText().toString().trim();
+    }
+
+    /**
+     * 库区范围2
+     *
+     * @return
+     */
+    @Override
+    public String getZoneCodeTwo(){
+        return ed_zoneTwo.getText().toString().trim();
     }
 }

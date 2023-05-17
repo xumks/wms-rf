@@ -50,4 +50,18 @@ public interface IStandardRPView extends IBaseNetView {
      * @return
      */
     String getTargetLoc();
+
+    /**
+     * 库区范围1
+     *
+     * @return
+     */
+    String getZoneCodeOne();
+
+    /**
+     * 库区范围2
+     *
+     * @return
+     */
+    String getZoneCodeTwo();
 }

@@ -32,8 +32,17 @@ public class StandardRpPresenter extends BasePresenter {
         String rpPlanNo = iStandardRPView.getRpPlanNo();
         String skuCode = iStandardRPView.getSkuCode();
         String targetLoc = iStandardRPView.getTargetLoc();
+        String zoneCodeOne = iStandardRPView.getZoneCodeOne();
+        String zoneCodeTwo = iStandardRPView.getZoneCodeTwo();
 
-        if(TextUtils.isEmpty(rpNo) && TextUtils.isEmpty(rpTaskId) && TextUtils.isEmpty(rpPlanNo) && TextUtils.isEmpty(skuCode) && TextUtils.isEmpty(targetLoc)){
+        if (TextUtils.isEmpty(rpNo)
+                && TextUtils.isEmpty(rpTaskId)
+                && TextUtils.isEmpty(rpPlanNo)
+                && TextUtils.isEmpty(skuCode)
+                && TextUtils.isEmpty(targetLoc)
+                && TextUtils.isEmpty(zoneCodeOne)
+                && TextUtils.isEmpty(zoneCodeTwo)
+        ) {
             iStandardRPView.showMsg("请输入查询条件！");
             return;
         }
@@ -44,28 +53,9 @@ public class StandardRpPresenter extends BasePresenter {
         jsonObject.put("rpPlanNo", rpPlanNo);
         jsonObject.put("skuCode", skuCode);
         jsonObject.put("targetLoc", targetLoc);
+        jsonObject.put("zoneCodeOne", zoneCodeOne);
+        jsonObject.put("zoneCodeTwo", zoneCodeTwo);
 
         iStandardRPView.openConfirmActivity(JSON.toJSONString(jsonObject));//进入到装车确认页面
-
-//        HttpRequest.postString(ApiServer.WMSRF_RP_QueryTask, jsonObject)
-//                .subscribe(new BaseObserver<String>(iStandardRPView) {
-//                    @Override
-//                    protected void onSucceesBaseBean(String body) {
-//
-//                        iStandardRPView.openConfirmActivity(body);//进入到装车确认页面
-//                    }
-//
-//                    @Override
-//                    protected void onCodeError(ResponseBaseBean t) {
-//                        super.onCodeError(t);
-//                        iStandardRPView.playErrorSoundPool();
-//                    }
-//
-//                    @Override
-//                    public void onError(Throwable e) {
-//                        super.onError(e);
-//                        iStandardRPView.playErrorSoundPool();
-//                    }
-//                });
     }
 }
