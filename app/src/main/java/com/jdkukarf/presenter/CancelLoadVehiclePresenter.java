@@ -9,6 +9,7 @@ import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
 import com.jdkukarf.view.ICancelLoadVehicleView;
 
 import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_LOAD_VEHICLE;
@@ -85,6 +86,12 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
                         }else{
                             iCancelLoadVehicleView.setSerialNo("");
                         }
+                        iCancelLoadVehicleView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
                         iCancelLoadVehicleView.playErrorSoundPool();
                     }
                 });
