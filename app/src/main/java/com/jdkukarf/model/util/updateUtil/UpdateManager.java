@@ -55,14 +55,24 @@ public class UpdateManager {
             dir.mkdir();
         }
         File file = new File(path);
-        if(!file.exists()){
-            try{
-                file.createNewFile();
-            }catch (Exception e){
-
-            }
-        }else {
+        if(file.exists()){
             file.delete();
         }
+
+        try {
+            file.createNewFile();
+        } catch (Exception e) {
+
+        }
+
+//        if(!file.exists()){
+//            try{
+//                file.createNewFile();
+//            }catch (Exception e){
+//
+//            }
+//        }else {
+//            file.delete();
+//        }
     }
 }
