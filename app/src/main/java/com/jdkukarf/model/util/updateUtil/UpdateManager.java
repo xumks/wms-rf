@@ -61,6 +61,8 @@ public class UpdateManager {
             }catch (Exception e){
 
             }
+        }else {
+            file.delete();
         }
     }
 }
