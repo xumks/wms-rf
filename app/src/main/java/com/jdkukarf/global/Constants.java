@@ -21,6 +21,7 @@ public class Constants {
 
     // 系统语言 英语：en  中文：zh
     public static String SYSTEM_LANGUAGE = "zh";
+
     /**
      * 语言类型
      */
@@ -48,7 +49,7 @@ public class Constants {
     public static final String NOT_BASE_WH = "NOT_BASE_WH";//非园区仓完工
     public static final String REPLENISH_GOODS = "REPLENISH_GOODS";//补货
     //数量
-    public static final String DECIMAL_QUANTITY = "DECIMAL_QUANTITY" ;
+    public static final String DECIMAL_QUANTITY = "DECIMAL_QUANTITY";
 
     public static final int BLUETOOTH_CODE = 1111;//打开蓝牙
 
@@ -83,16 +84,20 @@ public class Constants {
 
     //测试环境
     public static String HostUrlTest = "http://10.5.164.31:4445/wms-web/";
-        public static String HostUrlUat = "http://uat-wms.k8s.kukasofa.com:8080/wms-web/";
+    public static String HostUrlUat = "http://uat-wms.k8s.kukasofa.com:8080/wms-web/";
     //生产环境
     public static String HostUrlProduction = "https://wms.kukasofa.com/wms-web/";
-//    public static String HostUrlProduction = "http://10.5.161.141:2000/wms-web/";
-//    public static String HostUrlProduction = "https://wms-uat.kukasofa.com:9443/wms-web/";
+    //    public static String HostUrlProduction = "http://10.5.161.141:2000/wms-web/";
+    //    public static String HostUrlProduction = "https://wms-uat.kukasofa.com:9443/wms-web/";
 
     //测试环境
-//    public static String HostUrlSapTest = "http://47.99.55.72/sap_rf_web_test/";
+    //    public static String HostUrlSapTest = "http://47.99.55.72/sap_rf_web_test/";
     public static String HostUrlSapTest = "http://47.99.55.72/rf_web/";
     public static String HostUrlSapTestLocal = "http://192.168.1.110:8081/chainwork-wms-rf-web/";
+
+    // SUP-WMS PROD
+    public static String HOST_URL_SUP_WMS = "https://supwms.kukasofa.com/wms-web/";
+    public static String HOST_URL_SUP_WMS_UAT = "http://uat-sup-wms.k8s.kukasofa.com:8080/wms-web/";
 
     public static Long currentTime = 0l;
 

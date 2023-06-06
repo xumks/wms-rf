@@ -60,24 +60,34 @@ public class ServerChangeActivity extends BaseActivity {
 
     @Override
     protected void initData() {
+        ItemEntity jdcWms = new ItemEntity();
+        jdcWms.setTitle("基地仓WMS");
+        jdcWms.setRemark("ServerChange");
+        ItemEntity supWms = new ItemEntity();
+        supWms.setTitle("供应商WMS");
+        supWms.setRemark("ServerChange");
+
+        dataLiset.add(jdcWms);
+        dataLiset.add(supWms);
+        adapter.setNewData(dataLiset);
+
         if (App.isDebug) {
             if (TextUtils.isEmpty(Utils.getStringValue(this, Constants.HOSTURL))) {
                 et_change.setText(ApiServer.HostUrl);
             } else {
                 et_change.setText(Utils.getStringValue(this, Constants.HOSTURL));
             }
-            ItemEntity item1 = new ItemEntity();
-            item1.setTitle("测试环境");
-            item1.setRemark("ServerChange");
-            ItemEntity item2 = new ItemEntity();
-            item2.setTitle("UAT环境");
-            item2.setRemark("ServerChange");
-            ItemEntity item3 = new ItemEntity();
-            item3.setTitle("生产环境");
-            item3.setRemark("ServerChange");
-            dataLiset.add(item1);
-            dataLiset.add(item2);
-            dataLiset.add(item3);
+
+            ItemEntity jdcWmsUat = new ItemEntity();
+            jdcWmsUat.setTitle("基地仓WMS UAT环境");
+            jdcWmsUat.setRemark("ServerChange");
+
+            ItemEntity supWmsUat = new ItemEntity();
+            supWmsUat.setTitle("供应商WMS UAT环境");
+            supWmsUat.setRemark("ServerChange");
+
+            dataLiset.add(jdcWmsUat);
+            dataLiset.add(supWmsUat);
             adapter.setNewData(dataLiset);
         } else {
             if (TextUtils.isEmpty(Utils.getStringValue(this, Constants.HOSTURL))) {
@@ -85,7 +95,7 @@ public class ServerChangeActivity extends BaseActivity {
             } else {
                 et_change.setText(Utils.getStringValue(this, Constants.HOSTURL));
             }
-            mRecyclerView.setVisibility(View.GONE);
+//            mRecyclerView.setVisibility(View.GONE);
         }
     }
 
@@ -108,13 +118,16 @@ public class ServerChangeActivity extends BaseActivity {
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 switch (position) {
                     case 0:
-                        ApiServer.HostUrl = Constants.HostUrlTest;
+                        ApiServer.HostUrl = Constants.HostUrlProduction;
                         break;
                     case 1:
-                        ApiServer.HostUrl = Constants.HostUrlUat;
+                        ApiServer.HostUrl = Constants.HOST_URL_SUP_WMS;
                         break;
                     case 2:
-                        ApiServer.HostUrl = Constants.HostUrlProduction;
+                        ApiServer.HostUrl = Constants.HostUrlUat;
+                        break;
+                    case 3:
+                        ApiServer.HostUrl = Constants.HOST_URL_SUP_WMS_UAT;
                         break;
                 }
                 Utils.showLongToast(getApplicationContext(), "已修改为" + ((ItemEntity) adapter.getItem(position)).getTitle());
