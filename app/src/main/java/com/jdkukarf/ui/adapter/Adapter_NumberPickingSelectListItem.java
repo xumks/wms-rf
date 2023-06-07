@@ -1,6 +1,7 @@
 package com.jdkukarf.ui.adapter;
 
 import android.text.Html;
+import android.text.TextUtils;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
@@ -19,7 +20,7 @@ public class Adapter_NumberPickingSelectListItem extends BaseQuickAdapter<Serial
     protected void convert(BaseViewHolder helper, SerialDetailRequest item) {
         helper.setText(R.id.tv_orderNo, "货号：" + item.getDef4() + "/" + item.getSkuCode());
         helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">序列号：</font>" +
-                item.getSerialNo()));
+                (TextUtils.isEmpty(item.getSerialNo())?item.getParentSerialNo():item.getSerialNo())));
         helper.setText(R.id.textView01, Html.fromHtml("<font color=\"#999999\">商品名称：</font>" +
                 item.getSkuName()));
         helper.setText(R.id.textView1, Html.fromHtml("<font color=\"#999999\">番号：</font>" +
