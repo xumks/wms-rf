@@ -156,6 +156,12 @@ public class StockSearchPresenter extends BasePresenter {
                         iStockSearchView.playErrorSoundPool();
                     }
 
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iStockSearchView.playErrorSoundPool();
+                    }
+
                 });
 
     }
