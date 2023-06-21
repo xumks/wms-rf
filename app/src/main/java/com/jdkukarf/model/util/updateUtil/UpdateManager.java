@@ -54,25 +54,16 @@ public class UpdateManager {
         if(!dir.exists()){
             dir.mkdir();
         }
-        File file = new File(path);
-        if(file.exists()){
-            file.delete();
-        }
 
         try {
+            File file = new File(path);
+            if (file.exists()) {
+                file.delete();
+            }
+
             file.createNewFile();
         } catch (Exception e) {
-
+            Log.e("创建文件失败", "创建文件失败");
         }
-
-//        if(!file.exists()){
-//            try{
-//                file.createNewFile();
-//            }catch (Exception e){
-//
-//            }
-//        }else {
-//            file.delete();
-//        }
     }
 }

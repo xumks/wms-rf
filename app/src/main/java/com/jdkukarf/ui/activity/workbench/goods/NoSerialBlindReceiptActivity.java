@@ -252,4 +252,9 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
         adapter.setRemove(b);
         adapter.notifyDataSetChanged();
     }
+
+    @Override
+    public void resetQtyMap(){
+        qtyMap = new HashMap<>();
+    }
 }

@@ -103,6 +103,19 @@ public class NoSerialBlindReceiptPresent extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iNoSerialBlindReceiptView.showMsg(JSON.parseObject(body).getString("returnMessage"));
                         iNoSerialBlindReceiptView.cleanData();
+                        iNoSerialBlindReceiptView.resetQtyMap();
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iNoSerialBlindReceiptView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iNoSerialBlindReceiptView.playErrorSoundPool();
                     }
 
                 });

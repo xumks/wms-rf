@@ -127,21 +127,21 @@ public class StockLabelDetailActivity extends BaseActivity implements IStockLabe
         //初始化需要打印的页面
         View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_stock_label, null);
         ImageView img_qrCode = bluetoothPrintView.findViewById(R.id.img_qrCode);//托盘码二维码图片
-        TextView tv_loading_no = bluetoothPrintView.findViewById(R.id.tv_loading_no);//装载号非后4位
-        TextView tv_1 = bluetoothPrintView.findViewById(R.id.tv_1);//装载号后4位
+        TextView tv_1 = bluetoothPrintView.findViewById(R.id.tv_1);//装载号
         TextView tv_customer_name = bluetoothPrintView.findViewById(R.id.tv_customer_name);//客户名称
         TextView tv_3 = bluetoothPrintView.findViewById(R.id.tv_3);//包装件数
         TextView tv_4 = bluetoothPrintView.findViewById(R.id.tv_4);//托数
+        TextView tv_5 = bluetoothPrintView.findViewById(R.id.tv_tray_no);//托盘码
 
         String logisticNo = detailListBean.getLogisticNo();
-        int logisticNoLength = TextUtils.isEmpty(logisticNo) ? 0 : logisticNo.length();
-        tv_loading_no.setText(Html.fromHtml("<font>" + (logisticNoLength > 4 ? logisticNo.substring(0, logisticNoLength - 5) : "") + "</font>"));
-        tv_1.setText(Html.fromHtml("<strong><font>" + (logisticNoLength > 4 ? logisticNo.substring(logisticNoLength - 4) : logisticNo) + "</font></strong>"));
+        tv_1.setText(Html.fromHtml("<strong><font>" + logisticNo + "</font></strong>"));
         tv_customer_name.setText(Html.fromHtml("<strong><font>" + detailListBean.getConsigneeName() + "</font></strong>"));
-        tv_3.setText(String.valueOf(detailListBean.getQtyAll()) + "/" + String.valueOf(detailListBean.getLoQtyAll()));
-        tv_4.setText(String.valueOf(detailListBean.getLoTrayQtyAll()));
+        tv_3.setText(String.format("%.1f", detailListBean.getQtyAll()) + "/" + String.format("%.1f", detailListBean.getLoQtyAll()));
+        tv_4.setText(String.valueOf(detailListBean.getLoTrayQtyAll().intValue()));
+        tv_5.setText(String.valueOf(detailListBean.getTrayCode()));
 
-        img_qrCode.setImageBitmap(QRUtils.getInstance().createBarCodeWithText(StockLabelDetailActivity.this, detailListBean.getTrayCode(), 250, 50));
+//        img_qrCode.setImageBitmap(QRUtils.getInstance().createBarCodeWithText(StockLabelDetailActivity.this, detailListBean.getTrayCode(), 700, 60));
+        img_qrCode.setImageBitmap(QRUtils.getInstance().createQRCode(detailListBean.getTrayCode(), 60, 60));
         //将view转成Bitmap进行打印
         Bitmap bmp = Utils.view2BitmapRotate90(bluetoothPrintView);
         bluetoothPrintUtil.initBluetoothDevice(this, bmp);
