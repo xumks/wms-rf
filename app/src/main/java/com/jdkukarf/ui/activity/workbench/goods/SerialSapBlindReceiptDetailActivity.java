@@ -110,7 +110,8 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
         serialNumber.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
+                if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
+                        || i == EditorInfo.IME_ACTION_DONE) {
                     setAdapterData();
                 }
                 return false;
