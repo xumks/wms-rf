@@ -62,7 +62,8 @@ public class ReceiveGoodSapActivity extends BaseActivity implements IReceiveGood
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 setGetReceiveBill(false);
-                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
+                if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
+                        || i == EditorInfo.IME_ACTION_DONE) {
                     receiveGoodsSapPresenter.queryWarehouseBill(CODE_500, true, false);           //查询入库单号
                 }
                 return false;

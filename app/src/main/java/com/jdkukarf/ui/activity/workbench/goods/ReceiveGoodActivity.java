@@ -64,7 +64,8 @@ public class ReceiveGoodActivity extends BaseActivity implements IReceiveGoodsVi
         warehouseBill.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
+                if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
+                        || i == EditorInfo.IME_ACTION_DONE) {
                     receiveGoodsPresenter.queryWarehouseBill(CODE_400, false, true);           //查询入库单号
                 }
                 return false;
@@ -74,7 +75,8 @@ public class ReceiveGoodActivity extends BaseActivity implements IReceiveGoodsVi
         receiveBill.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
+                if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
+                        || i == EditorInfo.IME_ACTION_DONE) {
                     receiveGoodsPresenter.queryWarehouseBill(CODE_400, true, false);           //查询入库单号
                 }
                 return false;
