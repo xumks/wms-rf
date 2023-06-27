@@ -154,6 +154,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:hint="@string/hint_scan_input"
+                    android:imeOptions="actionDone"
                     android:nextFocusLeft="@id/serialNumber"
                     android:nextFocusRight="@id/serialNumber"
                     android:nextFocusUp="@id/serialNumber"

@@ -37,6 +37,7 @@
                     android:id="@+id/ed_serialNunber"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:imeOptions="actionDone"
                     android:layout_weight="1"
                     android:hint="@string/hint_scan_input"
                     android:singleLine="true"
