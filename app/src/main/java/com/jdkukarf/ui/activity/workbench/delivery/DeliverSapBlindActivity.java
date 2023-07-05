@@ -97,7 +97,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
 
     private List<ItemEntity> moveInWhList = new ArrayList<ItemEntity>();
     private List<ItemEntity> moveOutWhList = new ArrayList<ItemEntity>();
-    private final String[] showWareHouses = {"163", "203", "221", "261", "201", "202", "241", "242", "282", "522", "523", "502", "662", "382"};
+    private final String[] showWareHouses = {"163", "203", "221", "261", "201", "202", "241", "242", "282", "522", "523", "502", "662", "382", "1042", "1043", "1102"};
 
     // 基地下拉框数据
     private List<ItemEntity> baseList = new ArrayList<ItemEntity>();
