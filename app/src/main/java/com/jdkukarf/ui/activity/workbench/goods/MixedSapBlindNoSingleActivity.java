@@ -285,6 +285,11 @@ public class MixedSapBlindNoSingleActivity extends BaseActivity implements IMixe
     }
 
     public void showListSubOrderSelectDialog(final List<ItemEntity> itemEntityList) {
+        if(TextUtils.isEmpty(asnType)){
+            showMsg("请先选择订单类型！");
+            return;
+        }
+
         final ListSelectDialog dialog = new ListSelectDialog(this, "子单类型", itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
