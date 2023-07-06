@@ -20,7 +20,6 @@ import com.jdkukarf.model.entity.RfU9WhCodeEntity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.DeliverSapBlindPresenter;
 import com.jdkukarf.ui.activity.workbench.goods.NoSingleBlindSelectActivity;
-import com.jdkukarf.ui.activity.workbench.loadvehicle.TransferLoadConfirmActivity;
 import com.jdkukarf.view.IDeliverSapBlindView;
 import com.jdkukarf.widget.CleanEditText;
 import com.jdkukarf.widget.ListSelectDialog;
