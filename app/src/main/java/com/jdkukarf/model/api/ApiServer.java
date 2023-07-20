@@ -458,4 +458,7 @@ public class ApiServer {
 
     // 装车下楼-扫描预约单生成装车顺序
     public static String rfQueryLoadOrder = "rfweb/rfController/rfQueryLoadOrder.shtml";
+
+    // 跟单扫描条码
+    public static String WMSRF_INVENTORY_SAVESCANDATA = "rfweb/rfController/rfInventorySaveScanData.shtml";
 }

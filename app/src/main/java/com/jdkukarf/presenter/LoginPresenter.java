@@ -99,6 +99,7 @@ public class LoginPresenter extends BasePresenter {
      * 检测更新
      */
     public void checkVersion() {
+        ApiServer.HostUrl = "";
         HttpRequest.getString(verurl)
                 .subscribe(new NormalObserver<String>(iLoginView) {
                     @Override

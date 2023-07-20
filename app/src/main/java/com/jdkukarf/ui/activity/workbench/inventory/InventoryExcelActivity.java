@@ -22,6 +22,8 @@ import com.jdkukarf.model.entity.InventoryExcelEntity;
 import com.jdkukarf.model.util.ExcelUtils;
 import com.jdkukarf.model.util.FileUtil;
 import com.jdkukarf.model.util.Utils;
+import com.jdkukarf.presenter.InventoryExcelPresenter;
+import com.jdkukarf.presenter.TransferPickingPresenter;
 import com.jdkukarf.view.interfaces.AlertDialogListener;
 import com.jdkukarf.widget.CleanEditText;
 
@@ -64,6 +66,8 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
     private List<InventoryExcelEntity> printList = new ArrayList<>();//正在内容
     private int maxOnePrint = 5;
 
+    private InventoryExcelPresenter inventoryExcelPresenter;
+
     @Override
     protected int initContentView() {
         return R.layout.activity_inventory_excel;
@@ -93,6 +97,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
     @Override
     protected void initData() {
         date = Utils.getNetTimeYMD();
+        inventoryExcelPresenter = new InventoryExcelPresenter(this);
     }
 
     @Override
@@ -134,6 +139,9 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
 //                    scanOperate(getInventoryExcelEntity(date));
 //                    scanOperate(filePath,getInventoryExcelEntity(date));
                 }
+
+                // 保存扫描数据到数据库
+                saveData(getLocation(), getGoods());
                 return false;
             }
         });
@@ -153,6 +161,13 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
                 utils.showAlertDialog(InventoryExcelActivity.this, "提示", "是否确定退出？", "是", "否", R.id.btn_confirmSerial);
             }
         });
+    }
+
+    /**
+     * 保存数据
+     */
+    private void saveData(String locCode, String qrCode) {
+        inventoryExcelPresenter.saveDataToDb(locCode, qrCode);
     }
 
     @OnClick({R.id.btn_comfire})
@@ -384,7 +399,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
             }
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("获取文件大小","获取失败");
+            Log.e("获取文件大小", "获取失败");
         }
     }
 
