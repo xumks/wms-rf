@@ -223,7 +223,8 @@ public class PalletPickingActivity extends BaseActivity implements INumberPickin
             Constants.BIGDATA = body;
             Utils.start_Activity(this, PalletPickingConfirmActivity.class,
                     Utils.getBasicNameValuePair("outBill", getOutBill()),
-                    Utils.getBasicNameValuePair("logisticNo", getLogisticNo()));
+                    Utils.getBasicNameValuePair("logisticNo", getLogisticNo()),
+                    Utils.getBasicNameValuePair("waveNo", getWaveNo()));
             ed_loadingNo.requestFocus();
         }
     }

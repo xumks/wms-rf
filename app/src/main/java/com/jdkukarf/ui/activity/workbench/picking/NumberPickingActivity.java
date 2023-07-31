@@ -246,6 +246,7 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
             Constants.BIGDATA = body;
             Utils.start_Activity(this, NumberPickingComfireActivity.class,
                     Utils.getBasicNameValuePair("outBill", getOutBill()),
+                    Utils.getBasicNameValuePair("waveNo", getWaveNo()),
                     Utils.getBasicNameValuePair("logisticNo", getLogisticNo()));
             ed_loadingNo.requestFocus();
         }

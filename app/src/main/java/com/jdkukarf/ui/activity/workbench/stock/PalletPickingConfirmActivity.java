@@ -260,6 +260,11 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
     }
 
     @Override
+    public String getWaveNo() {
+        return getIntent().getStringExtra("waveNo");
+    }
+
+    @Override
     public SerialDetailRequest getSerialDetail() {
         return serialDetail;
     }

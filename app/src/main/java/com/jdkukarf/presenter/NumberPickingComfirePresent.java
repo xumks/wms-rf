@@ -236,6 +236,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
         }
 
         jsonObject.put("logisticNo", iNumberPickingComfireView.getLogisticNo());
+        jsonObject.put("waveNo", iNumberPickingComfireView.getWaveNo());
         jsonObject.put("trayCode", "");
         jsonObject.put("isTraying", "N");
 

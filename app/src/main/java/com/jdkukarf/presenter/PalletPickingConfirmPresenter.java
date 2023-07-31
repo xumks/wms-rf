@@ -85,6 +85,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
         jsonObject.put("allocId", item.getAllocId());
         jsonObject.put("logisticNo", iPalletPickingConfirmView.getLogisticNo());
         jsonObject.put("trayCode", iPalletPickingConfirmView.getTrayCode());
+        jsonObject.put("waveNo", iPalletPickingConfirmView.getWaveNo());
         jsonObject.put("isTraying", "Y");
         jsonObject.put("ownerCode", item.getOwnerCode());
 
@@ -236,6 +237,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
         }
 
         jsonObject.put("logisticNo", iPalletPickingConfirmView.getLogisticNo());
+        jsonObject.put("waveNo", iPalletPickingConfirmView.getWaveNo());
         jsonObject.put("trayCode", iPalletPickingConfirmView.getTrayCode());
         jsonObject.put("isTraying", "Y");
 
