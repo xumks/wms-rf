@@ -297,5 +297,7 @@
     <string name="load_vehicle">取货装车</string>
     <string name="pallet_status">托盘状态：</string>
 
+    <string name="cancel_picking">取消拣货</string>
+
 
 </resources>

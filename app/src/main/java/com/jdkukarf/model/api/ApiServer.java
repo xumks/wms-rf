@@ -461,4 +461,7 @@ public class ApiServer {
 
     // 跟单扫描条码
     public static String WMSRF_INVENTORY_SAVESCANDATA = "rfweb/rfController/rfInventorySaveScanData.shtml";
+
+    // 序列号取消拣货
+    public static String WMSRF_SERIAL_CANCEL_PICKING = "rfweb/rfController/rfSerialCancelPicking.shtml";
 }
