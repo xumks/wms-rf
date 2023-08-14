@@ -13,6 +13,7 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.TextView;
 
 import com.jdkukarf.R;
@@ -23,7 +24,6 @@ import com.jdkukarf.model.util.ExcelUtils;
 import com.jdkukarf.model.util.FileUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.InventoryExcelPresenter;
-import com.jdkukarf.presenter.TransferPickingPresenter;
 import com.jdkukarf.view.interfaces.AlertDialogListener;
 import com.jdkukarf.widget.CleanEditText;
 
@@ -52,6 +52,8 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
     TextView tv_scan_num;
     @BindView(R.id.btn_comfire)
     Button btnComfire;
+    @BindView(R.id.saveToDb)
+    CheckBox saveToDb;
 
     private String filePath = "/sdcard/com.jdkukarf";
 
@@ -167,7 +169,9 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
      * 保存数据
      */
     private void saveData(String locCode, String qrCode) {
-        inventoryExcelPresenter.saveDataToDb(locCode, qrCode);
+        if (getChkSaveToDb()) {
+            inventoryExcelPresenter.saveDataToDb(locCode, qrCode);
+        }
     }
 
     @OnClick({R.id.btn_comfire})
@@ -473,5 +477,9 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
     @Override
     public boolean isPlaySoundPool() {
         return true;
+    }
+
+    public boolean getChkSaveToDb() {
+        return saveToDb.isChecked();
     }
 }
