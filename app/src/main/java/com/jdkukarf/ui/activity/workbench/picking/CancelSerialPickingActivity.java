@@ -35,29 +35,30 @@ public class CancelSerialPickingActivity extends BaseActivity implements ICancel
     @BindView(R.id.recycleView)
     RecyclerView mRecyclerView;
 
-    //序列号
+    // 序列号
     @BindView(R.id.serialNumber)
     CleanEditText serialNumber;
 
-    //上架库位
-    @BindView(R.id.grounding)
-    CleanEditText grounding;
+    // 上架库位
+    @BindView(R.id.locCode)
+    CleanEditText locCode;
 
-    //序列号添加按钮
+    // 序列号添加按钮
     @BindView(R.id.add)
     Button add;
 
-    //确认收货
-    @BindView(R.id.comfireReceive)
-    Button comfireReceive;
+    // 确认收货
+    @BindView(R.id.comfireCancelPicking)
+    Button comfireCancelPicking;
 
-    //件数
+    // 件数
     @BindView(R.id.numberCounts)
     TextView numberCounts;
 
     private Adapter_ReceiveGood_Add adapter;
     private LinearLayoutManager layoutManager;
     private CancelSerialPickingPresent cancelSerialPickingPresent;
+
     @Override
     protected int initContentView() {
         return R.layout.activity_cancel_serial_picking;
@@ -85,7 +86,7 @@ public class CancelSerialPickingActivity extends BaseActivity implements ICancel
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
-
+                    setAdapterData();
                 }
                 return false;
             }
@@ -106,7 +107,7 @@ public class CancelSerialPickingActivity extends BaseActivity implements ICancel
                 setAdapterData();
                 break;
             }
-            case R.id.comfireReceive: {     //确认
+            case R.id.comfireCancelPicking: {     //确认
                 cancelSerialPickingPresent.comfireCancelPicking();
                 break;
             }
@@ -134,6 +135,7 @@ public class CancelSerialPickingActivity extends BaseActivity implements ICancel
                 }
             }
         }
+        cancelSerialPickingPresent.WMSRF_SERIAL_CANCEL_PICKING_SCAN();
     }
 
     public void requestFocus() {
@@ -152,43 +154,46 @@ public class CancelSerialPickingActivity extends BaseActivity implements ICancel
     }
 
     @Override
+    public String getLocCode() {
+        return locCode.getText().toString().trim();
+    }
+
+    @Override
     public List<Object> getAdapterData() {
         return adapter.getData();
     }
 
-    @Override
-    public void cleanData() {
-        grounding.setText("");
-        adapter.setNewData(new ArrayList());
-        numberCounts.setText("0");
-        setViewEnabled(true);
-    }
-
-    @Override
-    public void setViewEnabled(boolean b) {
-        serialNumber.setText("");
-        comfireReceive.setEnabled(b);
-        serialNumber.setEnabled(b);
-        mRecyclerView.setEnabled(b);
-        add.setEnabled(b);
-        adapter.setRemove(b);
-        adapter.notifyDataSetChanged();
-    }
-
-    public void addAdapterData(String ownerCode, String ownerName) {
+    public void addAdapterData(SerialDetailEntity serialDetailEntity) {
         SerialDetailEntity entity = new SerialDetailEntity();
-        entity.setOwnerCode(ownerCode);
-        entity.setOwnerName(ownerName);
-        entity.setSerialNo(Utils.getSerialNum(getSerialNumber()));//序列号
+        entity.setSerialNo(serialDetailEntity.getSerialNo());//序列号
         entity.setWorkNo(Utils.getWorkCode(getSerialNumber()));//工单号
         entity.setModelNo(Utils.getModelNo(getSerialNumber()));//番号
         entity.setLotNum(Utils.getLotNum(getSerialNumber()));//批次号
+        entity.setAllocId(serialDetailEntity.getAllocId());
+        entity.setSkuCode(serialDetailEntity.skuCode);
+        entity.setSoNo(serialDetailEntity.getSoNo());
         adapter.addData(entity);
         numberCounts.setText("" + adapter.getData().size());
+        playSuccessfulSoundPool();
     }
 
     @Override
     public boolean isPlaySoundPool() {
         return true;
+    }
+
+    @Override
+    public void cleanView() {
+        serialNumber.setText("");
+        numberCounts.setText(numberCounts + "");
+        locCode.setText("");
+    }
+
+    @Override
+    public void cleanData() {
+        cleanView();
+        adapter.setNewData(new ArrayList<>());
+        numberCounts.setText("");
+        serialNumber.requestFocus();
     }
 }

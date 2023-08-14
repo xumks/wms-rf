@@ -1,5 +1,7 @@
 package com.jdkukarf.view;
 
+import com.jdkukarf.model.entity.SerialDetailEntity;
+
 import java.util.List;
 
 /**
@@ -15,13 +17,20 @@ public interface ICancelSerialPickingView extends IBaseNetView {
      */
     String getSerialNumber();
 
+    /**
+     * 获取上架库位
+     *
+     * @return
+     */
+    String getLocCode();
+
     List<Object> getAdapterData();
 
     void playErrorSoundPool();
 
+    void addAdapterData(SerialDetailEntity serialDetailEntity);
+
+    void cleanView();
+
     void cleanData();
-
-    void setViewEnabled(boolean b);
-
-    void addAdapterData(String ownerCode, String ownerName);
 }
