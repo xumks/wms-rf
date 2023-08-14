@@ -831,6 +831,14 @@
             android:screenOrientation="portrait"
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+
+        <!-- 序列号取消拣货 -->
+        <activity
+            android:name=".ui.activity.workbench.picking.CancelSerialPickingActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
     </application>
 
 </manifest>

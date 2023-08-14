@@ -29,7 +29,8 @@ public class SerialDetailEntity extends BaseEntity {
     private String sourceSystem;//  来源系统
     private String purchaseOrder;// 采购单号
     public boolean isSerial;//是否序列号管理
-
+    private String allocId; // 分配ID
+    private String soNo;
 
     public int getJobId() {
         return jobId;
@@ -205,5 +206,21 @@ public class SerialDetailEntity extends BaseEntity {
 
     public void setZone(String zone) {
         this.zone = zone;
+    }
+
+    public String getAllocId() {
+        return allocId;
+    }
+
+    public void setAllocId(String allocId) {
+        this.allocId = allocId;
+    }
+
+    public String getSoNo() {
+        return soNo;
+    }
+
+    public void setSoNo(String soNo) {
+        this.soNo = soNo;
     }
 }
