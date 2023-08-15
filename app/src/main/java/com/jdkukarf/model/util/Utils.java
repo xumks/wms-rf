@@ -377,6 +377,31 @@ public class Utils {
         return goodsQuantity;
     }
 
+    public static boolean chkGoodsQuantityIsNumber(String serialNum) {
+        Double goodsQuantity = 0.0;            //序列号的值
+        String[] serialNums = serialNum.split(";");
+        for (String str : serialNums) {
+            if (str.contains("(03)")) {
+                try {
+                    String qtyStr = str.substring(str.indexOf(")") + 1);
+                    if (TextUtils.isEmpty(qtyStr)) {
+                        goodsQuantity = 1.0;
+                    } else {
+                        goodsQuantity = Double.valueOf(str.substring(str.indexOf(")") + 1));
+                    }
+                } catch (Exception e) {
+                    try {
+                        goodsQuantity = Double.valueOf(str.substring(str.indexOf(")") + 1, str.indexOf("(", 2)));
+                    } catch (Exception ex) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * 打开Activity,传递对象
      */
