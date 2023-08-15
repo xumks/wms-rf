@@ -41,6 +41,8 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
     CleanEditText ed_outBill;//出库单号
     @BindView(R.id.ed_loadingNo)
     CleanEditText ed_loadingNo;//装载号
+    @BindView(R.id.ed_waveNo)
+    CleanEditText ed_waveNo;// 波次号
     @BindView(R.id.btn_confirm)
     Button btn_confirm;//确认装车口
     @BindView(R.id.btn_next)
@@ -106,7 +108,6 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     ed_loadingNo.setText("");
-//                    numberPickingPresenter.getWMSRF_PK_GetPick();
                     startNumberPickingComfire();
                 }
                 return false;
@@ -117,7 +118,17 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     ed_outBill.setText("");
-//                    numberPickingPresenter.getWMSRF_PK_GetPick();
+                    startNumberPickingComfire();
+                }
+                return false;
+            }
+        });
+
+        // 扫描波次号
+        ed_waveNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     startNumberPickingComfire();
                 }
                 return false;
@@ -133,7 +144,6 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
                 break;
             case R.id.btn_next://下一步
                 numberPickingPresenter.getWMSRF_PK_GetPick();
-//                startNumberPickingComfire();
                 break;
             case R.id.tv_loadingPort://装车口
                 if (itemEntityList == null || itemEntityList.size() == 0) {
@@ -175,6 +185,11 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
     }
 
     @Override
+    public String getWaveNo() {
+        return ed_waveNo.getText().toString().trim();
+    }
+
+    @Override
     public void selectAll() {
         ed_outBill.postDelayed(new Runnable() {
             @Override
@@ -198,30 +213,40 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
         }
         this.body = body;
         String loadPort = JSON.parseObject(body).getString("loadPort");//装车口编码
-        if(!TextUtils.isEmpty(loadPort)){
+
+        // 是否允许选择装车口
+        String optional = JSON.parseObject(body).getString("optional");
+        if (TextUtils.equals("Y", optional)) {
             setBtnNextEnable(true);
-            setBtnConfirmEnable(true);
-            String temp = loadPort;
-            for (ItemEntity itemEntity : itemEntityList) {
-                if(itemEntity.getCode().equals(loadPort)){
-                    temp = itemEntity.getName();
-                    loadPortCode = itemEntity.getCode();
-                    break;
+            setBtnConfirmEnable(false);
+        } else {
+            if (!TextUtils.isEmpty(loadPort)) {
+                setBtnNextEnable(true);
+                setBtnConfirmEnable(true);
+                String temp = loadPort;
+                for (ItemEntity itemEntity : itemEntityList) {
+                    if (itemEntity.getCode().equals(loadPort)) {
+                        temp = itemEntity.getName();
+                        loadPortCode = itemEntity.getCode();
+                        break;
+                    }
                 }
+                tv_loadingPort.setText(temp);
+                loadPortCode = loadPort;
+            } else {
+                showMsg("请选择装车口！");
+                tv_loadingPort.setText("请选择装车口");
+                setBtnNextEnable(false);
+                setBtnConfirmEnable(true);
+                return;
             }
-            tv_loadingPort.setText(temp);
-            loadPortCode = loadPort;
-        }else {
-            showMsg("请选择装车口！");
-            tv_loadingPort.setText("请选择装车口");
-            setBtnNextEnable(false);
-            setBtnConfirmEnable(true);
-            return;
         }
+
         if (!TextUtils.isEmpty(body)) {
             Constants.BIGDATA = body;
             Utils.start_Activity(this, NumberPickingComfireActivity.class,
                     Utils.getBasicNameValuePair("outBill", getOutBill()),
+                    Utils.getBasicNameValuePair("waveNo", getWaveNo()),
                     Utils.getBasicNameValuePair("logisticNo", getLogisticNo()));
             ed_loadingNo.requestFocus();
         }
@@ -249,7 +274,6 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
     public void startNumberPickingComfire() {
 
         numberPickingPresenter.getWMSRF_PK_GetPick();
-
 
     }
 

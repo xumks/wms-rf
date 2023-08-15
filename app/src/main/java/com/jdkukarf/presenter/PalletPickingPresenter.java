@@ -69,13 +69,15 @@ public class PalletPickingPresenter extends BasePresenter {
     //点击下一步方法
     public void getWMSRF_PK_GetPick() {
         if (TextUtils.isEmpty(iNumberPickingView.getOutBill()) &&
-                TextUtils.isEmpty(iNumberPickingView.getLogisticNo())) {
-            iNumberPickingView.showMsg("请扫描或输入出库单号或者装载号！");
+                TextUtils.isEmpty(iNumberPickingView.getLogisticNo()) &&
+                TextUtils.isEmpty(iNumberPickingView.getWaveNo())) {
+            iNumberPickingView.showMsg("请扫描或输入出库单号或者装载号或者波次号！");
             return;
         }
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("soNo", iNumberPickingView.getOutBill());
+        jsonObject.put("waveNo", iNumberPickingView.getWaveNo());
         jsonObject.put("logisticNo", iNumberPickingView.getLogisticNo());
         jsonObject.put("isTraying", "Y");
 

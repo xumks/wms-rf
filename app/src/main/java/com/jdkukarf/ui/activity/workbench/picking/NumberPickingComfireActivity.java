@@ -239,6 +239,11 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
     }
 
     @Override
+    public String getWaveNo() {
+        return getIntent().getStringExtra("waveNo");
+    }
+
+    @Override
     public SerialDetailRequest getSerialDetail() {
         return serialDetail;
     }
