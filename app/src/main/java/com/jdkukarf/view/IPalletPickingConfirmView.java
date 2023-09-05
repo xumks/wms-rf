@@ -14,6 +14,8 @@ public interface IPalletPickingConfirmView extends IBaseNetView {
 
     String getLogisticNo();
 
+    String getWaveNo();
+
     SerialDetailRequest getSerialDetail();
 
     void setViewData(SerialDetailRequest item);
