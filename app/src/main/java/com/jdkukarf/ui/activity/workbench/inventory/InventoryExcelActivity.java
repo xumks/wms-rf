@@ -141,9 +141,9 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
 //                    scanOperate(getInventoryExcelEntity(date));
 //                    scanOperate(filePath,getInventoryExcelEntity(date));
                 }
-
                 // 保存扫描数据到数据库
                 saveData(getLocation(), getGoods());
+                requestFocusGoods();
                 return false;
             }
         });
