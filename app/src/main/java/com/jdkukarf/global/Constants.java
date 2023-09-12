@@ -28,6 +28,7 @@ public class Constants {
     public static class SystemLanguage {
         public static final String ZH = "zh_CN";
         public static final String EN = "en_US";
+        public static final String VI = "vi_VN";
     }
 
     public static String getSystemLanguage() {

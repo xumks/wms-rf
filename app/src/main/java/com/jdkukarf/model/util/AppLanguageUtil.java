@@ -27,6 +27,7 @@ public class AppLanguageUtil {
     private static HashMap<String, Locale> mAllLanguages = new HashMap<String, Locale>() {{
         put(Constants.SystemLanguage.EN, Locale.ENGLISH);
         put(Constants.SystemLanguage.ZH, Locale.SIMPLIFIED_CHINESE);
+        put(Constants.SystemLanguage.VI, null);
     }};
 
 

@@ -147,8 +147,10 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                     // 设置语言
                     if (position == 0) {
                         Constants.SYSTEM_LANGUAGE = "zh";
-                    } else {
+                    } else if(position == 1){
                         Constants.SYSTEM_LANGUAGE = "en";
+                    } else if(position == 2){
+                        Constants.SYSTEM_LANGUAGE = "vi";
                     }
 
                     AppLanguageUtil.changeAppLanguage(LoginActivity.this, Constants.getSystemLanguage());
