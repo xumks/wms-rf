@@ -28,6 +28,8 @@ public class RfPrintLabelScanSerialNumberEntity extends BaseEntity{
     //父类规格
     private String fatherSpecifications;
 
+    private String printTemplate;
+
     public String getLogisticNo() {
         return logisticNo;
     }
@@ -138,5 +140,13 @@ public class RfPrintLabelScanSerialNumberEntity extends BaseEntity{
 
     public void setFatherSpecifications(String fatherSpecifications) {
         this.fatherSpecifications = fatherSpecifications;
+    }
+
+    public String getPrintTemplate() {
+        return printTemplate;
+    }
+
+    public void setPrintTemplate(String printTemplate) {
+        this.printTemplate = printTemplate;
     }
 }
