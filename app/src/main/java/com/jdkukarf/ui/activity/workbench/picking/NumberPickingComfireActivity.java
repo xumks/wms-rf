@@ -2,13 +2,17 @@ package com.jdkukarf.ui.activity.workbench.picking;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
+import android.text.Html;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.alibaba.fastjson.JSON;
@@ -16,7 +20,9 @@ import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.entity.RfPrintLabelScanSerialNumberEntity;
 import com.jdkukarf.model.entity.SerialDetailRequest;
+import com.jdkukarf.model.util.BluetoothPrintUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.NumberPickingComfirePresent;
 import com.jdkukarf.view.INumberPickingComfireView;
@@ -30,6 +36,7 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.bertsir.zbar.utils.QRUtils;
 
 /**
  * Created by 89005386 on 2019/1/7.
@@ -60,6 +67,8 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
     @BindView(R.id.statement)
     Button statement;//结单按钮
 
+    private RfPrintLabelScanSerialNumberEntity rfPrintLabelScanSerialNumberEntity;
+    private BluetoothPrintUtil bluetoothPrintUtil;
     private NumberPickingComfirePresent numberPickingComfirePresent;
     private SerialDetailRequest serialDetail;
     private List<SerialDetailRequest> serialDetailList;//能扫描的商品列表（如果拣货数量<=0会被删除）
@@ -134,6 +143,9 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
             pickNoMap.put(pos, serialDetailRequest.getQtyUnpkEa());
             serialMap.put(key, pickNoMap);
         }
+
+        bluetoothPrintUtil = new BluetoothPrintUtil();
+        bluetoothPrintUtil.setInitBluetooth(false);
     }
 
     @Override
@@ -351,7 +363,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
             }
         }
 
-        //商品不存在列表
+        // 商品不存在列表
         showMsg("该商品不存在拣货集合中！");
         if (serialDetailList.size() != 0) {
             numberPickingComfirePresent.getRfSavePickLog(serialDetailList.get(0).getSoNo(), skuCode);
@@ -466,5 +478,58 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
                 serialNumber.requestFocus();
             }
         }, 200);
+    }
+
+    @Override
+    public void printZZMB() {
+        // 初始化需要打印的页面
+        View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_loading_no_zzmb, null);
+        TextView tv_containerNumber = bluetoothPrintView.findViewById(R.id.tv_containerNumber);//顾家家居
+        ImageView img_qrCode = bluetoothPrintView.findViewById(R.id.img_qrCode);//二维码图片
+        TextView tv_qrCode = bluetoothPrintView.findViewById(R.id.tv_qrCode);//二维码地址
+        TextView tv_address = bluetoothPrintView.findViewById(R.id.tv_address);//地址
+        TextView tv_customer_name = bluetoothPrintView.findViewById(R.id.tv_customer_name);//客户名称
+        TextView tv_goods_no = bluetoothPrintView.findViewById(R.id.tv_goods_no);//货号
+        TextView tv_type = bluetoothPrintView.findViewById(R.id.tv_type);//型号
+        TextView tv_specs = bluetoothPrintView.findViewById(R.id.tv_specs);//规格(父件/子件)
+
+        tv_containerNumber.setText(Html.fromHtml("<strong><font>顾家家居</font></strong>"));
+        tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
+        tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
+        tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
+        tv_goods_no.setText(rfPrintLabelScanSerialNumberEntity.getItemNo());
+        tv_type.setText(rfPrintLabelScanSerialNumberEntity.getModel());
+        tv_specs.setText((TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getFatherSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())
+                + "/"
+                + (TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getSpecifications()));
+
+        img_qrCode.setImageBitmap(QRUtils.getInstance().createBarcode(NumberPickingComfireActivity.this, getLogisticNo(), 250, 50));
+        //将view转成Bitmap进行打印
+        Bitmap bmp = Utils.view2Bitmap(bluetoothPrintView);
+        bluetoothPrintUtil.initBluetoothDevice(this, bmp);
+        bluetoothPrintUtil.setOnPrintSuccess(new BluetoothPrintUtil.ICallBack() {
+            @Override
+            public void onPrintSuccess() {
+
+            }
+        });
+
+    }
+
+    /**
+     * 设置打印数据
+     *
+     * @param body
+     */
+    @Override
+    public void setPrintData(String body) {
+        rfPrintLabelScanSerialNumberEntity = JSON.parseObject(body, RfPrintLabelScanSerialNumberEntity.class);
+    }
+
+    @Override
+    public void print(String body) {
+        if (!TextUtils.isEmpty(body)) {
+            numberPickingComfirePresent.RfPrintLabelScanSerialNumber();
+        }
     }
 }

@@ -103,6 +103,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
                         iNumberPickingComfireView.requestFocus();
+                        iNumberPickingComfireView.print(JSON.parseObject(body).getString("printTemplate"));
                     }
 
                     @Override
@@ -144,6 +145,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
                         iNumberPickingComfireView.requestFocus();
+                        iNumberPickingComfireView.print(JSON.parseObject(body).getString("printTemplate"));
                     }
 
                     @Override
@@ -160,6 +162,32 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         Log.d(TAG, "调用WMSRF_PK_UpdateSoSerial接口（失败）：" + iNumberPickingComfireView.getTime());
                         iNumberPickingComfireView.initView();
                         iNumberPickingComfireView.playErrorSoundPool();
+                    }
+                });
+    }
+
+    public void RfPrintLabelScanSerialNumber(){
+        JSONObject params = new JSONObject();
+        params.put("logisticNo", iNumberPickingComfireView.getLogisticNo());
+        params.put("serialNumber", iNumberPickingComfireView.getSerialNumber());
+
+        HttpRequest.postString(ApiServer.RfPrintLabelScanSerialNumberByPicking, params)
+                .subscribe(new BaseObserver<String>(iNumberPickingComfireView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iNumberPickingComfireView.setPrintData(body);
+                        iNumberPickingComfireView.printZZMB();
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
                     }
                 });
     }
