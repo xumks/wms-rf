@@ -191,7 +191,6 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
             printDSMB();
         }
     }
-
     public void printDSMB() {
         //初始化需要打印的页面
         View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_loading_no, null);
@@ -242,7 +241,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
     }
 
     public void printZZMB() {
-        //初始化需要打印的页面
+        // 初始化需要打印的页面
         View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_loading_no_zzmb, null);
         TextView tv_containerNumber = bluetoothPrintView.findViewById(R.id.tv_containerNumber);//顾家家居
         ImageView img_qrCode = bluetoothPrintView.findViewById(R.id.img_qrCode);//二维码图片
