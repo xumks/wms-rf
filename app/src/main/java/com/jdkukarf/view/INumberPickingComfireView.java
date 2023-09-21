@@ -42,6 +42,8 @@ public interface INumberPickingComfireView extends IBaseNetView {
 
     void print(String printTemplate);
 
+    void printNotSerial(String body);
+
     void setPrintData(String body);
 
     void printZZMB();

@@ -16,6 +16,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
@@ -80,6 +81,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
     public static final String TAG = "序列号拣货";
     public long time;
     public long startTime;
+    private int printNo = 0;
 
     @Override
     public boolean isPlaySoundPool() {
@@ -513,6 +515,53 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
 
             }
         });
+    }
+
+    public void printDSMB() {
+        //初始化需要打印的页面
+        View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_loading_no, null);
+        TextView tv_containerNumber = bluetoothPrintView.findViewById(R.id.tv_containerNumber);//顾家家居
+        ImageView img_qrCode = bluetoothPrintView.findViewById(R.id.img_qrCode);//二维码图片
+        TextView tv_qrCode = bluetoothPrintView.findViewById(R.id.tv_qrCode);//二维码地址
+        TextView tv_address = bluetoothPrintView.findViewById(R.id.tv_address);//地址
+        TextView tv_logistics_companies = bluetoothPrintView.findViewById(R.id.tv_logistics_companies);//物流公司
+        TextView tv_customer_name = bluetoothPrintView.findViewById(R.id.tv_customer_name);//客户名称
+        TextView tv_goods_code = bluetoothPrintView.findViewById(R.id.tv_goods_code);//料号
+        TextView tv_modelNo = bluetoothPrintView.findViewById(R.id.tv_modelNo);//番号
+        TextView tv_goods_no = bluetoothPrintView.findViewById(R.id.tv_goods_no);//货号
+        TextView tv_type = bluetoothPrintView.findViewById(R.id.tv_type);//型号
+        TextView tv_specs = bluetoothPrintView.findViewById(R.id.tv_specs);//规格(父件/子件)
+        TextView tv_outdate = bluetoothPrintView.findViewById(R.id.tv_outdate);//出库日期
+
+        tv_containerNumber.setText(Html.fromHtml("<strong><font>顾家家居</font></strong>"));
+        tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
+        tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
+        tv_logistics_companies.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getLicensePlateNumber() + "</font></strong>"));
+        tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
+        tv_goods_code.setText(rfPrintLabelScanSerialNumberEntity.getSkuCode());
+        tv_modelNo.setText(rfPrintLabelScanSerialNumberEntity.getModelNo());
+        tv_goods_no.setText(rfPrintLabelScanSerialNumberEntity.getItemNo());
+        tv_type.setText(rfPrintLabelScanSerialNumberEntity.getModel());
+        tv_specs.setText((TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getFatherSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())
+                + "/"
+                + (TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getSpecifications()));
+        tv_outdate.setText(rfPrintLabelScanSerialNumberEntity.getOutDate());
+
+        img_qrCode.setImageBitmap(QRUtils.getInstance().createBarcode(NumberPickingComfireActivity.this, getLogisticNo(), 250, 50));
+        //将view转成Bitmap进行打印
+        Bitmap bmp = Utils.view2Bitmap(bluetoothPrintView);
+        bluetoothPrintUtil.initBluetoothDevice(this, bmp);
+        bluetoothPrintUtil.setOnPrintSuccess(new BluetoothPrintUtil.ICallBack() {
+            @Override
+            public void onPrintSuccess() {
+                printNo++;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                    }
+                });
+            }
+        });
 
     }
 
@@ -527,9 +576,48 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
     }
 
     @Override
-    public void print(String body) {
+    public void printNotSerial(String body) {
+        System.out.println("body");
+        System.out.println(body);
         if (!TextUtils.isEmpty(body)) {
-            numberPickingComfirePresent.RfPrintLabelScanSerialNumber();
+            JSONArray jsonArray = JSON.parseArray(body);
+            for (int i = 0; i < jsonArray.size(); i++) {
+                JSONObject jsonObject = jsonArray.getJSONObject(i);
+                if(!jsonObject.getBoolean("print")) {
+                    return;
+                }
+
+                this.setPrintData(jsonObject.getString("printData"));
+
+                String printTemplate = jsonObject.getString("printTemplate");
+                if("ZZMB".equals(printTemplate)) {
+                    this.printZZMB();
+                }else if("DSMB".equals(printTemplate)) {
+                    this.printDSMB();
+                }
+            }
+        }
+    }
+    
+    @Override
+    public void print(String body) {
+        System.out.println(body);
+        if (!TextUtils.isEmpty(body)) {
+
+
+            JSONObject jsonObject = JSON.parseObject(body);
+            if(!jsonObject.getBoolean("print")) {
+                return;
+            }
+
+            this.setPrintData(jsonObject.getString("printData"));
+
+            String printTemplate = jsonObject.getString("printTemplate");
+            if("ZZMB".equals(printTemplate)) {
+                this.printZZMB();
+            }else if("DSMB".equals(printTemplate)) {
+                this.printDSMB();
+            }
         }
     }
 }

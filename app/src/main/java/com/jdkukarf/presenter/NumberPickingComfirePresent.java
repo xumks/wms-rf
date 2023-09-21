@@ -103,7 +103,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
                         iNumberPickingComfireView.requestFocus();
-                        iNumberPickingComfireView.print(JSON.parseObject(body).getString("printTemplate"));
+                        iNumberPickingComfireView.print(JSON.parseObject(body).getString("printObject"));
                     }
 
                     @Override
@@ -145,7 +145,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
                         iNumberPickingComfireView.requestFocus();
-                        iNumberPickingComfireView.print(JSON.parseObject(body).getString("printTemplate"));
+                        iNumberPickingComfireView.print(JSON.parseObject(body).getString("printObject"));
                     }
 
                     @Override
@@ -273,9 +273,12 @@ public class NumberPickingComfirePresent extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        System.out.println("WMSRF_PK_SavePick_new");
+                        System.out.println(body);
                         if (isConfirm) {
                             iNumberPickingComfireView.setCounts(iNumberPickingComfireView.getSerialDetail());
                             iNumberPickingComfireView.initView();
+                            iNumberPickingComfireView.printNotSerial(JSON.parseObject(body).getString("printObject"));
                         } else {
                             iNumberPickingComfireView.numberPickingSuccessfully();
                         }
