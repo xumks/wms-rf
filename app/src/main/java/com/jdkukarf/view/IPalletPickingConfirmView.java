@@ -41,4 +41,12 @@ public interface IPalletPickingConfirmView extends IBaseNetView {
     void focus(boolean isTrayCode);
 
     void requestFocus();
+
+    void print(String printTemplate);
+
+    void printNotSerial(String body);
+
+    void setPrintData(String body);
+
+    void printZZMB();
 }
