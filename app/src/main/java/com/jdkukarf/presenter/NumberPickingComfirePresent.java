@@ -103,7 +103,11 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
                         iNumberPickingComfireView.requestFocus();
-                        iNumberPickingComfireView.print(JSON.parseObject(body).getString("printObject"));
+                        try {
+                            iNumberPickingComfireView.print(JSON.parseObject(body).getString("printObject"));
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
                     }
 
                     @Override
@@ -145,7 +149,11 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
                         iNumberPickingComfireView.requestFocus();
-                        iNumberPickingComfireView.print(JSON.parseObject(body).getString("printObject"));
+                        try {
+                            iNumberPickingComfireView.print(JSON.parseObject(body).getString("printObject"));
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
                     }
 
                     @Override
@@ -177,7 +185,11 @@ public class NumberPickingComfirePresent extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iNumberPickingComfireView.setPrintData(body);
-                        iNumberPickingComfireView.printZZMB();
+                        try {
+                            iNumberPickingComfireView.printZZMB();
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
                     }
 
                     @Override
@@ -278,7 +290,11 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         if (isConfirm) {
                             iNumberPickingComfireView.setCounts(iNumberPickingComfireView.getSerialDetail());
                             iNumberPickingComfireView.initView();
-                            iNumberPickingComfireView.printNotSerial(JSON.parseObject(body).getString("printObject"));
+                            try {
+                                iNumberPickingComfireView.printNotSerial(JSON.parseObject(body).getString("printObject"));
+                            } catch (Exception e) {
+                                Log.e("打印报错",e.getMessage());
+                            }
                         } else {
                             iNumberPickingComfireView.numberPickingSuccessfully();
                         }

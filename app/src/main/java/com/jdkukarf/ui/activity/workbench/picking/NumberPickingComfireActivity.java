@@ -577,46 +577,50 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
 
     @Override
     public void printNotSerial(String body) {
-        System.out.println("body");
+        if (!TextUtils.isEmpty(body)) {
+            try {
+                JSONArray jsonArray = JSON.parseArray(body);
+                for (int i = 0; i < jsonArray.size(); i++) {
+                    JSONObject jsonObject = jsonArray.getJSONObject(i);
+                    if (!jsonObject.getBoolean("print")) {
+                        return;
+                    }
+
+                    this.setPrintData(jsonObject.getString("printData"));
+
+                    String printTemplate = jsonObject.getString("printTemplate");
+                    if ("ZZMB".equals(printTemplate)) {
+                        this.printZZMB();
+                    } else if ("DSMB".equals(printTemplate)) {
+                        this.printDSMB();
+                    }
+                }
+            } catch (Exception e) {
+                Log.e("打印报错", e.getMessage());
+            }
+        }
+    }
+
+    @Override
+    public void print(String body) {
         System.out.println(body);
         if (!TextUtils.isEmpty(body)) {
-            JSONArray jsonArray = JSON.parseArray(body);
-            for (int i = 0; i < jsonArray.size(); i++) {
-                JSONObject jsonObject = jsonArray.getJSONObject(i);
-                if(!jsonObject.getBoolean("print")) {
+            try {
+                JSONObject jsonObject = JSON.parseObject(body);
+                if (!jsonObject.getBoolean("print")) {
                     return;
                 }
 
                 this.setPrintData(jsonObject.getString("printData"));
 
                 String printTemplate = jsonObject.getString("printTemplate");
-                if("ZZMB".equals(printTemplate)) {
+                if ("ZZMB".equals(printTemplate)) {
                     this.printZZMB();
-                }else if("DSMB".equals(printTemplate)) {
+                } else if ("DSMB".equals(printTemplate)) {
                     this.printDSMB();
                 }
-            }
-        }
-    }
-    
-    @Override
-    public void print(String body) {
-        System.out.println(body);
-        if (!TextUtils.isEmpty(body)) {
-
-
-            JSONObject jsonObject = JSON.parseObject(body);
-            if(!jsonObject.getBoolean("print")) {
-                return;
-            }
-
-            this.setPrintData(jsonObject.getString("printData"));
-
-            String printTemplate = jsonObject.getString("printTemplate");
-            if("ZZMB".equals(printTemplate)) {
-                this.printZZMB();
-            }else if("DSMB".equals(printTemplate)) {
-                this.printDSMB();
+            } catch (Exception e) {
+                Log.e("打印报错", e.getMessage());
             }
         }
     }
