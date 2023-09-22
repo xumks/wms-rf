@@ -298,6 +298,7 @@ public class ApiServer {
     public static String RfPrintLabelScanLogisticNo = "rfweb/rfController/RfPrintLabelScanLogisticNo.shtml";
     // 根据条码获取打印信息
     public static String RfPrintLabelScanSerialNumber = "rfweb/rfController/RfPrintLabelScanSerialNumber.shtml";
+    public static String RfPrintLabelScanSerialNumberByPicking = "rfweb/rfController/RfPrintLabelScanSerialNumberByPicking.shtml";
 
     /**
      * QC质检

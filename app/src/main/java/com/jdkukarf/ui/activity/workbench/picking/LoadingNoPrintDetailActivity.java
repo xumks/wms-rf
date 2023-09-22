@@ -176,6 +176,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
             rfPrintLabelScanSerialNumberEntity.setSpecifications(current.getSpecifications());
             rfPrintLabelScanSerialNumberEntity.setOutDate(current.getOutDate());
             rfPrintLabelScanSerialNumberEntity.setFatherSpecifications(TextUtils.isEmpty(current.getFatherSpecifications()) ? "" : current.getFatherSpecifications());
+            rfPrintLabelScanSerialNumberEntity.setPrintTemplate(current.getPrintTemplate());
             setGoodsData(rfPrintLabelScanSerialNumberEntity);
 
             print();
@@ -184,6 +185,13 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
     }
 
     public void print() {
+        if (rfPrintLabelScanSerialNumberEntity != null && "ZZMB".equals(rfPrintLabelScanSerialNumberEntity.getPrintTemplate())) {
+            printZZMB();
+        } else {
+            printDSMB();
+        }
+    }
+    public void printDSMB() {
         //初始化需要打印的页面
         View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_loading_no, null);
         TextView tv_containerNumber = bluetoothPrintView.findViewById(R.id.tv_containerNumber);//顾家家居
@@ -212,6 +220,47 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
                 + "/"
                 + (TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getSpecifications()));
         tv_outdate.setText(rfPrintLabelScanSerialNumberEntity.getOutDate());
+
+        img_qrCode.setImageBitmap(QRUtils.getInstance().createBarcode(LoadingNoPrintDetailActivity.this, getLogisticNo(), 250, 50));
+        //将view转成Bitmap进行打印
+        Bitmap bmp = Utils.view2Bitmap(bluetoothPrintView);
+        bluetoothPrintUtil.initBluetoothDevice(this, bmp);
+        bluetoothPrintUtil.setOnPrintSuccess(new BluetoothPrintUtil.ICallBack() {
+            @Override
+            public void onPrintSuccess() {
+                printNo++;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        tv_print_num_total_num.setText(printNo + "/" + rfPrintLabelScanSerialNumberEntity.getTotalNumber());
+                    }
+                });
+            }
+        });
+
+    }
+
+    public void printZZMB() {
+        // 初始化需要打印的页面
+        View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_loading_no_zzmb, null);
+        TextView tv_containerNumber = bluetoothPrintView.findViewById(R.id.tv_containerNumber);//顾家家居
+        ImageView img_qrCode = bluetoothPrintView.findViewById(R.id.img_qrCode);//二维码图片
+        TextView tv_qrCode = bluetoothPrintView.findViewById(R.id.tv_qrCode);//二维码地址
+        TextView tv_address = bluetoothPrintView.findViewById(R.id.tv_address);//地址
+        TextView tv_customer_name = bluetoothPrintView.findViewById(R.id.tv_customer_name);//客户名称
+        TextView tv_goods_no = bluetoothPrintView.findViewById(R.id.tv_goods_no);//货号
+        TextView tv_type = bluetoothPrintView.findViewById(R.id.tv_type);//型号
+        TextView tv_specs = bluetoothPrintView.findViewById(R.id.tv_specs);//规格(父件/子件)
+
+        tv_containerNumber.setText(Html.fromHtml("<strong><font>顾家家居</font></strong>"));
+        tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
+        tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
+        tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
+        tv_goods_no.setText(rfPrintLabelScanSerialNumberEntity.getItemNo());
+        tv_type.setText(rfPrintLabelScanSerialNumberEntity.getModel());
+        tv_specs.setText((TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getFatherSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())
+                + "/"
+                + (TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getSpecifications()));
 
         img_qrCode.setImageBitmap(QRUtils.getInstance().createBarcode(LoadingNoPrintDetailActivity.this, getLogisticNo(), 250, 50));
         //将view转成Bitmap进行打印

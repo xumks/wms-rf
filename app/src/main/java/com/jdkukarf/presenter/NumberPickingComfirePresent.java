@@ -103,6 +103,11 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
                         iNumberPickingComfireView.requestFocus();
+                        try {
+                            iNumberPickingComfireView.print(JSON.parseObject(body).getString("printObject"));
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
                     }
 
                     @Override
@@ -144,6 +149,11 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
                         iNumberPickingComfireView.requestFocus();
+                        try {
+                            iNumberPickingComfireView.print(JSON.parseObject(body).getString("printObject"));
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
                     }
 
                     @Override
@@ -160,6 +170,36 @@ public class NumberPickingComfirePresent extends BasePresenter {
                         Log.d(TAG, "调用WMSRF_PK_UpdateSoSerial接口（失败）：" + iNumberPickingComfireView.getTime());
                         iNumberPickingComfireView.initView();
                         iNumberPickingComfireView.playErrorSoundPool();
+                    }
+                });
+    }
+
+    public void RfPrintLabelScanSerialNumber(){
+        JSONObject params = new JSONObject();
+        params.put("logisticNo", iNumberPickingComfireView.getLogisticNo());
+        params.put("serialNumber", iNumberPickingComfireView.getSerialNumber());
+
+        HttpRequest.postString(ApiServer.RfPrintLabelScanSerialNumberByPicking, params)
+                .subscribe(new BaseObserver<String>(iNumberPickingComfireView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iNumberPickingComfireView.setPrintData(body);
+                        try {
+                            iNumberPickingComfireView.printZZMB();
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
                     }
                 });
     }
@@ -245,9 +285,16 @@ public class NumberPickingComfirePresent extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        System.out.println("WMSRF_PK_SavePick_new");
+                        System.out.println(body);
                         if (isConfirm) {
                             iNumberPickingComfireView.setCounts(iNumberPickingComfireView.getSerialDetail());
                             iNumberPickingComfireView.initView();
+                            try {
+                                iNumberPickingComfireView.printNotSerial(JSON.parseObject(body).getString("printObject"));
+                            } catch (Exception e) {
+                                Log.e("打印报错",e.getMessage());
+                            }
                         } else {
                             iNumberPickingComfireView.numberPickingSuccessfully();
                         }

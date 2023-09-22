@@ -104,6 +104,11 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                         iPalletPickingConfirmView.setCounts(item);
                         iPalletPickingConfirmView.setPallets(JSON.parseObject(body).getString("qtypkPl"));
                         iPalletPickingConfirmView.requestFocus();
+                        try {
+                            iPalletPickingConfirmView.print(JSON.parseObject(body).getString("printObject"));
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
                     }
 
                     @Override
@@ -145,6 +150,11 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                         iPalletPickingConfirmView.setViewData(item);
                         iPalletPickingConfirmView.setCounts(item);
                         iPalletPickingConfirmView.requestFocus();
+                        try {
+                            iPalletPickingConfirmView.print(JSON.parseObject(body).getString("printObject"));
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
                     }
 
                     @Override
@@ -250,6 +260,11 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                             iPalletPickingConfirmView.setCounts(iPalletPickingConfirmView.getSerialDetail());
                             iPalletPickingConfirmView.setPallets(JSON.parseObject(body).getString("qtypkPl"));
                             iPalletPickingConfirmView.initView();
+                            try {
+                                iPalletPickingConfirmView.printNotSerial(JSON.parseObject(body).getString("printObject"));
+                            } catch (Exception e) {
+                                Log.e("打印报错",e.getMessage());
+                            }
                         }else {
                             iPalletPickingConfirmView.numberPickingSuccessfully();
                         }
