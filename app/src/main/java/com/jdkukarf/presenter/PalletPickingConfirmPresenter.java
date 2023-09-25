@@ -85,6 +85,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
         jsonObject.put("allocId", item.getAllocId());
         jsonObject.put("logisticNo", iPalletPickingConfirmView.getLogisticNo());
         jsonObject.put("trayCode", iPalletPickingConfirmView.getTrayCode());
+        jsonObject.put("waveNo", iPalletPickingConfirmView.getWaveNo());
         jsonObject.put("isTraying", "Y");
         jsonObject.put("ownerCode", item.getOwnerCode());
 
@@ -103,6 +104,11 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                         iPalletPickingConfirmView.setCounts(item);
                         iPalletPickingConfirmView.setPallets(JSON.parseObject(body).getString("qtypkPl"));
                         iPalletPickingConfirmView.requestFocus();
+                        try {
+                            iPalletPickingConfirmView.print(JSON.parseObject(body).getString("printObject"));
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
                     }
 
                     @Override
@@ -144,6 +150,11 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                         iPalletPickingConfirmView.setViewData(item);
                         iPalletPickingConfirmView.setCounts(item);
                         iPalletPickingConfirmView.requestFocus();
+                        try {
+                            iPalletPickingConfirmView.print(JSON.parseObject(body).getString("printObject"));
+                        } catch (Exception e) {
+                            Log.e("打印报错",e.getMessage());
+                        }
                     }
 
                     @Override
@@ -236,6 +247,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
         }
 
         jsonObject.put("logisticNo", iPalletPickingConfirmView.getLogisticNo());
+        jsonObject.put("waveNo", iPalletPickingConfirmView.getWaveNo());
         jsonObject.put("trayCode", iPalletPickingConfirmView.getTrayCode());
         jsonObject.put("isTraying", "Y");
 
@@ -248,6 +260,11 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                             iPalletPickingConfirmView.setCounts(iPalletPickingConfirmView.getSerialDetail());
                             iPalletPickingConfirmView.setPallets(JSON.parseObject(body).getString("qtypkPl"));
                             iPalletPickingConfirmView.initView();
+                            try {
+                                iPalletPickingConfirmView.printNotSerial(JSON.parseObject(body).getString("printObject"));
+                            } catch (Exception e) {
+                                Log.e("打印报错",e.getMessage());
+                            }
                         }else {
                             iPalletPickingConfirmView.numberPickingSuccessfully();
                         }

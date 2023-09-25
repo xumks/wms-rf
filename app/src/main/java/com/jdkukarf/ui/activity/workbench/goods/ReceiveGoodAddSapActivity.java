@@ -30,6 +30,7 @@ import java.util.List;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import butterknife.BindView;
 import butterknife.OnClick;
 
@@ -146,6 +147,20 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
 //                        }
 //                    }
 
+                    // 如果二维码包含03，则03必须是数字类型
+                    if (!TextUtils.isEmpty(getSerialNumber())) {
+                        String serialNum = getSerialNumber();
+                        if (serialNum.contains("(03)")) {
+                            // 校验03是否数字类型
+                            boolean goodsQuantityIsNumber = Utils.chkGoodsQuantityIsNumber(serialNum);
+                            if(!goodsQuantityIsNumber) {
+                                showMsg("二维码格式错误，03需为数量");
+                                serialNumber.setText("");
+                                return false;
+                            }
+                        }
+                    }
+
                     if (TextUtils.isEmpty(getTrackNo()) && CODE_100 == Integer.parseInt(getIntent().getStringExtra("type"))) {
                         showMsg("请先识别托盘！");
                         serialNumber.setText("");
@@ -180,6 +195,20 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
                     return;
 
                 }
+                // 如果二维码包含03，则03必须是数字类型
+                if (!TextUtils.isEmpty(getSerialNumber())) {
+                    String serialNum = getSerialNumber();
+                    if (serialNum.contains("(03)")) {
+                        // 校验03是否数字类型
+                        boolean goodsQuantityIsNumber = Utils.chkGoodsQuantityIsNumber(serialNum);
+                        if(!goodsQuantityIsNumber) {
+                            showMsg("二维码格式错误，03需为数量");
+                            serialNumber.setText("");
+                            return;
+                        }
+                    }
+                }
+
                 receiveGoodAddSapPresenter.setScanValue(CODE_300);
                 break;
             case R.id.save://序列号确认提交

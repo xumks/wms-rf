@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_print"
+    android:layout_width="300dp"
+    android:layout_height="450dp"
+    android:background="@android:color/transparent"
+    android:orientation="vertical">
+
+    <!-- 顾家家居 -->
+    <TextView
+        android:id="@+id/tv_containerNumber"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@android:color/transparent"
+        android:gravity="center"
+        android:padding="@dimen/dp_10"
+        android:text="顾家家居"
+        android:textColor="@android:color/black"
+        android:textSize="20sp" />
+
+    <!-- 装载号及一维码 -->
+    <ImageView
+        android:id="@+id/img_qrCode"
+        android:layout_width="300dp"
+        android:layout_height="80dp"
+        android:background="@drawable/top_line"
+        android:paddingTop="5dp" />
+
+    <!-- 装载号 -->
+    <TextView
+        android:id="@+id/tv_qrCode"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingBottom="5dp"
+        android:textColor="@android:color/black"
+        android:textSize="@dimen/fontsize_large"
+        tools:text="装载号" />
+
+    <!-- 客户名称 -->
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxEms="2"
+            android:text="终端客户名称"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/left_line" />
+
+        <TextView
+            android:id="@+id/tv_customer_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:gravity="center_vertical"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17"
+            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分开了" />
+
+    </LinearLayout>
+
+    <!-- 地址 -->
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="收货地址"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/left_line" />
+
+        <TextView
+            android:id="@+id/tv_address"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/fontsize_large"
+            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分" />
+
+    </LinearLayout>
+
+    <!-- 货号 -->
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="货号"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/left_line" />
+
+        <TextView
+            android:id="@+id/tv_goods_no"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17"
+            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分开了" />
+
+    </LinearLayout>
+
+    <!-- 型号 -->
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:gravity="center"
+            android:text="型号"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/left_line" />
+
+        <TextView
+            android:id="@+id/tv_type"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17"
+            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分开了" />
+
+    </LinearLayout>
+
+    <!-- 规格 -->
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/top_line"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="规格"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17" />
+
+        <View
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/left_line" />
+
+        <TextView
+            android:id="@+id/tv_specs"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/textsize17"
+            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分开了" />
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="300dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="5dp"
+        android:background="@android:color/transparent"
+        android:text="用来撑起下面空白区域的"
+        android:textColor="@android:color/black"
+        android:textSize="@dimen/textsize17"
+        android:visibility="invisible" />
+
+</LinearLayout>

@@ -56,6 +56,7 @@ import com.jdkukarf.ui.activity.workbench.move.TransferEntireLocActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferStandardActivity;
 import com.jdkukarf.ui.activity.workbench.move.TransferStandardBatchActivity;
 import com.jdkukarf.ui.activity.workbench.picking.BoxLabelPrintActivity;
+import com.jdkukarf.ui.activity.workbench.picking.CancelSerialPickingActivity;
 import com.jdkukarf.ui.activity.workbench.picking.FirstPackActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintDetailActivity;
@@ -399,6 +400,9 @@ public class MainFragment extends BaseFragment {
                 break;
             case "595801":
                 entitys.add(new ItemEntity("备货标签", StockLabelActivity.class));
+                break;
+            case "5950400":
+                entitys.add(new ItemEntity("序列号取消拣货", CancelSerialPickingActivity.class));
                 break;
         }
     }

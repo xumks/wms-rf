@@ -298,6 +298,7 @@ public class ApiServer {
     public static String RfPrintLabelScanLogisticNo = "rfweb/rfController/RfPrintLabelScanLogisticNo.shtml";
     // 根据条码获取打印信息
     public static String RfPrintLabelScanSerialNumber = "rfweb/rfController/RfPrintLabelScanSerialNumber.shtml";
+    public static String RfPrintLabelScanSerialNumberByPicking = "rfweb/rfController/RfPrintLabelScanSerialNumberByPicking.shtml";
 
     /**
      * QC质检
@@ -461,4 +462,10 @@ public class ApiServer {
 
     // 跟单扫描条码
     public static String WMSRF_INVENTORY_SAVESCANDATA = "rfweb/rfController/rfInventorySaveScanData.shtml";
+
+    // 序列号取消拣货-扫描序列号
+    public static String WMSRF_SERIAL_CANCEL_PICKING_SCAN = "rfweb/rfController/rfSerialCancelPickingScan.shtml";
+
+    // 序列号取消拣货
+    public static String WMSRF_SERIAL_CANCEL_PICKING = "rfweb/rfController/rfSerialCancelPicking.shtml";
 }

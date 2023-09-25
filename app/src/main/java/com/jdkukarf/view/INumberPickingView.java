@@ -12,6 +12,8 @@ public interface INumberPickingView extends IBaseNetView {
 
     String getLoadPort();
 
+    String getWaveNo();
+
     void selectAll();
 
     void setBody(String body);

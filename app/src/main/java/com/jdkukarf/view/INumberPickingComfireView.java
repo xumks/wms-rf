@@ -14,6 +14,8 @@ public interface INumberPickingComfireView extends IBaseNetView {
 
     String getLogisticNo();
 
+    String getWaveNo();
+
     SerialDetailRequest getSerialDetail();
 
     void setViewData(SerialDetailRequest item);
@@ -37,4 +39,12 @@ public interface INumberPickingComfireView extends IBaseNetView {
     String getTrayCode();
 
     void requestFocus();
+
+    void print(String printTemplate);
+
+    void printNotSerial(String body);
+
+    void setPrintData(String body);
+
+    void printZZMB();
 }
