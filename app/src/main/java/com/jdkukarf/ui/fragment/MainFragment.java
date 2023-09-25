@@ -1,6 +1,13 @@
 package com.jdkukarf.ui.fragment;
 
+import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_LOAD_VEHICLE;
+import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_PALLET;
+
 import android.view.View;
+
+import androidx.recyclerview.widget.DefaultItemAnimator;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -12,7 +19,6 @@ import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.MenuFirstEntity;
 import com.jdkukarf.model.entity.MenuSecondEntity;
 import com.jdkukarf.model.util.Utils;
-import com.jdkukarf.presenter.TaskCancelPresenter;
 import com.jdkukarf.ui.activity.home.HomePageActivity;
 import com.jdkukarf.ui.activity.workbench.allocation.LogisticNoAllocationActivity;
 import com.jdkukarf.ui.activity.workbench.allocation.WaveNoAllocationActivity;
@@ -32,15 +38,13 @@ import com.jdkukarf.ui.activity.workbench.goods.NoSingleBlindActivity;
 import com.jdkukarf.ui.activity.workbench.goods.QrCodePrintActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ReceivableInAdvanceActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ReceiveGoodActivity;
-//import com.jdkukarf.ui.activity.workbench.goods.ReceiveQualityTestingActivity;
-//import com.jdkukarf.ui.activity.workbench.goods.ReceiveVehicleActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ReceiveGoodSapActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ScanGoodsActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ScanGoodsSapActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialBlindReceiptActivity;
+import com.jdkukarf.ui.activity.workbench.goods.SerialSapBlindReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialSapCompleteInActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialTransferInActivity;
-import com.jdkukarf.ui.activity.workbench.goods.SerialSapBlindReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryExcelActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventorySearchActivity;
@@ -58,7 +62,6 @@ import com.jdkukarf.ui.activity.workbench.move.TransferStandardBatchActivity;
 import com.jdkukarf.ui.activity.workbench.picking.BoxLabelPrintActivity;
 import com.jdkukarf.ui.activity.workbench.picking.CancelSerialPickingActivity;
 import com.jdkukarf.ui.activity.workbench.picking.FirstPackActivity;
-import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintDetailActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingRecordActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingActivity;
@@ -87,14 +90,7 @@ import org.apache.http.message.BasicNameValuePair;
 import java.util.ArrayList;
 import java.util.List;
 
-import androidx.recyclerview.widget.DefaultItemAnimator;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import butterknife.BindView;
-
-import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_LOAD_VEHICLE;
-import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_PALLET;
 
 public class MainFragment extends BaseFragment {
 
