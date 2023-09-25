@@ -147,9 +147,9 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                     // 设置语言
                     if (position == 0) {
                         Constants.SYSTEM_LANGUAGE = "zh";
-                    } else if(position == 1){
+                    } else if (position == 1) {
                         Constants.SYSTEM_LANGUAGE = "en";
-                    } else if(position == 2){
+                    } else if (position == 2) {
                         Constants.SYSTEM_LANGUAGE = "vi";
                     }
 

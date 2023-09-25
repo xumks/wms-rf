@@ -1,0 +1,311 @@
+<resources>
+    <string name="app_name">WMS RF越南</string>
+
+    <string name="ip_error">IP地址错误</string>
+    <string name="json_error">Json错误</string>
+    <string name="unknow_error">未知错误</string>
+    <string name="http_error">HTTP其他错误</string>
+    <string name="socket_error">无法连接到服务器</string>
+    <string name="error_api_login">登录错误</string>
+    <string name="error_api_system">服务器错误</string>
+    <string name="error_api_account">账户被冻结</string>
+    <string name="error_api_permission">调用无效的API</string>
+    <string name="error_http_400">请求无效</string>
+    <string name="error_http_404">服务器资源找不到404</string>
+    <string name="error_http_500">服务器内部错误</string>
+    <string name="socket_timeout_error">网络连接超时,请确认服务器是否配置正确！</string>
+    <string name="no_data">暂无数据,点击可刷新...</string>
+    <string name="no_wlan">暂无网络，请打开网络连接，再点击...</string>
+    <string name="identification_has_expired">您长时间未操作,请重新登录</string>
+
+    <string name="phone_input">请输入手机号码！</string>
+    <string name="password_input">请输入新密码。</string>
+    <string name="info_text">提示</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确定</string>
+    <string name="logout_info">您是否要退出登录？</string>
+
+    <string name="homePage">首页</string>
+    <string name="my">我的</string>
+
+    <string name="zero">0</string>
+    <string name="one">1</string>
+
+    <string name="login">登录-vi</string>
+    <string name="sysConfiguration">系统设置-vi</string>
+    <string name="rememberPwd">记住密码-vi</string>
+    <string name="userName">请输入用户名-vi</string>
+    <string name="pwd">请输入密码-vi</string>
+
+
+    <string name="sourceLocation">源&#8194;库&#8194;位：</string>
+    <string name="totalNumber">总&#8194;数&#8194;量：</string>
+    <string name="deliveryNote">送&#8194;货&#8194;单：</string>
+    <string name="storehouseLong">库&#8195;&#8195;位：</string>
+    <string name="palletNo">托&#8194;盘&#8194;号：</string>
+    <string name="pickingNumberLong">拣&#8194;货&#8194;数：</string>
+    <string name="project">项&#8195;&#8195;目：</string>
+    <string name="numberLong">件&#8195;&#8195;数：</string>
+    <string name="batchNo">批&#8194;次&#8194;号：</string>
+    <string name="moveNumber">移&#8194;动&#8194;数：</string>
+    <string name="mash">番&#8195;&#8195;号：</string>
+    <string name="articleNumber">货&#8195;&#8195;号：</string>
+    <string name="specifications">规&#8195;&#8195;格：</string>
+    <string name="model">型&#8195;&#8195;号：</string>
+    <string name="carNo">车&#8194;牌&#8194;号：</string>
+    <string name="carNo2">车牌号：</string>
+    <string name="loadingNo">装&#8194;载&#8194;号：</string>
+    <string name="waveNo">波&#8194;次&#8194;号：</string>
+    <string name="ldNo">装&#8194;车&#8194;号：</string>
+    <string name="transferLoadNo">装载号：</string>
+    <string name="trayNo">托盘号：</string>
+    <string name="loadingNo1">装载号：</string>
+    <string name="loadingPort">装&#8194;车&#8194;口：</string>
+    <string name="loadingPort2">装车口：</string>
+    <string name="warehouseBill">入库单号：</string>
+    <string name="num_add">序列号加入</string>
+    <string name="num_remove">序列号剔除</string>
+    <string name="num_collection">序列号采集</string>
+    <string name="num_receive">序列号收货</string>
+    <string name="warehouseBillNotNull">入库单号不能为空</string>
+    <string name="serialNotNull">序列号不能为空</string>
+    <string name="serialNotRepeat">序列号已存在</string>
+    <string name="pallet">识别托盘：</string>
+    <string name="trackNo">跟&#8194;踪&#8194;号：</string>
+    <string name="traceId">跟踪号：</string>
+    <string name="serialNoLong">序&#8194;列&#8194;号：</string>
+    <string name="asnQty">收&#8194;货&#8194;数：</string>
+    <string name="serialNo">序列号：</string>
+    <string name="remove">移除</string>
+    <string name="addCount">新增件数：</string>
+    <string name="comfire">确认</string>
+    <string name="comfire_print">确认打印</string>
+    <string name="number_comfire">数量确认</string>
+    <string name="comfire_receive">确认收货</string>
+    <string name="palletCount">托盘件数：</string>
+    <string name="delCount">剔除数：</string>
+    <string name="goodsMan">货&#8195;&#8195;主：</string>
+    <string name="goodsManShort">货&#8195;主：</string>
+    <string name="cartonNo">箱&#8195;号：</string>
+    <string name="cartonNumber">箱数：</string>
+    <string name="goodsShort">商&#8195;品：</string>
+    <string name="numberShort">数&#8195;量：</string>
+    <string name="recommentLocation">推荐库位：</string>
+    <string name="grounding">上架库位：</string>
+    <string name="number">件数：</string>
+    <string name="comfireGrounding">上架确认</string>
+    <string name="comfireReceive">确认收货</string>
+    <string name="blindCollection">序列号盲收</string>
+    <string name="transferIn">序列号调入</string>
+    <string name="number_picking">序列号拣货</string>
+    <string name="outBill">出库单号：</string>
+    <string name="receiveAddress">收货地址：</string>
+    <string name="next">下一步</string>
+    <string name="storehouse">库&#8195;位：</string>
+    <string name="norms">规&#8195;格：</string>
+    <string name="itemNumber">货&#8195;号：</string>
+    <string name="pickingNumber">拣货数：</string>
+    <string name="statement">结单</string>
+    <string name="number_picking_comfire">序列号拣货确认</string>
+    <string name="supplier">供应商：</string>
+    <string name="carriers">承运商：</string>
+
+    <string name="select">选择</string>
+    <string name="printNumber">打印张数：</string>
+    <string name="receiptNo">送货单号：</string>
+    <string name="scanNumber">扫描件数：</string>
+    <string name="noScanNumber">未扫件数：</string>
+    <string name="delete">删除</string>
+    <string name="selectPlease">请选择</string>
+    <string name="orderType">订单类型：</string>
+    <string name="transferredWarehouse">调入仓库：</string>
+    <string name="transferredBase">调入基地：</string>
+    <string name="handlingDepartment">经手部门：</string>
+    <string name="documentType">单据类型：</string>
+    <string name="serialNunmber">序列号件数：</string>
+    <string name="deliveryConfirmation">发货确认</string>
+    <string name="shipperName">货主名称：</string>
+    <string name="deliveryQuantity">发货数量(EA)：</string>
+    <string name="pickingComplete">拣货完成</string>
+    <string name="packaging">打包</string>
+    <string name="cancelPackaging">取消打包</string>
+    <string name="cancelTask">取消任务</string>
+    <string name="countNo">盘点单号：</string>
+    <string name="completedSeveral">已完成数</string>
+    <string name="totalNumberOf">总数</string>
+    <string name="profit">盘盈</string>
+    <string name="confirmInventory">确认盘点</string>
+    <string name="state">状态：</string>
+    <string name="currentState">当前状态：</string>
+    <string name="currentWarehouse">当前仓库：</string>
+    <string name="currentLocation">当前库位：</string>
+    <string name="tracking">跟踪</string>
+    <string name="temporaryStorageLocation">暂存库位：</string>
+    <string name="query">查询</string>
+    <string name="scanGoods">扫描收货</string>
+    <string name="keyGoods">一键收货</string>
+    <string name="toView">查看</string>
+    <string name="receiveConfirmation">收货确认</string>
+    <string name="commodityCode">商品编码：</string>
+    <string name="commodityName">商品名称：</string>
+    <string name="commodityNumber">商品数量：</string>
+    <string name="queryMaterialsIssue">查询料号</string>
+    <string name="shipperCode">货主编码：</string>
+    <string name="receiptType">入库单类型：</string>
+    <string name="warehouseReceiptNo">调拨出库单号：</string>
+    <string name="inOrganization">调入组织：</string>
+    <string name="outOrganization">调出组织：</string>
+    <string name="outStorageLocation">调出存储地点：</string>
+    <string name="scanCode">扫描二维码</string>
+    <string name="joinGoods">商品加入</string>
+    <string name="location">库位：</string>
+    <string name="targetLocation">目标库位：</string>
+    <string name="recommendLocation">推荐库位：</string>
+    <string name="confirmMobile">确认移动</string>
+    <string name="nextStep">下一步</string>
+
+
+    <string name="hint_documentType">请选择单据类型</string>
+    <string name="hint_project">请选择项目</string>
+    <string name="hint_handlingDepartment">请选择经手部门</string>
+    <string name="hint_transferredWarehouse">请选择调入仓库</string>
+    <string name="hint_carNo">请输入车牌号</string>
+    <string name="hint_scan_input">请扫描或输入</string>
+    <string name="hint_scan_qty">数量</string>
+    <string name="hint_select">请选择</string>
+    <string name="hint_scan_select">请扫描或选择</string>
+    <string name="hint_input">请输入</string>
+    <string name="hint_warehouseBill">请扫描或输入入库单号</string>
+    <string name="hint_number">请输入件数</string>
+    <string name="comfire_loading_port">确认装车口</string>
+    <string name="reservation_no">预约单号：</string>
+    <string name="start_time">开始时间：</string>
+    <string name="completion_time">完成时间：</string>
+    <string name="loading_finished">装车完成</string>
+
+    <string name="the_size_of">大小件：</string>
+    <string name="serial_status">序列号状态：</string>
+
+    <string name="blindSapCollection">Sap完工入库</string>
+    <string name="serial_sap_order_no_label">订单号：</string>
+    <string name="serial_sap_order_line_no_label">订单行号：</string>
+    <string name="orderSubType">子单类型：</string>
+    <string name="blindCostCenter">成本中心：</string>
+    <string name="blindCostCenterName">成本中心名称：</string>
+    <string name="blindCostCenterCode">成本中心编码：</string>
+    <string name="blindMoveType">移动原因：</string>
+    <string name="moveInWhLabel">调入仓库：</string>
+    <string name="moveOutWhLabel">调出仓库：</string>
+
+    <string name="quality_testing_type">质检类型：</string>
+    <string name="quality_testing_category">质检大类：</string>
+    <string name="quality_testing_rules_code">质检细则代码：</string>
+    <string name="wrong_code">缺陷代码：</string>
+    <string name="quality_testing_rules">质检细则：</string>
+    <string name="quality_testing_confirm">确认质检</string>
+    <string name="scan_num">扫描数量：</string>
+    <string name="quality_testing_result">质检结果：</string>
+    <string name="bad_party">不良责任方：</string>
+    <string name="generation_warehouse">发生仓库：</string>
+    <string name="num">数量：</string>
+    <string name="abnormal_bad">异常不良：</string>
+    <string name="none_abnormal_bad">无异常不良：</string>
+
+    <string name="barcode">条&#8195;&#8195;码：</string>
+    <string name="print_num_total_num">打印数/总数：</string>
+    <string name="address">地&#8195;&#8195;址：</string>
+    <string name="customer_name">客户名称：</string>
+    <string name="print">打印</string>
+    <string name="clean">清空</string>
+    <string name="already_can_num">当前已扫描%1s个</string>
+
+    <string name="pallet_picking">码盘拣货</string>
+    <string name="pallet_picking_comfire">码盘拣货确认</string>
+    <string name="pallet_code">托盘码：</string>
+
+    <string name="prepare_goods_location">备货库位：</string>
+    <string name="pallet_code1">托&#8194;盘&#8194;码：</string>
+    <string name="inter_code">交&#8194;接&#8194;码：</string>
+    <string name="load_port">装&#8194;车&#8194;口：</string>
+    <string name="load_port2">装车口：</string>
+
+    <string name="remove_goods">商品删除</string>
+
+    <string name="stock_search">备货查询</string>
+    <string name="loading_no">装载号：</string>
+    <string name="pallet_number">托数：</string>
+    <string name="cancel_load_vehicle_complete">取货完成</string>
+    <string name="confirm_number">确认数量</string>
+
+    <string name="return_location_pallet">回库组托</string>
+
+    <string name="logistic_no_allocation">装载号分配</string>
+    <string name="confirm_allocation">确认分配</string>
+    <string name="wave_no_allocation">订单波次分配</string>
+    <string name="order_wave">订单波次：</string>
+
+    <string name="already_receive">已收：</string>
+    <string name="already_pick_num">已拣货件数：</string>
+    <string name="not_receive">未收：</string>
+
+    <string name="packaging_dispatch">拣货派单</string>
+    <string name="packaging_receipt">拣货回单</string>
+    <string name="employee_no">工&#8195;&#8195;号：</string>
+    <string name="start_package">开始拣货</string>
+    <string name="end_package">结束拣货</string>
+
+    <string name="load_no">装车单号：</string>
+    <string name="load_confirm">装车确认</string>
+
+    <string name="po_no">销售单号：</string>
+    <string name="po_line_no">销售单行号：</string>
+
+
+    <string name="currentFloor">库位楼层：</string>
+    <string name="currentFloorText">二楼</string>
+    <string name="booking_order">预约单号：</string>
+
+    <string name="item_type">品&#8194;类：</string>
+    <string name="selectGoodsCnt">拣货总数：</string>
+    <string name="leftTorrCnt">剩余托数：</string>
+    <string name="nextStepLoadCar">下楼装车</string>
+    <string name="scan_pallet">识别托盘：</string>
+    <string name="task_type">任务类型：</string>
+    <string name="target_position">目标库位：</string>
+    <string name="target_floor">目标楼层：</string>
+    <string name="redoTask">重新生成任务</string>
+    <string name="selectAll">选择全部</string>
+
+    <!-- 标准补货 -->
+    <string name="completed_number">已完成数</string>
+    <string name="total_number">总任务数</string>
+
+    <!--自动更新相关  start-->
+    <string name="update_download_finish">下载完成</string>
+    <string name="update_download_start">开始下载</string>
+    <string name="update_download_failed">下载失败</string>
+    <string name="update_download_progressing">正在下载</string>
+    <string name="apkUrl">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/WMSJDC.apk</string>
+    <string name="apkVer">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/ver.properties</string>
+
+    <string name="apkFile">/KukaAppUpdate/WMSJDC.apk</string>
+    <!--自动更新相关  end-->
+
+    <string name="task_cancel">任务取消</string>
+    <string name="job_number">作业编号：</string>
+    <string name="job_type">作业类型：</string>
+    <string name="start_point">起始点：</string>
+    <string name="destination_point">目的点：</string>
+    <string name="abnormal_results">异形结果：</string>
+    <string name="elevator_task">提升机任务：</string>
+    <string name="abnormal_handling">异常处理</string>
+    <string name="package_num">包装件数：</string>
+
+
+    <string name="load_vehicle">取货装车</string>
+    <string name="pallet_status">托盘状态：</string>
+
+    <string name="cancel_picking">取消拣货</string>
+
+
+</resources>

@@ -31,6 +31,13 @@
     <string name="zero">0</string>
     <string name="one">1</string>
 
+    <string name="login">登   录</string>
+    <string name="sysConfiguration">系统设置</string>
+    <string name="rememberPwd">记住密码</string>
+    <string name="userName">请输入用户名</string>
+    <string name="pwd">请输入密码</string>
+
+
     <string name="sourceLocation">源&#8194;库&#8194;位：</string>
     <string name="totalNumber">总&#8194;数&#8194;量：</string>
     <string name="deliveryNote">送&#8194;货&#8194;单：</string>
