@@ -159,6 +159,8 @@ public class MainFragment extends BaseFragment {
                 @Override
                 public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                     try {
+                        ItemEntity itemEntity = entitys.get(position);
+                        itemEntity.getStartClass();
                         if ("外协完工入库".equals(entitys.get(position).getTitle())) {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
@@ -180,21 +182,21 @@ public class MainFragment extends BaseFragment {
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()));
                         }
                     } catch (Exception e) {
-                        ((HomePageActivity) getActivity()).showMsg("请重新选择菜单！");
+                        ((HomePageActivity) getActivity()).showMsg(getString(R.string.please_config_menu));
                     }
                     dialog.dismiss();
                 }
             });
             dialog.show();
         } else {
-            ((HomePageActivity) getActivity()).showMsg("请先配置二级菜单！");
+            ((HomePageActivity) getActivity()).showMsg(getString(R.string.config_menu));
         }
     }
 
     private void initSecondMenu(MenuSecondEntity item) {
         switch (item.getMenuCode()) {
             case "595012":
-                entitys.add(new ItemEntity("扫描商品收货", ScanGoodsActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ScanGoodsActivity), ScanGoodsActivity.class));
 //                entitys.add(new ItemEntity("整车收货", ReceiveVehicleActivity.class));
 //                entitys.add(new ItemEntity("收货质检", ReceiveQualityTestingActivity.class));
 //                entitys.add(new ItemEntity("QC质检", QcQualityTestingActivity.class));

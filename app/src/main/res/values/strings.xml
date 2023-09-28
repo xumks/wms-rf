@@ -307,5 +307,14 @@
 
     <string name="cancel_picking">取消拣货</string>
 
+    <!-- 菜单名 start -->
+    <!--  请先配置二级菜单！  -->
+    <string name="config_menu">请先配置二级菜单！</string>
+    <string name="please_config_menu">请重新选择菜单！</string>
+    <string name="ScanGoodsActivity">扫描商品收货</string>
+
+
+    <!-- 菜单名 end -->
+
 
 </resources>
