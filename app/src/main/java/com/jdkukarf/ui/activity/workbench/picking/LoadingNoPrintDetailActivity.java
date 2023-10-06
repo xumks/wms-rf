@@ -254,8 +254,8 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
 
         tv_containerNumber.setText(Html.fromHtml("<strong><font>顾家家居</font></strong>"));
         tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
-        tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
-        tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
+        tv_address.setText(rfPrintLabelScanSerialNumberEntity.getConsigneeAddress());
+        tv_customer_name.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getCustomerName()+ "</font></strong>"));
         tv_goods_no.setText(rfPrintLabelScanSerialNumberEntity.getItemNo());
         tv_type.setText(rfPrintLabelScanSerialNumberEntity.getModel());
         tv_specs.setText((TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getFatherSpecifications()) ? "" : rfPrintLabelScanSerialNumberEntity.getFatherSpecifications())
