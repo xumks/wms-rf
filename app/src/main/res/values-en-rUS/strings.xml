@@ -309,6 +309,130 @@
 
 
     <!-- 菜单名 end -->
+    <string name="NotFoundPaletteCode">未查询到对应的托盘码！</string>
+    <string name="NullTransferCode">交接码为空！</string>
+    <string name="SuccessfulTransfer">移动成功！</string>
+    <string name="InvalidTrayIdentification">您扫描的识别托盘有误！</string>
+    <string name="FaultyTrayCodeIdentification">您扫描的托盘码有误！</string>
+    <string name="Traycodecannotbeempty">托盘码不能为空！</string>
+    <string name="RecommendedLocationIsEmpty">推荐库位为空！</string>
+    <string name="TrayCodeIsEmpty">托盘码为空！</string>
+
+    <string name="NoCorrespondingTrayNumberFound">未查询到对应的托盘号！</string>
+
+    <string name="TheScannedTrayNumberIsIncorrect">您扫描的托盘号有误！</string>
+    <string name="TheTrayNumberCannotBeEmpty">托盘号不能为空！</string>
 
 
+    <string name="TheReturnedResultIsAbnormal">返回结果异常</string>
+    <string name="TheShelfLocationCannotBeEmpty">上架库位不能为空</string>
+    <string name="TheSerialNumberListCannotBeEmpty">序列号列表不能为空</string>
+    <string name="TheCancellationWasSuccessful">取消成功</string>
+
+    <string name="PleaseScanTheProductFirst">请先扫描商品！</string>
+
+    <string name="TheSerialNumberHasBeenSuccessfullyRemoved">序列号移除成功</string>
+
+    <string name="UnableToRetrieveWarehouseData">未获取到仓库数据</string>
+    <string name="FailedToGenerateLoadingNumber">生成装车单号失败，请重试！</string>
+
+    <string name="PleaseScanU9SerialNumber">请扫描U9序列号！</string>
+    <string name="PleaseScanOrEnterSerialNumber">请扫描或输入序列号！</string>
+    <string name="BlindDeliverySuccessful">盲发成功！</string>
+
+    <string name="UpperCamelCase">请先选择订单类型</string>
+    <string name="OutboundTransferMustSelectDocumentType">调拨出库必须选择单据类型</string>
+    <string name="OutboundTransferMustSelectDestinationWarehouse">调拨出库必须选择调入仓库</string>
+    <string name="MiscellaneousIssueMustSelectDocumentType">杂发必须选择单据类型</string>
+    <string name="PascalCase">杂发必须选择经手部门</string>
+
+    <string name="OutboundOrderNumber">请输入出库单号</string>
+
+    <string name="PleaseScanTheMESSerialNumber">请扫描MES序列号</string>
+
+    <string name="PleaseSelectTheSuborderTypeFirst">请先选择子单类型</string>
+    <string name="PleaseSelectTheReceivingWarehouse">请选择调入仓库</string>
+    <string name="PleaseSelectCostCenter">请选择成本中心</string>
+    <string name="PleaseFillInMoveReason">请填写移动原因</string>
+    <string name="FailedToRetrieveBaseData">未获取到基地数据</string>
+    <string name="FailedToRetrieveWarehouseData">未获取到仓库数据</string>
+
+    <string name="SerialNumberListCannotBeEmpty">序列号列表不能为空</string>
+    <string name="SubmissionSuccessful">提交成功</string>
+    <string name="ShelfLocationCannotBeEmpty">上架库位不能为空</string>
+    <string name="SourceTrackingNumberCannotBeEmpty">源跟踪号不能为空</string>
+
+    <string name="ScanError">您扫描的识别托盘有误</string>
+    <string name="TrayNumberCannotBeEmpty">托盘号不能为空</string>
+    <string name="ScanOrEnterTrayCode">请扫描或输入托盘码</string>
+    <string name="ScanOrEnterTrayOrTrayCode">请扫描或输入识别托盘或托盘码</string>
+    <string name="OperationSuccessful">操作成功</string>
+
+    <string name="ScanOrEnterTrayCodeOrLocation">请扫描或输入托盘码或备货库位</string>
+    <string name="SelectTask">请选择需要操作的任务</string>
+
+    <string name="TrayNumberEmpty">托盘号不能为空</string>
+    <string name="ScanOrInputTrayCode">请扫描或输入托盘码或备货库位</string>
+
+    <string name="InvalidScanOrTrayNumber">您扫描的序列号或托盘号有误</string>
+    <string name="ScanOrEnterLoadNumber">请扫描或输入装载号</string>
+    <string name="PickingCompleted">拣货完成</string>
+    <string name="PressEnterToRetrieveData">请点击回车获取数据</string>
+    <string name="EnterInventoryOrderNumber">请输入盘点单号</string>
+    <string name="EnterLocationNumber">请输入库位号</string>
+    <string name="NoRecordsFound">查询记录条数为0</string>
+    <string name="Prompt">提示</string>
+    <string name="InventorySurplusConfirmation">此序列号需要盘盈操作，是否进行盘盈？</string>
+    <string name="Is">是</string>
+    <string name="No">否</string>
+    <string name="DataNotFound">已经没有数据了</string>
+    <string name="ScanOrInputLocationOrBarcode">请扫描或输入库位或者条码</string>
+    <string name="ScanOrInputSerialNumber">请扫描或输入序列号</string>
+    <string name="EnterDeliveryOrderNumber">请输入出库单号</string>
+    <string name="ScanOrInputSerialNumberError">请扫描或输入序列号错误</string>
+    <string name="ScanOrEnterSerialNumber">请扫描或输入序列号</string>
+    <string name="ScanOrEnterTemporaryStorageLocation">请扫描或输入暂存库位</string>
+    <string name="LoadReceiptSuccess">装载号收货成功</string>
+    <string name="ScanOrEnterLoadOrVehicleNumber">请扫描或输入[装载号]或[装车号]！</string>
+    <string name="OneClickReceiptSuccess">一键收货成功！</string>
+    <string name="ScanOrEnterBarcode">请扫描或输入条码！</string>
+    <string name="LoadingDataError">装车数据出错！</string>
+    <string name="SelectStartTime">请选择开始时间</string>
+    <string name="LoadingComplete">装车完成</string>
+
+    <string name="EnterUsername">请输入用户名！</string>
+    <string name="EnterPassword">请输入密码！</string>
+    <string name="ScanOrEnterProductCode">请扫描或输入商品编码！</string>
+    <string name="EnterQuantity">请输入件数！</string>
+    <string name="DeleteSuccess">删除成功！</string>
+    <string name="ScanOrEnterPalletNumber">请扫描或输入托盘号！</string>
+    <string name="AddSuccess">添加成功！</string>
+    <string name="ScanOrEnterShelfLocation">请扫描或输入上架库位！</string>
+    <string name="EnterTransferOutOrderNumber">请输入调拨出库单号！</string>
+    <string name="ScanOrEnterShipperCode">请扫描或输入货主编码!</string>
+    <string name="EnterTransferInOrganization">请输入调入组织</string>
+    <string name="EnterTransferOutOrganization">请输入调出组织</string>
+    <string name="EnterTransferOutStorageLocation">请输入调出存储地点</string>
+    <string name="SelectReceiptTypeFirst">请先选择入库单类型！</string>
+    <string name="ScanOrEnterDocumentType">请扫描或输入单据类型!</string>
+    <string name="ScanOrEnterHandlingDepartment">请扫描或输入经手部门!</string>
+    <string name="ScanOrEnterProjectCode">请扫描或输入项目编码!</string>
+    <string name="AddSerialNumberSuccess">添加序列号成功！</string>
+    <string name="DeleteSerialNumberProductSuccess">删除序列号商品成功！</string>
+    <string name="TrayRecognitionEmpty">识别托盘不能为空</string>
+    <string name="ScanOrEnterReceiptNumber">请扫描或输入入库单号！</string>
+    <string name="EnterTransferDispatchNumber">请输入调拨出库单号！</string>
+    <string name="SelectChildOrderTypeFirst">请先选择子单类型！</string>
+    <string name="ScanOrEnterOwnerCode">请扫描或输入货主编码!</string>
+    <string name="SelectCostCenter">请选择成本中心!</string>
+    <string name="SerialNumberListCannotBeNull">序列号列表不能为空</string>
+    <string name="SubmitSuccess">提交成功</string>
+    <string name="PleaseEnterReceivedQuantity">请输入收货数量！</string>
+    <string name="PleaseEnterProductWeight">请输入商品重量！</string>
+    <string name="PleaseEnterReceivingLocation">请输入收货库位！</string>
+    <string name="InvalidReceivedWeight">收货重量输入错误！</string>
+    <string name="InvalidProductWeight">商品重量输入错误！</string>
+    <string name="ReceiveSuccess">收货成功！</string>
+    <string name="SelectInventoryNumberType">请选择入库单号类型</string>
+    <string name="NoDataAvailable">已经没有数据了</string>
 </resources>
