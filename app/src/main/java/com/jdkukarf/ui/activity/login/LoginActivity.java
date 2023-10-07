@@ -79,6 +79,8 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
     private int REQUEST_PERMISSION_CODE = 1000;
     private AlertDialog alertDialog;
 
+    private static boolean langFlag = false;
+
     @Override
     protected void onStart() {
         super.onStart();
@@ -252,6 +254,23 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 if (spinnerLanguage.getAdapter().getCount() > languageSpinnerPos) {
                     //将要选择的pos != 已经选择的pos && 下拉选项个数>将要选择的pos(避免异常)
                     spinnerLanguage.setSelection(languageSpinnerPos);
+
+                    if (!langFlag) {
+                        // 设置语言
+                        if (languageSpinnerPos == 0) {
+                            Constants.SYSTEM_LANGUAGE = "zh";
+                        } else if (languageSpinnerPos == 1) {
+                            Constants.SYSTEM_LANGUAGE = "en";
+                        } else if (languageSpinnerPos == 2) {
+                            Constants.SYSTEM_LANGUAGE = "vi";
+                        }
+
+                        AppLanguageUtil.changeAppLanguage(LoginActivity.this, Constants.getSystemLanguage());
+                        recreate();
+
+                        Utils.putIntValue(LoginActivity.this, Constants.LANGUAGE_CODE, getSpinnerLanguagePos());
+                        langFlag = true;
+                    }
                 }
             }
         });
@@ -290,7 +309,7 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 startDataTime = Utils.stringToDate(startDataTimeStr, "yyyy-MM-dd HH:mm:ss");
             } catch (ParseException e) {
                 e.printStackTrace();
-                startDataTime =  new Date();
+                startDataTime = new Date();
             }
 
             Date nowDateTime = new Date();
