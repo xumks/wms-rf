@@ -202,7 +202,7 @@ public class MainFragment extends BaseFragment {
 //                entitys.add(new ItemEntity("QC质检", QcQualityTestingActivity.class));
                 break;
             case "595014":
-                entitys.add(new ItemEntity("无单盲收", NoSingleBlindActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.NoSingleBlindActivity), NoSingleBlindActivity.class));
                 break;
             case "595015":
                 entitys.add(new ItemEntity("序列号收货", ReceiveGoodActivity.class));

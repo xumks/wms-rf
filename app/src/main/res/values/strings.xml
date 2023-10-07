@@ -313,6 +313,8 @@
     <string name="please_config_menu">请重新选择菜单！</string>
     <string name="ScanGoodsActivity">扫描商品收货</string>
 
+    <string name="NoSingleBlindActivity">无单盲收</string>
+
 
     <!-- 菜单名 end -->
 
