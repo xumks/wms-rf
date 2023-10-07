@@ -78,6 +78,12 @@ public abstract class BaseNoToolBarActivity extends BaseSwipeBackActivity implem
     }
 
     @Override
+    public void showMsg(int msgId) {
+        String msg = getResources().getString(msgId);
+        showMsg(msg);
+    }
+
+    @Override
     public void showMsg(String msg) {
         Utils.showLongToast(getApplicationContext(), msg);
     }

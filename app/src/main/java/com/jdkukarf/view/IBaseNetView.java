@@ -8,6 +8,8 @@ public interface IBaseNetView {
 
     void showMsg(String msg);
 
+    void showMsg(int msgId);
+
     void showMsgCode(int msg);
 
     String getHostUrl();
