@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailEntity;
 import com.jdkukarf.model.util.Utils;
@@ -38,12 +39,12 @@ public class CancelSerialPickingPresent extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         if (TextUtils.isEmpty(body)) {
-                            iCancelSerialPickingView.showMsg("返回结果异常");
+                            iCancelSerialPickingView.showMsg(R.string.TheReturnedResultIsAbnormal);
                             return;
                         }
                         SerialDetailEntity serialDetailEntity = JSON.parseObject(body, SerialDetailEntity.class);
                         if (serialDetailEntity == null) {
-                            iCancelSerialPickingView.showMsg("返回结果异常");
+                            iCancelSerialPickingView.showMsg(R.string.TheReturnedResultIsAbnormal);
                             return;
                         }
                         iCancelSerialPickingView.addAdapterData(serialDetailEntity);
@@ -71,12 +72,12 @@ public class CancelSerialPickingPresent extends BasePresenter {
         String locCode = iCancelSerialPickingView.getLocCode();
 
         if (TextUtils.isEmpty(locCode)) {
-            iCancelSerialPickingView.showMsg("上架库位不能为空");
+            iCancelSerialPickingView.showMsg(R.string.ShelfLocationCannotBeEmpty);
             return;
         }
 
         if (adapterData.size() == 0) {
-            iCancelSerialPickingView.showMsg("序列号列表不能为空");
+            iCancelSerialPickingView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -89,7 +90,7 @@ public class CancelSerialPickingPresent extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         JSONObject jsonObject = JSONObject.parseObject(body);
                         iCancelSerialPickingView.cleanData();
-                        iCancelSerialPickingView.showMsg("取消成功");
+                        iCancelSerialPickingView.showMsg(R.string.TheCancellationWasSuccessful);
                     }
 
                     @Override

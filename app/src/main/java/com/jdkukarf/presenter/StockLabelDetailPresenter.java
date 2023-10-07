@@ -25,7 +25,7 @@ public class StockLabelDetailPresenter extends BasePresenter {
         String serialNo = iStockLabelDetailView.getSerialNo();
         String palletCode = iStockLabelDetailView.getPalletCode();
         if (TextUtils.isEmpty(serialNo) && TextUtils.isEmpty(palletCode)) {
-            iStockLabelDetailView.showMsg("请扫描或输入识别托盘或托盘码！");
+            iStockLabelDetailView.showMsg(R.string.ScanOrEnterTrayOrTrayCode);
             return;
         }
 

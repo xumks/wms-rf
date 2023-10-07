@@ -101,7 +101,7 @@ public class BoxLabelPrintActivity extends BaseActivity implements IBoxLabelPrin
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNum())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     presenter.requestCartonNO();

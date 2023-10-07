@@ -195,7 +195,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
                     tv_trbase.setText(itemEntityList.get(position).getTitle());
                     orgId = itemEntityList.get(position).getId();
                     tv_trwh.setText("");
-                    tv_trwh.setHint("请选择调入仓库");
+                    tv_trwh.setHint(R.string.PleaseSelectTheReceivingWarehouse);
                     moveInWhCode = "";
                     whId = "";
                 }

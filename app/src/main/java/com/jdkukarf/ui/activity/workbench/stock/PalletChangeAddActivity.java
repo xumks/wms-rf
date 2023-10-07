@@ -93,7 +93,7 @@ public class PalletChangeAddActivity extends BaseActivity implements IPalletChan
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNumber())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     palletChangeAddPresenter.setScanValue();
@@ -115,7 +115,7 @@ public class PalletChangeAddActivity extends BaseActivity implements IPalletChan
         switch (v.getId()) {
             case R.id.add://序列号加入
                 if (TextUtils.isEmpty(getSerialNumber())) {
-                    showMsg("请扫描或输入序列号！");
+                    showMsg(R.string.PleaseScanOrEnterSerialNumber);
                     return;
                 }
                 palletChangeAddPresenter.setScanValue();

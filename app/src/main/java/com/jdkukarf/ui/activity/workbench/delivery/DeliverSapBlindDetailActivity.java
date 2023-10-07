@@ -151,7 +151,7 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
             }
         }, 200);
         if (TextUtils.isEmpty(getSerialNunber())) {
-            showMsg("请扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }

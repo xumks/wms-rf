@@ -2,6 +2,7 @@ package com.jdkukarf.presenter;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 import com.jdkukarf.model.util.ResultUtils;
@@ -64,7 +65,7 @@ public class CompleteMovePresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iCompleteMoveView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iCompleteMoveView.showMsg("序列号移除成功");
+                        iCompleteMoveView.showMsg(R.string.TheSerialNumberHasBeenSuccessfullyRemoved);
                         iCompleteMoveView.removeAdaptData(position);
                     }
 

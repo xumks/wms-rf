@@ -74,7 +74,7 @@ public class ScanSelectGoodsListPresenter extends BasePresenter {
                         } else if (currentAsnResponse.size() == 0) {
                             iScanSelectGoodsListView.setAdapterEnableLoadMore(false);
                             iScanSelectGoodsListView.setSRLEnabled(true);
-                            iScanSelectGoodsListView.showMsg("已经没有数据了");
+                            iScanSelectGoodsListView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iScanSelectGoodsListView.setSRLVisibility(View.VISIBLE);

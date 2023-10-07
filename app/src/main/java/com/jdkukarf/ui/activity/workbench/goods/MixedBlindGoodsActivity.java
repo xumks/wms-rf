@@ -306,7 +306,7 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
     @Override
     public void startMixedBlindHome() {
         Utils.start_Activity(this, MixedBlindHomeActivity.class);
-        showMsg("收货成功！");
+        showMsg(R.string.ReceiveSuccess);
     }
 
     public String getModelNo() {

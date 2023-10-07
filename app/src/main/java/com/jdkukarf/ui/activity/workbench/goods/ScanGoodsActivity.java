@@ -99,7 +99,7 @@ public class ScanGoodsActivity extends BaseActivity implements IScanGoodsView {
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSkuCode())) {
-                        showMsg("请扫描或输入商品编码！");
+                        showMsg(R.string.ScanOrEnterProductCode);
                         return false;
                     }
                     scanGoodsPresenter.getWMSRF_RC_QueryAsnDetailByTraceIDOrSku();
@@ -114,7 +114,7 @@ public class ScanGoodsActivity extends BaseActivity implements IScanGoodsView {
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getReceiptNo())) {
-                        showMsg("请扫描或输入入库单号！");
+                        showMsg(R.string.ScanOrEnterReceiptNumber);
                         return false;
                     }
                     scanGoodsPresenter.getWMSRF_RC_CheckAsnIsPalletize();
@@ -156,7 +156,7 @@ public class ScanGoodsActivity extends BaseActivity implements IScanGoodsView {
                             if (!TextUtils.isEmpty(getReceiptNo()) || !TextUtils.isEmpty(getDeliveryNo())) {
                                 scanGoodsPresenter.getWMSRF_RC_CheckAsnIsPalletize();
                             } else if (TextUtils.isEmpty(getReceiptNo())) {
-                                showMsg("请扫描或输入入库单号！");
+                                showMsg(R.string.ScanOrEnterReceiptNumber);
                                 return;
                             } else if (TextUtils.isEmpty(getDeliveryNo())) {
                                 showMsg("请扫描或输入送货单号！");
@@ -164,7 +164,7 @@ public class ScanGoodsActivity extends BaseActivity implements IScanGoodsView {
                             }
                         } else {
                             if (TextUtils.isEmpty(getSkuCode())) {
-                                showMsg("请扫描或输入商品编码！");
+                                showMsg(R.string.ScanOrEnterProductCode);
                                 return;
                             }
                             scanGoodsPresenter.getWMSRF_RC_QueryAsnDetailByTraceIDOrSku();

@@ -81,7 +81,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
     public void queryTrackNo(boolean hasFocus) {
         if (!hasFocus) {
             if (TextUtils.isEmpty(iReceiveGoodAddView.getPallet())) {
-                iReceiveGoodAddView.showMsg("识别托盘不能为空");
+                iReceiveGoodAddView.showMsg(R.string.TrayRecognitionEmpty);
                 return;
             }
             if (entity != null && TextUtils.isEmpty(entity.getAsnNo())) {
@@ -187,7 +187,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
 
     public void judgeSkuCodeCommon() {
         if (iReceiveGoodAddView.getAdapterData().size() == 0) {
-            iReceiveGoodAddView.showMsg("序列号列表不能为空");
+            iReceiveGoodAddView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -226,7 +226,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
 
     public void addOrCollectionComfire() {
         if (iReceiveGoodAddView.getAdapterData().size() == 0) {
-            iReceiveGoodAddView.showMsg("序列号列表不能为空");
+            iReceiveGoodAddView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -262,7 +262,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
      */
     public void delComfire() {
         if (iReceiveGoodAddView.getAdapterData().size() == 0) {
-            iReceiveGoodAddView.showMsg("序列号列表不能为空");
+            iReceiveGoodAddView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
 

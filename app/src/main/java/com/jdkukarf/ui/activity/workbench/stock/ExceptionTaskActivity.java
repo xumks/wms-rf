@@ -229,7 +229,7 @@ public class ExceptionTaskActivity extends BaseActivity implements IExceptionTas
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getTrayCode())) {
-                        showMsg("您扫描的托盘码有误！");
+                        showMsg(R.string.FaultyTrayCodeIdentification);
                         et_trayCode.requestFocus();
                         return false;
                     }

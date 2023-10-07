@@ -35,7 +35,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
         Log.d(TAG, "调用WMSRF_PK_CheckSerialNo接口（调用接口）：" + iNumberPickingComfireView.getTime());
         String currentSerialNumber = iNumberPickingComfireView.getSerialNumber();
         if (TextUtils.isEmpty(currentSerialNumber)) {
-            iNumberPickingComfireView.showMsg("请扫描或输入序列号！");
+            iNumberPickingComfireView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
 

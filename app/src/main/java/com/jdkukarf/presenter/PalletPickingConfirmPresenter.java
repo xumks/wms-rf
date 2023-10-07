@@ -33,7 +33,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
         Log.d(TAG,"调用WMSRF_PK_CheckSerialNo接口（调用接口）："+iPalletPickingConfirmView.getTime());
         String currentSerialNumber = iPalletPickingConfirmView.getSerialNumber();
         if(TextUtils.isEmpty(currentSerialNumber)){
-            iPalletPickingConfirmView.showMsg("请扫描或输入序列号！");
+            iPalletPickingConfirmView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
 
@@ -294,7 +294,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
     public void checkTrayCode() {
         String trayCode = iPalletPickingConfirmView.getTrayCode();
         if (TextUtils.isEmpty(trayCode)) {
-            iPalletPickingConfirmView.showMsg("请扫描或输入托盘码！");
+            iPalletPickingConfirmView.showMsg(R.string.ScanOrEnterTrayCode);
             return;
         }
 

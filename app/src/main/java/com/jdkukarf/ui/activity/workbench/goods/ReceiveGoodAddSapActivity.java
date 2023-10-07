@@ -134,7 +134,7 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNumber())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
 
@@ -186,7 +186,7 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
         switch (v.getId()) {
             case R.id.add://序列号加入
                 if (TextUtils.isEmpty(getSerialNumber())) {
-                    showMsg("请扫描或输入序列号！");
+                    showMsg(R.string.PleaseScanOrEnterSerialNumber);
                     return;
                 }
                 if (TextUtils.isEmpty(getTrackNo()) && CODE_100 == Integer.parseInt(getIntent().getStringExtra("type"))) {

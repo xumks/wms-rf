@@ -21,7 +21,7 @@ public class WaveNoAllocationPresenter extends BasePresenter {
 
     public void rfWaveAllocNext() {
         if (TextUtils.isEmpty(iWaveNoAllocationView.getLoadingNo())) {
-            iWaveNoAllocationView.showMsg("请扫描或输入装载号！");
+            iWaveNoAllocationView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();

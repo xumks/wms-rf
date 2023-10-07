@@ -100,7 +100,7 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
             @Override
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
                 //删除后台数据
-//                showMsg("序列号移除成功");
+//                showMsg(R.string.TheSerialNumberHasBeenSuccessfullyRemoved);
 //                removeAdaptData(position);
                 SerialDetailNewEntity data = (SerialDetailNewEntity) adapter.getData().get(position);
                 long jobId = data.getJobId();

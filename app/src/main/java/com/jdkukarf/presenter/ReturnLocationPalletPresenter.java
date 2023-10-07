@@ -20,7 +20,7 @@ public class ReturnLocationPalletPresenter extends BasePresenter {
 
     public void querySoHeaderByLogisticNo() {
         if (TextUtils.isEmpty(iReturnLocationPalletView.getLoadingNo())) {
-            iReturnLocationPalletView.showMsg("请扫描或输入装载号！");
+            iReturnLocationPalletView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();

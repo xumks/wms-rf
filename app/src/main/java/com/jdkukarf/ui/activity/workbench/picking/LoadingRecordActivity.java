@@ -184,7 +184,7 @@ public class LoadingRecordActivity extends BaseActivity implements ILoadingRecor
     public void cleanView() {
         ed_reservationNo.setText("");
         tv_carNo.setText("");
-        tv_startTime.setText("请选择开始时间");
+        tv_startTime.setText(R.string.SelectStartTime);
         tv_completionTime.setText("请选择完成时间");
         btn_loadingFinished.setEnabled(false);
         requestFocus();

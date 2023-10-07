@@ -351,7 +351,7 @@
     <string name="OutboundTransferMustSelectDocumentType">调拨出库必须选择单据类型 -vi</string>
     <string name="OutboundTransferMustSelectDestinationWarehouse">调拨出库必须选择调入仓库 -vi</string>
     <string name="MiscellaneousIssueMustSelectDocumentType">杂发必须选择单据类型 -vi</string>
-    <string name="PascalCase">杂发必须选择经手部门 -vi</string>
+    <string name="MiscellaneousIssuanceMustSelectHandlingDepartment">杂发必须选择经手部门 -vi</string>
 
     <string name="OutboundOrderNumber">请输入出库单号 -vi</string>
 

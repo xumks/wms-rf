@@ -188,7 +188,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
             }
         }, 200);
         if (TextUtils.isEmpty(getSerialNo())) {
-            showMsg("请扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }

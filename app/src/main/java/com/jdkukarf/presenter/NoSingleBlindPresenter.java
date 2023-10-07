@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnHeardResponseEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -25,11 +26,11 @@ public class NoSingleBlindPresenter extends BasePresenter {
     public void getWMSRF_RC_SaveAsnHeard(){
 
         if(TextUtils.isEmpty(iNoSingleBlindView.getOwnerCode())){
-            iNoSingleBlindView.showMsg("请扫描或输入货主编码！");
+            iNoSingleBlindView.showMsg(R.string.ScanOrEnterOwnerCode);
             return;
         }
         if(TextUtils.isEmpty(iNoSingleBlindView.getAsnType())){
-            iNoSingleBlindView.showMsg("请选择入库单号类型");
+            iNoSingleBlindView.showMsg(R.string.SelectInventoryNumberType);
             return;
         }
 

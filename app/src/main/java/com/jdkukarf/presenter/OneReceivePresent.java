@@ -42,7 +42,7 @@ public class OneReceivePresent extends BasePresenter {
     public void getRfConfirmPreReceive() {
 
         if (iOneReceiveView.getAdapterData().size() == 0) {
-            iOneReceiveView.showMsg("请扫描或输入序列号！");
+            iOneReceiveView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             iOneReceiveView.playErrorSoundPool();
             return;
         }

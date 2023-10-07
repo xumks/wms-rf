@@ -103,7 +103,7 @@ public class ScanGoodsSapActivity extends BaseActivity implements IScanGoodsView
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSkuCode())) {
-                        showMsg("请扫描或输入商品编码！");
+                        showMsg(R.string.ScanOrEnterProductCode);
                         return false;
                     }
                     scanGoodsPresenter.getWMSRF_RC_QueryAsnDetailByTraceIDOrSku();
@@ -154,7 +154,7 @@ public class ScanGoodsSapActivity extends BaseActivity implements IScanGoodsView
                             }
                         } else {
                             if (TextUtils.isEmpty(getSkuCode())) {
-                                showMsg("请扫描或输入商品编码！");
+                                showMsg(R.string.ScanOrEnterProductCode);
                                 return;
                             }
                             scanGoodsPresenter.getWMSRF_RC_QueryAsnDetailByTraceIDOrSku();

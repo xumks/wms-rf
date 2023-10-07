@@ -99,7 +99,7 @@
                     android:enabled="true"
                     android:gravity="right"
                     android:padding="5dp"
-                    android:text="请选择调入仓库"
+                    android:text=R.string.PleaseSelectTheReceivingWarehouse
                     android:textColor="@color/text_color"
                     android:textSize="18sp" />
             </LinearLayout>

@@ -52,7 +52,7 @@ public class DeliverGoodsActivity extends BaseActivity implements IDeliveryGoods
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSoNo())) {
-                        showMsg("请扫描或输入入库单号！");
+                        showMsg(R.string.ScanOrEnterReceiptNumber);
                         return false;
                     }
                     cleanDate(false);

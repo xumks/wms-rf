@@ -89,7 +89,7 @@
                     android:layout_weight="1"
                     android:gravity="right"
                     android:padding="5dp"
-                    android:text="请选择开始时间"
+                    android:text=R.string.SelectStartTime
                     android:drawablePadding="5dp"
                     android:drawableRight="@mipmap/icon_right"
                     android:textColor="@color/text_color"

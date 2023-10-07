@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AllocationEntity;
@@ -22,7 +23,7 @@ public class LogisticNoAllocationPresenter extends BasePresenter {
 
     public void rfLogisticNoAllocNext() {
         if (TextUtils.isEmpty(iLogisticNoAllocationView.getLoadingNo())) {
-            iLogisticNoAllocationView.showMsg("请扫描或输入装载号！");
+            iLogisticNoAllocationView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -43,7 +44,7 @@ public class LogisticNoAllocationPresenter extends BasePresenter {
 
     public void rfLogisticNoAllocConfirm() {
         if (TextUtils.isEmpty(iLogisticNoAllocationView.getLoadingNo())) {
-            iLogisticNoAllocationView.showMsg("请扫描或输入装载号！");
+            iLogisticNoAllocationView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();

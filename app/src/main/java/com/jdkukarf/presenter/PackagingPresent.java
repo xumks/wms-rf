@@ -50,7 +50,7 @@ public class PackagingPresent extends BasePresenter {
     public void getRfUpdateTraceId() {
 
         if (iPackagingView.getAdapterData().size() == 0) {
-            iPackagingView.showMsg("请先扫描商品！");
+            iPackagingView.showMsg(R.string.PleaseScanTheProductFirst);
             return;
         }
 

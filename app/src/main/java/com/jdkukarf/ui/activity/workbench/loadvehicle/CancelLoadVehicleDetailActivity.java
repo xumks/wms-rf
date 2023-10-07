@@ -146,7 +146,7 @@ public class CancelLoadVehicleDetailActivity extends BaseActivity implements ICa
         i.putExtras(bundle);
         sendBroadcast(i);
         Utils.start_Activity(this, CancelLoadVehicleActivity.class);
-        showMsg("操作成功！");
+        showMsg(R.string.OperationSuccessful);
     }
 
 

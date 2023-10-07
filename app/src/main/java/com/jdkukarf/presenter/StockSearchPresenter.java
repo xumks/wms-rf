@@ -81,12 +81,12 @@ public class StockSearchPresenter extends BasePresenter {
     private void queryStockByTrayNo(boolean isSerialNo) {
         // 非空检查
         if (TextUtils.isEmpty(iStockSearchView.getSerialNo()) && isSerialNo) {
-            iStockSearchView.showMsg("您扫描的识别托盘有误！");
+            iStockSearchView.showMsg(R.string.ScanError);
             return;
         }
 
         if (TextUtils.isEmpty(iStockSearchView.getContent()) && !isSerialNo) {
-            iStockSearchView.showMsg("您扫描的托盘码有误！");
+            iStockSearchView.showMsg(R.string.FaultyTrayCodeIdentification);
             return;
         }
 
@@ -112,7 +112,7 @@ public class StockSearchPresenter extends BasePresenter {
                         iStockSearchView.setContent(tracyCodeByRequest);
 
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
-                            iStockSearchView.showMsg("托盘码不能为空！");
+                            iStockSearchView.showMsg(R.string.Traycodecannotbeempty);
                             return;
                         }
 
@@ -129,7 +129,7 @@ public class StockSearchPresenter extends BasePresenter {
 
     public void queryDetailStock(String palletCode) {
         if (null == palletCode || palletCode.isEmpty()) {
-            iStockSearchView.showMsg("托盘码不能为空！");
+            iStockSearchView.showMsg(R.string.Traycodecannotbeempty);
             return;
         }
 

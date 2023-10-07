@@ -372,7 +372,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         }
 
         if (TextUtils.isEmpty(whCode) && TextUtils.isEmpty(getEdLogisticsNo())) {
-//            showMsg("请扫描或输入装载号！");
+//            showMsg(R.string.ScanOrEnterLoadNumber);
             showMsg("请输入【装载号】或【调入仓库】");
             playErrorSoundPool();
             return;
@@ -673,7 +673,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                         baseCode = itemEntityList.get(position).getCode();
 
                         whCode = "";
-                        tv_trwh.setText("请选择调入仓库");
+                        tv_trwh.setText(R.string.PleaseSelectTheReceivingWarehouse);
                     }
                 }
                 dialog.dismiss();

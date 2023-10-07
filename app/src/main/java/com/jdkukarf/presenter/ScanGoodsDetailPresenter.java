@@ -52,7 +52,7 @@ public class ScanGoodsDetailPresenter extends BasePresenter {
     public void setWMSRF_RC_SaveAsnDetailByTraceID() {
 
         if (TextUtils.isEmpty(iScanGoodsDetailView.getToLoc())) {
-            iScanGoodsDetailView.showMsg("请输入收货库位！");
+            iScanGoodsDetailView.showMsg(R.string.PleaseEnterReceivingLocation);
             return;
         }
 

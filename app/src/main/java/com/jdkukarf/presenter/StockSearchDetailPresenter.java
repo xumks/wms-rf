@@ -18,7 +18,7 @@ public class StockSearchDetailPresenter extends BasePresenter {
 
     public void queryDetailStock(String palletCode) {
         if (null == palletCode || palletCode.isEmpty()) {
-            iStockSearchDetailView.showMsg("托盘码不能为空！");
+            iStockSearchDetailView.showMsg(R.string.Traycodecannotbeempty);
             return;
         }
 

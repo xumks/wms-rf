@@ -165,7 +165,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNumber())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     if ("打包".equals(getToolBarTitle())) {
@@ -200,7 +200,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
         switch (v.getId()) {
             case R.id.btn_serial://序列号加入
                 if (TextUtils.isEmpty(getSerialNumber())) {
-                    showMsg("请扫描或输入序列号！");
+                    showMsg(R.string.PleaseScanOrEnterSerialNumber);
                     return;
                 }
                 if ("打包".equals(getToolBarTitle())) {

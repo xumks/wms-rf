@@ -67,7 +67,7 @@ public class TransferPickingPresenter extends BasePresenter {
                     @Override
                     protected void onSuccees(String body) {
                         if (TextUtils.isEmpty(body)) {
-                            iTransfersPickingActivityView.showMsg("未获取到基地数据");
+                            iTransfersPickingActivityView.showMsg(R.string.FailedToRetrieveBaseData);
                             return;
                         }
                         JSONObject a = JSONObject.parseObject(body);
@@ -97,7 +97,7 @@ public class TransferPickingPresenter extends BasePresenter {
                     @Override
                     protected void onSuccees(String body) {
                         if (TextUtils.isEmpty(body)) {
-                            iTransfersPickingActivityView.showMsg("未获取到仓库数据");
+                            iTransfersPickingActivityView.showMsg(R.string.FailedToRetrieveWarehouseData);
                             return;
                         }
                         ArrayList<CodeMaster> codeMasterList = JSON.parseObject(body, new TypeReference<ArrayList<CodeMaster>>() {
@@ -132,7 +132,7 @@ public class TransferPickingPresenter extends BasePresenter {
             return;
         }
         if (TextUtils.isEmpty(currentSerialNumber)) {
-            iTransfersPickingActivityView.showMsg("请扫描或输入序列号！");
+            iTransfersPickingActivityView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }

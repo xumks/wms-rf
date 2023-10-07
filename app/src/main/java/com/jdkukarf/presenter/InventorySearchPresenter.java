@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.DataEntity;
@@ -31,7 +32,7 @@ public class InventorySearchPresenter extends BasePresenter {
     public void getWMSRF_PK_GetPick() {
         if (TextUtils.isEmpty(iInventorySearchView.getLocation()) &&
                 TextUtils.isEmpty(iInventorySearchView.getBarcode())) {
-            iInventorySearchView.showMsg("请扫描或输入库位或者条码！");
+            iInventorySearchView.showMsg(R.string.ScanOrInputLocationOrBarcode);
             return;
         }
 

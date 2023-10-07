@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -40,13 +41,13 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
         String loadingNo = iCancelLoadVehicleView.getLoadingNo();
         String appointNo = iCancelLoadVehicleView.getAppointNo();
         if (TextUtils.isEmpty(serialNo) && isSerialNo) {
-            iCancelLoadVehicleView.showMsg("您扫描的识别托盘有误！");
+            iCancelLoadVehicleView.showMsg(R.string.ScanError);
             iCancelLoadVehicleView.playErrorSoundPool();
             return;
         }
 
         if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
-            iCancelLoadVehicleView.showMsg("您扫描的托盘号有误！");
+            iCancelLoadVehicleView.showMsg(R.string.TheScannedTrayNumberIsIncorrect);
             iCancelLoadVehicleView.playErrorSoundPool();
             return;
         }
@@ -68,7 +69,7 @@ public class CancelLoadVehiclePresenter extends BasePresenter {
                         }
 
                         if (TextUtils.isEmpty(JSON.parseObject(body).getString("trayCode"))) {
-                            iCancelLoadVehicleView.showMsg("托盘号不能为空！");
+                            iCancelLoadVehicleView.showMsg(R.string.TrayNumberEmpty);
                             iCancelLoadVehicleView.playErrorSoundPool();
                             return;
                         }

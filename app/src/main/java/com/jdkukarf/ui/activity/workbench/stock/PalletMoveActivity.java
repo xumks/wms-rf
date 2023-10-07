@@ -70,7 +70,7 @@ public class PalletMoveActivity extends BaseActivity implements IPalletMoveView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-                        showMsg("您扫描的识别托盘有误！");
+                        showMsg(R.string.ScanError);
                         return false;
                     }
                     etTargetLocation.requestFocus();
@@ -85,7 +85,7 @@ public class PalletMoveActivity extends BaseActivity implements IPalletMoveView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("您扫描的托盘码有误！");
+                        showMsg(R.string.FaultyTrayCodeIdentification);
                         return false;
                     }
                     etTargetLocation.requestFocus();

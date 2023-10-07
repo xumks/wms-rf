@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnHeardResponseEntity;
 import com.jdkukarf.model.entity.QueryAllotSoEntity;
@@ -26,7 +27,7 @@ public class MixedBlindNoSinglePresenter extends BasePresenter {
     public void getWMSRF_RC_QueryAllotSo(){
 
         if(TextUtils.isEmpty(iMixedBlindNoSingleView.getSoNo())){
-            iMixedBlindNoSingleView.showMsg("请输入调拨出库单号！");
+            iMixedBlindNoSingleView.showMsg(R.string.EnterTransferOutOrderNumber);
             return;
         }
 
@@ -46,51 +47,51 @@ public class MixedBlindNoSinglePresenter extends BasePresenter {
     public void getSaveAsnHeader(){
 
         if(TextUtils.isEmpty(iMixedBlindNoSingleView.getOwnerCode())){
-            iMixedBlindNoSingleView.showMsg("请扫描或输入货主编码!");
+            iMixedBlindNoSingleView.showMsg(R.string.ScanOrEnterOwnerCode);
             return;
         }
 
         if(!TextUtils.isEmpty(iMixedBlindNoSingleView.getSoNo())){
             if(TextUtils.isEmpty(iMixedBlindNoSingleView.getInOrganization())){
-                iMixedBlindNoSingleView.showMsg("请输入调入组织");
+                iMixedBlindNoSingleView.showMsg(R.string.EnterTransferInOrganization);
                 return;
             }
             if(TextUtils.isEmpty(iMixedBlindNoSingleView.getOutOrganization())){
-                iMixedBlindNoSingleView.showMsg("请输入调出组织");
+                iMixedBlindNoSingleView.showMsg(R.string.EnterTransferOutOrganization);
                 return;
             }
             if(TextUtils.isEmpty(iMixedBlindNoSingleView.getU9WhCode())){
-                iMixedBlindNoSingleView.showMsg("请输入调出存储地点");
+                iMixedBlindNoSingleView.showMsg(R.string.EnterTransferOutStorageLocation);
                 return;
             }
         }
 
         if(TextUtils.isEmpty(iMixedBlindNoSingleView.getAsnType())){
-            iMixedBlindNoSingleView.showMsg("请先选择入库单类型！");
+            iMixedBlindNoSingleView.showMsg(R.string.SelectReceiptTypeFirst);
             return;
         }else if("AI".equals(iMixedBlindNoSingleView.getAsnType())){
             //调拨入库
             if(TextUtils.isEmpty(iMixedBlindNoSingleView.getOwnerCode())){
-                iMixedBlindNoSingleView.showMsg("请扫描或输入货主编码!");
+                iMixedBlindNoSingleView.showMsg(R.string.ScanOrEnterOwnerCode);
                 return;
             }
             if(TextUtils.isEmpty(iMixedBlindNoSingleView.getDef8())){
-                iMixedBlindNoSingleView.showMsg("请扫描或输入单据类型!");
+                iMixedBlindNoSingleView.showMsg(R.string.ScanOrEnterDocumentType);
                 return;
             }
         }else if("OI".equals(iMixedBlindNoSingleView.getAsnType())){
             //杂收
             if(TextUtils.isEmpty(iMixedBlindNoSingleView.getDef8())){
-                iMixedBlindNoSingleView.showMsg("请扫描或输入单据类型!");
+                iMixedBlindNoSingleView.showMsg(R.string.ScanOrEnterDocumentType);
                 return;
             }
             if(TextUtils.isEmpty(iMixedBlindNoSingleView.getDepartment())){
-                iMixedBlindNoSingleView.showMsg("请扫描或输入经手部门!");
+                iMixedBlindNoSingleView.showMsg(R.string.ScanOrEnterHandlingDepartment);
                 return;
             }
             if(iMixedBlindNoSingleView.getDocumentType().getIsNeed() == 1){
                 if(TextUtils.isEmpty(iMixedBlindNoSingleView.getDef7())){
-                    iMixedBlindNoSingleView.showMsg("请扫描或输入项目编码!");
+                    iMixedBlindNoSingleView.showMsg(R.string.ScanOrEnterProjectCode);
                     return;
                 }
             }

@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.App;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
@@ -28,12 +29,12 @@ public class AGVInterfacePresenter extends BasePresenter {
 
     public void updateLocStock(IAGVInterfaceView iagvInterfaceView) {
         if (TextUtils.isEmpty(iAgvInterfaceView.getPalletCode())) {
-            iAgvInterfaceView.showMsg("未查询到对应的托盘码！");
+            iAgvInterfaceView.showMsg(R.string.NotFoundPaletteCode);
             return;
         }
 
         if (TextUtils.isEmpty(iAgvInterfaceView.getInterCode())) {
-            iAgvInterfaceView.showMsg("交接码为空！");
+            iAgvInterfaceView.showMsg(R.string.NullTransferCode);
             return;
         }
 
@@ -64,7 +65,7 @@ public class AGVInterfacePresenter extends BasePresenter {
 
                         cleanUpdateLocStockRequest();
 
-                        iAgvInterfaceView.showMsg("移动成功！");
+                        iAgvInterfaceView.showMsg(R.string.SuccessfulTransfer);
                     }
 
                 });
@@ -74,12 +75,12 @@ public class AGVInterfacePresenter extends BasePresenter {
     public void queryTraying(String palletCode, boolean isSerialNo, boolean isJump) {
         String serialNo = iAgvInterfaceView.getSerialNo();
         if (TextUtils.isEmpty(serialNo) && isSerialNo) {
-            iAgvInterfaceView.showMsg("您扫描的识别托盘有误！");
+            iAgvInterfaceView.showMsg(R.string.ScanError);
             return;
         }
 
         if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
-            iAgvInterfaceView.showMsg("您扫描的托盘码有误！");
+            iAgvInterfaceView.showMsg(R.string.FaultyTrayCodeIdentification);
             return;
         }
 
@@ -95,7 +96,7 @@ public class AGVInterfacePresenter extends BasePresenter {
                         iAgvInterfaceView.setPalletCode(tracyCodeByRequest);
 
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
-                            iAgvInterfaceView.showMsg("托盘码不能为空！");
+                            iAgvInterfaceView.showMsg(R.string.Traycodecannotbeempty);
                             return;
                         }
 
@@ -132,7 +133,7 @@ public class AGVInterfacePresenter extends BasePresenter {
     public void queryInterTraying(IAGVInterfaceView iAgvInterfaceView, boolean b, boolean b1) {
         String interCode = iAgvInterfaceView.getInterCode();
         if (TextUtils.isEmpty(interCode)) {
-            iAgvInterfaceView.showMsg("您扫描的托盘码有误！");
+            iAgvInterfaceView.showMsg(R.string.FaultyTrayCodeIdentification);
             return;
         }
 
@@ -179,7 +180,7 @@ public class AGVInterfacePresenter extends BasePresenter {
                         iAgvInterfaceView.setZoneFloor(codeByRequest);
 
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
-                            iAgvInterfaceView.showMsg("推荐库位为空！");
+                            iAgvInterfaceView.showMsg(R.string.RecommendedLocationIsEmpty);
                             return;
                         }
 
@@ -199,7 +200,7 @@ public class AGVInterfacePresenter extends BasePresenter {
         String trayCode = iAgvInterfaceView.getPalletCode();
 
         if (TextUtils.isEmpty(serialNo) && TextUtils.isEmpty(trayCode)) {
-            iAgvInterfaceView.showMsg("您扫描的识别托盘码有误！");
+            iAgvInterfaceView.showMsg(R.string.InvalidTrayIdentification);
             return;
         }
 
@@ -218,7 +219,7 @@ public class AGVInterfacePresenter extends BasePresenter {
                         tracyCodeByRequest = JSON.parseObject(body).getString("trayCode");
 
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
-                            iAgvInterfaceView.showMsg("托盘码为空！");
+                            iAgvInterfaceView.showMsg(R.string.TrayCodeIsEmpty);
                             return;
                         }
 

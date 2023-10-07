@@ -295,7 +295,7 @@ public class MixedBlindSerialActivity extends BaseActivity implements IMixedBlin
     @Override
     public void startMixedBlindHome() {
         Utils.start_Activity(this, MixedBlindHomeActivity.class);
-        showMsg("收货成功！");
+        showMsg(R.string.ReceiveSuccess);
     }
 
     @Override

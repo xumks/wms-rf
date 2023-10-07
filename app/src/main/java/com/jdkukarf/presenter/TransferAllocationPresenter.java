@@ -19,7 +19,7 @@ public class TransferAllocationPresenter extends BasePresenter {
 
     public void WMSRF_RF_CheckLogisticNo(){
         if (TextUtils.isEmpty(iTransferAllocationView.getLogisticNo())){
-            iTransferAllocationView.showMsg("请扫描或输入装载号！");
+            iTransferAllocationView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
 

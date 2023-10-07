@@ -73,7 +73,7 @@ public class InventoryTrackingBySerialNoActivity extends BaseActivity implements
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(serialNo.getText().toString().trim())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     serialNo.postDelayed(new Runnable() {

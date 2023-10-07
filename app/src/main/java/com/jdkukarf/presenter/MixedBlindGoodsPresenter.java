@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -24,12 +25,12 @@ public class MixedBlindGoodsPresenter extends BasePresenter {
     public void getDeleteAsnDetail() {
 
         if(TextUtils.isEmpty(iMixedBlindGoodsView.getSkuCode())){
-            iMixedBlindGoodsView.showMsg("请扫描或输入商品编码！");
+            iMixedBlindGoodsView.showMsg(R.string.ScanOrEnterProductCode);
             return;
         }
 
         if(TextUtils.isEmpty(iMixedBlindGoodsView.getQtyAsnEa())){
-            iMixedBlindGoodsView.showMsg("请输入件数！");
+            iMixedBlindGoodsView.showMsg(R.string.EnterQuantity);
             return;
         }
 
@@ -46,7 +47,7 @@ public class MixedBlindGoodsPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iMixedBlindGoodsView.cleanViewSelectTraceId(JSON.parseObject(body).getString("traceId"));
-                        iMixedBlindGoodsView.showMsg("删除成功！");
+                        iMixedBlindGoodsView.showMsg(R.string.DeleteSuccess);
                     }
                 });
     }
@@ -54,17 +55,17 @@ public class MixedBlindGoodsPresenter extends BasePresenter {
     public void getSaveAsnDetail() {
 
         if(TextUtils.isEmpty(iMixedBlindGoodsView.getSkuCode())){
-            iMixedBlindGoodsView.showMsg("请扫描或输入商品编码！");
+            iMixedBlindGoodsView.showMsg(R.string.ScanOrEnterProductCode);
             return;
         }
 
         if(TextUtils.isEmpty(iMixedBlindGoodsView.getTraceId()) && "serial".equals(iMixedBlindGoodsView.getStatus())){
-            iMixedBlindGoodsView.showMsg("请扫描或输入托盘号！");
+            iMixedBlindGoodsView.showMsg(R.string.ScanOrEnterPalletNumber);
             return;
         }
 
         if(TextUtils.isEmpty(iMixedBlindGoodsView.getQtyAsnEa())){
-            iMixedBlindGoodsView.showMsg("请输入件数！");
+            iMixedBlindGoodsView.showMsg(R.string.EnterQuantity);
             return;
         }
 
@@ -84,7 +85,7 @@ public class MixedBlindGoodsPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iMixedBlindGoodsView.cleanViewSelectTraceId(JSON.parseObject(body).getString("traceId"));
-                        iMixedBlindGoodsView.showMsg("添加成功！");
+                        iMixedBlindGoodsView.showMsg(R.string.AddSuccess);
                         iMixedBlindGoodsView.setModelNo(null);
                     }
                 });
@@ -93,7 +94,7 @@ public class MixedBlindGoodsPresenter extends BasePresenter {
     public void getRfReceiveByAsnNo() {
 
         if(TextUtils.isEmpty(iMixedBlindGoodsView.getLocCode())){
-            iMixedBlindGoodsView.showMsg("请扫描或输入上架库位！");
+            iMixedBlindGoodsView.showMsg(R.string.ScanOrEnterShelfLocation);
             return;
         }
 

@@ -5,6 +5,7 @@ import android.view.View;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnHeardResponseEntity;
@@ -66,7 +67,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (asnHeardResponse.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -131,7 +132,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (ownerDetailResponse.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -178,7 +179,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (skuInfo.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -234,7 +235,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (iNoSingleBlindSelectView.getPageindex() - 1 == totalPages) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -286,7 +287,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (locCodeModelResponse.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -360,7 +361,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfSeleteDetail.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -405,7 +406,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfAsnDetail.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -451,7 +452,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (traceIds.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -496,7 +497,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfU9Id.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -542,7 +543,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfU9WhCode.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -586,7 +587,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfCostCenterEntitys.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -632,7 +633,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (getQcQualityControlTreeParentIdEntitys.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);

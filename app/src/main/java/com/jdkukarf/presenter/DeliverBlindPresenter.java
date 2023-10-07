@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.view.IDeliverBlindView;
 
 /**
@@ -20,31 +21,31 @@ public class DeliverBlindPresenter extends BasePresenter {
     public void getRfCreateBlindShips() {
 
         if(TextUtils.isEmpty(iDeliverBlindView.getSoType())){
-            iDeliverBlindView.showMsg("请先选择订单类型");
+            iDeliverBlindView.showMsg(R.string.UpperCamelCase);
             iDeliverBlindView.playErrorSoundPool();
             return;
         }
 
         if("AO".equals(iDeliverBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverBlindView.getDefCombobox1())){
-            iDeliverBlindView.showMsg("调拨出库必须选择单据类型");
+            iDeliverBlindView.showMsg(R.string.OutboundTransferMustSelectDocumentType);
             iDeliverBlindView.playErrorSoundPool();
             return;
         }
 
         if("AO".equals(iDeliverBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverBlindView.getDef1())){
-            iDeliverBlindView.showMsg("调拨出库必须选择调入仓库");
+            iDeliverBlindView.showMsg(R.string.OutboundTransferMustSelectDestinationWarehouse);
             iDeliverBlindView.playErrorSoundPool();
             return;
         }
 
         if("OO".equals(iDeliverBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverBlindView.getDefCombobox1())){
-            iDeliverBlindView.showMsg("杂发必须选择单据类型");
+            iDeliverBlindView.showMsg(R.string.MiscellaneousIssueMustSelectDocumentType);
             iDeliverBlindView.playErrorSoundPool();
             return;
         }
 
         if("OO".equals(iDeliverBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverBlindView.getDefCombobox2())){
-            iDeliverBlindView.showMsg("杂发必须选择经手部门");
+            iDeliverBlindView.showMsg(R.string.MiscellaneousIssuanceMustSelectHandlingDepartment);
             iDeliverBlindView.playErrorSoundPool();
             return;
         }

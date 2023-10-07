@@ -24,7 +24,7 @@ public class PrepareGoodsShelvesPresenter extends BasePresenter {
 
     public void updateLocStock() {
         if (TextUtils.isEmpty(iPrepareGoodsShelvesView.getPalletCode())) {
-            iPrepareGoodsShelvesView.showMsg("未查询到对应的托盘码！");
+            iPrepareGoodsShelvesView.showMsg(R.string.NotFoundPaletteCode);
             return;
         }
 
@@ -60,11 +60,11 @@ public class PrepareGoodsShelvesPresenter extends BasePresenter {
         String serialNo = iPrepareGoodsShelvesView.getSerialNo();
         String trayCode = iPrepareGoodsShelvesView.getPalletCode();
         if (TextUtils.isEmpty(serialNo) && isQuerySerialNo) {
-            iPrepareGoodsShelvesView.showMsg("您扫描的识别托盘有误！");
+            iPrepareGoodsShelvesView.showMsg(R.string.ScanError);
             return;
         }
         if (TextUtils.isEmpty(trayCode) && !isQuerySerialNo) {
-            iPrepareGoodsShelvesView.showMsg("您扫描的托盘码有误！");
+            iPrepareGoodsShelvesView.showMsg(R.string.FaultyTrayCodeIdentification);
             return;
         }
 
@@ -85,7 +85,7 @@ public class PrepareGoodsShelvesPresenter extends BasePresenter {
 
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
                             iPrepareGoodsShelvesView.showList(null);
-                            iPrepareGoodsShelvesView.showMsg("托盘码不能为空！");
+                            iPrepareGoodsShelvesView.showMsg(R.string.Traycodecannotbeempty);
                             return;
                         }
 

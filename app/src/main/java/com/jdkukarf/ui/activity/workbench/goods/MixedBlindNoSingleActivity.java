@@ -141,14 +141,14 @@ public class MixedBlindNoSingleActivity extends BaseActivity implements IMixedBl
             return;
         } else if (v.getId() == R.id.btn_handlingDepartment) {//经手部门选择
             if (TextUtils.isEmpty(asnType)) {
-                showMsg("请先选择入库单类型！");
+                showMsg(R.string.SelectReceiptTypeFirst);
                 return;
             }
             resultCode = Constants.HANDLINGDEPARTMENT_CODE;
             selectTitle = "选择经手部门";
         } else if (v.getId() == R.id.btn_documentType) {//单据类型选择
             if (TextUtils.isEmpty(asnType)) {
-                showMsg("请先选择入库单类型！");
+                showMsg(R.string.SelectReceiptTypeFirst);
                 return;
             }
             resultCode = Constants.DOCUMENTTYPE_CODE;

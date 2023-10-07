@@ -174,7 +174,7 @@ public class QcQualityTestingPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iQcQualityTestingView.cleanDatas();
-                        iQcQualityTestingView.showMsg("操作成功！");
+                        iQcQualityTestingView.showMsg(R.string.OperationSuccessful);
                     }
 
                 });

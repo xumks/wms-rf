@@ -34,7 +34,7 @@ public class ReturnLocationPalletDetailPresenter extends BasePresenter {
     public void checkTrayCode() {
         String trayCode = iReturnLocationPalletDetailView.getTrayCode();
         if (TextUtils.isEmpty(trayCode)) {
-            iReturnLocationPalletDetailView.showMsg("请扫描或输入托盘码！");
+            iReturnLocationPalletDetailView.showMsg(R.string.ScanOrEnterTrayCode);
             return;
         }
 
@@ -71,7 +71,7 @@ public class ReturnLocationPalletDetailPresenter extends BasePresenter {
     public void getInvBySerialNo() {
         String currentSerialNumber = iReturnLocationPalletDetailView.getSerialNumber();
         if (TextUtils.isEmpty(currentSerialNumber)) {
-            iReturnLocationPalletDetailView.showMsg("请扫描或输入序列号！");
+            iReturnLocationPalletDetailView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
 
@@ -146,7 +146,7 @@ public class ReturnLocationPalletDetailPresenter extends BasePresenter {
                         iReturnLocationPalletDetailView.initView();
                         JSONObject jsonObject = JSON.parseObject(body);
                         iReturnLocationPalletDetailView.setNumbers(jsonObject.getString("scanQty"), jsonObject.getString("qtypkPl"));
-                        iReturnLocationPalletDetailView.showMsg("操作成功！");
+                        iReturnLocationPalletDetailView.showMsg(R.string.OperationSuccessful);
                     }
 
                     @Override

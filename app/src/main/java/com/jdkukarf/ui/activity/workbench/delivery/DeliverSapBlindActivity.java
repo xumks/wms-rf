@@ -325,7 +325,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
                         baseCode = itemEntityList.get(position).getCode();
 
                         moveInWhCode = "";
-                        move_in_wh.setText("请选择调入仓库");
+                        move_in_wh.setText(R.string.PleaseSelectTheReceivingWarehouse);
                     }
                 }
                 dialog.dismiss();

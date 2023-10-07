@@ -108,7 +108,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNumber())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     setAdapterData();
@@ -149,7 +149,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
                 break;
             case R.id.btn_confirmNumber://数量确认
                 if (advAsn == null) {
-                    showMsg("请扫描或输入序列号！");
+                    showMsg(R.string.PleaseScanOrEnterSerialNumber);
                 } else if (getNumberCounts() == 0) {
                     showMsg("请输入扫描数量！");
                 } else if (getNumberCounts() <= (advAsn.getQty() - advAsn.getScanQty())) {

@@ -128,7 +128,7 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-                        showMsg("您扫描的识别托盘有误！");
+                        showMsg(R.string.ScanError);
                         return false;
                     }
                     palletMovePresenter.queryTraying(true, isJump);
@@ -142,7 +142,7 @@ public class CancelLoadVehicleActivity extends BaseActivity implements ICancelLo
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("您扫描的托盘号有误！");
+                        showMsg(R.string.TheScannedTrayNumberIsIncorrect);
                         return false;
                     }
                     palletMovePresenter.queryTraying(false, isJump);

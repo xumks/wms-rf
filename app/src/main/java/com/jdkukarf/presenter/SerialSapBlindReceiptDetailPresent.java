@@ -71,7 +71,7 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
     //确认接口
     public void comfire() {
         if (iSerialSapBlindReceiptDetailView.getAdapterData().size() == 0) {
-            iSerialSapBlindReceiptDetailView.showMsg("序列号列表不能为空");
+            iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -86,7 +86,7 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
                         JSONObject jsonObject = JSONObject.parseObject(body);
                         traceId = jsonObject.getString("traceId");                 //源跟踪号
                         iSerialSapBlindReceiptDetailView.setLocation(jsonObject.getString("locCode"));//推荐库位
-                        iSerialSapBlindReceiptDetailView.showMsg("提交成功");
+                        iSerialSapBlindReceiptDetailView.showMsg(R.string.SubmissionSuccessful);
                         iSerialSapBlindReceiptDetailView.setViewEnabled(false);
                     }
 
@@ -102,11 +102,11 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
     //上架确认
     public void putawayConfirm() {
         if (TextUtils.isEmpty(iSerialSapBlindReceiptDetailView.getGrounding())) {
-            iSerialSapBlindReceiptDetailView.showMsg("上架库位不能为空");
+            iSerialSapBlindReceiptDetailView.showMsg(R.string.ShelfLocationCannotBeEmpty);
             return;
         }
         if (TextUtils.isEmpty(traceId)) {
-            iSerialSapBlindReceiptDetailView.showMsg("源跟踪号不能为空");
+            iSerialSapBlindReceiptDetailView.showMsg(R.string.SourceTrackingNumberCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();

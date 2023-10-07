@@ -198,7 +198,7 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
                                             ed_goodsWeight.setText("" + accept.multiply(containerValue)
                                                     .multiply(new BigDecimal(getSkuWeight())));
                                         } else {
-                                            showMsg("请输入商品重量！");
+                                            showMsg(R.string.PleaseEnterProductWeight);
                                         }
                                         break;
                                     default:
