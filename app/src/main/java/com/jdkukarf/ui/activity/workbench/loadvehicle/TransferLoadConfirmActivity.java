@@ -25,8 +25,6 @@ import com.jdkukarf.model.entity.TransferLoadEntity;
 import com.jdkukarf.model.util.ArithUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.TransferLoadConfirmPresenter;
-import com.jdkukarf.ui.activity.workbench.goods.CompleteLoadingActivity;
-import com.jdkukarf.ui.adapter.Adapter_CompleteLoad_Add;
 import com.jdkukarf.ui.adapter.Adapter_TransferLoad_Add;
 import com.jdkukarf.ui.adapter.Adapter_TrayInfo_Add;
 import com.jdkukarf.view.ITransferLoadConfirmView;
@@ -34,12 +32,8 @@ import com.jdkukarf.widget.CleanEditText;
 import com.jdkukarf.widget.ListSelectDialog;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 import butterknife.BindView;
 import butterknife.OnClick;
