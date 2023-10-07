@@ -305,7 +305,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             pickedNum.setText(num+"");//更新已扫描数量
             serialNumber.clearFocus();
             serialNumber.requestFocus();
-            showMsg("拣货成功！");
+            showMsg(R.string.PickSucceeded);
         }else{
             pickingNumber.setText(Utils.getGoodsQuantity(getSerialNumber()).intValue() + "");
             pickingNumber.setEnabled(true);

@@ -155,7 +155,7 @@ public class PalletChangeAddActivity extends BaseActivity implements IPalletChan
             for (Object item : adapter.getData()) {
                 if (item instanceof String) {
                     if (Utils.getSerialNum(getSerialNumber()).equals(item)) {
-                        showMsg("该序列号已存在列表！");
+                        showMsg(R.string.SerialNumberExistsInList);
                         playErrorSoundPool();
                         return;
                     }

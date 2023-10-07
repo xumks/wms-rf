@@ -159,7 +159,7 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
         for (Object item : adapter.getData()) {
             if (item instanceof SerialDetailNewEntity) {
                 if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailNewEntity) item).getSerialNo())) {
-                    showMsg("该序列号已存在列表！");
+                    showMsg(R.string.SerialNumberExistsInList);
                     playErrorSoundPool();
                     return;
                 }

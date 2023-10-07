@@ -273,14 +273,14 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
         String serialNum = Utils.getSerialNum(getSerialNumber());
 
         if (serialNum.isEmpty()) {
-            showMsg("您扫描的序列号有误！");
+            showMsg(R.string.ScannedSerialNumberError);
             playErrorSoundPool();
             return;
         }
 
         for (QcScanSerialNumberEntity item : getSerialList()) {
             if (qcScanSerialNumberEntity.getRealSerialNumber().equals(item.getRealSerialNumber()) && !TextUtils.isEmpty(item.getRealSerialNumber())) {
-                showMsg("该序列号已存在列表！");
+                showMsg(R.string.SerialNumberExistsInList);
                 playErrorSoundPool();
                 return;
             }

@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.StockLabelPrintEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -56,7 +57,7 @@ public class StockLabelDetailPresenter extends BasePresenter {
 
     public void stockLabelPrint() {
         if (TextUtils.isEmpty(iStockLabelDetailView.getQtyAll())) {
-            iStockLabelDetailView.showMsg("请输入包装件数！");
+            iStockLabelDetailView.showMsg(R.string.EnterPackageQuantity);
             return;
         }
 
@@ -71,7 +72,7 @@ public class StockLabelDetailPresenter extends BasePresenter {
             protected void onSucceesBaseBean(String body) {
                 List<StockLabelPrintEntity.DetailListBean> detailListBeans = JSONArray.parseArray(JSON.parseObject(body).getString("detailList"), StockLabelPrintEntity.DetailListBean.class);
                 if (null == detailListBeans || detailListBeans.size() == 0) {
-                    iStockLabelDetailView.showMsg("打印数据为空，请检查！");
+                    iStockLabelDetailView.showMsg(R.string.PrintDataEmpty);
                     return;
                 }
                 for (StockLabelPrintEntity.DetailListBean item : detailListBeans) {

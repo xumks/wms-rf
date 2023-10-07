@@ -165,7 +165,7 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
             }
         } else {
             if (serialMap.get(Utils.getSerialNum(getSerialNunber())) != null) {
-                showMsg("该序列号已存在列表！");
+                showMsg(R.string.SerialNumberExistsInList);
                 playErrorSoundPool();
                 return;
             }

@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailRequest;
 import com.jdkukarf.model.util.Utils;
@@ -95,7 +96,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iPalletPickingConfirmView.showMsg("拣货成功！");
+                        iPalletPickingConfirmView.showMsg(R.string.PickSucceeded);
                         Log.d(TAG,"调用WMSRF_PK_ScanSerialNoAutoConfirm接口（成功）："+iPalletPickingConfirmView.getTime());
                         item.setLocCode(JSON.parseObject(body).getString("locCode"));
                         item.setDef4(JSON.parseObject(body).getString("def4"));
@@ -146,7 +147,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         Log.d(TAG,"调用WMSRF_PK_UpdateSoSerial接口（成功）："+iPalletPickingConfirmView.getTime());
-                        iPalletPickingConfirmView.showMsg("拣货成功！");
+                        iPalletPickingConfirmView.showMsg(R.string.PickSucceeded);
                         iPalletPickingConfirmView.setViewData(item);
                         iPalletPickingConfirmView.setCounts(item);
                         iPalletPickingConfirmView.requestFocus();
@@ -211,24 +212,24 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
     public void getWMSRF_PK_SavePick_new(final boolean isConfirm) {
 
         if(isConfirm && iPalletPickingConfirmView.getSerialDetail() == null){
-            iPalletPickingConfirmView.showMsg("请选择待拣货物！");
+            iPalletPickingConfirmView.showMsg(R.string.SelectItemsToPick);
             return;
         }
 
         if(isConfirm && TextUtils.isEmpty(iPalletPickingConfirmView.getNumberShort()) &&
                 "N".equals(iPalletPickingConfirmView.getSerialDetail().getIsSerial())){
-            iPalletPickingConfirmView.showMsg("请输入拣货数！");
+            iPalletPickingConfirmView.showMsg(R.string.EnterPickingQuantity);
             return;
         }
 
         try {
             if(isConfirm && Double.parseDouble(iPalletPickingConfirmView.getNumberShort()) >
                     Double.parseDouble(iPalletPickingConfirmView.getSerialDetail().getQtyUnpkEa())){
-                iPalletPickingConfirmView.showMsg("拣货数量大于商品数量！");
+                iPalletPickingConfirmView.showMsg(R.string.PickingQuantityExceedsStock);
                 return;
             }
         }catch (Exception e){
-            iPalletPickingConfirmView.showMsg("拣货数量输入异常！");
+            iPalletPickingConfirmView.showMsg(R.string.PickingQuantityInputException);
             return;
         }
 

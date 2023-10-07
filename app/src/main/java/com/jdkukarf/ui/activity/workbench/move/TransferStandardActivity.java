@@ -78,7 +78,7 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (getFmLoc().isEmpty()) {
-                        showMsg("请输入源库位！");
+                        showMsg(R.string.EnterSourceLocation);
                         return false;
                     }
                     //跳转SKU查询页面
@@ -94,7 +94,7 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
         switch (v.getId()) {
             case R.id.btn_skuName://根据商品名称查询
                 if (getFmLoc().isEmpty()) {
-                    showMsg("请输入源库位！");
+                    showMsg(R.string.EnterSourceLocation);
                     return;
                 }
                 //跳转SKU查询页面
@@ -106,7 +106,7 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
                 break;
             case R.id.btn_confirm://确认移动
                 if (getToLoc().isEmpty()) {
-                    showMsg("请输入目标库位！");
+                    showMsg(R.string.EnterTargetLocation);
                     return;
                 }
                 if (null == returnDetailEntity) {

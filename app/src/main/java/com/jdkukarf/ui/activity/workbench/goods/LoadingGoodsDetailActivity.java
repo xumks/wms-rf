@@ -216,7 +216,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
             for (Object item : adapter.getData()) {
                 if (item instanceof SerialDetailEntity) {
                     if (Utils.getSerialNum(getSerialNo()).equals(((SerialDetailEntity) item).getSerialNo())) {
-                        showMsg("该序列号已存在列表！");
+                        showMsg(R.string.SerialNumberExistsInList);
                         playErrorSoundPool();
                         return;
                     }

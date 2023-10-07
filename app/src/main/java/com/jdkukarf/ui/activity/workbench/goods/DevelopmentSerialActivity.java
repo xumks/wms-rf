@@ -167,7 +167,7 @@ public class DevelopmentSerialActivity extends BaseActivity implements IDevelopm
         }
 
         if (serialMap.get(Utils.getSerialNum(getGoods())) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             playErrorSoundPool();
             return;
         }
@@ -184,7 +184,7 @@ public class DevelopmentSerialActivity extends BaseActivity implements IDevelopm
         QueryProductDevelopmentSerialDetailsEntity queryProductDevelopmentSerialDetailsEntity =
                 JSON.parseObject(queryOwnerSkuDetails, QueryProductDevelopmentSerialDetailsEntity.class);
         if (serialMap.get(queryProductDevelopmentSerialDetailsEntity.getSerialNo()) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             playErrorSoundPool();
             return;
         }

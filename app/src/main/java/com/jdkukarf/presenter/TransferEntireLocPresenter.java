@@ -2,6 +2,7 @@ package com.jdkukarf.presenter;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SaveMovementRequest;
 import com.jdkukarf.model.entity.TransferDetailEntity;
@@ -48,7 +49,7 @@ public class TransferEntireLocPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iTransferEntireLocView.cleanData();
-                        iTransferEntireLocView.showMsg("移库成功！");
+                        iTransferEntireLocView.showMsg(R.string.MoveStockSuccess);
                     }
 
                 });

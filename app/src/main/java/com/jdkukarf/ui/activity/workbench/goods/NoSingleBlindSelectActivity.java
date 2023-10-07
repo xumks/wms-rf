@@ -94,7 +94,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
     protected BaseQuickAdapter getAdapter() {
         switch (getIntent().getStringExtra("title")) {
             case "选择入库单":
-            case "选择货主":
+            case R.string.SelectShipper:
             case "选择供应商":
             case "选择承运商":
             case "选择库位":
@@ -213,7 +213,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                             "item", (AsnHeardResponseEntity) adapter.getItem(adapterPosition));
                 }
                 break;
-            case "选择货主":
+            case R.string.SelectShipper:
             case "选择供应商":
             case "选择承运商":
                 if (isInit == null) {

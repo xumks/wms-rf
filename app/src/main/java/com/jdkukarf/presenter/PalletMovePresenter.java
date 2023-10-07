@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
 import com.jdkukarf.model.util.Utils;
@@ -30,12 +31,12 @@ public class PalletMovePresenter extends BasePresenter {
         }
 
         if (!TextUtils.equals(tracyCodeByRequest, iPalletMoveView.getPalletCode())) {
-            iPalletMoveView.showMsg("请输入或扫描识别托盘与托盘码有误！");
+            iPalletMoveView.showMsg(R.string.IncorrectTrayOrTrayCode);
             return;
         }
 
         if (TextUtils.isEmpty(iPalletMoveView.getTargetLocation())) {
-            iPalletMoveView.showMsg("请输入或扫描目标库位！");
+            iPalletMoveView.showMsg(R.string.EnterOrScanTargetLocation);
             return;
         }
 

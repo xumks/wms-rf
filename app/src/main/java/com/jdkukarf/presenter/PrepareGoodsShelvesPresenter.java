@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
 import com.jdkukarf.model.util.Utils;
@@ -29,12 +30,12 @@ public class PrepareGoodsShelvesPresenter extends BasePresenter {
         }
 
         if (!TextUtils.equals(tracyCodeByRequest,iPrepareGoodsShelvesView.getPalletCode())) {
-            iPrepareGoodsShelvesView.showMsg("请输入或扫描识别托盘与托盘码有误！");
+            iPrepareGoodsShelvesView.showMsg(R.string.IncorrectTrayOrTrayCode);
             return;
         }
 
         if (TextUtils.isEmpty(iPrepareGoodsShelvesView.getPrepareGoodsLocation())) {
-            iPrepareGoodsShelvesView.showMsg("请输入或扫描备货库位！");
+            iPrepareGoodsShelvesView.showMsg(R.string.EnterOrScanPickingLocation);
             return;
         }
 
@@ -49,7 +50,7 @@ public class PrepareGoodsShelvesPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iPrepareGoodsShelvesView.cleanData();
                         iPrepareGoodsShelvesView.requestFocus();
-                        iPrepareGoodsShelvesView.showMsg("上架成功！");
+                        iPrepareGoodsShelvesView.showMsg(R.string.ShelfPlacementSuccess);
                     }
 
                 });

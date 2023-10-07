@@ -6,6 +6,7 @@ import android.util.Log;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
 import com.jdkukarf.model.entity.EscoEntity;
@@ -117,17 +118,17 @@ public class TransferPickingPresenter extends BasePresenter {
     public void getWMSRF_PK_RFTransferPk(String isScan,String orgId,String whId,String pickingNum) {
         String currentSerialNumber = iTransfersPickingActivityView.getSerialNumber();
         if (TextUtils.isEmpty(pickingNum)) {
-            iTransfersPickingActivityView.showMsg("请输入拣货数");
+            iTransfersPickingActivityView.showMsg(R.string.EnterPickingQuantity);
             iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(orgId)) {
-            iTransfersPickingActivityView.showMsg("请选择调入基地！");
+            iTransfersPickingActivityView.showMsg(R.string.SelectHomeBase);
             iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(whId)) {
-            iTransfersPickingActivityView.showMsg("请选择调入仓库！");
+            iTransfersPickingActivityView.showMsg(R.string.SelectWarehouse);
             iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }
@@ -138,7 +139,7 @@ public class TransferPickingPresenter extends BasePresenter {
         }
         // 拣货数不能为空，或小于等于0
         if (TextUtils.isEmpty(pickingNum) || Double.parseDouble(pickingNum) <= 0) {
-            iTransfersPickingActivityView.showMsg("请正确输入拣货数！");
+            iTransfersPickingActivityView.showMsg(R.string.EnterValidPickingQuantity);
             iTransfersPickingActivityView.playErrorSoundPool();
             return;
         }

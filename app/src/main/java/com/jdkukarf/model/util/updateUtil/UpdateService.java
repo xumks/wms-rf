@@ -116,7 +116,7 @@ public class UpdateService extends Service {
     private void notifyUser(String result, String msg, int progress) {
         Notification notification = new NotificationCompat.Builder(getApplicationContext(), channel_id)
                 .setContentTitle(getString(R.string.app_name))
-                .setContentText("新版本下载")
+                .setContentText(R.string.)
                 .setWhen(System.currentTimeMillis())
                 .setSmallIcon(R.mipmap.ic_launcher)
                 .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.mipmap.ic_launcher))

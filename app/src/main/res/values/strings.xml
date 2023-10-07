@@ -458,4 +458,157 @@
     <string name="NoDataAvailable">已经没有数据了</string>
 
 
+    <string name="SelectShipper">选择货主</string>
+    <string name="SelectSupplier">选择供应商</string>
+    <string name="SelectCarrier">选择承运商</string>
+    <string name="SelectDepartment">选择经手部门</string>
+    <string name="SelectDocumentType">选择单据类型</string>
+    <string name="SelectProject">选择项目</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPI">调用WMSRF_PK_CheckSerialNo接口（调用接口）</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPIWithOrderConversion">调用WMSRF_PK_CheckSerialNo接口（入参处理包含工单转换）</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPISuccess">调用WMSRF_PK_CheckSerialNo接口（成功）</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPIFailed">调用WMSRF_PK_CheckSerialNo接口（失败）</string>
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPI">调用WMSRF_PK_GetInvBySerialNo接口（调用接口）</string>
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPIWithOrderConversion">调用WMSRF_PK_GetInvBySerialNo接口（入参处理包含工单转换）</string>
+    <string name="PickSucceeded">拣货成功！</string>
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPISuccess">调用WMSRF_PK_GetInvBySerialNo接口（成功）：</string>
+    <string name="PrintError">打印报错</string>
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPIFailure">调用WMSRF_PK_GetInvBySerialNo接口（失败）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPI">调用WMSRF_PK_UpdateSoSerial接口（调用接口）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPIWithConversion">调用WMSRF_PK_UpdateSoSerial接口（入参处理包含工单转换）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPISuccess">调用WMSRF_PK_UpdateSoSerial接口（成功）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPIFailure">调用WMSRF_PK_UpdateSoSerial接口（失败）：</string>
+    <string name="SelectItemsToPick">请选择待拣货物！</string>
+    <string name="EnterPickingQuantity">请输入拣货数！</string>
+    <string name="PickingQuantityExceedsStock">拣货数量大于商品数量！</string>
+    <string name="PickingQuantityInputException">拣货数量输入异常！</string>
+    <string name="ScanOrEnterOutboundNumber">请扫描或输入出库单号或者装载号！</string>
+    <string name="SelectLoadingDock">请选择装车口！</string>
+    <string name="ScanOrEnterOutboundNumberOrWaveNumber">请扫描或输入出库单号或者装载号或者波次号！</string>
+
+    <string name="EnterShelfLocation">请输入上架库位！</string>
+    <string name="OutboundNumberCannotBeEmpty">出库单号不能为空！</string>
+    <string name="PickingDispatchSuccess">拣货派单成功！</string>
+    <string name="PickingDispatchFailure">拣货派单失败:</string>
+    <string name="ApiCallFailure">调用接口失败</string>
+    <string name="CancelPackingSuccess">取消打包成功！</string>
+    <string name="PickingReceiptSuccess">拣货回单成功！</string>
+    <string name="PickingReceiptFailure">拣货回单失败:</string>
+    <string name="InterfaceCallFailure">调用接口失败</string>
+    <string name="IncorrectTrayOrTrayCode">请输入或扫描识别托盘与托盘码有误！</string>
+    <string name="EnterOrScanTargetLocation">请输入或扫描目标库位！</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterface">调用WMSRF_PK_CheckSerialNo接口（调用接口）：</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterfaceWithOrderConversion">调用WMSRF_PK_CheckSerialNo接口（入参处理包含工单转换）：</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterfaceSuccess">调用WMSRF_PK_CheckSerialNo接口（成功）：</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterfaceFailed">调用WMSRF_PK_CheckSerialNo接口（失败）：</string>
+    <string name="CallWMSRF_PK_GetInvBySerialNoInterface">调用WMSRF_PK_GetInvBySerialNo接口（调用接口）：</string>
+    <string name="CallWMSRF_PK_GetInvBySerialNoInterfaceWithOrderConversion">调用WMSRF_PK_GetInvBySerialNo接口（入参处理包含工单转换）：</string>
+    <string name="CallWMSRF_PK_ScanSerialNoAutoConfirmInterfaceSuccess">调用WMSRF_PK_ScanSerialNoAutoConfirm接口（成功）：</string>
+    <string name="CallWMSRF_PK_ScanSerialNoAutoConfirmInterfaceFailed">调用WMSRF_PK_ScanSerialNoAutoConfirm接口（失败）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterface">调用WMSRF_PK_UpdateSoSerial接口（调用接口）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterfaceWithOrderConversion">调用WMSRF_PK_UpdateSoSerial接口（入参处理包含工单转换）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterfaceSuccess">调用WMSRF_PK_UpdateSoSerial接口（成功）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterfaceFailed">调用WMSRF_PK_UpdateSoSerial接口（失败）：</string>
+    <string name="EnterOrScanPickingLocation">请输入或扫描备货库位！</string>
+    <string name="ShelfPlacementSuccess">上架成功！</string>
+
+    <string name="InvalidBookingNumber">您扫描的预约单号有误！</string>
+    <string name="InvalidLoadingDock">您选择的装车口有误！</string>
+    <string name="EmptyLoadingData">装车数据为空</string>
+    <string name="QualityInspectionType">质检类型</string>
+    <string name="QualityInspectionResult">质检结果</string>
+    <string name="DefectiveParty">不良责任方</string>
+    <string name="DeliveryNoteNotEmpty">送货单不能为空</string>
+    <string name="FetchSuccess">获取成功！</string>
+    <string name="WarehouseReceiptNumberNotEmpty">入库单号不能为空</string>
+    <string name="PleaseScanBarcodeOfGeneratedPallet">请扫描已生成托盘号的条码</string>
+    <string name="DeliveryOrderNumberNotEmpty">送货单号不能为空</string>
+    <string name="WarehouseReceiptNotEmpty">入库单不能为空</string>
+    <string name="PleaseGetOrder">请获取订单！</string>
+    <string name="PleaseSelectRejectionReason">请选择拒收原因</string>
+    <string name="PleaseScanOrEnterBoxNumber">请扫描或输入箱号！</string>
+
+
+    <string name="PleaseEnterQuantity">请输入数量！</string>
+    <string name="QuantityInputException">数量输入异常！</string>
+    <string name="SerialNumberUsageMessage">该序列号需使用【SAP完工入库】功能收货</string>
+    <string name="SerialNumberUsageMessage2">该序列号需使用【外协入库】功能收货</string>
+    <string name="SerialNumberUsageMessage3">该序列号应使用【外协采购入库】功能收货</string>
+    <string name="SerialNumberUsageMessage4">该序列号应使用【外协完工入库】功能收货</string>
+    <string name="SerialNumberUsageMessage5">该序列号应使用【序列号盲收】功能收货</string>
+    <string name="FailedToRetrieveReplenishmentTask">未获取到补货任务</string>
+    <string name="ReplenishmentSuccess">补货成功</string>
+    <string name="EnterSearchCondition">请输入查询条件！</string>
+    <string name="EnterPackageQuantity">请输入包装件数！</string>
+    <string name="PrintDataEmpty">打印数据为空，请检查！</string>
+    <string name="ScanLoadNumberOrBookingNumber">请扫描装载号或预约单号！</string>
+    <string name="ScannedLocationError">您扫描库位有误！</string>
+    <string name="MoveStockSuccess">移库成功！</string>
+    <string name="ScannedSerialNumberError">您扫描的序列号有误！</string>
+    <string name="SerialNumberExistsInList">该序列号已存在列表！</string>
+    <string name="SerialNumberDataEmpty">序列号相关数据为空</string>
+    <string name="SelectHomeBase">请选择调入基地！</string>
+    <string name="SelectWarehouse">请选择调入仓库！</string>
+    <string name="EnterValidPickingQuantity">请正确输入拣货数！</string>
+    <string name="EnterSourceLocation">请输入源库位！</string>
+    <string name="SourceLocationCannotBeStage">源库位不能是”STAGE”库位！请重新扫描或输入...</string>
+    <string name="ProductQueryDataEmpty">商品查询相关数据为空！</string>
+    <string name="EnterTargetLocation">请输入目标库位！</string>
+    <string name="SelectProductToMove">请选择要移动的商品！</string>
+    <string name="ScanOrEnterOrderBatchNumber">请扫描或输入订单波次号！</string>
+
+
+
+    <string name="PressBackAgainToExit">再次按返回键退出</string>
+    <string name="UpdateStartTime">更新启动时间</string>
+    <string name="IncorrectOrNotConfiguredFormat">格式不正确或未配置</string>
+    <string name="VersionErrorContactITDepartment">版本错误，请联系IT部门</string>
+    <string name="CurrentVersion">当前版本</string>
+    <string name="Online">线上</string>
+    <string name="DetectedNewVersionPleaseUpdate">检测到新版本，请更新程序！</string>
+    <string name="Cancel">取消</string>
+    <string name="UpdateNow">立即更新</string>
+    <string name="DownloadingInstallationPleaseWait">下载安装中，请等待</string>
+    <string name="DownloadNewVersion">新版本下载</string>
+    <string name="UserPreviouslyGrantedPermission">用户之前已经授予了权限！</string>
+    <string name="PermissionNotGrantedRequestNow">未获得权限，现在申请！</string>
+    <string name="Permission">权限</string>
+    <string name="RequestSuccess">申请成功</string>
+    <string name="PermissionRequestDenied">用户拒绝了权限申请</string>
+    <string name="ClickAllowToUseOurApp">点击允许才可以使用我们的app哦</string>
+    <string name="GoToAllow">去允许</string>
+
+
+
+    <string name="SelectServerAddress">选择服务器地址</string>
+    <string name="BaseWarehouseWMS">基地仓WMS</string>
+    <string name="SupplierWMS">供应商WMS</string>
+    <string name="BaseWarehouseWMSUATEnvironment">基地仓WMS UAT环境</string>
+    <string name="SupplierWMSUATEnvironment">供应商WMS UAT环境</string>
+    <string name="ModifiedTo">已修改为</string>
+    <string name="ChangePassword">修改密码</string>
+    <string name="EnterOldPassword">请输入旧密码！</string>
+    <string name="EnterNewPassword">请输入新密码！</string>
+    <string name="EnterConfirmPassword">请输入确认新密码！</string>
+    <string name="PasswordLengthError">新密码长度不能少于6位</string>
+    <string name="ConfirmPasswordLengthError">确认新密码长度不能少于6位</string>
+    <string name="PasswordMismatchError">两次输入的新密码不一致！</string>
+    <string name="PasswordChangeSuccess">密码修改成功！</string>
+    <string name="BlindSend">盲发</string>
+    <string name="AllocationOutbound">调拨出库</string>
+    <string name="MiscellaneousIssue">杂发</string>
+    <string name="SelectInboundWarehouse">选择调入仓库</string>
+    <string name="PleaseSelectOrderType">请先选择订单类型！</string>
+    <string name="SelectHandlingDepartment">选择经手部门</string>
+    <string name="DocumentTypeMismatchError">当单据类型为【仓库转储-调出】时调入仓不能等于调出仓！</string>
+    <string name="OrderType">订单类型</string>
+    <string name="BlindShipDetail">盲发详情</string>
+    <string name="DeleteDataException">删除数据异常！</string>
+    <string name="ConfirmDelivery">是否确认发货？</string>
+    <string name="SerialNumberNotAdded">该序列号未添加到列表！</string>
+    <string name="ConfirmExitBlindShip">是否退出盲发？</string>
+    <string name="ShipByOrder">按订单发货</string>
+
+
+
 </resources>

@@ -5,6 +5,7 @@ import android.util.Log;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.request.SaveTaskRequest;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -26,7 +27,7 @@ public class StandardRpConfirmPresenter extends BasePresenter {
     public void getRpTasks(String jsonObjectStr, int currentPosition) {
         if (TextUtils.isEmpty(jsonObjectStr)) {
             Log.e("getRpTasks", "未获取到补货任务");
-            iStandardRPConfirmView.showMsg("未获取到补货任务");
+            iStandardRPConfirmView.showMsg(R.string.FailedToRetrieveReplenishmentTask);
             return;
         }
 
@@ -69,7 +70,7 @@ public class StandardRpConfirmPresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iStandardRPConfirmView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iStandardRPConfirmView.showMsg("补货成功");
+                        iStandardRPConfirmView.showMsg(R.string.ReplenishmentSuccess);
                         iStandardRPConfirmView.playSuccessfulSoundPool();
 //
                         // 如果只有一个任务则不初始化页面了

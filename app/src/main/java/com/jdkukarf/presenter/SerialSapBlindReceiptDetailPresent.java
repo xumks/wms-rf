@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -38,20 +39,20 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
                             // 使用SAP完工入库情况
                             if (TextUtils.isEmpty(resultJsonObject.getString("purchaseOrder"))) {
                                 if (!"MISAP".equals(iSerialSapBlindReceiptDetailView.getOrderType())) {
-                                    iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【SAP完工入库】功能收货");
+                                    iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage);
                                     iSerialSapBlindReceiptDetailView.playErrorSoundPool();
                                     return;
                                 }
                             } else {
                                 if (resultJsonObject.getString("facCode").equals(resultJsonObject.getString("ownerCode"))) {
                                     if (!"MIPI_NM_RJ".equals(iSerialSapBlindReceiptDetailView.getOrderType())) {
-                                        iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【外协采购入库】功能收货");
+                                        iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage3);
                                         iSerialSapBlindReceiptDetailView.playErrorSoundPool();
                                         return;
                                     }
                                 } else {
                                     if (!"MIPI".equals(iSerialSapBlindReceiptDetailView.getOrderType())) {
-                                        iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【外协完工入库】功能收货");
+                                        iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage4);
                                         iSerialSapBlindReceiptDetailView.playErrorSoundPool();
                                         return;
                                     }
@@ -60,7 +61,7 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
 
                             iSerialSapBlindReceiptDetailView.addAdapterData(resultJsonObject.getString("ownerCode"), resultJsonObject.getString("ownerName"));
                         } else {
-                            iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【序列号盲收】功能收货");
+                            iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage5);
                             iSerialSapBlindReceiptDetailView.playErrorSoundPool();
                             return;
                         }

@@ -101,7 +101,7 @@ public class RefuseActivity extends BaseActivity implements IRefuseView {
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNumber())) {
-                        showMsg("请扫描或输入箱号！");
+                        showMsg(R.string.PleaseScanOrEnterBoxNumber);
                         return false;
                     }
                     setAdapterData();

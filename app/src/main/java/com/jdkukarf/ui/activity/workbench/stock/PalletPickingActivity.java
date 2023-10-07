@@ -211,7 +211,7 @@ public class PalletPickingActivity extends BaseActivity implements INumberPickin
                 tv_loadingPort.setText(temp);
                 loadPortCode = loadPort;
             } else {
-                showMsg("请选择装车口！");
+                showMsg(R.string.SelectLoadingDock);
                 tv_loadingPort.setText("请选择装车口");
                 setBtnNextEnable(false);
                 setBtnConfirmEnable(true);

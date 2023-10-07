@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.GetInvBySerialNoResponseEntity;
@@ -113,20 +114,20 @@ public class ReturnLocationPalletDetailPresenter extends BasePresenter {
     //确认方法
     public void saveWmInvStockBySerialNo() {
         if (iReturnLocationPalletDetailView.getSerialDetail() == null) {
-            iReturnLocationPalletDetailView.showMsg("请选择待拣货物！");
+            iReturnLocationPalletDetailView.showMsg(R.string.SelectItemsToPick);
             return;
         }
 
         if (TextUtils.isEmpty(iReturnLocationPalletDetailView.getNumberShort()) &&
                 TextUtils.isEmpty(iReturnLocationPalletDetailView.getSerialDetail().getSerialNo())) {
-            iReturnLocationPalletDetailView.showMsg("请输入数量！");
+            iReturnLocationPalletDetailView.showMsg(R.string.PleaseEnterQuantity);
             return;
         }
 
         try {
             Double.parseDouble(iReturnLocationPalletDetailView.getNumberShort());
         } catch (Exception e) {
-            iReturnLocationPalletDetailView.showMsg("数量输入异常！");
+            iReturnLocationPalletDetailView.showMsg(R.string.QuantityInputException);
             return;
         }
 

@@ -85,7 +85,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
                 return;
             }
             if (entity != null && TextUtils.isEmpty(entity.getAsnNo())) {
-                iReceiveGoodAddView.showMsg("入库单号不能为空");
+                iReceiveGoodAddView.showMsg(R.string.WarehouseReceiptNumberNotEmpty);
                 return;
             }
             JSONObject jsonObject = new JSONObject();
@@ -108,7 +108,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
                         @Override
                         protected void onCodeError(ResponseBaseBean t) {
                             iReceiveGoodAddView.setPallet("");
-                            iReceiveGoodAddView.showMsg("请扫描已生成托盘号的条码");
+                            iReceiveGoodAddView.showMsg(R.string.PleaseScanBarcodeOfGeneratedPallet);
                         }
                     });
 
@@ -295,7 +295,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
     public void receiveSubmit() {
         String trackNo = entity.getAsnNo();
         if (TextUtils.isEmpty(trackNo)) {
-            iReceiveGoodAddView.showMsg("入库单号不能为空");
+            iReceiveGoodAddView.showMsg(R.string.WarehouseReceiptNumberNotEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -343,7 +343,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
      */
     public void getScannedAndUnRcvQty(String logisticNo) {
         if (TextUtils.isEmpty(logisticNo)) {
-            iReceiveGoodAddView.showMsg("送货单号不能为空");
+            iReceiveGoodAddView.showMsg(R.string.DeliveryOrderNumberNotEmpty);
             return;
         }
 

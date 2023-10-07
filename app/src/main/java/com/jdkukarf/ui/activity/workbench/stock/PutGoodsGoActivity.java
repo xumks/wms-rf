@@ -78,7 +78,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("您扫描的预约单号有误！");
+                        showMsg(R.string.InvalidBookingNumber);
                         return false;
                     }
                     tv_loadingPort.requestFocus();
@@ -93,7 +93,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getLoadPort())) {
-                        showMsg("您选择的装车口有误！");
+                        showMsg(R.string.InvalidLoadingDock);
                         return false;
                     }
                     tv_loadingPort.requestFocus();
@@ -180,7 +180,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
             tv_loadingPort.setText(temp);
             loadPortCode = loadPort;
         } else {
-            showMsg("请选择装车口！");
+            showMsg(R.string.SelectLoadingDock);
             tv_loadingPort.setText("请选择装车口");
             setBtnNextEnable(false);
             setBtnConfirmEnable(true);

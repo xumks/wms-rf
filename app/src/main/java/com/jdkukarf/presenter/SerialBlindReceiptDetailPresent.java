@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailEntity;
 import com.jdkukarf.model.util.Utils;
@@ -43,9 +44,9 @@ public class SerialBlindReceiptDetailPresent extends BasePresenter {
                             iSerialBlindReceiptDetailView.addAdapterData(serialDetailEntity);
                         }else{
                             if(TextUtils.isEmpty(serialDetailEntity.getPurchaseOrder())){
-                                iSerialBlindReceiptDetailView.showMsg("该序列号需使用【SAP完工入库】功能收货");
+                                iSerialBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage);
                             }else{
-                                iSerialBlindReceiptDetailView.showMsg("该序列号需使用【外协入库】功能收货");
+                                iSerialBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage2);
                             }
                             iSerialBlindReceiptDetailView.playErrorSoundPool();
                             return;

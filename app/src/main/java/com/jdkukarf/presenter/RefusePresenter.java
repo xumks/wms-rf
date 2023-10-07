@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AdvAsndetailsEntity;
 import com.jdkukarf.model.entity.ItemEntity;
@@ -40,12 +41,12 @@ public class RefusePresenter extends BasePresenter {
     public void getRfRemovePreReceive() {
 
         if("请选择拒收原因".equals(iRefuseView.getRemark())){
-            iRefuseView.showMsg("请选择拒收原因！");
+            iRefuseView.showMsg(R.string.PleaseSelectRejectionReason);
             return;
         }
 
         if (iRefuseView.getAdapterData().size() == 0) {
-            iRefuseView.showMsg("请扫描或输入箱号！");
+            iRefuseView.showMsg(R.string.PleaseScanOrEnterBoxNumber);
             return;
         }
 

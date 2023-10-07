@@ -157,7 +157,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
         //工单号、流水单号一样的情况
         if (transitionNumMap.get(Utils.getWorkCode(getSerialNumber()) + Utils.getTransitionNum(getSerialNumber())) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             return;
         }
 
@@ -205,7 +205,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
         //工单号、流水单号一样的情况
         if (transitionNumMap.get(queryOwnerSkuDetailsEntity.getWorkNo() + Utils.getTransitionNum(getSerialNumber())) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             return;
         }
 

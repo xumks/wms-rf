@@ -127,7 +127,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
                         }
                         try {
                             if (TextUtils.isEmpty(getGoodsNumber()) || Integer.parseInt(getGoodsNumber()) == 0) {
-                                showMsg("请输入数量！");
+                                showMsg(R.string.PleaseEnterQuantity);
                                 return;
                             }
                         } catch (Exception e) {

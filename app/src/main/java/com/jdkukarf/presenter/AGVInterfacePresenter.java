@@ -180,7 +180,7 @@ public class AGVInterfacePresenter extends BasePresenter {
                         iAgvInterfaceView.setZoneFloor(codeByRequest);
 
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
-                            iAgvInterfaceView.showMsg(R.string.RecommendedLocationIsEmpty);
+                            iAgvInterfaceView.showMsg("选择货主");
                             return;
                         }
 

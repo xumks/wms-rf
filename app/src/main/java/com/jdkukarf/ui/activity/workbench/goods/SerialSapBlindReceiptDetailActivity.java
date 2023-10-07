@@ -158,7 +158,7 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
         for (Object item : adapter.getData()) {
             if (item instanceof SerialDetailEntity) {
                 if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailEntity) item).getSerialNo())) {
-                    showMsg("该序列号已存在列表！");
+                    showMsg(R.string.SerialNumberExistsInList);
                     playErrorSoundPool();
                     return;
                 }
