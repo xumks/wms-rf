@@ -132,12 +132,12 @@ public class SerialTransferInDetailActivity extends BaseActivity implements ISer
     private void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
@@ -157,7 +157,7 @@ public class SerialTransferInDetailActivity extends BaseActivity implements ISer
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
             if (comfireGrounding.isEnabled()) {
-                showMsg("请先进行上架确认再退出界面！");
+                showMsg(R.string.PerformPutawayConfirmationBeforeExit);
             } else {
                 finish();
             }
@@ -170,7 +170,7 @@ public class SerialTransferInDetailActivity extends BaseActivity implements ISer
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
             if (comfireGrounding.isEnabled()) {
-                showMsg("请先进行上架确认再退出界面！");
+                showMsg(R.string.PerformPutawayConfirmationBeforeExit);
             } else {
                 finish();
             }

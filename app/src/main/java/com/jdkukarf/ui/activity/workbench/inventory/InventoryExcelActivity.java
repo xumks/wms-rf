@@ -109,7 +109,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (TextUtils.isEmpty(getLocation())) {
                     requestFocusLocation();
-                    showMsg("请扫描或输入库位条码！");
+                    showMsg(R.string.ScanOrInputLocationBarcode);
                     playErrorSoundPool();
                 } else {
                     requestFocusGoods();
@@ -127,7 +127,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
                 Log.d("跟单", "扫描初始化时间：" + Constants.currentTime);
 
                 if (TextUtils.isEmpty(getLocation())) {
-                    showMsg("请扫描或输入库位条码！");
+                    showMsg(R.string.ScanOrInputLocationBarcode);
                     playErrorSoundPool();
                 } else if (TextUtils.isEmpty(getGoods())) {
                     showMsg("请扫描或输入商品条码！");
@@ -292,7 +292,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
                 tv_scan_num.setText(String.format(getString(R.string.already_can_num), String.valueOf(printNum)));
                 map.put(getLocation() + ";" + getGoods(), getLocation());
                 if (map.size() > 0) {
-                    showMsg("扫描成功！");
+                    showMsg(R.string.ScanSuccess);
                 }
             }
         });

@@ -91,7 +91,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     private Map<String, List<ItemEntity>> subOrderTypeMap = new HashMap<String, List<ItemEntity>>();
     private ArrayList<ItemEntity> subOrderList = null;
     private String orderSubType;
-//    private String costCenterCode;
+    //    private String costCenterCode;
     private RfCostCenterEntity costCenterEntity;
 
     private List<ItemEntity> moveInWhList = new ArrayList<ItemEntity>();
@@ -199,8 +199,8 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
                     @Override
                     public void accept(Object o) throws Exception {
 
-                        if(TextUtils.isEmpty(orderType)){
-                            showMsg("请先选择订单类型！");
+                        if (TextUtils.isEmpty(orderType)) {
+                            showMsg(R.string.PleaseSelectOrderType);
                             return;
                         }
 
@@ -264,7 +264,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
             selectTitle = "选择经手部门";
         } else if (v.getId() == R.id.btn_documentType) {//单据类型选择
             if (TextUtils.isEmpty(orderType)) {
-                showMsg("请先选择订单类型！");
+                showMsg(R.string.PleaseSelectOrderType);
                 return;
             }
             resultCode = Constants.DOCUMENTTYPE_CODE;
@@ -272,7 +272,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
         } else if (v.getId() == R.id.btn_project) {//项目选择
             resultCode = Constants.PROJECT_CODE;
             selectTitle = "选择项目";
-        }else if (v.getId() == R.id.btn_blind_cost_center){
+        } else if (v.getId() == R.id.btn_blind_cost_center) {
             resultCode = Constants.COST_CENTER_CODE;
             selectTitle = "选择成本中心";
         }
@@ -318,7 +318,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if (TextUtils.isEmpty(itemEntityList.get(position).getCode()) || TextUtils.isEmpty(itemEntityList.get(position).getTitle())) {
-                    showMsg("基地配置有误！");
+                    showMsg(R.string.BaseConfigurationError);
                 } else {
                     if (!baseCode.equals(itemEntityList.get(position).getCode())) {
                         tv_trbase.setText(itemEntityList.get(position).getTitle());
@@ -368,11 +368,11 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
-                if (itemEntityList.get(position).getCode().lastIndexOf("_") == -1){
-                    showMsg("sap库存地点配置错误！");
-                }else if (TextUtils.equals("AO_TRAN_SAP",orderSubType) && TextUtils.equals(itemEntityList.get(position).getCode().substring(0,itemEntityList.get(position).getCode().lastIndexOf("_")), Utils.getDefaultWareHouseId(DeliverSapBlindActivity.this))) {
-                    showMsg("当子单类型为【库间调出】时调入仓不能等于调出仓！");
-                }else {
+                if (itemEntityList.get(position).getCode().lastIndexOf("_") == -1) {
+                    showMsg(R.string.SAPInventoryLocationConfigurationError);
+                } else if (TextUtils.equals("AO_TRAN_SAP", orderSubType) && TextUtils.equals(itemEntityList.get(position).getCode().substring(0, itemEntityList.get(position).getCode().lastIndexOf("_")), Utils.getDefaultWareHouseId(DeliverSapBlindActivity.this))) {
+                    showMsg(R.string.CannotSetSameWarehouseForInterWarehouseTransfer);
+                } else {
                     move_in_wh.setText(itemEntityList.get(position).getTitle());
                     moveInWhCode = itemEntityList.get(position).getCode();
                 }
@@ -403,10 +403,10 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if (!TextUtils.isEmpty(moveInWhCode) && moveInWhCode.lastIndexOf("_") == -1) {
-                    showMsg("sap库存地点配置错误！");
-                }else if (TextUtils.equals("AO_TRAN_SAP",itemEntityList.get(position).getCode()) && !TextUtils.isEmpty(moveInWhCode) && TextUtils.equals(moveInWhCode.substring(0,moveInWhCode.lastIndexOf("_")), Utils.getDefaultWareHouseId(DeliverSapBlindActivity.this))) {
-                    showMsg("当子单类型为【库间调出】时调入仓不能等于调出仓！");
-                }else {
+                    showMsg(R.string.SAPInventoryLocationConfigurationError);
+                } else if (TextUtils.equals("AO_TRAN_SAP", itemEntityList.get(position).getCode()) && !TextUtils.isEmpty(moveInWhCode) && TextUtils.equals(moveInWhCode.substring(0, moveInWhCode.lastIndexOf("_")), Utils.getDefaultWareHouseId(DeliverSapBlindActivity.this))) {
+                    showMsg(R.string.CannotSetSameWarehouseForInterWarehouseTransfer);
+                } else {
                     tv_orderSubType.setText(itemEntityList.get(position).getTitle());
                     orderSubType = itemEntityList.get(position).getCode();
                 }
@@ -481,13 +481,13 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     @Override
     public String initSelectData(String cfgKey, ArrayList<ItemEntity> itemEntityList) {
 
-        switch (cfgKey){
-            case "SAP_MOVE_REASON" :
+        switch (cfgKey) {
+            case "SAP_MOVE_REASON":
                 this.moveTYpeConfigsList = itemEntityList;
                 break;
-            case "SYS_WM_SO_TYPE" :
+            case "SYS_WM_SO_TYPE":
                 subOrderTypeMap.put("AO", deliverSapBlindPresenter.filterItemEntityList(itemEntityList, "AO_"));
-                subOrderTypeMap.put("OO",deliverSapBlindPresenter.filterItemEntityList(itemEntityList, "OO_"));
+                subOrderTypeMap.put("OO", deliverSapBlindPresenter.filterItemEntityList(itemEntityList, "OO_"));
                 break;
             case "SAP_WM_WH_DIC":
 //                moveOutWhList = itemEntityList;
@@ -549,7 +549,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if (itemEntityListNew.get(position).getCode().lastIndexOf("_") == -1) {
-                    showMsg("sap库存地点配置错误！");
+                    showMsg(R.string.SAPInventoryLocationConfigurationError);
                 } else {
                     move_in_wh.setText(itemEntityListNew.get(position).getTitle());
                     moveInWhCode = itemEntityListNew.get(position).getCode();

@@ -121,7 +121,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 splitAndSort();
             }
         } catch (Exception e) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             finish();
         }
     }
@@ -155,7 +155,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                     @Override
                     public void accept(Object o) throws Exception {
                         if(TextUtils.isEmpty(getSerialNumber())){
-                            showMsg("请输入箱号！");
+                            showMsg(R.string.PleaseEnterContainerNumber);
                             tv_sizeOf.setText("请选择");
                             return;
                         }
@@ -175,11 +175,11 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 break;
             case R.id.btn_confirm://确认
                 if (adapter.getData().size() == 0) {
-                    showMsg("请先扫描箱号！");
+                    showMsg(R.string.PleaseScanContainerFirst);
                     return;
                 }
                 if ("请选择".equals(tv_sizeOf.getText().toString().trim())) {
-                    showMsg("请选择大小件！");
+                    showMsg(R.string.PleaseSelectSize);
                     return;
                 }
                 caseJoinPresenter.getRfCreatePreReceive();
@@ -212,17 +212,17 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
 
     private void changeCommodityNumber() {
         if ("请选择".equals(tv_sizeOf.getText().toString().trim())) {
-            showMsg("请选择大小件！");
+            showMsg(R.string.PleaseSelectSize);
             return;
         }
         if (TextUtils.isEmpty(getCommodityNumber())) {
-            showMsg("请输入商品数量！");
+            showMsg(R.string.please_enter_quantity);
             return;
         }
         try {
             Double.parseDouble(getCommodityNumber());
         } catch (Exception e) {
-            showMsg("商品数量输入有误！");
+            showMsg(R.string.QuantityInputError);
             return;
         }
         advAsndetailsEntity = null;
@@ -239,7 +239,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 goodsQuantity = Double.parseDouble(getCommodityNumber());
             } else {
                 addSplitAdapter(item);
-                showMsg("您输入的商品数量超过箱号中的商品数量！");
+                showMsg(R.string.quantityExceedsBoxError);
                 return;
             }
             if (goodsQuantity == item.getQty()) {
@@ -250,9 +250,9 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 addSplitAdapter(item);
             }
             requestFocus();
-            showMsg("数量修改完成！");
+            showMsg(R.string.quantityModificationComplete);
         } else {
-            showMsg("数量确认的箱号有误！");
+            showMsg(R.string.quantityConfirmationBoxError);
         }
     }
 
@@ -260,22 +260,22 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
     public void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入箱号！");
+            showMsg(R.string.scanOrEnterBoxNumberFirst);
             playErrorSoundPool();
             return;
         }
         try {
             if (!TextUtils.isEmpty(getCommodityNumber()) && !cb_serialRemove.isChecked() &&
                     goodsQuantity != Double.parseDouble(getCommodityNumber())) {
-                showMsg("请先点击数量确认按钮！");
+                showMsg(R.string.clickQuantityConfirmationButtonFirst);
                 return;
             }
         } catch (Exception e) {
-            showMsg("商品数量输入有误！");
+            showMsg(R.string.QuantityInputError);
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的箱号有误！");
+            showMsg(R.string.incorrectBoxNumberEntered);
             playErrorSoundPool();
             return;
         }
@@ -293,14 +293,14 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                     }
                 }
             }
-            showMsg("该箱号未添加到列表！");
+            showMsg(R.string.BoxNumberNotAddedToList);
             playErrorSoundPool();
         } else {
             //倒叙查找，因为拆分的商品放在列表的最末端
             for (int i = advAsndetails.size() - 1; i >= 0; i--) {
                 AdvAsndetailsEntity item = advAsndetails.get(i);
                 if (getSerialNumber().equals(item.getQcCode())) {
-                    showMsg("该箱号已存在列表！");
+                    showMsg(R.string.BoxNumberAlreadyExistsInList);
                     playErrorSoundPool();
                     return;
                 }
@@ -326,13 +326,13 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                         return;
                     } else {
                         tv_sizeOf.setText("请选择");
-                        showMsg("扫描的数量超出商品的数量！");
+                        showMsg(R.string.ScannedQuantityExceedsProductQuantity);
                         playErrorSoundPool();
                         return;
                     }
                 }
             }
-            showMsg("您扫描的箱号不存在！");
+            showMsg(R.string.ScannedBoxNumberDoesNotExist);
             playErrorSoundPool();
         }
     }
@@ -371,7 +371,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
 
     private void deleteAdapterData(Double goodsQuantity, AdvAsndetailsEntity entity, int position) {
         if (entity == null) {
-            showMsg("获取商品异常！");
+            showMsg(R.string.GetProductException);
             return;
         }
         entity.setQcCode("");
@@ -481,7 +481,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
     public void caseJoinSuccessfully() {
         Utils.start_Activity(this, ReceivableInAdvanceActivity.class,
                 Utils.getBasicNameValuePair("title", "预收"));
-        showMsg("预收扫描成功！");
+        showMsg(R.string.PreScanSuccess);
     }
 
 }

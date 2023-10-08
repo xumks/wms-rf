@@ -89,7 +89,7 @@ public class RefuseActivity extends BaseActivity implements IRefuseView {
 
             setCaseAndNumber(0);
         } catch (Exception e) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             finish();
         }
     }
@@ -150,19 +150,19 @@ public class RefuseActivity extends BaseActivity implements IRefuseView {
     public void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入箱号！");
+            showMsg(R.string.scanOrEnterBoxNumberFirst);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的箱号有误！");
+            showMsg(R.string.incorrectBoxNumberEntered);
             playErrorSoundPool();
             return;
         }
         for (Object item : adapter.getData()) {
             if (item instanceof AdvAsndetailsEntity) {
                 if (getSerialNumber().equals(((AdvAsndetailsEntity) item).getQcCode())) {
-                    showMsg("该箱号已存在列表！");
+                    showMsg(R.string.BoxNumberAlreadyExistsInList);
                     playErrorSoundPool();
                     return;
                 }
@@ -223,7 +223,7 @@ public class RefuseActivity extends BaseActivity implements IRefuseView {
     public void setItemData(List<ItemEntity> rfSeleteDetail_response) {
         itemEntityList = rfSeleteDetail_response;
         if (itemEntityList == null || itemEntityList.size() == 0) {
-            showMsg("获取拒收原因失败！");
+            showMsg(R.string.FailedToGetRejectionReason);
             finish();
         }
     }
@@ -232,7 +232,7 @@ public class RefuseActivity extends BaseActivity implements IRefuseView {
     public void refuseSuccessfully() {
         Utils.start_Activity(this, ReceivableInAdvanceActivity.class,
                 Utils.getBasicNameValuePair("title", "预收"));
-        showMsg("整箱拒收成功！");
+        showMsg(R.string.WholeBoxRejectedSuccessfully);
     }
 
 }

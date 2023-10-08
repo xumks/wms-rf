@@ -214,7 +214,7 @@ public class ExceptionTaskActivity extends BaseActivity implements IExceptionTas
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("请扫描正确序列号！");
+                        showMsg(R.string.ScanCorrectSerialNumber);
                         return false;
                     }
 //                    serialNo.requestFocus();

@@ -147,7 +147,7 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(qualityTestingType)) {
-                        showMsg("请选择质检类型！");
+                        showMsg(R.string.PleaseSelectInspectionType);
                         return false;
                     }
                     if (TextUtils.isEmpty(wrong_code.getText().toString().trim())) {
@@ -169,7 +169,7 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
                     @Override
                     public void accept(Object o) throws Exception {
                         if (TextUtils.isEmpty(qualityTestingType)) {
-                            showMsg("请选择质检类型！");
+                            showMsg(R.string.PleaseSelectInspectionType);
                             return;
                         }
                         gotoSelectWrongCode();
@@ -352,17 +352,17 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
     public RfQcInspectionConfirmRequestEntity getRequest() {
         RfQcInspectionConfirmRequestEntity requestEntity = null;
         if (TextUtils.isEmpty(generationWarehouse)) {
-            showMsg("请选择发生仓库！");
+            showMsg(R.string.SelectWhereWarehouse);
         } else if (null == dataList || dataList.size() == 0) {
-            showMsg("请扫描序列号！");
+            showMsg(R.string.ScanSerialNumber);
         } else if (TextUtils.isEmpty(qualityTestingType)) {
-            showMsg("请选择质检类型！");
+            showMsg(R.string.PleaseSelectInspectionType);
         } else if (TextUtils.isEmpty(wrong_code.getText().toString().trim())) {
-            showMsg("请选择缺陷代码！");
+            showMsg(R.string.SelectDefectCode);
         } else if (TextUtils.isEmpty(qualityTestingResult)) {
-            showMsg("请选择质检结果！");
+            showMsg(R.string.SelectQCResult);
         } else if (TextUtils.isEmpty(badParty)) {
-            showMsg("请选择不良责任方！");
+            showMsg(R.string.SelectResponsibility);
         } else {
             requestEntity = new RfQcInspectionConfirmRequestEntity();
             requestEntity.setCargoLoadingDoor(loadingPort.getText().toString().trim());//装车口

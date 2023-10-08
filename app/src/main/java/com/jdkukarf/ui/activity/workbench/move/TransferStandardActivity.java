@@ -110,15 +110,15 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
                     return;
                 }
                 if (null == returnDetailEntity) {
-                    showMsg("未查询到源库位信息！");
+                    showMsg(R.string.NoSourceLocationInfo);
                     return;
                 }
                 if (getToQtyUom().isEmpty()) {
-                    showMsg("请输入移动数！");
+                    showMsg(R.string.EnterQuantity_);
                     return;
                 }
                 if (Double.parseDouble(getToQtyUom()) > returnDetailEntity.getQtyAvailable()) {
-                    showMsg("移动数不能大于可用数！请重新输入移动数！");
+                    showMsg(R.string.QuantityCannotExceedAvailableQuantity);
                     return;
                 }
                 transferStandardPresenter.saveMovement(returnDetailEntity);
@@ -226,7 +226,7 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
             if (shipper.getEbcuNameCn().equals(getEbcuNameCn())) {
                 return shipper.getPmCode();
             } else {
-                showMsg("您输入的货主与选择的货主不一致！请重新选择！");
+                showMsg(R.string.OwnerMismatchPleaseSelectAgain);
                 return "";
             }
         }

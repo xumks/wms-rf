@@ -116,7 +116,7 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
 //                    adapter.remove(position);
 //                    tv_serialNumber.setText("" + adapter.getData().size());
                 } catch (Exception e) {
-                    showMsg("删除数据异常！");
+                    showMsg(R.string.DataDeletionException);
                 }
             }
         });
@@ -159,7 +159,7 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
             if (serialMap.get(Utils.getSerialNum(getSerialNunber()))!=null) {
                 deliverBlindDetail.RfScanCancelBlindShips(Utils.getSerialNum(getSerialNunber()),"");
             }else{
-                showMsg("该序列号未添加到列表！");
+                showMsg(R.string.SerialNumberNotAddedToList);
                 playErrorSoundPool();
                 return;
             }
@@ -253,7 +253,7 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
                 }
             }
         }
-        showMsg("该序列号未添加到列表！");
+        showMsg(R.string.SerialNumberNotAddedToList);
         playErrorSoundPool();
     }
 

@@ -286,7 +286,7 @@ public class MixedSapBlindNoSingleActivity extends BaseActivity implements IMixe
 
     public void showListSubOrderSelectDialog(final List<ItemEntity> itemEntityList) {
         if(TextUtils.isEmpty(asnType)){
-            showMsg("请先选择订单类型！");
+            showMsg(R.string.PleaseSelectOrderType);
             return;
         }
 
@@ -296,7 +296,7 @@ public class MixedSapBlindNoSingleActivity extends BaseActivity implements IMixe
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if(TextUtils.isEmpty(asnType)){
-                    showMsg("请先选择订单类型！");
+                    showMsg(R.string.PleaseSelectOrderType);
                     return;
                 }
                 tv_warehouseSubType.setText(itemEntityList.get(position).getTitle());

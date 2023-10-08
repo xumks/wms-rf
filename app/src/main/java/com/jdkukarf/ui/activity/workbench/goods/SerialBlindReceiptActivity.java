@@ -62,7 +62,7 @@ public class SerialBlindReceiptActivity extends BaseActivity implements ISerialB
                     @Override
                     public void accept(Object o) throws Exception {
                         if (configsList.size() == 0) {
-                            showMsg("选择商家列表为空！");
+                            showMsg(R.string.EmptyMerchantList);
                             return;
                         }
                         showListSelectDialog();

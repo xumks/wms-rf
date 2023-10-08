@@ -174,7 +174,7 @@ public class LoadingRecordActivity extends BaseActivity implements ILoadingRecor
                 btn_loadingFinished.setEnabled(false);
             }
         } else {
-            showMsg("暂无车牌信息！");
+            showMsg(R.string.NoLicensePlateInformationAvailable);
             btn_loadingFinished.setEnabled(false);
         }
 

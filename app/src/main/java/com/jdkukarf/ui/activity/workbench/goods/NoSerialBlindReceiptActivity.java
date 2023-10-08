@@ -139,17 +139,17 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
     private void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getWorkCode(getSerialNumber()))) {
-            showMsg("您输入的序列号中没有工单号！");
+            showMsg(R.string.NoWorkOrderInSerial);
             playErrorSoundPool();
             return;
         }
         if (Utils.getGoodsQuantity(getSerialNumber()) == 0) {
-            showMsg("您输入的序列号中数量不能为0！");
+            showMsg(R.string.QuantityCannotBeZeroInSerialNumber);
             playErrorSoundPool();
             return;
         }

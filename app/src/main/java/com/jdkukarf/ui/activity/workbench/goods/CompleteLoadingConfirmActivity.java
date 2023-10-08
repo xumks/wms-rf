@@ -99,7 +99,7 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
 //        CompleteLoadingEntity completeLoadingEntity = (CompleteLoadingEntity) getIntent().getSerializableExtra("inParam");
         CompleteLoadingEntity completeLoadingEntity = JSON.parseObject(getIntent().getStringExtra("inParam"), CompleteLoadingEntity.class);
         if (completeLoadingEntity == null) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             return;
         }
 
@@ -209,12 +209,12 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
     private void setAdapterData() {
         requestSerialNumFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }

@@ -94,7 +94,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
     protected BaseQuickAdapter getAdapter() {
         switch (getIntent().getStringExtra("title")) {
             case "选择入库单":
-            case R.string.SelectShipper:
+            case "选择货主":
             case "选择供应商":
             case "选择承运商":
             case "选择库位":
@@ -213,7 +213,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                             "item", (AsnHeardResponseEntity) adapter.getItem(adapterPosition));
                 }
                 break;
-            case R.string.SelectShipper:
+            case "选择货主":
             case "选择供应商":
             case "选择承运商":
                 if (isInit == null) {
@@ -346,7 +346,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 break;
             case "选择收货质检细则":
                 if (isInit == null) {
-                    showMsg("调用选择收货质检细则接口");
+                    showMsg(R.string.CallSelectReceiptQualityInspectionRulesAPI);
                 } else if (isInit) {
                     tv_scan_title.setText("质检细则代码");
                     tv_scan_title.setEnabled(false);

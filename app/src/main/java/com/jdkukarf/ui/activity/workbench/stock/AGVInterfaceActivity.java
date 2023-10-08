@@ -239,7 +239,7 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getTargetLocation())) {
-                        showMsg("您扫描的目标库位有误！");
+                        showMsg(R.string.ScannedLocationError);
                         return false;
                     }
                     etRecommendLocation.requestFocus();

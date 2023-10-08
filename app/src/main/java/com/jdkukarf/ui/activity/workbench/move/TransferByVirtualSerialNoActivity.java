@@ -93,12 +93,12 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
             case R.id.btn_confirm://确认移动
                 isVirtualStatus = false;
                 if (getToLoc().isEmpty()) {
-                    showMsg("请输入目标库位");
+                    showMsg(R.string.PleaseScanOrEnterTargetLocation);
                     playErrorSoundPool();
                     return;
                 }
                 if (productList.size() == 0) {
-                    showMsg("尚未获取序列号相关信息,请输入序列号！");
+                    showMsg(R.string.SerialNumberInfoNotAvailable);
                     playErrorSoundPool();
                     return;
                 }
@@ -152,7 +152,7 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
     @Override
     public void addProduct(TransferProductEntity productEntity) {
         productList.add(productEntity);
-        showMsg("序列号:" + productEntity.getSerialNo() + " 商品添加成功");
+        showMsg("序列号:" + productEntity.getSerialNo() +R.string.ProductAddSuccess);
         skuName.setText(productEntity.getSkuName());
         totalCount++;
         totalQty.setText(totalCount + "");

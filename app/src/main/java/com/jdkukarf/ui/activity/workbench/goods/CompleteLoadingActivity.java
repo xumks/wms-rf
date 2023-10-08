@@ -194,7 +194,7 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if (itemEntityList.get(position).getCode().lastIndexOf("_") == -1) {
-                    showMsg("sap库存地点配置错误！");
+                    showMsg(R.string.SAPInventoryLocationConfigurationError);
                 } else {
                     tv_trwh.setText(itemEntityList.get(position).getTitle());
                     moveInWhCode = itemEntityList.get(position).getCode();

@@ -107,7 +107,7 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
         mixedBlindGoodsPresenter = new MixedBlindGoodsPresenter(this);
         asnHeardResponse = (AsnHeardResponseEntity) getIntent().getSerializableExtra("item");
         if (asnHeardResponse == null) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             return;
         }
         tv_receiptNo.setText(asnHeardResponse.getAsnNo());

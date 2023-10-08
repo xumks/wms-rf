@@ -139,9 +139,9 @@ public class InventoryBySerialNoSecondActivity extends BaseActivity implements I
                             addTotalQty();
                             serialNo.setText("");
                             inventoryList.add(entity);
-                            showMsg("序列号确认成功");
+                            showMsg(R.string.SerialNumberConfirmationSuccess);
                         } else {
-                            showMsg("序列号已盘");
+                            showMsg(R.string.SerialNumberAlreadyCounted);
                         }
                         break;
                     }
@@ -152,7 +152,7 @@ public class InventoryBySerialNoSecondActivity extends BaseActivity implements I
                     }
                 }
             } else {
-                showMsg("请输入序列号");
+                showMsg(R.string.PleaseEnterSerialNumber);
             }
         }
 

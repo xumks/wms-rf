@@ -97,7 +97,7 @@ public class InventoryTrackingBySerialNoActivity extends BaseActivity implements
                 if (isQuerySuccess) {
                     inventoryTrackingBySerialNoPresenter.confirmTracking();
                 } else {
-                    showMsg("未查到出库单号数据");
+                    showMsg(R.string.NoOutboundData);
                 }
                 break;
         }

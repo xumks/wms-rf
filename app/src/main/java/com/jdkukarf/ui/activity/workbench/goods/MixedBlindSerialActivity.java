@@ -194,7 +194,7 @@ public class MixedBlindSerialActivity extends BaseActivity implements IMixedBlin
             }
         }, 200);
         if (TextUtils.isEmpty(getSerialNo())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
         if (cb_serialRemove.isChecked()) {
@@ -209,7 +209,7 @@ public class MixedBlindSerialActivity extends BaseActivity implements IMixedBlin
                     }
                 }
             }
-            showMsg("该序列号未添加到列表！");
+            showMsg(R.string.SerialNumberNotAddedToList);
         } else {
             for (Object item : adapter.getData()) {
                 if (item instanceof SerialDetailEntity) {

@@ -106,7 +106,7 @@ public class MixedSapBlindSingleActivity extends BaseActivity implements IMixedS
     @Override
     public void setAndStart(String ownerCode) {
         if (TextUtils.isEmpty(ownerCode)) {
-            showMsg("货主编码为空！");
+            showMsg(R.string.OwnerCodeIsEmpty);
             return;
         }
         asnHeardResponse = new AsnHeardResponseEntity();

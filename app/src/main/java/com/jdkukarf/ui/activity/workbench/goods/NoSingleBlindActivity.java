@@ -105,7 +105,7 @@ public class NoSingleBlindActivity extends BaseActivity implements INoSingleBlin
                         if (isShipper) {
                             noSingleBlindPresenter.getWMSRF_RC_SaveAsnHeard();
                         } else {
-                            showMsg("您输入的货主与选择的货主不一致！");
+                            showMsg(R.string.OwnerMismatch);
                         }
                     }
                 });

@@ -147,14 +147,14 @@ public class StrandardRPActivity extends BaseActivity implements IStandardRPView
      */
     private void setSkuCodeFrmQrCode() {
         if (TextUtils.isEmpty(getSkuCode())) {
-            showMsg("请扫描二维码");
+            showMsg(R.string.PleaseScanQRCode);
             return;
         }
 
         String skuCode = Utils.getProductCode(getSkuCode());
         // 如果扫的是一维码则提示扫描二维码
 //        if (getSkuCode().equals(skuCode)) {
-//            showMsg("请扫描二维码");
+//            showMsg(R.string.PleaseScanQRCode);
 //            return;
 //        }
 

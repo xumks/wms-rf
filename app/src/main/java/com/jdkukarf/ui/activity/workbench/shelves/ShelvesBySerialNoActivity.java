@@ -122,11 +122,11 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
             traceId = JSON.parseObject(data).getString("traceId");
         } catch (Exception e) {
             Log.d("序列号上架：", "addAdapterData: " + data + "解析错误");
-            showMsg("解析数据报错，请重试！");
+            showMsg(R.string.ParsingDataErrorPleaseRetry);
             return;
         }
         if (TextUtils.isEmpty(traceId)) {
-            showMsg("未获取到跟踪号");
+            showMsg(R.string.FailedToRetrieveTrackingNumber);
             return;
         }
 
@@ -134,7 +134,7 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
             if (item instanceof String) {
                 String traceIdSaved = ((String) item);
                 if (traceId.equals(traceIdSaved)) {
-                    showMsg("该跟踪号已存在列表！");
+                    showMsg(R.string.TrackingNumberAlreadyExistsInList);
                     playErrorSoundPool();
                     return;
                 }

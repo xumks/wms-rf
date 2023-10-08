@@ -264,14 +264,14 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
 //        String rpInfoStr = getIntent().getSerializableExtra("inParam").toString();
 
         if (TextUtils.isEmpty(rpInfoStr)) {
-            showMsg("未获取到补货信息！");
+            showMsg(R.string.FailedToRetrieveReplenishmentInformation);
             toLastPage();
             return;
         }
 
         queryTaskResponse = JSONObject.toJavaObject(JSONObject.parseObject(JSONObject.toJSON(rpInfoStr).toString().trim()), QueryTaskResponse.class);
         if (null == queryTaskResponse) {
-            showMsg("未获取到补货信息！");
+            showMsg(R.string.FailedToRetrieveReplenishmentInformation);
             toLastPage();
             return;
         }

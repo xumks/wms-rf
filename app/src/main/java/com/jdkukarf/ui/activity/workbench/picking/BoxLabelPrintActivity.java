@@ -167,7 +167,7 @@ public class BoxLabelPrintActivity extends BaseActivity implements IBoxLabelPrin
     public void initBluetoothDevice() {
         bluetoothEntity.clear();
         if ((BluetoothAdapter.getDefaultAdapter()) == null) {
-            showMsg("查找不到蓝牙打印机！");
+            showMsg(R.string.BluetoothPrinterNotFound);
             return;
         } else {
             myBluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
@@ -260,7 +260,7 @@ public class BoxLabelPrintActivity extends BaseActivity implements IBoxLabelPrin
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    showMsg("连接失败！请重新连接蓝牙打印机");
+                    showMsg(R.string.FailedToConnect);
                 }
             });
             selectedBDAddress = null;

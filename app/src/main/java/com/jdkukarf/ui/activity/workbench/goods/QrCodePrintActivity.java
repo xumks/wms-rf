@@ -118,7 +118,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
                     @Override
                     public void accept(Object o) throws Exception {
                         if (TextUtils.isEmpty(getGoods())) {
-                            showMsg("请扫描或输入商品！");
+                            showMsg(R.string.ScanOrInputProduct);
                             return;
                         }
                         if (skuInfo == null) {
@@ -131,16 +131,16 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
                                 return;
                             }
                         } catch (Exception e) {
-                            showMsg("输入数量有误！");
+                            showMsg(R.string.InvalidQuantity);
                             return;
                         }
                         try {
                             if (TextUtils.isEmpty(getPrintNumber()) || Integer.parseInt(getPrintNumber()) == 0) {
-                                showMsg("请输入打印张数！");
+                                showMsg(R.string.EnterPrintQuantity);
                                 return;
                             }
                         } catch (Exception e) {
-                            showMsg("输入打印张数有误！");
+                            showMsg(R.string.InvalidPrintQuantity);
                             return;
                         }
                         qrCodePrintPresenter.getRfGetBillNoByQty();
@@ -204,7 +204,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
     private void initBluetoothDevice() {
         bluetoothEntity.clear();
         if ((BluetoothAdapter.getDefaultAdapter()) == null) {
-            showMsg("查找不到蓝牙打印机！");
+            showMsg(R.string.BluetoothPrinterNotFound);
             return;
         } else {
             myBluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
@@ -276,7 +276,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
         zpPrinter zpSDK = new zpPrinter(this);
 //        zpBigImg BigP = new zpBigImg(this);
         if (!zpSDK.connect(BDAddress)) {
-            showMsg("连接失败！请重新连接蓝牙打印机");
+            showMsg(R.string.FailedToConnect);
             selectedBDAddress = null;
             isFinish = true;
             btn_confirm.setEnabled(true);
@@ -300,7 +300,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
                 }
             }
         }else {
-            showMsg("商品名称空！");
+            showMsg(R.string.EmptyProductName);
             return;
         }
 
@@ -340,7 +340,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
             if (isFinish) {
                 finish();
             } else {
-                showMsg("正在打印，请等待打印完成后再退出界面！");
+                showMsg(R.string.PrintingPleaseWait);
             }
             return true;
         }
@@ -353,7 +353,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
             if (isFinish) {
                 finish();
             } else {
-                showMsg("正在打印，请等待打印完成后再退出界面！");
+                showMsg(R.string.PrintingPleaseWait);
             }
             return true;
         }
@@ -377,13 +377,13 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
         serialNums = JSON.parseArray(JSON.parseObject(body).getString("serialNums"), String.class);
         try {
             if (serialNums == null || serialNums.size() != Integer.parseInt(getPrintNumber())) {
-                showMsg("获取流水号异常！");
+                showMsg(R.string.FailedToRetrieveSerialNumber);
             } else {
                 btn_confirm.setEnabled(false);
                 initBluetoothDevice();
             }
         } catch (Exception e) {
-            showMsg("获取打印张数异常！");
+            showMsg(R.string.FailedToRetrievePrintQuantity);
         }
     }
 }

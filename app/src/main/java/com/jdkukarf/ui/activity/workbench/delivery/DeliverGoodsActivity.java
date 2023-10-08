@@ -75,7 +75,7 @@ public class DeliverGoodsActivity extends BaseActivity implements IDeliveryGoods
                 if (isQuerySuccess) {
                     deliverGoodsPresenter.confirmDelivery();
                 } else {
-                    showMsg("未查到出库单号数据");
+                    showMsg(R.string.NoOutboundData);
                 }
                 break;
         }

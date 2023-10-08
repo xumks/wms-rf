@@ -52,7 +52,7 @@ public class MixedBlindScanQrCodeActivity extends BaseActivity implements IMixed
         mixedBlindScanQrCodePresenter = new MixedBlindScanQrCodePresenter(this);
         asnHeardResponse = (AsnHeardResponseEntity) getIntent().getSerializableExtra("item");
         if (asnHeardResponse == null) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             return;
         }
     }

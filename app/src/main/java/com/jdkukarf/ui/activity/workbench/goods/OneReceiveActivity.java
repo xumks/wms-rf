@@ -96,7 +96,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
             tv_receiptNo.setText(getIntent().getStringExtra("deliveryNote"));
             advAsndetails = JSON.parseArray(JSON.parseObject(body).getString("advAsndetailsResponses"), AdvAsndetailsEntity.class);
         } catch (Exception e) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             finish();
         }
     }
@@ -151,7 +151,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
                 if (advAsn == null) {
                     showMsg(R.string.PleaseScanOrEnterSerialNumber);
                 } else if (getNumberCounts() == 0) {
-                    showMsg("请输入扫描数量！");
+                    showMsg(R.string.PleaseEnterScannedQuantity);
                 } else if (getNumberCounts() <= (advAsn.getQty() - advAsn.getScanQty())) {
                     serialList.add(getSerialNumber());
                     if (addAdapterDataScanQty()) {
@@ -168,7 +168,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
                     setNumberCounts("");
                     requestFocus();
                 } else {
-                    showMsg("扫描数量大于未收货数量！");
+                    showMsg(R.string.ScannedQuantityGreaterThanUnreceivedQuantity);
                     setSerialEnabled(true);
                 }
                 break;
@@ -205,19 +205,19 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
         requestFocus();
         advAsn = null;
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
         for (String s : serialList) {
             if (s.equals(getSerialNumber())) {
                 serialNumber.setText("");
-                showMsg("该序列号已扫描过");
+                showMsg(R.string.SerialNumberScanned);
                 playErrorSoundPool();
                 return;
             }
@@ -226,7 +226,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
             if (Utils.getProductCode(getSerialNumber()).equals(item.getSkuCode())) {
                 //对比之前保存的父件编码，需要相同父件编码才能扫描通过
                 if (!TextUtils.isEmpty(parentSkuCode) && !parentSkuCode.equals(item.getParentSkuCode())) {
-                    showMsg("只能扫描父件商品为" + parentSkuCode + "的序列号！");
+                    showMsg(R.string.ScannedSerialNumberForParentItemOnly + parentSkuCode + R.string._SerialNumber);
                     playErrorSoundPool();
                     return;
                 }
@@ -246,7 +246,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
                 return;
             }
         }
-        showMsg("您扫描的商品不存在！");
+        showMsg(R.string.ProductNotExists);
         playErrorSoundPool();
     }
 
@@ -254,7 +254,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
             if (btn_comfireGrounding.isEnabled()) {
-                showMsg("请先进行上架确认再退出界面！");
+                showMsg(R.string.PerformPutawayConfirmationBeforeExit);
             } else {
                 finish();
             }
@@ -267,7 +267,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
             if (btn_comfireGrounding.isEnabled()) {
-                showMsg("请先进行上架确认再退出界面！");
+                showMsg(R.string.PerformPutawayConfirmationBeforeExit);
             } else {
                 finish();
             }
@@ -348,7 +348,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
         parentSkuCode = "";
         btn_comfireGrounding.setEnabled(false);
 
-        showMsg("上架确认成功！");
+        showMsg(R.string.PutawayConfirmationSuccessful);
     }
 
     public double getNumberCounts() {

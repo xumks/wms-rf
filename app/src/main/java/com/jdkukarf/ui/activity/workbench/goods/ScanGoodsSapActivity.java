@@ -120,7 +120,7 @@ public class ScanGoodsSapActivity extends BaseActivity implements IScanGoodsView
                 setGetDeliveryNote(false);
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getDeliveryNo())) {
-                        showMsg("请扫描或输入送货单！");
+                        showMsg(R.string.ScanOrInputDeliveryNote);
                         return false;
                     }
                     scanGoodsPresenter.getRfReceiveDeliveryQuery();
@@ -149,7 +149,7 @@ public class ScanGoodsSapActivity extends BaseActivity implements IScanGoodsView
                             if (!TextUtils.isEmpty(getDeliveryNo())) {
                                 scanGoodsPresenter.getRfReceiveDeliveryNoteGetLogisticNo();
                             } else if (TextUtils.isEmpty(getDeliveryNo())) {
-                                showMsg("请扫描或输入送货单号！");
+                                showMsg(R.string.ScanOrEnterDeliveryNumber);
                                 return;
                             }
                         } else {
@@ -274,7 +274,7 @@ public class ScanGoodsSapActivity extends BaseActivity implements IScanGoodsView
             Utils.start_Activity(this, ScanGoodsDetailActivity.class,
                     "item", asnResponse,new BasicNameValuePair("type", "sap"));
         } else {
-            showMsg("序列号商品不能扫描商品收货！");
+            showMsg(R.string.CannotScanSerialNumberProduct);
         }
     }
 

@@ -157,17 +157,17 @@ public class DevelopmentPartActivity extends BaseActivity implements IDevelopmen
     private void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getGoods())) {
-            showMsg("请先扫描或输入商品二维码！");
+            showMsg(R.string.ScanOrEnterProductQRCode);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getProductCode(getGoods()))) {
-            showMsg("您输入的序列号中没有料号！");
+            showMsg(R.string.NoPartNumberInSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (Utils.getGoodsQuantity(getGoods()) == 0) {
-            showMsg("您输入的序列号中数量不能为0！");
+            showMsg(R.string.QuantityCannotBeZeroInSerialNumber);
             playErrorSoundPool();
             return;
         }
@@ -299,7 +299,7 @@ public class DevelopmentPartActivity extends BaseActivity implements IDevelopmen
      */
     private void showDialog(Double qty, Double num) {
         SweetAlertDialog dialog = new SweetAlertDialog(this, SweetAlertDialog.NORMAL_TYPE)
-                .setTitleText("温馨提示：" + "料号：" + Utils.getProductCode(getGoods()) + "，番号：" + Utils.getModelNo(getGoods()) + "，已扫描" + qty + "件")
+                .setTitleText("温馨提示：" + "料号：" + Utils.getProductCode(getGoods()) + "，番号：" + Utils.getModelNo(getGoods()) + "，已扫描" + qty + R.string.Piece)
                 .setCancelText("取消")
                 .setConfirmText("继续")
                 .showCancelButton(true)

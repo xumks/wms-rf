@@ -130,17 +130,17 @@ public class DeliverBlindActivity extends BaseActivity implements IDeliverBlindV
     void onClick(View v) {
         if (v.getId() == R.id.btn_transferredWarehouse) {//调入仓库选择
             resultCode = Constants.TRANSFERRED_WAREHOUSE_CODE;
-            selectTitle = "选择调入仓库";
+            selectTitle = R.string.SelectInboundWarehouse;
         } else if (v.getId() == R.id.btn_handlingDepartment) {//经手部门选择
             if (TextUtils.isEmpty(orderType)) {
-                showMsg("请先选择订单类型！");
+                showMsg(R.string.PleaseSelectOrderType);
                 return;
             }
             resultCode = Constants.HANDLINGDEPARTMENT_CODE;
             selectTitle = "选择经手部门";
         } else if (v.getId() == R.id.btn_documentType) {//单据类型选择
             if (TextUtils.isEmpty(orderType)) {
-                showMsg("请先选择订单类型！");
+                showMsg(R.string.PleaseSelectOrderType);
                 return;
             }
             resultCode = Constants.DOCUMENTTYPE_CODE;

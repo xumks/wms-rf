@@ -156,12 +156,12 @@ public class DevelopmentSerialActivity extends BaseActivity implements IDevelopm
     private void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getGoods())) {
-            showMsg("请先扫描或输入序列号二维码！");
+            showMsg(R.string.ScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getGoods()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }

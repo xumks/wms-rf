@@ -94,7 +94,7 @@ public class TransferBySerialNoActivity extends BaseActivity implements ITransfe
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getToLoc())) {
-                        showMsg("请扫描或输入目标库位！");
+                        showMsg(R.string.PleaseScanOrEnterTargetLocation);
                         playErrorSoundPool();
                         return false;
                     }
@@ -114,7 +114,7 @@ public class TransferBySerialNoActivity extends BaseActivity implements ITransfe
                 break;
             case R.id.btn_confirm://确认移动
                 if (getToLoc().isEmpty()) {
-                    showMsg("请输入目标库位");
+                    showMsg(R.string.PleaseScanOrEnterTargetLocation);
                     playErrorSoundPool();
                     return;
                 }
@@ -123,7 +123,7 @@ public class TransferBySerialNoActivity extends BaseActivity implements ITransfe
 //                    return;
 //                }
                 if (productList.size() == 0) {
-                    showMsg("尚未获取序列号相关信息,请输入序列号！");
+                    showMsg(R.string.SerialNumberInfoNotAvailable);
                     playErrorSoundPool();
                     return;
                 }
@@ -155,7 +155,7 @@ public class TransferBySerialNoActivity extends BaseActivity implements ITransfe
     public void addProduct(TransferProductEntity productEntity) {
         productEntity.setMvWeight(productEntity.getWeight());
         productList.add(productEntity);
-        showMsg("序列号:" + productEntity.getSerialNo() + " 商品添加成功");
+        showMsg("序列号:" + productEntity.getSerialNo() +R.string.ProductAddSuccess);
         skuName.setText(productEntity.getSkuName());
         totalCount++;
         totalQty.setText(totalCount + "");

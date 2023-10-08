@@ -126,7 +126,7 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPrepareGoodsLocation())) {
-                        showMsg("您扫描的备货库位有误！");
+                        showMsg(R.string.IncorrectStockLocationScan);
                         return false;
                     }
 

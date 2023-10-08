@@ -121,7 +121,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
 
         JSONObject jsonObject = JSON.parseObject(Constants.BIGDATA);
         if (jsonObject == null) {
-            showMsg("获取数据异常");
+            showMsg(R.string.GetDataException);
             finish();
             return;
         }
@@ -174,7 +174,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         switch (v.getId()) {
             case R.id.query://查看（只能看，不能点，所以onActivityResult代码无效）
                 if (serialDetailList == null) {
-                    showMsg("序列号列表为空！");
+                    showMsg(R.string.SerialNumberListIsEmpty);
                     return;
                 }
                 Constants.BIGDATA = JSON.toJSONString(serialDetailList);
@@ -312,7 +312,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
             }
         } catch (Exception e) {
             Log.d(TAG, "操作拣货成功后(RF逻辑失败)：" + getTime());
-            showMsg("数据异常！");
+            showMsg(R.string.DataException);
         }
     }
 
@@ -329,7 +329,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         String currentSerialNumber = getSerialNumber();
 
         if (seriallMap.get(currentSerialNumber) != null) {
-            showMsg("该序列号已扫描过了！");
+            showMsg(R.string.SerialNumberScanned);
             playErrorSoundPool();
             return;
         }
@@ -366,7 +366,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         }
 
         // 商品不存在列表
-        showMsg("该商品不存在拣货集合中！");
+        showMsg(R.string.ProductDoesNotExistInPickingCollection);
         if (serialDetailList.size() != 0) {
             numberPickingComfirePresent.getRfSavePickLog(serialDetailList.get(0).getSoNo(), skuCode);
         } else {
@@ -389,7 +389,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         String currentSerialNumber = getSerialNumber();
 
         if (seriallMap.get(currentSerialNumber) != null) {
-            showMsg("该序列号已扫描过了！");
+            showMsg(R.string.SerialNumberScanned);
             playErrorSoundPool();
             return;
         }
@@ -430,7 +430,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         }
 
         //商品不存在列表
-        showMsg("该商品不存在拣货集合中！");
+        showMsg(R.string.ProductDoesNotExistInPickingCollection);
         if (serialDetailList.size() != 0) {
             numberPickingComfirePresent.getRfSavePickLog(serialDetailList.get(0).getSoNo(), skuCode);
         } else {
@@ -449,7 +449,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         i.putExtras(bundle);
         sendBroadcast(i);
         Utils.start_Activity(this, NumberPickingActivity.class);
-        showMsg("序列号拣货成功！");
+        showMsg(R.string.SerialNumberPickingSuccessful);
     }
 
     @Override

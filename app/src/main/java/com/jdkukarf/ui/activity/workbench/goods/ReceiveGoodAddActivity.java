@@ -137,12 +137,12 @@ public class ReceiveGoodAddActivity extends BaseActivity implements IReceiveGood
                         return false;
                     }
                     if (TextUtils.isEmpty(getTrackNo()) && CODE_100 == Integer.parseInt(getIntent().getStringExtra("type"))) {
-                        showMsg("请先识别托盘！");
+                        showMsg(R.string.IdentifyPalletFirst);
                         serialNumber.setText("");
                         return false;
                     }
                     if (TextUtils.equals("Y", scanPallet) && TextUtils.isEmpty(getTrackNo()) && CODE_300 == Integer.parseInt(getIntent().getStringExtra("type"))) {
-                        showMsg("请先扫描托盘码！");
+                        showMsg(R.string.ScanPalletCodeFirst);
                         serialNumber.setText("");
                         return false;
                     }
@@ -169,12 +169,12 @@ public class ReceiveGoodAddActivity extends BaseActivity implements IReceiveGood
                     return;
                 }
                 if (TextUtils.isEmpty(getTrackNo()) && CODE_100 == Integer.parseInt(getIntent().getStringExtra("type"))) {
-                    showMsg("请先识别托盘！");
+                    showMsg(R.string.IdentifyPalletFirst);
                     serialNumber.setText("");
                     return;
                 }
                 if (TextUtils.equals("Y", scanPallet) && TextUtils.isEmpty(getTrackNo()) && CODE_300 == Integer.parseInt(getIntent().getStringExtra("type"))) {
-                    showMsg("请先扫描跟踪号（托盘码）！");
+                    showMsg(R.string.PleaseScanTrackingNumber);
                     serialNumber.setText("");
                     return;
                 }
@@ -192,12 +192,12 @@ public class ReceiveGoodAddActivity extends BaseActivity implements IReceiveGood
     public void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
@@ -212,7 +212,7 @@ public class ReceiveGoodAddActivity extends BaseActivity implements IReceiveGood
                     }
                 }
             }
-            showMsg("该序列号未添加到列表！");
+            showMsg(R.string.SerialNumberNotAddedToList);
             playErrorSoundPool();
         } else {
             for (Object item : adapter.getData()) {
