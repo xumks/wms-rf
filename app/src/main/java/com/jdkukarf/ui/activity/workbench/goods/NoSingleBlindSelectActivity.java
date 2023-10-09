@@ -283,16 +283,16 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                     scanCode = "code";
                     if (getString(R.string.SelectDepartment).equals(getActivityTitle())) {
                         tv_scan_title.setText(getString(R.string.DepartmentCode));
-                        configsList.add(new ItemEntity("部门编码", "code"));
-                        configsList.add(new ItemEntity("部门名称", "name"));
-                    } else if ("选择单据类型".equals(getActivityTitle())) {
-                        tv_scan_title.setText("单据编码");
-                        configsList.add(new ItemEntity("单据编码", "code"));
-                        configsList.add(new ItemEntity("单据名称", "name"));
-                    } else if ("选择项目".equals(getActivityTitle())) {
-                        tv_scan_title.setText("项目编码");
-                        configsList.add(new ItemEntity("项目编码", "code"));
-                        configsList.add(new ItemEntity("项目名称", "name"));
+                        configsList.add(new ItemEntity(getString(R.string.DepartmentCode), "code"));
+                        configsList.add(new ItemEntity(getString(R.string.DepartmentName), "name"));
+                    } else if (getString(R.string.SelectDocumentType).equals(getActivityTitle())) {
+                        tv_scan_title.setText(getString(R.string.DocumentCode));
+                        configsList.add(new ItemEntity(getString(R.string.DocumentCode), "code"));
+                        configsList.add(new ItemEntity(getString(R.string.DocumentName), "name"));
+                    } else if (getString(R.string.SelectProject).equals(getActivityTitle())) {
+                        tv_scan_title.setText(getString(R.string.ProjectCode));
+                        configsList.add(new ItemEntity(getString(R.string.ProjectCode), "code"));
+                        configsList.add(new ItemEntity(getString(R.string.ProjectName), "name"));
                     }
                 } else {
                     resultIntent("rfSeleteDetail", (RfSeleteDetailEntity) adapter.getItem(adapterPosition));
@@ -302,7 +302,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     presenter.getRfSeeDetail();
                 } else if (isInit) {
-                    tv_scan_title.setText("商品编码");
+                    tv_scan_title.setText(getString(R.string.commodityCode));
                     tv_scan_title.setEnabled(false);
                     tv_scan_title.setCompoundDrawables(null, null, null, null);
                 }
@@ -348,7 +348,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     showMsg(R.string.CallSelectReceiptQualityInspectionRulesAPI);
                 } else if (isInit) {
-                    tv_scan_title.setText("质检细则代码");
+                    tv_scan_title.setText(getString(R.string.InspectionRuleCode));
                     tv_scan_title.setEnabled(false);
                     tv_scan_title.setCompoundDrawables(null, null, null, null);
                 } else {
@@ -359,7 +359,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     presenter.getQcQualityControlTreeParentId();
                 } else if (isInit) {
-                    tv_scan_title.setText("缺陷代码");
+                    tv_scan_title.setText(getString(R.string.DefectCode));
                     tv_scan_title.setEnabled(false);
                     tv_scan_title.setCompoundDrawables(null, null, null, null);
                 } else {
@@ -504,7 +504,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
 
     public void setScanContent() {
         String scan;
-        if ("选择商品编码".equals(getActivityTitle())) {
+        if (getString(R.string.SelectProductCode).equals(getActivityTitle())) {
             if (!TextUtils.isEmpty(Utils.getProductCode(ed_scan_content.getText().toString().trim()))) {
                 ed_scan_content.setText(Utils.getProductCode(ed_scan_content.getText().toString().trim()));
             }

@@ -97,7 +97,7 @@ public class PrintLocActivity extends BaseActivity implements IPrintLocView {
         bluetoothPrintUtil = new BluetoothPrintUtil();
         bluetoothPrintUtil.setInitBluetooth(false);
 
-        setToolBarTitle("库位补打");
+        setToolBarTitle(getString(R.string.LocationReprint));
     }
 
     @Override

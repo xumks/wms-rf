@@ -86,7 +86,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
 
     @Override
     protected void initView() {
-        setToolBarTitle("二维码补打");
+        setToolBarTitle(getString(R.string.QRCodeReprint));
     }
 
     @Override
@@ -106,7 +106,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     Utils.start_ActivityForResult(QrCodePrintActivity.this, NoSingleBlindSelectActivity.class,
                             Constants.TRANSFERSTANDARDSKU,
-                            Utils.getBasicNameValuePair("title", "选择商品"),
+                            Utils.getBasicNameValuePair("title", getString(R.string.SelectProduct)),
                             Utils.getBasicNameValuePair("skuCode", Utils.getProductCode(getGoods())));
                 }
                 return false;
@@ -122,7 +122,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
                             return;
                         }
                         if (skuInfo == null) {
-                            showMsg("请选择商品！");
+                            showMsg(getString(R.string.PleaseSelectProduct));
                             return;
                         }
                         try {

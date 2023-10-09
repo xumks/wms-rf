@@ -1083,5 +1083,6 @@
     <string name="SupplierName">供应商名称</string>
     <string name="CarrierCode">承运商编码</string>
     <string name="CarrierName">承运商名称</string>
-
+    <string name="InspectionRuleCode">质检细则代码</string>
+    <string name="PleaseSelectProduct">请选择商品！</string>
 </resources>

@@ -78,7 +78,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
 
     @Override
     protected void initView() {
-        setToolBarTitle("一步收货");
+        setToolBarTitle(getString(R.string.OneStepReceipt));
         btn_comfireGrounding.setEnabled(false);
         adapter = new Adapter_ReceiveGood_Add(this);
         layoutManager = new LinearLayoutManager(this);
@@ -182,7 +182,7 @@ public class OneReceiveActivity extends BaseActivity implements IOneReceiveView 
 //                    return;
 //                }
                 Utils.start_Activity(this, CaseJoinAndPackagingActivity.class,
-                        Utils.getBasicNameValuePair("title", "一步收货查看"),
+                        Utils.getBasicNameValuePair("title", getString(R.string.ViewOneStepReceipt)),
                         Utils.getBasicNameValuePair("item", JSON.toJSONString(advAsndetails)));
                 break;
         }
