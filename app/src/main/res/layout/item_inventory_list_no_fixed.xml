@@ -11,7 +11,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="存储位："
+            android:text="@string/StorageLocation"
             android:gravity="center_vertical"
             android:textSize="18sp"
             android:textStyle="bold"/>
@@ -37,7 +37,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="库存数："
+            android:text="@string/InventoryQuantity"
             android:gravity="center_vertical"
             android:textSize="18sp" />
 

@@ -28,7 +28,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="装载号："
+                    android:text="@string/transferLoadNo"
                     android:textSize="18sp" />
 
                 <TextView
@@ -109,7 +109,7 @@
             android:layout_margin="10dp"
             android:visibility="gone"
             android:background="@drawable/btn_selector_blue"
-            android:text="确定取消"
+            android:text="@string/ConfirmCancel"
             android:textColor="@android:color/white"
             android:textSize="16sp" />
 
@@ -130,7 +130,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/btn_selector_blue"
                 android:enabled="false"
-                android:text="关箱"
+                android:text="@string/CloseBox"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />
 

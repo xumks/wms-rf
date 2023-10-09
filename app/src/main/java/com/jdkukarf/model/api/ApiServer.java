@@ -424,14 +424,14 @@ public class ApiServer {
      */
     //非园区仓完工-完工移动-检查序列号
     public static String ciMoveCheckSerial = "rfweb/rfController/notBaseCompleteController/move/checkAndSaveSerialNo.shtml";
-    //非园区仓完工-完工移动-移除序列号
+    //非园区仓完工-完工移动-@string/RemoveSerialNumber
     public static String removeMoveSerialByPk = "rfweb/rfController/notBaseCompleteController/move/removeMoveSerialByPk.shtml";
 
     //非园区仓完工-完工装车-下一步
     public static String completeLoadNextStep = "rfweb/rfController/notBaseCompleteController/loading/nextStep.shtml";
     //非园区仓完工-完工装车-检查序列号
     public static String ciLoadCheckSerial = "rfweb/rfController/notBaseCompleteController/loading/checkAndSaveSerialNo.shtml";
-    //非园区仓完工-完工装车-移除序列号
+    //非园区仓完工-完工装车-@string/RemoveSerialNumber
     public static String removeLoadSerialByPk = "rfweb/rfController/notBaseCompleteController/loading/removeLoadSerialNoByPk.shtml";
     //非园区仓完工-完工装车-装车确认
     public static String comfireReceive = "rfweb/rfController/notBaseCompleteController/loading/comfireReceive.shtml";
@@ -442,9 +442,9 @@ public class ApiServer {
     public static String transferLoadNextStep = "rfweb/rfController/transferLoadController/nextStep.shtml";
     //调拨装车-检查序列号
     public static String transferLoadCheckSerial = "rfweb/rfController/transferLoadController/checkAndSaveSerialNo.shtml";
-    //调拨装车-移除序列号
+    //调拨装车-@string/RemoveSerialNumber
     public static String removeTransferLoadSerialByPk = "rfweb/rfController/transferLoadController/removeLoadSerialNoByPk.shtml";
-    //调拨装车-移除序列号
+    //调拨装车-@string/RemoveSerialNumber
     public static String removeTransferLoadSerialByTrayNo = "rfweb/rfController/transferLoadController/removeLoadSerialNoByTrayNo.shtml";
     //调拨装车-装车确认
     public static String confirmTransferLd = "rfweb/rfController/transferLoadController/confirmTransferLd.shtml";

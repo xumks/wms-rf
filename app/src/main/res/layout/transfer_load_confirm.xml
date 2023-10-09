@@ -68,7 +68,7 @@
                     android:enabled="true"
                     android:gravity="right"
                     android:padding="5dp"
-                    android:text="请选择调入基地"
+                    android:text="@string/SelectHomeBase"
                     android:textColor="@color/text_color"
                     android:textSize="18sp" />
             </LinearLayout>
@@ -99,7 +99,7 @@
                     android:enabled="true"
                     android:gravity="right"
                     android:padding="5dp"
-                    android:text=R.string.PleaseSelectTheReceivingWarehouse
+                    android:text="@string/PleaseSelectTheReceivingWarehouse"
                     android:textColor="@color/text_color"
                     android:textSize="18sp" />
             </LinearLayout>
@@ -224,7 +224,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="板数："
+                    android:text="@string/NumberOfPlates"
                     android:textSize="18sp" />
 
                 <TextView
@@ -318,7 +318,7 @@
                 android:fitsSystemWindows="true"
                 android:paddingLeft="0dp"
                 android:paddingRight="0dp"
-                android:text="商品明细"
+                android:text="@string/ProductDetails"
                 android:textColor="@android:color/black"
                 android:textSize="12dp" />
 
@@ -333,7 +333,7 @@
                 android:fitsSystemWindows="true"
                 android:paddingLeft="0dp"
                 android:paddingRight="0dp"
-                android:text="托盘信息"
+                android:text="@string/PalletInformation"
                 android:textColor="@android:color/white"
                 android:textSize="12dp" />
         </LinearLayout>

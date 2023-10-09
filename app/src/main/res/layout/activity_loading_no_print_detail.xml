@@ -150,7 +150,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="3"
                     android:textSize="18sp"
-                    tools:text="福建省厦门市集美区诚毅广场" />
+                    tools:text="@string/FujianXiamenJimeiDistrictChengyiSquare" />
             </LinearLayout>
 
             <!--客户名称-->
@@ -172,7 +172,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="3"
                     android:textSize="18sp"
-                    tools:text="福建省厦门市集美区诚毅广场" />
+                    tools:text="@string/FujianXiamenJimeiDistrictChengyiSquare" />
             </LinearLayout>
 
             <!--番号-->
@@ -194,7 +194,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="3"
                     android:textSize="18sp"
-                    tools:text="福建省厦门市集美区诚毅广场" />
+                    tools:text="@string/FujianXiamenJimeiDistrictChengyiSquare" />
             </LinearLayout>
 
             <!--货号-->
@@ -216,7 +216,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="3"
                     android:textSize="18sp"
-                    tools:text="福建省厦门市集美区诚毅广场" />
+                    tools:text="@string/FujianXiamenJimeiDistrictChengyiSquare" />
             </LinearLayout>
 
             <!--型号-->
@@ -238,7 +238,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="3"
                     android:textSize="18sp"
-                    tools:text="福建省厦门市集美区诚毅广场" />
+                    tools:text="@string/FujianXiamenJimeiDistrictChengyiSquare" />
             </LinearLayout>
 
             <!--规格-->
@@ -260,7 +260,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="3"
                     android:textSize="18sp"
-                    tools:text="父件规格22/1500*2000*250" />
+                    tools:text="string/ParentItemSpecification" />
             </LinearLayout>
 
         </LinearLayout>
