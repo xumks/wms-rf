@@ -279,6 +279,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
         jsonObject.put("waveNo", iNumberPickingComfireView.getWaveNo());
         jsonObject.put("trayCode", "");
         jsonObject.put("isTraying", "N");
+        jsonObject.put("modelNo",Utils.getModelNo(iNumberPickingComfireView.getSerialNumber()));
 
         HttpRequest.postString(ApiServer.WMSRF_PK_SavePick_new, jsonObject)
                 .subscribe(new BaseObserver<String>(iNumberPickingComfireView) {
