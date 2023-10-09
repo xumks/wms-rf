@@ -6,6 +6,8 @@ public interface IBaseNetView {
 
     void hideProgress();
 
+    String getMsg(int msgId);
+
     void showMsg(String msg);
 
     void showMsg(int msgId);
