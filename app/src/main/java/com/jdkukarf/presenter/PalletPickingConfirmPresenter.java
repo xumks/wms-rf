@@ -244,6 +244,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
             jsonObject.put("allocId", iPalletPickingConfirmView.getSerialDetail().getAllocId());
             jsonObject.put("skuCode", iPalletPickingConfirmView.getSerialDetail().getSkuCode());
             jsonObject.put("qty", iPalletPickingConfirmView.getNumberShort());
+            jsonObject.put("modelNo", Utils.getModelNo(iPalletPickingConfirmView.getSerialNumber()));
         }
 
         jsonObject.put("logisticNo", iPalletPickingConfirmView.getLogisticNo());
