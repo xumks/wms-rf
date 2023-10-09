@@ -71,7 +71,7 @@ public class DeliverBlindDetailActivity extends BaseActivity implements IDeliver
 
     @Override
     protected void initView() {
-        setToolBarTitle("盲发详情");
+        setToolBarTitle(getString(R.string.BlindShipDetail));
         adapter = new Adapter_ReceiveGood_Add(this);
         mRecyclerView.setAdapter(adapter);
         GridLayoutManager layoutManager = new GridLayoutManager(this, 1);
@@ -126,9 +126,9 @@ public class DeliverBlindDetailActivity extends BaseActivity implements IDeliver
                     @Override
                     public void accept(Object o) throws Exception {
                         new SweetAlertDialog(DeliverBlindDetailActivity.this, SweetAlertDialog.WARNING_TYPE)
-                                .setTitleText("是否确认发货？")
-                                .setCancelText("取消")
-                                .setConfirmText("确定")
+                                .setTitleText(getString(R.string.ConfirmDelivery))
+                                .setCancelText(getString(R.string.Cancel))
+                                .setConfirmText(getString(R.string.confirm))
                                 .showCancelButton(true)
                                 .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                                     @Override
@@ -194,9 +194,9 @@ public class DeliverBlindDetailActivity extends BaseActivity implements IDeliver
 
     private void showDialog() {
         new SweetAlertDialog(this, SweetAlertDialog.WARNING_TYPE)
-                .setTitleText("是否退出盲发？")
-                .setCancelText("取消")
-                .setConfirmText("确定")
+                .setTitleText(getString(R.string.ConfirmExitBlindShip))
+                .setCancelText(getString(R.string.cancel))
+                .setConfirmText(getString(R.string.confirm))
                 .showCancelButton(true)
                 .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                     @Override

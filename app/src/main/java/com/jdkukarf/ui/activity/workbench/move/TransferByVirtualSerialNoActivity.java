@@ -112,8 +112,8 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
                 if (isVirtualStatus) {
                     new SweetAlertDialog(this, SweetAlertDialog.WARNING_TYPE)
                             .setTitleText("分配库位虚拟移库是否执行？")
-                            .setCancelText("取消")
-                            .setConfirmText("确定")
+                            .setCancelText(getString(R.string.cancel))
+                            .setConfirmText(getString(R.string.confirm))
                             .showCancelButton(true)
                             .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                                 @Override

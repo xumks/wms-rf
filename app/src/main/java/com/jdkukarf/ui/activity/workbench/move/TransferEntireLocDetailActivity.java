@@ -85,7 +85,7 @@ public class TransferEntireLocDetailActivity extends BaseActivity {
 
                             }
                         })
-//                    .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+//                    .setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
 //                        @Override
 //                        public void onClick(DialogInterface dialog, int which) {
 //                        }

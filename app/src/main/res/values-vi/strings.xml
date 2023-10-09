@@ -1069,4 +1069,37 @@
     <string name="ConfirmReplenishment">确认补货</string>
     <string name="NumberOfPlates">板数：</string>
     <string name="PalletInformation">托盘信息</string>
+
+
+    <string name="SuccessfulBoxClosure">关箱操作成功！</string>
+    <string name="KnowledgeBase">知识库</string>
+    <string name="WarehouseInbound">调入仓库</string>
+    <string name="WarehouseOutbound">调出仓库</string>
+    <string name="SuborderType">子单类型</string>
+    <string name="Scanned2">，已扫描</string>
+    <string name="InboundOrderType">入库单类型</string>
+    <string name="ContinuedReceipt">有单续收</string>
+    <string name="InboundOrderNumber">入库单号</string>
+    <string name="OwnerCode">货主编码</string>
+    <string name="OwnerName">货主名称</string>
+    <string name="SupplierCode">供应商编码</string>
+    <string name="SupplierName">供应商名称</string>
+    <string name="CarrierCode">承运商编码</string>
+    <string name="CarrierName">承运商名称</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </resources>

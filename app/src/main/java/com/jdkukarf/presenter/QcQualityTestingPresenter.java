@@ -87,7 +87,7 @@ public class QcQualityTestingPresenter extends BasePresenter {
                             GetQcQualityControlTreeParentIdEntity data = datas.get(pos);
                             itemEntities.add(new ItemEntity(data.getQualityControlTreeId() + "", data.getQualityControlTreeName(), data.getCoding()));
                         }
-                        iQcQualityTestingView.showListSelectDialog(itemEntities, "质检类型");
+                        iQcQualityTestingView.showListSelectDialog(itemEntities, iQcQualityTestingView.getMsg(R.string.QualityInspectionType));
                     }
 
                     @Override
@@ -149,10 +149,10 @@ public class QcQualityTestingPresenter extends BasePresenter {
 
                         switch (key) {
                             case "QC_RESULT"://质检结果
-                                iQcQualityTestingView.showListSelectDialog(itemEntities, "质检结果");
+                                iQcQualityTestingView.showListSelectDialog(itemEntities, iQcQualityTestingView.getMsg(R.string.QualityInspectionResult));
                                 break;
                             case "RESPONSIBLE"://不良责任方
-                                iQcQualityTestingView.showListSelectDialog(itemEntities, "不良责任方");
+                                iQcQualityTestingView.showListSelectDialog(itemEntities, iQcQualityTestingView.getMsg(R.string.DefectiveParty));
                                 break;
 
                         }

@@ -82,7 +82,7 @@ public class DevelopmentPartActivity extends BaseActivity implements IDevelopmen
 
     @Override
     protected void initView() {
-        setToolBarTitle("研发件收货");
+        setToolBarTitle(getString(R.string.ReceiveRnDItems));
         comfireGrounding.setEnabled(false);
         adapter = new Adapter_ReceiveGood_Add(this);
         layoutManager = new LinearLayoutManager(this);
@@ -139,7 +139,7 @@ public class DevelopmentPartActivity extends BaseActivity implements IDevelopmen
         switch (v.getId()) {
             case R.id.btn_shipper://货主选择
                 Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.SHIPPER_CODE,
-                        new BasicNameValuePair("title", "选择货主"));
+                        new BasicNameValuePair("title", getString(R.string.SelectShipper)));
                 break;
             case R.id.add://商品确认
                 serialNo = goods.getText().toString().trim();
@@ -299,9 +299,9 @@ public class DevelopmentPartActivity extends BaseActivity implements IDevelopmen
      */
     private void showDialog(Double qty, Double num) {
         SweetAlertDialog dialog = new SweetAlertDialog(this, SweetAlertDialog.NORMAL_TYPE)
-                .setTitleText("温馨提示：" + "料号：" + Utils.getProductCode(getGoods()) + "，番号：" + Utils.getModelNo(getGoods()) + "，已扫描" + qty + R.string.Piece)
-                .setCancelText("取消")
-                .setConfirmText("继续")
+                .setTitleText(getString(R.string.Reminder) + getString(R.string.PartNumber) + Utils.getProductCode(getGoods()) + getString(R.string.SerialNumber) + Utils.getModelNo(getGoods()) + getString(R.string.Scanned2) + qty + R.string.Piece)
+                .setCancelText(getString(R.string.cancel))
+                .setConfirmText(getString(R.string.strUpgradeDialogContinueBtn))
                 .showCancelButton(true)
                 .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                     @Override

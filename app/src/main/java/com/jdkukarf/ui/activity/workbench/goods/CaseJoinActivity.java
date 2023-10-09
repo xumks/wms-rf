@@ -102,8 +102,8 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
     protected void initData() {
         caseJoinPresenter = new CaseJoinPresenter(this);
 
-        sizeOfList.add(new ItemEntity("小件", "SOLID"));
-        sizeOfList.add(new ItemEntity("大件", "LIQUID"));
+        sizeOfList.add(new ItemEntity(getString(R.string.SmallItem), "SOLID"));
+        sizeOfList.add(new ItemEntity(getString(R.string.LargeItem), "LIQUID"));
 
         body = getIntent().getStringExtra("body");
         try {
@@ -156,7 +156,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                     public void accept(Object o) throws Exception {
                         if(TextUtils.isEmpty(getSerialNumber())){
                             showMsg(R.string.PleaseEnterContainerNumber);
-                            tv_sizeOf.setText("请选择");
+                            tv_sizeOf.setText(getString(R.string.selectPlease));
                             return;
                         }
                         showListSelectDialog();
@@ -178,7 +178,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                     showMsg(R.string.PleaseScanContainerFirst);
                     return;
                 }
-                if ("请选择".equals(tv_sizeOf.getText().toString().trim())) {
+                if (getString(R.string.selectPlease).equals(tv_sizeOf.getText().toString().trim())) {
                     showMsg(R.string.PleaseSelectSize);
                     return;
                 }
@@ -186,14 +186,14 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 break;
             case R.id.btn_view://查看
                 Utils.start_Activity(this, CaseJoinAndPackagingActivity.class,
-                        Utils.getBasicNameValuePair("title", "箱号查看"),
+                        Utils.getBasicNameValuePair("title", getString(R.string.ViewContainer)),
                         Utils.getBasicNameValuePair("item", JSON.toJSONString(advAsndetails)));
                 break;
         }
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "大小件", sizeOfList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.the_size_of), sizeOfList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -211,7 +211,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
     }
 
     private void changeCommodityNumber() {
-        if ("请选择".equals(tv_sizeOf.getText().toString().trim())) {
+        if (getString(R.string.selectPlease).equals(tv_sizeOf.getText().toString().trim())) {
             showMsg(R.string.PleaseSelectSize);
             return;
         }
@@ -307,11 +307,11 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 //箱号为空，并且商品编码相同
                 if (TextUtils.isEmpty(item.getQcCode()) && Utils.getProductCode(getSerialNumber()).equals(item.getSkuCode())) {
                     if("SOLID".equals(item.getFormCode())){
-                        tv_sizeOf.setText("小件");
+                        tv_sizeOf.setText(getString(R.string.SmallItem));
                     }else if("LIQUID".equals(item.getFormCode())){
-                        tv_sizeOf.setText("大件");
+                        tv_sizeOf.setText(getString(R.string.LargeItem));
                     }else {
-                        tv_sizeOf.setText("请选择");
+                        tv_sizeOf.setText(getString(R.string.selectPlease));
                     }
                     goodsQuantity = Utils.getGoodsQuantity(getSerialNumber());
                     if (goodsQuantity == item.getQty()) {
@@ -325,7 +325,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                         setCommodityNumber();
                         return;
                     } else {
-                        tv_sizeOf.setText("请选择");
+                        tv_sizeOf.setText(getString(R.string.selectPlease));
                         showMsg(R.string.ScannedQuantityExceedsProductQuantity);
                         playErrorSoundPool();
                         return;
@@ -480,7 +480,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
     @Override
     public void caseJoinSuccessfully() {
         Utils.start_Activity(this, ReceivableInAdvanceActivity.class,
-                Utils.getBasicNameValuePair("title", "预收"));
+                Utils.getBasicNameValuePair("title", getString(R.string.AdvancePayment)));
         showMsg(R.string.PreScanSuccess);
     }
 

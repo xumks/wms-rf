@@ -92,7 +92,7 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
 
     @Override
     public void initData() {
-        setToolBarTitle("完工装车");
+        setToolBarTitle(getString(R.string.StartLoadingAfterCompletion));
 
         completeLoadingConfirmPresenter = new CompleteLoadingConfirmPresenter(this);
 

@@ -38,7 +38,7 @@ public class LoadingRecordPresenter extends BasePresenter {
         }
 
         if(TextUtils.isEmpty(iLoadingRecordView.getFmLdTime()) ||
-                "请选择开始时间".equals(iLoadingRecordView.getFmLdTime())){
+                iLoadingRecordView.getMsg(R.string.SelectStartTime).equals(iLoadingRecordView.getFmLdTime())){
             iLoadingRecordView.showMsg(R.string.SelectStartTime);
             return;
         }

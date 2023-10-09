@@ -81,17 +81,17 @@ public class MixedBlindSerialActivity extends BaseActivity implements IMixedBlin
     @Override
     protected void initView() {
         if ("serialAdd".equals(getSerialStatus())) {
-            setToolBarTitle("序列号加入");
+            setToolBarTitle(getString(R.string.num_add));
             ll_identificationPallet.setVisibility(View.VISIBLE);
         } else if ("serialDelete".equals(getSerialStatus())) {
-            setToolBarTitle("序列号删除");
-            tv_numberHit.setText("剔除数量：");
+            setToolBarTitle(getString(R.string.DeleteSerialNumber));
+            tv_numberHit.setText(getString(R.string.ExcludeQuantity));
             ll_receiptNo.setVisibility(View.GONE);
             ll_palletNo.setVisibility(View.GONE);
         } else {
-            setToolBarTitle("混合盲收");
+            setToolBarTitle(getString(R.string.MixedBlindReceive));
             cb_serialRemove.setVisibility(View.VISIBLE);
-            tv_numberHit.setText("托盘件数：");
+            tv_numberHit.setText(getString(R.string.PalletQuantity));
         }
         adapter = new Adapter_ReceiveGood_Add(this);
         mRecyclerView.setAdapter(adapter);

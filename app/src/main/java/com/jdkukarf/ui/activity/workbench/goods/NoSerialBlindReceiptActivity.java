@@ -73,7 +73,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
     @Override
     protected void initView() {
-        setToolBarTitle("非序列号盲收");
+        setToolBarTitle(getString(R.string.NonSerialBlindReceipt));
         comfireGrounding.setEnabled(false);
         adapter = new Adapter_ReceiveGood_Add(this);
         layoutManager = new LinearLayoutManager(this);

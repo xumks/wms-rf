@@ -124,8 +124,8 @@ public class PersonalFragment extends BaseFragment {
         new SweetAlertDialog(getContext(), SweetAlertDialog.WARNING_TYPE)
                 .setTitleText(getResources()
                         .getString(R.string.logout_info))
-                .setCancelText("取消")
-                .setConfirmText("确定")
+                .setCancelText(getString(R.string.cancel))
+                .setConfirmText(getString(R.string.confirm))
                 .showCancelButton(true)
                 .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                     @Override

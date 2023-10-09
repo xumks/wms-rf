@@ -44,7 +44,7 @@ public class MixedBlindScanQrCodeActivity extends BaseActivity implements IMixed
 
     @Override
     protected void initView() {
-        setToolBarTitle("混合收货");
+        setToolBarTitle(getString(R.string.MixedReceipt));
     }
 
     @Override

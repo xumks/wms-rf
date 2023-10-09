@@ -83,7 +83,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
 
     @Override
     protected void initView() {
-        setToolBarTitle("调拨收货详情");
+        setToolBarTitle(getString(R.string.TransferReceiveDetails));
         getWindow().getDecorView().post(new Runnable() {
             public void run() {
                 ed_serialNunber.clearFocus();
@@ -162,7 +162,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
                 break;
             case R.id.btn_location:
                 Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.LOCATION_CODE,
-                        Utils.getBasicNameValuePair("title", "选择库位"),
+                        Utils.getBasicNameValuePair("title", getString(R.string.SelectLocation)),
                         Utils.getBasicNameValuePair("locType", "TS"));
         }
     }

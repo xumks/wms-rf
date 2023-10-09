@@ -292,7 +292,7 @@ public class PutGoodsTaskActivity extends BaseActivity implements IPutGoodsTaskV
         if (itemPutGoodsGoEntities == null || itemPutGoodsGoEntities.size() == 0) {
             mRecyclerView.setVisibility(View.GONE);
             tv_hint.setVisibility(View.VISIBLE);
-            tv_hint.setText("暂无箱号数据");
+            tv_hint.setText(getString(R.string.NoBoxDataAvailable));
         } else {
             adapter.setNewData(new ArrayList<Object>(itemPutGoodsGoEntities));
             adapter.notifyDataSetChanged();

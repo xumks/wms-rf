@@ -115,13 +115,13 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
 
     @Override
     protected void initView() {
-        setToolBarTitle("SAP杂发");
+        setToolBarTitle(getString(R.string.SAPMiscellaneousIssue));
     }
 
     @Override
     protected void initData() {
         deliverSapBlindPresenter = new DeliverSapBlindPresenter(this);
-        orderConfigsList.add(new ItemEntity("调拨出库", "AO"));
+        orderConfigsList.add(new ItemEntity(getString(R.string.AllocationOutbound), "AO"));
 
         // 获取当前仓库
         String defaultWareHouseId = Utils.getDefaultWareHouseId(DeliverSapBlindActivity.this);
@@ -131,7 +131,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
             // 只有外贸的仓库才显示杂发选项
             for (String wareHouse : showWareHouses) {
                 if (wareHouse.equals(wareHouseId)) {
-                    orderConfigsList.add(new ItemEntity("杂发", "OO"));
+                    orderConfigsList.add(new ItemEntity(getString(R.string.MiscellaneousIssue), "OO"));
                     break;
                 }
             }
@@ -258,23 +258,23 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     void onClick(View v) {
         if (v.getId() == R.id.btn_transferredWarehouse) {//调入仓库选择
             resultCode = Constants.TRANSFERRED_WAREHOUSE_CODE;
-            selectTitle = "选择调入仓库";
+            selectTitle = getString(R.string.SelectInboundWarehouse);
         } else if (v.getId() == R.id.btn_handlingDepartment) {//经手部门选择
             resultCode = Constants.HANDLINGDEPARTMENT_CODE;
-            selectTitle = "选择经手部门";
+            selectTitle = getString(R.string.SelectDepartment);
         } else if (v.getId() == R.id.btn_documentType) {//单据类型选择
             if (TextUtils.isEmpty(orderType)) {
                 showMsg(R.string.PleaseSelectOrderType);
                 return;
             }
             resultCode = Constants.DOCUMENTTYPE_CODE;
-            selectTitle = "选择单据类型";
+            selectTitle = getString(R.string.SelectDocumentType);
         } else if (v.getId() == R.id.btn_project) {//项目选择
             resultCode = Constants.PROJECT_CODE;
-            selectTitle = "选择项目";
+            selectTitle = getString(R.string.SelectProject);
         } else if (v.getId() == R.id.btn_blind_cost_center) {
             resultCode = Constants.COST_CENTER_CODE;
-            selectTitle = "选择成本中心";
+            selectTitle = getString(R.string.PleaseSelectCostCenter);
         }
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, resultCode,
                 new BasicNameValuePair("orderType", orderType),
@@ -312,7 +312,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
 
     // 选择调入基地
     public void showListBaseSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入基地", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectHomeBase), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -335,7 +335,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     }
 
     public void showListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "订单类型", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.OrderType), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -349,7 +349,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     }
 
     public void showMoveTypeListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "移动类型", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.MovementType), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -363,7 +363,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     }
 
     public void showMoveInTypeListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "调入仓库", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.WarehouseInbound), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -383,7 +383,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     }
 
     public void showMoveOutTypeListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "调出仓库", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.WarehouseOutbound), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -397,7 +397,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
     }
 
     public void showSubOrderListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "子单类型", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SuborderType), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -542,7 +542,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
         }
         List<ItemEntity> itemEntityListNew = filterByBaseCode(itemEntityList);
 
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入仓库", itemEntityListNew);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse), itemEntityListNew);
         dialog.setCanceledOnTouchOutside(false);
 
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {

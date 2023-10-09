@@ -59,8 +59,8 @@ public class BluetoothPrintUtil {
         if (pairedDevices.size() <= 0) {
             new SweetAlertDialog(activity, SweetAlertDialog.WARNING_TYPE)
                     .setTitleText("列表空，是否进入设置配对打印机？")
-                    .setCancelText("取消")
-                    .setConfirmText("确定")
+                    .setCancelText(getString(R.string.cancel))
+                    .setConfirmText(getString(R.string.confirm))
                     .showCancelButton(true)
                     .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                         @Override

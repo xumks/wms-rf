@@ -43,7 +43,7 @@ public class MixedBlindSingleActivity extends BaseActivity implements IMixedBlin
 
     @Override
     protected void initView() {
-        setToolBarTitle("有单续收");
+        setToolBarTitle(getString(R.string.ContinuedReceipt));
     }
 
     @Override

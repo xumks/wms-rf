@@ -90,7 +90,7 @@ public class PackagingPresent extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iPackagingView.setTraceId(JSON.parseObject(body).getString("traceId"));
                         recoveryData();
-                        iPackagingView.showMsg("关箱操作成功！");
+                        iPackagingView.showMsg(R.string.SuccessfulBoxClosure);
                         iPackagingView.initBluetoothDevice();
                         iPackagingView.setBtnEnable(false);
                     }

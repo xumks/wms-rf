@@ -43,7 +43,7 @@ public class MixedSapBlindSingleActivity extends BaseActivity implements IMixedS
 
     @Override
     protected void initView() {
-        setToolBarTitle("Sap有单续收");
+        setToolBarTitle(getString(R.string.SapContinueReceipt));
     }
 
     @Override

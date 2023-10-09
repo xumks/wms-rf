@@ -231,7 +231,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
                 }
             }
         }
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入仓库", showList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse);, showList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override

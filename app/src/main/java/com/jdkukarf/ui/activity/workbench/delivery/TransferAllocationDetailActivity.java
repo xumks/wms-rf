@@ -56,7 +56,7 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
 
     @Override
     protected void initView() {
-        setToolBarTitle("调入分配");
+        setToolBarTitle(getString(R.string.InboundAllocation));
 
         logisticNo = getIntent().getStringExtra("logisticNo");
         tv_loadingNo.setText(logisticNo);

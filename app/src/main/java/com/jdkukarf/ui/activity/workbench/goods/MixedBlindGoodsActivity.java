@@ -90,11 +90,11 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
     @Override
     protected void initView() {
         if ("serial".equals(getStatus())) {
-            setToolBarTitle("商品加入");
+            setToolBarTitle(getString(R.string.joinGoods));
             ed_palletNo.setVisibility(View.VISIBLE);
             btn_palletNo.setVisibility(View.VISIBLE);
         } else {
-            setToolBarTitle("无序列号收货");
+            setToolBarTitle(getString(R.string.ReceiveWithoutSerial));
             ll_noSingle.setVisibility(View.VISIBLE);
             tv_palletNo.setVisibility(View.VISIBLE);
             ll_locationg.setVisibility(View.VISIBLE);
@@ -130,7 +130,7 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
                             new BasicNameValuePair("asnNo", getAsnNo()),
                             new BasicNameValuePair("ownerCode", getOwnerCode()),
                             new BasicNameValuePair("skuCode", getSkuCode()),
-                            new BasicNameValuePair("title", "选择托盘号"));
+                            new BasicNameValuePair("title", getString(R.string.SelectPalletNumber)));
                     ed_palletNo.setText("");
                 }
                 return false;
@@ -149,7 +149,7 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
                     Utils.start_ActivityForResult(MixedBlindGoodsActivity.this, NoSingleBlindSelectActivity.class, Constants.COMMODITY_CODE,
                             new BasicNameValuePair("ownerCode", getOwnerCode()),
                             new BasicNameValuePair("skuCode", Utils.getProductCode(getSkuCode())),
-                            new BasicNameValuePair("title", "选择商品编码"));
+                            new BasicNameValuePair("title", getString(R.string.SelectProductCode)));
                 }
                 return false;
             }
@@ -181,24 +181,24 @@ public class MixedBlindGoodsActivity extends BaseActivity implements IMixedBlind
     void onClick(View v) {
         if (v.getId() == R.id.btn_supplier) {//供应商选择
             resultCode = Constants.SUPPLIER_CODE;
-            selectTitle = "选择供应商";
+            selectTitle = getString(R.string.SelectSupplier);
         } else if (v.getId() == R.id.btn_carriers) {//承运商选择
             resultCode = Constants.CARRIERS_CODE;
-            selectTitle = "选择承运商";
+            selectTitle = getString(R.string.SelectCarrier);
         } else if (v.getId() == R.id.btn_commodityCode) {//商品编码选择
             resultCode = Constants.COMMODITY_CODE;
-            selectTitle = "选择商品编码";
+            selectTitle = getString(R.string.SelectProductCode);
             // 输入商品编码没有回车点选择时，则从二维码上取出番号并填入番号输入框里
             setModelNo(Utils.getModelNo(getSkuCode()));
         } else if (v.getId() == R.id.btn_queryMaterials) {//查询料号
             resultCode = Constants.QUERYMATERIALS_CODE;
-            selectTitle = "查询料号";
+            selectTitle = getString(R.string.queryMaterialsIssue);
         } else if (v.getId() == R.id.btn_palletNo) {//选择托盘号
             resultCode = Constants.PALLET_CODE;
-            selectTitle = "选择托盘号";
+            selectTitle = getString(R.string.SelectPalletNumber);
         } else if (v.getId() == R.id.btn_location) {//上架库位
             resultCode = Constants.LOCATION_CODE;
-            selectTitle = "选择库位";
+            selectTitle = getString(R.string.SelectLocation);
         }
 
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, resultCode,

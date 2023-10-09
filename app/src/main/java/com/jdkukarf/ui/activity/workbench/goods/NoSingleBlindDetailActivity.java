@@ -119,7 +119,7 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
 
     @Override
     protected void initView() {
-        setToolBarTitle("无单盲收");
+        setToolBarTitle(getString(R.string.NoSingleBlindActivity));
         adapter = new Adapter_ReceiveGood_Add(this);
         mRecyclerView.setAdapter(adapter);
         GridLayoutManager layoutManager = new GridLayoutManager(this, 1);
@@ -133,10 +133,10 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
         asnHeardResponse = (AsnHeardResponseEntity) getIntent().getSerializableExtra("item");
         tv_receiptNo.setText(asnHeardResponse.getAsnNo());
         if (!TextUtils.isEmpty(getIntent().getStringExtra("shipperName"))) {
-            tv_shipper_hint.setText("货主名称：");
+            tv_shipper_hint.setText(getString(R.string.shipperName));
             tv_shipper.setText(getIntent().getStringExtra("shipperName"));
         } else {
-            tv_shipper_hint.setText("货主编码：");
+            tv_shipper_hint.setText(getString(R.string.shipperCode));
             tv_shipper.setText(asnHeardResponse.getOwnerCode());
         }
     }
@@ -264,16 +264,16 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
     void onClick(View v) {
         if (v.getId() == R.id.btn_commodityCode) {//商品编码选择
             resultCode = Constants.COMMODITY_CODE;
-            selectTitle = "选择商品编码";
+            selectTitle = getString(R.string.SelectProductCode);
         } else if (v.getId() == R.id.btn_location) {//库位选择
             resultCode = Constants.LOCATION_CODE;
-            selectTitle = "选择库位";
+            selectTitle = getString(R.string.SelectLocation);
         } else if (v.getId() == R.id.tv_unit) {
             if (packageConfigsList.size() == 0) {
                 showMsg(R.string.GetUnitDataException);
                 return;
             }
-            showListSelectDialog(packageConfigsList, "单位");
+            showListSelectDialog(packageConfigsList, getString(R.string.Unit));
             return;
         }
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, resultCode,

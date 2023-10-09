@@ -52,7 +52,7 @@ public class LoadingGoodsActivity extends BaseActivity implements ILoadingGoodsV
 
     @Override
     protected void initView() {
-        setToolBarTitle("调拨收货");
+        setToolBarTitle(getString(R.string.ReceiveTransfer));
         getWindow().getDecorView().post(new Runnable() {
             public void run() {
                 ed_ldNo.clearFocus();
@@ -94,7 +94,7 @@ public class LoadingGoodsActivity extends BaseActivity implements ILoadingGoodsV
                     public void accept(Object o) throws Exception {
                         Utils.start_ActivityForResult(LoadingGoodsActivity.this, NoSingleBlindSelectActivity.class,
                                 Constants.LOCATION_CODE,
-                                Utils.getBasicNameValuePair("title", "选择库位"),
+                                Utils.getBasicNameValuePair("title", getString(R.string.SelectLocation)),
                                 Utils.getBasicNameValuePair("locType", "TS"));
                     }
                 });

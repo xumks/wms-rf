@@ -105,14 +105,14 @@ public class MixedSapBlindNoSingleActivity extends BaseActivity implements IMixe
 
     @Override
     protected void initView() {
-        setToolBarTitle("Sap录入订单信息");
+        setToolBarTitle(getString(R.string.SapEnterOrderInfo));
     }
 
     @Override
     protected void initData() {
         mixedSapBlindNoSinglePresenter = new MixedSapBlindNoSinglePresenter(this);
-        warehouseConfigsList.add(new ItemEntity("调拨", "AI"));
-        warehouseConfigsList.add(new ItemEntity("杂收", "OI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.Transfer), "AI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.MiscellaneousReceipt), "OI"));
 
 //        ArrayList<ItemEntity> aoList = new ArrayList<>();
 //        aoList.add(new ItemEntity("调拨入库","AI_IN_SAP"));
@@ -207,24 +207,24 @@ public class MixedSapBlindNoSingleActivity extends BaseActivity implements IMixe
     void onClick(View v) {
         if (v.getId() == R.id.btn_shipper) {//货主选择
             Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.SHIPPER_CODE,
-                    new BasicNameValuePair("title", "选择货主"));
+                    new BasicNameValuePair("title", getString(R.string.SelectShipper)));
             return;
         } else if (v.getId() == R.id.btn_handlingDepartment) {//经手部门选择
             resultCode = Constants.HANDLINGDEPARTMENT_CODE;
-            selectTitle = "选择经手部门";
+            selectTitle = getString(R.string.SelectDepartment);
         } else if (v.getId() == R.id.btn_documentType) {//单据类型选择
             if (TextUtils.isEmpty(asnType)) {
                 showMsg(R.string.SelectReceiptTypeFirst);
                 return;
             }
             resultCode = Constants.DOCUMENTTYPE_CODE;
-            selectTitle = "选择单据类型";
+            selectTitle = getString(R.string.SelectDocumentType);
         } else if (v.getId() == R.id.btn_project) {//项目选择
             resultCode = Constants.PROJECT_CODE;
-            selectTitle = "选择项目";
+            selectTitle = getString(R.string.SelectProject);
         }else if(v.getId() == R.id.btn_mix_blind_cost_center){
             resultCode = Constants.COST_CENTER_CODE;
-            selectTitle = "选择成本中心";
+            selectTitle = getString(R.string.PleaseSelectCostCenter);
         }
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, resultCode,
                 new BasicNameValuePair("asnType", asnType),
@@ -262,7 +262,7 @@ public class MixedSapBlindNoSingleActivity extends BaseActivity implements IMixe
     }
 
     public void showListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "入库单类型", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.receiptType), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -290,7 +290,7 @@ public class MixedSapBlindNoSingleActivity extends BaseActivity implements IMixe
             return;
         }
 
-        final ListSelectDialog dialog = new ListSelectDialog(this, "子单类型", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SuborderType), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -308,7 +308,7 @@ public class MixedSapBlindNoSingleActivity extends BaseActivity implements IMixe
     }
 
     public void showListMoveTypeSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "移动类型", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.MovementType), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override

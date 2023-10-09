@@ -77,14 +77,14 @@ public class DeliverBlindActivity extends BaseActivity implements IDeliverBlindV
 
     @Override
     protected void initView() {
-        setToolBarTitle("盲发");
+        setToolBarTitle(getString(R.string.BlindSend));
     }
 
     @Override
     protected void initData() {
         deliverBlindPresenter = new DeliverBlindPresenter(this);
-        orderConfigsList.add(new ItemEntity("调拨出库", "AO"));
-        orderConfigsList.add(new ItemEntity("杂发", "OO"));
+        orderConfigsList.add(new ItemEntity(getString(R.string.AllocationOutbound), "AO"));
+        orderConfigsList.add(new ItemEntity(getString(R.string.MiscellaneousIssue), "OO"));
     }
 
     @SuppressLint("CheckResult")
@@ -130,24 +130,24 @@ public class DeliverBlindActivity extends BaseActivity implements IDeliverBlindV
     void onClick(View v) {
         if (v.getId() == R.id.btn_transferredWarehouse) {//调入仓库选择
             resultCode = Constants.TRANSFERRED_WAREHOUSE_CODE;
-            selectTitle = R.string.SelectInboundWarehouse;
+            selectTitle = getString(R.string.SelectInboundWarehouse);
         } else if (v.getId() == R.id.btn_handlingDepartment) {//经手部门选择
             if (TextUtils.isEmpty(orderType)) {
                 showMsg(R.string.PleaseSelectOrderType);
                 return;
             }
             resultCode = Constants.HANDLINGDEPARTMENT_CODE;
-            selectTitle = "选择经手部门";
+            selectTitle = getString(R.string.SelectDepartment);
         } else if (v.getId() == R.id.btn_documentType) {//单据类型选择
             if (TextUtils.isEmpty(orderType)) {
                 showMsg(R.string.PleaseSelectOrderType);
                 return;
             }
             resultCode = Constants.DOCUMENTTYPE_CODE;
-            selectTitle = "选择单据类型";
+            selectTitle = getString(R.string.SelectDocumentType);
         } else if (v.getId() == R.id.btn_project) {//项目选择
             resultCode = Constants.PROJECT_CODE;
-            selectTitle = "选择项目";
+            selectTitle = getString(R.string.SelectProject);
         }
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, resultCode,
                 new BasicNameValuePair("orderType", orderType),
@@ -163,7 +163,7 @@ public class DeliverBlindActivity extends BaseActivity implements IDeliverBlindV
                     if (documentType != null && TextUtils.equals("TransOut002", documentType.getCode()) &&
                             ((RfU9WhCodeEntity) data.getSerializableExtra("rfU9WhCode")) != null &&
                             TextUtils.equals(((RfU9WhCodeEntity) data.getSerializableExtra("rfU9WhCode")).getU9WhCode(), Utils.getProjectId(this))) {
-                        showMsg("当单据类型为【仓库转储-调出】时调入仓不能等于调出仓！");
+                        showMsg(R.string.DocumentTypeMismatchError);
                         return;
                     }
                     rfU9WhCode = (RfU9WhCodeEntity) data.getSerializableExtra("rfU9WhCode");
@@ -177,7 +177,7 @@ public class DeliverBlindActivity extends BaseActivity implements IDeliverBlindV
                     if (((RfSeleteDetailEntity) data.getSerializableExtra("rfSeleteDetail")) != null &&
                             TextUtils.equals("TransOut002", ((RfSeleteDetailEntity) data.getSerializableExtra("rfSeleteDetail")).getCode()) &&
                             rfU9WhCode != null && TextUtils.equals(rfU9WhCode.getU9WhCode(), Utils.getProjectId(this))) {
-                        showMsg("当单据类型为【仓库转储-调出】时调入仓不能等于调出仓！");
+                        showMsg(R.string.DocumentTypeMismatchError);
                         return;
                     }
                     documentType = (RfSeleteDetailEntity) data.getSerializableExtra("rfSeleteDetail");
@@ -193,7 +193,7 @@ public class DeliverBlindActivity extends BaseActivity implements IDeliverBlindV
     }
 
     public void showListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "订单类型", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.OrderType), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override

@@ -40,7 +40,7 @@ public class RefusePresenter extends BasePresenter {
 
     public void getRfRemovePreReceive() {
 
-        if("请选择拒收原因".equals(iRefuseView.getRemark())){
+        if(iRefuseView.getMsg(R.string.PleaseSelectRejectionReason).equals(iRefuseView.getRemark())){
             iRefuseView.showMsg(R.string.PleaseSelectRejectionReason);
             return;
         }

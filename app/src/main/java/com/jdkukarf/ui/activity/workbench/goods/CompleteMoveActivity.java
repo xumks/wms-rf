@@ -78,7 +78,7 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
 
     @Override
     public void initData() {
-        setToolBarTitle("完工移动");
+        setToolBarTitle(getString(R.string.CompleteMovement));
 
         completeMovePresenter = new CompleteMovePresenter(this);
     }

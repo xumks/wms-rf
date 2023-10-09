@@ -323,7 +323,7 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 splitVersion_online = online_ver.split("-");
             }
             if (splitVersion_online.length < 2) {
-                Toast.makeText(this, "版本错误，请联系IT部门", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.VersionErrorContactITDepartment), Toast.LENGTH_SHORT).show();
                 return;
             }
             int online_code = Integer.parseInt(splitVersion_online[1]);
@@ -335,9 +335,9 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
             } else {
                 String finalMust = must;
                 new SweetAlertDialog(this, SweetAlertDialog.NORMAL_TYPE)
-                        .setTitleText("检测到新版本，请更新程序！")
-                        .setCancelText("取消")
-                        .setConfirmText("立即更新")
+                        .setTitleText(getString(R.string.DetectedNewVersionPleaseUpdate))
+                        .setCancelText(getString(R.string.cancel))
+                        .setConfirmText(getString(R.string.UpdateNow))
                         .showCancelButton(true)
                         .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                             @Override
@@ -382,10 +382,10 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
         Intent intent = new Intent(LoginActivity.this, UpdateService.class);
         intent.putExtra("apkUrl", getResources().getString(R.string.apkUrl));
         startService(intent);
-        Toast.makeText(this, "下载安装中，请等待", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.DownloadingInstallationPleaseWait), Toast.LENGTH_SHORT).show();
 
         progressdialog = new ProgressDialog(this);
-        progressdialog.setTitle("新版本下载");
+        progressdialog.setTitle(getString(R.string.DownloadNewVersion));
         progressdialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
         progressdialog.setProgress(0);
         progressdialog.setCancelable(false); //设置返回键 失效
@@ -442,8 +442,8 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 Log.i("onPermissionsResult:", "用户拒绝了权限申请");
                 AlertDialog.Builder builder = new AlertDialog.Builder(LoginActivity.this);
                 builder.setTitle("permission")
-                        .setMessage("点击允许才可以使用我们的app哦")
-                        .setPositiveButton("去允许", new DialogInterface.OnClickListener() {
+                        .setMessage(getString(R.string.ClickAllowToUseOurApp))
+                        .setPositiveButton(getString(R.string.GoToAllow), new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int id) {
                                 if (alertDialog != null && alertDialog.isShowing()) {

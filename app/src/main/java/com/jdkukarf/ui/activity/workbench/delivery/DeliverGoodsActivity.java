@@ -37,7 +37,7 @@ public class DeliverGoodsActivity extends BaseActivity implements IDeliveryGoods
 
     @Override
     protected void initView() {
-        setToolBarTitle("按订单发货");
+        setToolBarTitle(getString(R.string.ShipByOrder));
     }
 
     @Override

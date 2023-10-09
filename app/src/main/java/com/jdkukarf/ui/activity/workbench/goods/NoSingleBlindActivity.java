@@ -69,21 +69,21 @@ public class NoSingleBlindActivity extends BaseActivity implements INoSingleBlin
 
     @Override
     protected void initView() {
-        setToolBarTitle("无单盲收");
+        setToolBarTitle(getString(R.string.NoSingleBlindActivity));
         toolBarRight = getToolBarRight();
         toolBarRight.setVisibility(View.VISIBLE);
-        toolBarRight.setText("选择入库单");
+        toolBarRight.setText(getString(R.string.SelectReceiptNote));
     }
 
     @Override
     protected void initData() {
         noSingleBlindPresenter = new NoSingleBlindPresenter(this);
-        warehouseConfigsList.add(new ItemEntity("采购入库", "PI"));
-        warehouseConfigsList.add(new ItemEntity("调拨入库", "AI"));
-        warehouseConfigsList.add(new ItemEntity("退货入库", "RI"));
-        warehouseConfigsList.add(new ItemEntity("换货入库", "EI"));
-        warehouseConfigsList.add(new ItemEntity("完工入库", "MI"));
-        warehouseConfigsList.add(new ItemEntity("杂收", "OI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.PurchaseReceipt), "PI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.TransferIn), "AI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.ReturnReceipt), "RI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.ExchangeReceipt), "EI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.CompletionReceipt), "MI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.MiscellaneousReceipt), "OI"));
     }
 
     @SuppressLint("CheckResult")
@@ -94,7 +94,7 @@ public class NoSingleBlindActivity extends BaseActivity implements INoSingleBlin
             public void onClick(View view) {
                 Utils.start_ActivityForResult(NoSingleBlindActivity.this, NoSingleBlindSelectActivity.class,
                         Constants.WAREHOUSE_CODE,
-                        new BasicNameValuePair("title", "选择入库单"));
+                        new BasicNameValuePair("title", getString(R.string.SelectReceiptNote)));
             }
         });
         RxView.clicks(btn_create)
@@ -137,13 +137,13 @@ public class NoSingleBlindActivity extends BaseActivity implements INoSingleBlin
     void onClick(View v) {
         if (v.getId() == R.id.btn_shipper) {//货主选择
             resultCode = Constants.SHIPPER_CODE;
-            selectTitle = "选择货主";
+            selectTitle = getString(R.string.SelectShipper);
         } else if (v.getId() == R.id.btn_supplier) {//供应商选择
             resultCode = Constants.SUPPLIER_CODE;
-            selectTitle = "选择供应商";
+            selectTitle = getString(R.string.SelectSupplier);
         } else if (v.getId() == R.id.btn_carriers) {//承运商选择
             resultCode = Constants.CARRIERS_CODE;
-            selectTitle = "选择承运商";
+            selectTitle = getString(R.string.SelectCarrier);
         }
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, resultCode,
                 new BasicNameValuePair("title", selectTitle));
@@ -175,7 +175,7 @@ public class NoSingleBlindActivity extends BaseActivity implements INoSingleBlin
     }
 
     public void showListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "入库单类型", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.InboundOrderType), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -228,7 +228,7 @@ public class NoSingleBlindActivity extends BaseActivity implements INoSingleBlin
         supplier = null;
         carriers = null;
         asnType = null;
-        tv_warehouseType.setText("请选择");
+        tv_warehouseType.setText(getString(R.string.selectPlease));
         ed_shipper.setText("");
         ed_supplier.setText("");
         ed_carriers.setText("");

@@ -98,7 +98,7 @@ public class InventoryBySerialNoSecondPresenter extends BasePresenter implements
                             iInventBySerialNoSecondView.setBtn_profitEnabled(true);
                             Utils utils = new Utils();
                             utils.setDialogListener((AlertDialogListener) context);
-                            utils.showAlertDialog(context, "提示", "此序列号需要盘盈操作,是否盘盈?", "是", "否", R.id.btn_confirmSerial);
+                            utils.showAlertDialog(context, iInventBySerialNoSecondView.getMsg(R.string.info_text), iInventBySerialNoSecondView.getMsg(R.string.InventorySurplusConfirmation), iInventBySerialNoSecondView.getMsg(R.string.Is), iInventBySerialNoSecondView.getMsg(R.string.No), R.id.btn_confirmSerial);
 //                            iInventBySerialNoSecondView.showMsg(returnMessage);
                         } else {
                             addData(jsonObject);

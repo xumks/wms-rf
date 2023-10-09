@@ -683,7 +683,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         }
         List<ItemEntity> itemEntityListNew = filterByBaseCode(itemEntityList);
 
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入仓库", itemEntityListNew);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse);, itemEntityListNew);
         dialog.setCanceledOnTouchOutside(false);
 
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {

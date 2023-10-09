@@ -81,7 +81,7 @@ public class DevelopmentSerialActivity extends BaseActivity implements IDevelopm
 
     @Override
     protected void initView() {
-        setToolBarTitle("研发件序列号收货");
+        setToolBarTitle(getString(R.string.ReceiveRnDSerialNumber));
         comfireGrounding.setEnabled(false);
         adapter = new Adapter_ReceiveGood_Add(this);
         layoutManager = new LinearLayoutManager(this);
@@ -138,7 +138,7 @@ public class DevelopmentSerialActivity extends BaseActivity implements IDevelopm
         switch (v.getId()) {
             case R.id.btn_shipper://货主选择
                 Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.SHIPPER_CODE,
-                        new BasicNameValuePair("title", "选择货主"));
+                        new BasicNameValuePair("title", getString(R.string.SelectShipper)));
                 break;
             case R.id.add://商品确认
                 serialNo = goods.getText().toString().trim();

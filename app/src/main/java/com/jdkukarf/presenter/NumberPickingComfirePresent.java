@@ -33,7 +33,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
 
     //校验序列号是不是存在方法
     public void getWMSRF_PK_CheckSerialNo() {
-        Log.d(TAG, "调用WMSRF_PK_CheckSerialNo接口（调用接口）：" + iNumberPickingComfireView.getTime());
+        Log.d(TAG, iNumberPickingComfireView.getMsg(R.string.CallWMSRF_PK_CheckSerialNoInterface)+ iNumberPickingComfireView.getTime());
         String currentSerialNumber = iNumberPickingComfireView.getSerialNumber();
         if (TextUtils.isEmpty(currentSerialNumber)) {
             iNumberPickingComfireView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
@@ -46,7 +46,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
         jsonObject.put("serailNo", Utils.getSerialNum(currentSerialNumber));
         boolean isEqual = TextUtils.equals(currentSerialNumber, Utils.getProductCode(currentSerialNumber));
         jsonObject.put("skuCode", isEqual ? "" : Utils.getProductCode(currentSerialNumber));
-        Log.d(TAG, "调用WMSRF_PK_CheckSerialNo接口（入参处理包含工单转换）：" + iNumberPickingComfireView.getTime());
+        Log.d(TAG, iNumberPickingComfireView.getMsg(R.string.CallWMSRF_PK_CheckSerialNoInterfaceWithOrderConversion) + iNumberPickingComfireView.getTime());
         HttpRequest.postString(ApiServer.WMSRF_PK_CheckSerialNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iNumberPickingComfireView) {
 
