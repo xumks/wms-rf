@@ -10,6 +10,7 @@ import android.provider.Settings;
 import android.view.View;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.widget.ListSelectDialog;
@@ -40,7 +41,7 @@ public class BluetoothPrintUtil {
     public void initBluetoothDevice(Activity activity,Bitmap bmp) {
         bluetoothEntity.clear();
         if ((BluetoothAdapter.getDefaultAdapter()) == null) {
-            Utils.showLongToast(activity,  "查找不到蓝牙打印机！");
+            Utils.showLongToast(activity,  activity.getString(R.string.BluetoothPrinterNotFound));
             return;
         } else {
             myBluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
@@ -58,9 +59,9 @@ public class BluetoothPrintUtil {
         Set<BluetoothDevice> pairedDevices = myBluetoothAdapter.getBondedDevices();
         if (pairedDevices.size() <= 0) {
             new SweetAlertDialog(activity, SweetAlertDialog.WARNING_TYPE)
-                    .setTitleText("列表空，是否进入设置配对打印机？")
-                    .setCancelText(getString(R.string.cancel))
-                    .setConfirmText(getString(R.string.confirm))
+                    .setTitleText(activity.getString(R.string.EmptyListGoToSettings))
+                    .setCancelText(activity.getString(R.string.cancel))
+                    .setConfirmText(activity.getString(R.string.confirm))
                     .showCancelButton(true)
                     .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                         @Override
@@ -93,7 +94,7 @@ public class BluetoothPrintUtil {
 
     private void showSelectDialog(Activity activity,Bitmap bmp) {
         if (bluetoothEntity.size() != 0) {
-            final ListSelectDialog dialog = new ListSelectDialog(activity, "请选择", bluetoothEntity);
+            final ListSelectDialog dialog = new ListSelectDialog(activity, activity.getString(R.string.hint_select), bluetoothEntity);
             dialog.setCanceledOnTouchOutside(false);
             dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
                 @Override
@@ -126,7 +127,7 @@ public class BluetoothPrintUtil {
             activity.runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    Utils.showLongToast(activity,  "连接失败！请重新连接蓝牙打印机");
+                    Utils.showLongToast(activity,  activity.getString(R.string.FailedToConnect));
                 }
             });
             selectedBDAddress = null;

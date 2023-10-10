@@ -792,7 +792,7 @@
     <string name="StoreExcelStartTime">存储excel开始时间：</string>
     <string name="GetFileSize">获取文件大小</string>
     <string name="GetFailed">获取失败</string>
-    <string name="`InventoryQuery`">库存查询</string>
+    <string name="InventoryQuery">库存查询</string>
     <string name="InventoryQueryLocation">库存查询-库位</string>
     <string name="InventoryQueryBarcode">库存查询-条码</string>
     <string name="SerialNumberTracking">序列号跟踪</string>
@@ -1134,5 +1134,17 @@
     <string name="AGVHandover">AGV交接</string>
     <string name="SelectWarehouse3">选择仓库</string>
 
+    <string name="SupplierName4">供应商名称：</string>
+    <string name="CarrierName4">承运商名称：</string>
+    <string name="WarehouseArea4">所属库区：</string>
+    <string name="StorageType4">库位类型：</string>
+    <string name="DocumentName4">单据名称：</string>
+    <string name="ProjectName4">项目名称：</string>
+    <string name="WarehouseName4">仓库名称：</string>
+    <string name="UnreceivedQuantity">未收数量：</string>
+    <string name="PickingQuantity">拣货数量：</string>
+    <string name="OrderQuantity">订单数量：</string>
+    <string name="ScannedQuantity">扫描数量：</string>
+    <string name="PackedQuantity">打包数量：</string>
 
 </resources>
