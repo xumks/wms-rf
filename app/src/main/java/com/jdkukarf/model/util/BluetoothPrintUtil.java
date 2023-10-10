@@ -10,6 +10,7 @@ import android.provider.Settings;
 import android.view.View;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.widget.ListSelectDialog;
@@ -31,6 +32,7 @@ public class BluetoothPrintUtil {
     public interface ICallBack {
         public void onPrintSuccess();
     }
+
     ICallBack icallBack = null;
 
     public void setOnPrintSuccess(ICallBack iBack) {
@@ -59,8 +61,8 @@ public class BluetoothPrintUtil {
         if (pairedDevices.size() <= 0) {
             new SweetAlertDialog(activity, SweetAlertDialog.WARNING_TYPE)
                     .setTitleText("列表空，是否进入设置配对打印机？")
-                    .setCancelText(getString(R.string.cancel))
-                    .setConfirmText(getString(R.string.confirm))
+                    .setCancelText(activity.getBaseContext().getString(R.string.cancel))
+                    .setConfirmText(activity.getBaseContext().getString(R.string.confirm))
                     .showCancelButton(true)
                     .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                         @Override
@@ -150,7 +152,4 @@ public class BluetoothPrintUtil {
     public void setInitBluetooth(boolean initBluetooth) {
         isInitBluetooth = initBluetooth;
     }
-
-
-
 }
