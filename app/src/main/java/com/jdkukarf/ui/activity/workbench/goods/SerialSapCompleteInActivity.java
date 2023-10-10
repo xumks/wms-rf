@@ -85,7 +85,7 @@ public class SerialSapCompleteInActivity extends BaseActivity implements ISerial
     protected void initData() {
         serialSapCompleteinReceiptDetailPresent = new SerialSapCompleteinReceiptDetailPresent(this);
 
-        setToolBarTitle("完工入库(有单)");
+        setToolBarTitle(getString(R.string.CompletionWithOrder));
     }
 
     @Override

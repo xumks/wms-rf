@@ -56,7 +56,7 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
 
     @Override
     protected void initView() {
-        setToolBarTitle("扫描序列号上架");
+        setToolBarTitle(getString(R.string.ScanSerialNumberShelving));
 
         requestFocus();
 
@@ -188,7 +188,7 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     public void showAddConfirmDialog() {
         Utils utils = new Utils();
         utils.setDialogListener(this);
-        utils.showAlertDialog(this, "提示", "是否上架到【非推荐库位】?", "是", "否", R.id.btn_confirm);
+        utils.showAlertDialog(this, getString(R.string.Prompt), getString(R.string.ShelveToNonRecommendedLocation), getString(R.string.Is), getString(R.string.No), R.id.btn_confirm);
     }
 
     @Override

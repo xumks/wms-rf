@@ -66,7 +66,7 @@ public class InventorySearchDetailActivity extends BaseRecyclerViewActivity<Inve
     @Override
     protected void initData() {
         barcode = getIntent().getStringExtra("barcode");
-        setToolBarTitle(TextUtils.isEmpty(barcode)?"库存查询-库位":"库存查询-条码");
+        setToolBarTitle(TextUtils.isEmpty(barcode)?getString(R.string.InventoryQueryLocation):getString(R.string.InventoryQueryBarcode));
     }
 
     @Override

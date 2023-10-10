@@ -54,7 +54,7 @@ public class PalletMoveActivity extends BaseActivity implements IPalletMoveView 
 
     @Override
     protected void initView() {
-        setToolBarTitle("托盘移动");
+        setToolBarTitle(getString(R.string.TrayMovement));
         showList(null);
     }
 

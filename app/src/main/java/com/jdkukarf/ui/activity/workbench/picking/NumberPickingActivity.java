@@ -156,7 +156,7 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择装车口", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectLoadingDock2), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -235,7 +235,7 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
                 loadPortCode = loadPort;
             } else {
                 showMsg(R.string.SelectLoadingDock);
-                tv_loadingPort.setText("请选择装车口");
+                tv_loadingPort.setText(getString(R.string.SelectLoadingDock));
                 setBtnNextEnable(false);
                 setBtnConfirmEnable(true);
                 return;
@@ -280,7 +280,7 @@ public class NumberPickingActivity extends BaseActivity implements INumberPickin
     private void cleanData(){
         ed_outBill.setText("");
         ed_loadingNo.setText("");
-        tv_loadingPort.setText("请选择装车口");
+        tv_loadingPort.setText(getString(R.string.SelectLoadingDock));
         setBtnNextEnable(false);
         setBtnConfirmEnable(true);
     }

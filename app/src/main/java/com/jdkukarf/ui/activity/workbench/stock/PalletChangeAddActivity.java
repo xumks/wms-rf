@@ -237,7 +237,7 @@ public class PalletChangeAddActivity extends BaseActivity implements IPalletChan
     public void showAddConfirmDialog() {
         Utils utils = new Utils();
         utils.setDialogListener(this);
-        utils.showAlertDialog(this, "提示", "当前托盘中存在不同的商品是否继续操作?", "是", "否", R.id.save);
+        utils.showAlertDialog(this, getString(R.string.Prompt), getString(R.string.DifferentItemsInTrayContinue), getString(R.string.Is), getString(R.string.No), R.id.save);
     }
 
     @Override

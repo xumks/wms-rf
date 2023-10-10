@@ -417,7 +417,7 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
     public void showAddConfirmDialog() {
         Utils utils = new Utils();
         utils.setDialogListener(this);
-        utils.showAlertDialog(ReceiveGoodAddSapActivity.this, "提示", "当前托盘中存在不同的商品是否继续操作?", "是", "否", R.id.save);
+        utils.showAlertDialog(ReceiveGoodAddSapActivity.this, getString(R.string.Prompt), "当前托盘中存在不同的商品是否继续操作?", "是", "否", R.id.save);
     }
 
     @Override

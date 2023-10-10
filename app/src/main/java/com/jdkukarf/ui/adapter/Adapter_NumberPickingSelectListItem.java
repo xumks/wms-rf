@@ -18,7 +18,7 @@ public class Adapter_NumberPickingSelectListItem extends BaseQuickAdapter<Serial
 
     @Override
     protected void convert(BaseViewHolder helper, SerialDetailRequest item) {
-        helper.setText(R.id.tv_orderNo, "货号：" + item.getDef4() + "/" + item.getSkuCode());
+        helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.ProductNumber) + item.getDef4() + "/" + item.getSkuCode());
         helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">序列号：</font>" +
                 (TextUtils.isEmpty(item.getSerialNo())?item.getParentSerialNo():item.getSerialNo())));
         helper.setText(R.id.textView01, Html.fromHtml("<font color=\"#999999\">商品名称：</font>" +

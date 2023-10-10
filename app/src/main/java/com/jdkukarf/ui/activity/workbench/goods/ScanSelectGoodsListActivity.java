@@ -97,7 +97,7 @@ public class ScanSelectGoodsListActivity extends BaseRecyclerViewActivity<ScanSe
 
     @Override
     protected void initData() {
-        setToolBarTitle("选择商品编码");
+        setToolBarTitle(getString(R.string.SelectProductCode));
         try {
             status = Integer.parseInt(getIntent().getStringExtra("status"));
         } catch (Exception e) {
@@ -105,11 +105,11 @@ public class ScanSelectGoodsListActivity extends BaseRecyclerViewActivity<ScanSe
         }
 
         scanCode = "skuCode";
-        scanConfigsList.add(new ItemEntity("商品编码", "skuCode"));
-        scanConfigsList.add(new ItemEntity("商品名称", "skuName"));
-        scanConfigsList.add(new ItemEntity("包装规格", "cdpaFormat"));
-        scanConfigsList.add(new ItemEntity("包装单位", "uom"));
-        scanConfigsList.add(new ItemEntity("预收数", "qtyPlanEa"));
+        scanConfigsList.add(new ItemEntity(getString(R.string.SelectProductCode), "skuCode"));
+        scanConfigsList.add(new ItemEntity(getString(R.string.ProductName2), "skuName"));
+        scanConfigsList.add(new ItemEntity(getString(R.string.PackageSpecifications), "cdpaFormat"));
+        scanConfigsList.add(new ItemEntity(getString(R.string.PackagingUnit), "uom"));
+        scanConfigsList.add(new ItemEntity(getString(R.string.PreReceivingQuantity), "qtyPlanEa"));
     }
 
     @SuppressLint("CheckResult")
@@ -170,7 +170,7 @@ public class ScanSelectGoodsListActivity extends BaseRecyclerViewActivity<ScanSe
     }
 
     public void showListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "扫描条件", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.ScanCriteria), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override

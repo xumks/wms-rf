@@ -69,7 +69,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
 
     @Override
     protected void initView() {
-        setToolBarTitle("面单打印");
+        setToolBarTitle(getString(R.string.PrintShippingLabel));
 
         requestFocus();
     }

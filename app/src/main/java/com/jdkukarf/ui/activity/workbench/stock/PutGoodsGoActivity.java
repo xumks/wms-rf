@@ -56,7 +56,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
 
     @Override
     protected void initView() {
-        setToolBarTitle("装车下楼");
+        setToolBarTitle(getString(R.string.LoadingDownstairs));
         showList(null);
 
         if (App.isDebug) {
@@ -124,7 +124,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择装车口", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectLoadingDock2), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -181,7 +181,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
             loadPortCode = loadPort;
         } else {
             showMsg(R.string.SelectLoadingDock);
-            tv_loadingPort.setText("请选择装车口");
+            tv_loadingPort.setText(getString(R.string.SelectLoadingDock));
             setBtnNextEnable(false);
             setBtnConfirmEnable(true);
             return;

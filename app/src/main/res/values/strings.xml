@@ -1102,6 +1102,29 @@
     <string name="InspectionRuleCode">质检细则代码</string>
     <string name="PleaseSelectProduct">请选择商品！</string>
     <string name="IsEmptyEnterPrinterPairingSettings">列表空是否进入设置配对打印机？</string>
-
-
+    <string name="BoxNumber2">\t\t箱号：</string>
+    <string name="ProductName2">商品名称</string>
+    <string name="CompletionWithOrder">完工入库(有单)</string>
+    <string name="ScanOrEnterBarcode2">请扫描或输入商品条码！</string>
+    <string name="Location2">库位</string>
+    <string name="SerialNumber_">序列号:</string>
+    <string name="ItemNumber">番  号：</string>
+    <string name="BatchNumber2">批  号：</string>
+    <string name="FreezeQuantity">冻结数：</string>
+    <string name="AllocatedQuantity2">分配数：</string>
+    <string name="PickedQuantity3">拣货数：</string>
+    <string name="PendingShelfQuantity">上架待出数：</string>
+    <string name="PendingInspectionQuantity">待质检数：</string>
+    <string name="PendingAdjustmentReductionQuantity">调整待减数：</string>
+    <string name="ReplenishmentPendingQuantity">补货待出数：</string>
+    <string name="MovementPendingQuantity">移动待出数：</string>
+    <string name="BatchNumber3">批次号</string>
+    <string name="ScanOrInputDefectCode">请扫描或输入缺陷代码！</string>
+    <string name="ScanOrInputSourceLocation3">请先扫描或输入源库位</string>
+    <string name="VendorCode">供应商编码：</string>
+    <string name="CarrierCode2">承运商编码：</string>
+    <string name="DocumentCode2">单据编码：</string>
+    <string name="ProjectCode3">项目编码：</string>
+    <string name="TransferStatus3">移库状态：正常</string>
+    <string name="TransferStatus4">移库状态：虚拟</string>
 </resources>

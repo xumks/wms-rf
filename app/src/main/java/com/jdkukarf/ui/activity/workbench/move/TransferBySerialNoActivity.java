@@ -65,7 +65,7 @@ public class TransferBySerialNoActivity extends BaseActivity implements ITransfe
             }
         }, 200);
 
-        setToolBarTitle("序列号移库");
+        setToolBarTitle(getString(R.string.SerialNumberTransfer));
     }
 
     @Override
@@ -155,7 +155,7 @@ public class TransferBySerialNoActivity extends BaseActivity implements ITransfe
     public void addProduct(TransferProductEntity productEntity) {
         productEntity.setMvWeight(productEntity.getWeight());
         productList.add(productEntity);
-        showMsg("序列号:" + productEntity.getSerialNo() +R.string.ProductAddSuccess);
+        showMsg(getString(R.string.SerialNumber_) + productEntity.getSerialNo() +R.string.ProductAddSuccess);
         skuName.setText(productEntity.getSkuName());
         totalCount++;
         totalQty.setText(totalCount + "");

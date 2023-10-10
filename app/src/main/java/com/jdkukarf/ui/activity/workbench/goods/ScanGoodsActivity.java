@@ -74,7 +74,7 @@ public class ScanGoodsActivity extends BaseActivity implements IScanGoodsView {
 
     @Override
     protected void initView() {
-        setToolBarTitle("扫描商品收货");
+        setToolBarTitle(getString(R.string.ScanGoodsActivity));
         getWindow().getDecorView().post(new Runnable() {
             @Override
             public void run() {

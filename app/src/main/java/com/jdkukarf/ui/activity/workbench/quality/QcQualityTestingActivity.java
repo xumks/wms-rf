@@ -83,7 +83,7 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
 
     @Override
     protected void initView() {
-        setToolBarTitle("QC质检");
+        setToolBarTitle(getString(R.string.QCInspection));
         tv_serialNumber.setText(totalNumber+"");
     }
 
@@ -151,7 +151,7 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
                         return false;
                     }
                     if (TextUtils.isEmpty(wrong_code.getText().toString().trim())) {
-                        showMsg("请扫描或输入缺陷代码！");
+                        showMsg(getString(R.string.ScanOrInputDefectCode));
                         return false;
                     }
                     qualityTestingRules = wrong_code.getText().toString().trim();
@@ -245,7 +245,7 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
     @Override
     public void gotoSelectWrongCode() {
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, SELECT_WRONG_CODE,
-                new BasicNameValuePair("title", "质检细则"), new BasicNameValuePair("qualityControlTreeParentId", qualityTestingTypeId));
+                new BasicNameValuePair("title", getString(R.string.QualityInspectionRules)), new BasicNameValuePair("qualityControlTreeParentId", qualityTestingTypeId));
     }
 
     @Override

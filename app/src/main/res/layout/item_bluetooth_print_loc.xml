@@ -139,7 +139,7 @@
             android:layout_gravity="center"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="库位"
+            android:text="@string/Location2"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17" />
 

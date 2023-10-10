@@ -38,8 +38,8 @@ public class Adapter_TransferLoad_Add extends BaseQuickAdapter<Object, BaseViewH
                 helper.setGone(R.id.tv_serialTitle, false);
                 helper.setGone(R.id.serialNumber, false);
                 helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
-                helper.setText(R.id.skuCode, "料号：" + ((SerialDetailNewEntity) item).getSkuCode());
-                helper.setText(R.id.qty, "数量：" + ((SerialDetailNewEntity) item).getQty());
+                helper.setText(R.id.skuCode, this.mContext.getString(R.string.MaterialNumber) + ((SerialDetailNewEntity) item).getSkuCode());
+                helper.setText(R.id.qty, this.mContext.getString(R.string.num) + ((SerialDetailNewEntity) item).getQty());
                 helper.getView(R.id.remove).setEnabled(isRemove);
             } else {
                 helper.setGone(R.id.notSerial, false);
@@ -60,8 +60,8 @@ public class Adapter_TransferLoad_Add extends BaseQuickAdapter<Object, BaseViewH
         } else if (item instanceof QueryOwnerSkuDetailsEntity) {
             helper.setGone(R.id.tv_serialTitle, false);
             helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
-            helper.setText(R.id.serialNumber, "工单：" + ((QueryOwnerSkuDetailsEntity) item).getWorkNo() +
-                    "，数量：" + ((QueryOwnerSkuDetailsEntity) item).getQty());
+            helper.setText(R.id.serialNumber, this.mContext.getString(R.string.WorkOrder) + ((QueryOwnerSkuDetailsEntity) item).getWorkNo() +
+                    this.mContext.getString(R.string.Quantity2) + ((QueryOwnerSkuDetailsEntity) item).getQty());
             helper.getView(R.id.remove).setEnabled(isRemove);
         } else {
             helper.setGone(R.id.tv_serialTitle, true);

@@ -57,7 +57,7 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号虚拟移库");
+        setToolBarTitle(getString(R.string.SerialNumberVirtualTransfer));
     }
 
     @Override
@@ -111,7 +111,7 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
                 }
                 if (isVirtualStatus) {
                     new SweetAlertDialog(this, SweetAlertDialog.WARNING_TYPE)
-                            .setTitleText("分配库位虚拟移库是否执行？")
+                            .setTitleText(getString(R.string.AllocateLocationVirtualTransfer))
                             .setCancelText(getString(R.string.cancel))
                             .setConfirmText(getString(R.string.confirm))
                             .showCancelButton(true)
@@ -152,7 +152,7 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
     @Override
     public void addProduct(TransferProductEntity productEntity) {
         productList.add(productEntity);
-        showMsg("序列号:" + productEntity.getSerialNo() +R.string.ProductAddSuccess);
+        showMsg(getString(R.string.SerialNumber_) + productEntity.getSerialNo() +R.string.ProductAddSuccess);
         skuName.setText(productEntity.getSkuName());
         totalCount++;
         totalQty.setText(totalCount + "");

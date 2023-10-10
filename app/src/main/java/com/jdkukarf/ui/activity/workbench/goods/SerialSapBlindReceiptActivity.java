@@ -79,7 +79,7 @@ public class SerialSapBlindReceiptActivity extends BaseActivity implements ISeri
                     public void accept(Object o) throws Exception {
 
                         if(shelfArea == null){
-                            Utils.showLongToast(getApplicationContext(), "请选择上架区域");
+                            Utils.showLongToast(getApplicationContext(), getString(R.string.SelectShelfRegion));
                             return;
                         }
 
@@ -92,7 +92,7 @@ public class SerialSapBlindReceiptActivity extends BaseActivity implements ISeri
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择上架区域", configsList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectShelfArea), configsList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override

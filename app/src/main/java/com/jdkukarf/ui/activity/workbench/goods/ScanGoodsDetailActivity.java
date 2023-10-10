@@ -106,7 +106,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
 
     @Override
     protected void initView() {
-        setToolBarTitle("扫描商品收货");
+        setToolBarTitle(getString(R.string.ScanGoodsActivity));
         adapter = new Adapter_ReceiveGood_Add(this);
         mRecyclerView.setAdapter(adapter);
         GridLayoutManager layoutManager = new GridLayoutManager(this, 1);
@@ -217,7 +217,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
-                if (title.equals("包装单位")) {
+                if (title.equals(getString(R.string.PackagingUnit))) {
                     tv_unit.setText(itemEntityList.get(position).getTitle());
                     asnResponse.setUom(itemEntityList.get(position).getCode());
                     containerValue = itemEntityList.get(position).getContainerValue();
@@ -353,12 +353,12 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
     @Override
     public void updateView() {
         if (getQtyRcvEa() == 0 && getAdapterData().size() > 0) {
-            showMsg("已序列号收货" + getAdapterData().size() + "件");
+            showMsg(getString(R.string.ReceivingWithSerialNumber) + getAdapterData().size() + getString(R.string.Piece));
             adapter.setNewData(new ArrayList());
             ed_batch.setText("");
             ed_mash.setText("");
         } else if (getQtyRcvEa() > 0 && getAdapterData().size() == 0) {
-            showMsg("已商品收货" + getQtyRcvEa() + "件");
+            showMsg(getString(R.string.ProductReceived) + getQtyRcvEa() + getString(R.string.Piece));
             asnResponse.setQtyPlanEa(asnResponse.getQtyPlanEa() - getQtyRcvEa());
             tv_advanceNunber.setText("" + asnResponse.getQtyPlanEa());//预收数
             qtyPlanEa = asnResponse.getQtyPlanEa();
@@ -367,7 +367,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
             ed_batch.setText("");
             ed_mash.setText("");
         } else {
-            showMsg("已收货" + (getQtyRcvEa() + getAdapterData().size()) + "件");
+            showMsg(getString(R.string.Received) + (getQtyRcvEa() + getAdapterData().size()) + getString(R.string.Piece));
             adapter.setNewData(new ArrayList());
             asnResponse.setQtyPlanEa(asnResponse.getQtyPlanEa() - getQtyRcvEa());
             tv_advanceNunber.setText("" + asnResponse.getQtyPlanEa());//预收数

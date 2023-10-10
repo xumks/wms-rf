@@ -174,7 +174,7 @@ public class ReceivableInAdvanceActivity extends BaseActivity implements IReceiv
     }
 
     private boolean isReceivableInAdvance() {
-        if ("预收".equals(getToolBarTitle())) {
+        if (getString(R.string.AdvancePayment).equals(getToolBarTitle())) {
             return true;
         } else {
             return false;

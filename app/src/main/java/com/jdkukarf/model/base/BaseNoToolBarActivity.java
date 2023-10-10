@@ -112,7 +112,7 @@ public abstract class BaseNoToolBarActivity extends BaseSwipeBackActivity implem
     public void toLogin(String msg){
         Utils utils = new Utils();
         utils.setDialogListener(this);
-        Utils.showAlertDialog(this, "提示", msg, "确认", "", R.id.btn_confirmSerial);
+        Utils.showAlertDialog(this, getString(R.string.Prompt), msg, "确认", "", R.id.btn_confirmSerial);
     }
 
     @Override

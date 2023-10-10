@@ -77,7 +77,7 @@ public class CancelSerialPickingActivity extends BaseActivity implements ICancel
     @Override
     protected void initData() {
         cancelSerialPickingPresent = new CancelSerialPickingPresent(this);
-        setToolBarTitle("序列号取消拣货");
+        setToolBarTitle(getString(R.string.SerialNumberCancellationOfPicking));
     }
 
     @Override

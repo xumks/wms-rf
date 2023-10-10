@@ -153,7 +153,7 @@ public class MainFragment extends BaseFragment {
             initSecondMenu(item);
         }
         if (entitys.size() != 0) {
-            final ListSelectDialog dialog = new ListSelectDialog(getActivity(), "请选择", entitys);
+            final ListSelectDialog dialog = new ListSelectDialog(getActivity(), getString(R.string.selectPlease), entitys);
             dialog.setCanceledOnTouchOutside(false);
             dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
                 @Override
@@ -161,15 +161,15 @@ public class MainFragment extends BaseFragment {
                     try {
                         ItemEntity itemEntity = entitys.get(position);
                         itemEntity.getStartClass();
-                        if ("外协完工入库".equals(entitys.get(position).getTitle())) {
+                        if (getString(R.string.OutsourcingCompletionWarehousing).equals(entitys.get(position).getTitle())) {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
                                     new BasicNameValuePair("orderType", "MIPI"));
-                        } else if ("SAP完工入库".equals(entitys.get(position).getTitle())) {
+                        } else if (getString(R.string.blindSapCollection).equals(entitys.get(position).getTitle())) {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
                                     new BasicNameValuePair("orderType", "MISAP"));
-                        } else if ("SAP序列号调入".equals(entitys.get(position).getTitle())) {
+                        } else if (getString(R.string.SAPSerialNumberTransfer).equals(entitys.get(position).getTitle())) {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
                                     new BasicNameValuePair("orderType", "AI_IN_SEQ_SAP"));

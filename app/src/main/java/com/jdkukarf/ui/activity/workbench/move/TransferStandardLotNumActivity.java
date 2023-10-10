@@ -47,7 +47,7 @@ public class TransferStandardLotNumActivity extends BaseActivity {
     private List<Object> productList = new ArrayList<>();
     private List<Object> showList = new ArrayList<>();
     private String selectSpinner;
-    String[] arr = {"批次号", "数量"};
+    String[] arr = {getString(R.string.BatchNumber3), getString(R.string.hint_scan_qty)};
 
     @Override
     protected int initContentView() {
@@ -56,7 +56,7 @@ public class TransferStandardLotNumActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("选择批次号");
+        setToolBarTitle(getString(R.string.SelectBatchNumber));
 
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, R.layout.spinner_text, arr);
         skuSpinner.setAdapter(adapter);
@@ -122,7 +122,7 @@ public class TransferStandardLotNumActivity extends BaseActivity {
         if (searchText.isEmpty()) {
             showList.addAll(productList);
         }
-        if (selectSpinner.equals("批次号")) {
+        if (selectSpinner.equals(getString(R.string.BatchNumber3))) {
             for (Object item : productList) {
                 if (item instanceof TransferDetailEntity) {
                     if (((TransferDetailEntity) item).getLotNum().contains(searchText)) {
@@ -130,7 +130,7 @@ public class TransferStandardLotNumActivity extends BaseActivity {
                     }
                 }
             }
-        } else if (selectSpinner.equals("数量")) {
+        } else if (selectSpinner.equals(getString(R.string.hint_scan_qty))) {
             for (Object item : productList) {
                 if (item instanceof TransferDetailEntity) {
                     if (((TransferDetailEntity) item).getQty().toString().trim().contains(searchText)) {

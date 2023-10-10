@@ -34,7 +34,7 @@ public class Adapter_Move extends BaseQuickAdapter<Object, BaseViewHolder> {
             helper.setText(R.id.item_locCode, ((TransferProductEntity) item).getLocCode());
             if (!TextUtils.isEmpty(((TransferProductEntity) item).getMvStatus())) {
                 helper.setGone(R.id.item_status, true);
-                helper.setText(R.id.item_status, ((TransferProductEntity) item).getMvStatus().equals("0") ? "移库状态：正常" : "移库状态：虚拟");
+                helper.setText(R.id.item_status, ((TransferProductEntity) item).getMvStatus().equals("0") ? this.mContext.getString(R.string.TransferStatus3) : this.mContext.getString(R.string.TransferStatus4));
             } else {
                 helper.setGone(R.id.item_status, false);
             }
@@ -74,7 +74,7 @@ public class Adapter_Move extends BaseQuickAdapter<Object, BaseViewHolder> {
                     break;
             }
         } else if (item instanceof SkuDetailsEntity) {
-            helper.setText(R.id.tv_orderNo, "商品编码：" + ((SkuDetailsEntity) item).getCode());
+            helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.commodityCode) + ((SkuDetailsEntity) item).getCode());
             helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">商品名称：</font>" +
                     ((SkuDetailsEntity) item).getName()));
 
@@ -84,7 +84,7 @@ public class Adapter_Move extends BaseQuickAdapter<Object, BaseViewHolder> {
             helper.setGone(R.id.remove, true);
             helper.setGone(R.id.textView1, true);
 
-            helper.setText(R.id.tv_orderNo, "商品编码：" + ((SkuDetailResponseEntity) item).getSkuCode());
+            helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.commodityCode) + ((SkuDetailResponseEntity) item).getSkuCode());
             helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">货主：</font>" +
                     ((SkuDetailResponseEntity) item).getOwnerName()));
             helper.setText(R.id.textView1, Html.fromHtml("<font color=\"#999999\">数量：</font>" +

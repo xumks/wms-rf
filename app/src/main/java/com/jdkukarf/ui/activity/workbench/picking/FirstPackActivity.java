@@ -48,7 +48,7 @@ public class FirstPackActivity extends BaseActivity implements IFirstPackView {
 
     @Override
     protected void initView() {
-        setToolBarTitle("打包");
+        setToolBarTitle(getString(R.string.packaging));
     }
 
     @Override
@@ -148,7 +148,7 @@ public class FirstPackActivity extends BaseActivity implements IFirstPackView {
     @Override
     public void startPackaging(String traceId) {
         Utils.start_Activity(FirstPackActivity.this, PackagingActivity.class,
-                Utils.getBasicNameValuePair("title", traceId == null ? "取消打包" : "打包"),
+                Utils.getBasicNameValuePair("title", traceId == null ? getString(R.string.cancelPackaging) : getString(R.string.packaging)),
                 Utils.getBasicNameValuePair("logisticNo", logisticNo),
                 Utils.getBasicNameValuePair("traceId", traceId),
                 Utils.getBasicNameValuePair("body", body));

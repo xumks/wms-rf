@@ -52,7 +52,7 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     CleanEditText etAppointNo;
 
     ArrayList<CustomTabEntity> tabs = new ArrayList<>();
-    String[] titles = new String[]{"按托查", "按单查", "按库位查"};
+    String[] titles = new String[]{getString(R.string.SearchByPallet), getString(R.string.SearchByOrder), getString(R.string.SearchByLocation)};
 
     private StockSearchPresenter stockSearchPresenter;
 
