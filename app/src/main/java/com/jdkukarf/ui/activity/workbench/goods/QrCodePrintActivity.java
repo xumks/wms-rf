@@ -152,7 +152,7 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
     void onClick(View v) {
         if (v.getId() == R.id.btn_commodityCode) {//商品编码选择
             resultCode = Constants.TRANSFERSTANDARDSKU;
-            selectTitle = "选择商品";
+            selectTitle = getString(R.string.SelectProduct);
         } else if (v.getId() == R.id.btn_supplier) {//供应商选择
             resultCode = Constants.SUPPLIER_CODE;
             selectTitle = "选择供应商";
