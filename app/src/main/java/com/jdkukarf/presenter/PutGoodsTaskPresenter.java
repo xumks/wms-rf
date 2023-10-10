@@ -7,6 +7,7 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import com.jdkukarf.R;
 import com.jdkukarf.global.App;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.ItemPutGoodsGoEntity;
@@ -36,14 +37,14 @@ public class PutGoodsTaskPresenter extends BasePresenter {
         String palletCode = iPutGoodsTaskView.getPalletCode();
 
         if (TextUtils.isEmpty(palletCode)) {
-            iPutGoodsTaskView.showMsg("您扫描的预约单号有误！");
+            iPutGoodsTaskView.showMsg(R.string.InvalidBookingNumber);
             return;
         }
 
         String loadPort = iPutGoodsTaskView.getLoadPort();
 
         if (TextUtils.isEmpty(loadPort)) {
-            iPutGoodsTaskView.showMsg("装车口有误！");
+            iPutGoodsTaskView.showMsg(R.string.InvalidLoadingDock);
             return;
         }
 
@@ -87,7 +88,7 @@ public class PutGoodsTaskPresenter extends BasePresenter {
 
                         if(itemPutGoodsGoEntityList !=null && itemPutGoodsGoEntityList.isEmpty())
                         {
-                            iPutGoodsTaskView.showMsg("装车数据为空");
+                            iPutGoodsTaskView.showMsg(R.string.EmptyLoadingData);
                             iPutGoodsTaskView.finish();
                         }
                         else {
@@ -118,7 +119,7 @@ public class PutGoodsTaskPresenter extends BasePresenter {
 
         String palletCode = iPutGoodsTaskView.getPalletCode();
         if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
-            iPutGoodsTaskView.showMsg("您扫描的预约单号有误！");
+            iPutGoodsTaskView.showMsg(R.string.InvalidBookingNumber);
             return;
         }
 

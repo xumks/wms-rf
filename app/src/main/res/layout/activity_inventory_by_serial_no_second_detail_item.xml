@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="货号："
+            android:text="@string/ProductNumber"
             android:textSize="22sp" />
 
         <TextView

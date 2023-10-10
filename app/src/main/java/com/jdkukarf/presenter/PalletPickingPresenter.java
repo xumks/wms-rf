@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -41,12 +42,12 @@ public class PalletPickingPresenter extends BasePresenter {
     public void getRfSaveLoadPort() {
         if (TextUtils.isEmpty(iNumberPickingView.getOutBill()) &&
                 TextUtils.isEmpty(iNumberPickingView.getLogisticNo())) {
-            iNumberPickingView.showMsg("请扫描或输入出库单号或者装载号！");
+            iNumberPickingView.showMsg(R.string.ScanOrEnterOutboundNumber);
             return;
         }
 
         if (TextUtils.isEmpty(iNumberPickingView.getLoadPort())) {
-            iNumberPickingView.showMsg("请选择装车口！");
+            iNumberPickingView.showMsg(R.string.SelectLoadingDock);
             return;
         }
 
@@ -71,7 +72,7 @@ public class PalletPickingPresenter extends BasePresenter {
         if (TextUtils.isEmpty(iNumberPickingView.getOutBill()) &&
                 TextUtils.isEmpty(iNumberPickingView.getLogisticNo()) &&
                 TextUtils.isEmpty(iNumberPickingView.getWaveNo())) {
-            iNumberPickingView.showMsg("请扫描或输入出库单号或者装载号或者波次号！");
+            iNumberPickingView.showMsg(R.string.ScanOrEnterOutboundNumberOrWaveNumber);
             return;
         }
 

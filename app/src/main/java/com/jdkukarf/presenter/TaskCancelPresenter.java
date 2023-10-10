@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -28,7 +29,7 @@ public class TaskCancelPresenter extends BasePresenter {
     public void cancelTask(String palletCode, boolean isSerialNo, boolean isJump) {
 
         if (TextUtils.isEmpty(palletCode) ) {
-            iTaskCancelView.showMsg("您扫描的预约单号有误！");
+            iTaskCancelView.showMsg(R.string.InvalidBookingNumber);
             return;
         }
 

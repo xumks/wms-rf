@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -24,7 +25,7 @@ public class MixedBlindSinglePresenter extends BasePresenter{
     public void getCheckMixAsnNo(){
 
         if(TextUtils.isEmpty(iMixedBlindSingleView.getAsnNo())){
-            iMixedBlindSingleView.showMsg("请扫描或输入入库单号！");
+            iMixedBlindSingleView.showMsg(R.string.ScanOrEnterReceiptNumber);
             return;
         }
 

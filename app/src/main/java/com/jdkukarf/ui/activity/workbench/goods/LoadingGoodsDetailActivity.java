@@ -83,7 +83,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
 
     @Override
     protected void initView() {
-        setToolBarTitle("调拨收货详情");
+        setToolBarTitle(getString(R.string.TransferReceiveDetails));
         getWindow().getDecorView().post(new Runnable() {
             public void run() {
                 ed_serialNunber.clearFocus();
@@ -130,7 +130,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
                     adapter.remove(position);
                     tv_serialNumber.setText("" + adapter.getData().size());
                 } catch (Exception e) {
-                    showMsg("删除错误！");
+                    showMsg(R.string.DeleteError);
                     return;
                 }
             }
@@ -153,7 +153,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
                 break;
             case R.id.btn_query:
                 if (TextUtils.isEmpty(getAsnDetails())) {
-                    showMsg("没有可查看的货物！");
+                    showMsg(R.string.NoItemsToView);
                     playErrorSoundPool();
                     return;
                 }
@@ -162,7 +162,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
                 break;
             case R.id.btn_location:
                 Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.LOCATION_CODE,
-                        Utils.getBasicNameValuePair("title", "选择库位"),
+                        Utils.getBasicNameValuePair("title", getString(R.string.SelectLocation)),
                         Utils.getBasicNameValuePair("locType", "TS"));
         }
     }
@@ -188,7 +188,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
             }
         }, 200);
         if (TextUtils.isEmpty(getSerialNo())) {
-            showMsg("请扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
@@ -210,13 +210,13 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
                     }
                 }
             }
-            showMsg("该序列号未添加到列表！");
+            showMsg(R.string.SerialNumberNotAddedToList);
             playErrorSoundPool();
         } else {
             for (Object item : adapter.getData()) {
                 if (item instanceof SerialDetailEntity) {
                     if (Utils.getSerialNum(getSerialNo()).equals(((SerialDetailEntity) item).getSerialNo())) {
-                        showMsg("该序列号已存在列表！");
+                        showMsg(R.string.SerialNumberExistsInList);
                         playErrorSoundPool();
                         return;
                     }
@@ -307,7 +307,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
             if (item.getDef4().equals(skuDetailEntity.getSkuCode()) && item.getQty() > 0) {
                 item.setQty(item.getQty() - skuDetailEntity.getQty());
                 if (item.getQty() < 0) {
-                    showMsg("货号收货数量足够！");
+                    showMsg(R.string.SufficientQuantity);
                     playErrorSoundPool();
                     return;
                 }
@@ -338,7 +338,7 @@ public class LoadingGoodsDetailActivity extends BaseActivity implements ILoading
             if (item.getDef4().equals(serialDetail.getDef4()) && item.getQty() > 0) {
                 item.setQty(item.getQty() - serialDetail.getQty());
                 if (item.getQty() < 0) {
-                    showMsg("货号收货数量足够！");
+                    showMsg(R.string.SufficientQuantity);
                     playErrorSoundPool();
                     return;
                 }

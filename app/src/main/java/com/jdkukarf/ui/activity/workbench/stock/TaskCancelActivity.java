@@ -55,7 +55,7 @@ public class TaskCancelActivity extends BaseActivity implements ITaskCancelView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("您扫描的预约单号有误！");
+                        showMsg(R.string.InvalidBookingNumber);
                         return false;
                     }
                     etOrderCode.requestFocus();

@@ -101,7 +101,7 @@ public class BoxLabelPrintActivity extends BaseActivity implements IBoxLabelPrin
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNum())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     presenter.requestCartonNO();
@@ -167,7 +167,7 @@ public class BoxLabelPrintActivity extends BaseActivity implements IBoxLabelPrin
     public void initBluetoothDevice() {
         bluetoothEntity.clear();
         if ((BluetoothAdapter.getDefaultAdapter()) == null) {
-            showMsg("查找不到蓝牙打印机！");
+            showMsg(R.string.BluetoothPrinterNotFound);
             return;
         } else {
             myBluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
@@ -183,8 +183,8 @@ public class BoxLabelPrintActivity extends BaseActivity implements IBoxLabelPrin
         if (pairedDevices.size() <= 0) {
             new SweetAlertDialog(this, SweetAlertDialog.WARNING_TYPE)
                     .setTitleText("列表空，是否进入设置配对打印机？")
-                    .setCancelText("取消")
-                    .setConfirmText("确定")
+                    .setCancelText(getString(R.string.cancel))
+                    .setConfirmText(getString(R.string.confirm))
                     .showCancelButton(true)
                     .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                         @Override
@@ -237,8 +237,8 @@ public class BoxLabelPrintActivity extends BaseActivity implements IBoxLabelPrin
         if (TextUtils.isEmpty(consigneeCode)) {
             new SweetAlertDialog(this, SweetAlertDialog.WARNING_TYPE)
                     .setTitleText("客户名称为空，请问是否继续打印？")
-                    .setCancelText("取消")
-                    .setConfirmText("确定")
+                    .setCancelText(getString(R.string.cancel))
+                    .setConfirmText(getString(R.string.confirm))
                     .showCancelButton(true)
                     .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                         @Override
@@ -260,7 +260,7 @@ public class BoxLabelPrintActivity extends BaseActivity implements IBoxLabelPrin
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    showMsg("连接失败！请重新连接蓝牙打印机");
+                    showMsg(R.string.FailedToConnect);
                 }
             });
             selectedBDAddress = null;

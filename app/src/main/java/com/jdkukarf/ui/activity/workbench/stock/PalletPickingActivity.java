@@ -135,7 +135,7 @@ public class PalletPickingActivity extends BaseActivity implements INumberPickin
                 break;
             case R.id.tv_loadingPort://装车口
                 if (itemEntityList == null || itemEntityList.size() == 0) {
-                    showMsg("获取装车口失败！");
+                    showMsg(R.string.FailedToRetrieveLoadingDockInformation);
                 } else {
                     showListSelectDialog();
                 }
@@ -185,7 +185,7 @@ public class PalletPickingActivity extends BaseActivity implements INumberPickin
     @Override
     public void setBody(String body) {
         if (itemEntityList == null || itemEntityList.size() == 0) {
-            showMsg("请联系管理员配置装车口！");
+            showMsg(R.string.PleaseContactAdministratorToConfigureLoadingDock);
             return;
         }
         this.body = body;
@@ -211,7 +211,7 @@ public class PalletPickingActivity extends BaseActivity implements INumberPickin
                 tv_loadingPort.setText(temp);
                 loadPortCode = loadPort;
             } else {
-                showMsg("请选择装车口！");
+                showMsg(R.string.SelectLoadingDock);
                 tv_loadingPort.setText("请选择装车口");
                 setBtnNextEnable(false);
                 setBtnConfirmEnable(true);
@@ -233,7 +233,7 @@ public class PalletPickingActivity extends BaseActivity implements INumberPickin
     public void setItemData(List<ItemEntity> itemEntity) {
         itemEntityList = itemEntity;
         if (itemEntityList == null || itemEntityList.size() == 0) {
-            showMsg("获取装车口失败！");
+            showMsg(R.string.FailedToRetrieveLoadingDockInformation);
         }
     }
 

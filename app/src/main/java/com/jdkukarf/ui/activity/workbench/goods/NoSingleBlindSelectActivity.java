@@ -181,7 +181,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.tv_scan_title:
-                showListSelectDialog(configsList, "查询条件");
+                showListSelectDialog(configsList, getString(R.string.SearchCriteria));
                 break;
         }
     }
@@ -205,7 +205,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     presenter.getWMSRF_QueryAsnHeader();
                 } else if (isInit) {
-                    tv_scan_title.setText("入库单号");
+                    tv_scan_title.setText(getString(R.string.InboundOrderNumber));
                     tv_scan_title.setEnabled(false);
                     tv_scan_title.setCompoundDrawables(null, null, null, null);
                 } else {
@@ -219,19 +219,19 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     presenter.getWMSRF_RC_QuerySupplier();
                 } else if (isInit) {
-                    if ("选择货主".equals(getActivityTitle())) {
-                        tv_scan_title.setText("货主编码");
-                        configsList.add(new ItemEntity("货主编码", "pmCode"));
-                        configsList.add(new ItemEntity("货主名称", "ebcuNameCn"));
-                    } else if ("选择供应商".equals(getActivityTitle())) {
-                        tv_scan_title.setText("供应商编码");
+                    if (getString(R.string.SelectShipper).equals(getActivityTitle())) {
+                        tv_scan_title.setText(getString(R.string.OwnerCode));
+                        configsList.add(new ItemEntity(getString(R.string.OwnerCode), "pmCode"));
+                        configsList.add(new ItemEntity(getString(R.string.OwnerName), "ebcuNameCn"));
+                    } else if (getString(R.string.SelectSupplier).equals(getActivityTitle())) {
+                        tv_scan_title.setText(getString(R.string.SupplierCode));
                         scanCode = "ebcuNameEn";
-                        configsList.add(new ItemEntity("供应商编码", "ebcuNameEn"));
-                        configsList.add(new ItemEntity("供应商名称", "ebcuNameCn"));
-                    } else if ("选择承运商".equals(getActivityTitle())) {
-                        tv_scan_title.setText("承运商编码");
-                        configsList.add(new ItemEntity("承运商编码", "pmCode"));
-                        configsList.add(new ItemEntity("承运商名称", "ebcuNameCn"));
+                        configsList.add(new ItemEntity(getString(R.string.SupplierCode), "ebcuNameEn"));
+                        configsList.add(new ItemEntity(getString(R.string.SupplierName), "ebcuNameCn"));
+                    } else if (getString(R.string.SelectCarrier).equals(getActivityTitle())) {
+                        tv_scan_title.setText(getString(R.string.CarrierCode));
+                        configsList.add(new ItemEntity(getString(R.string.CarrierCode), "pmCode"));
+                        configsList.add(new ItemEntity(getString(R.string.CarrierName), "ebcuNameCn"));
                     }
                 } else {
                     resultIntent("ownerDetail", ((OwnerDetailResponseEntity) adapter.getItem(adapterPosition)));
@@ -241,7 +241,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     presenter.getRfGetSkuDetail();
                 } else if (isInit) {
-                    tv_scan_title.setText("商品编码");
+                    tv_scan_title.setText(getString(R.string.ProductCode2));
                     tv_scan_title.setEnabled(false);
                     tv_scan_title.setCompoundDrawables(null, null, null, null);
                     ed_scan_content.setText(getIntent().getStringExtra("skuCode"));
@@ -253,7 +253,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     presenter.getWMSRF_RC_QuerySkuByOwner();
                 } else if (isInit) {
-                    tv_scan_title.setText("商品编码");
+                    tv_scan_title.setText(getString(R.string.ProductCode2));
                     tv_scan_title.setEnabled(false);
                     tv_scan_title.setCompoundDrawables(null, null, null, null);
                     ed_scan_content.setText(getIntent().getStringExtra("skuCode"));
@@ -265,11 +265,11 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     presenter.getWMSRF_RC_QueryLoc();
                 } else if (isInit) {
-                    tv_scan_title.setText("库位编码");
+                    tv_scan_title.setText(getString(R.string.LocationCode));
                     scanCode = "locCode";
-                    configsList.add(new ItemEntity("库位编码", "locCode"));
-                    configsList.add(new ItemEntity("所属库区", "zoneCode"));
-                    configsList.add(new ItemEntity("库位类型", "locType"));
+                    configsList.add(new ItemEntity(getString(R.string.LocationCode), "locCode"));
+                    configsList.add(new ItemEntity(getString(R.string.WarehouseZone), "zoneCode"));
+                    configsList.add(new ItemEntity(getString(R.string.LocationType), "locType"));
                 } else {
                     resultIntent(((LocCodeModelResponseEntity) adapter.getItem(adapterPosition)).getLocCode());
                 }
@@ -281,18 +281,18 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                     presenter.getWMSRF_RC_QuerySelectBox();
                 } else if (isInit) {
                     scanCode = "code";
-                    if ("选择经手部门".equals(getActivityTitle())) {
-                        tv_scan_title.setText("部门编码");
-                        configsList.add(new ItemEntity("部门编码", "code"));
-                        configsList.add(new ItemEntity("部门名称", "name"));
-                    } else if ("选择单据类型".equals(getActivityTitle())) {
-                        tv_scan_title.setText("单据编码");
-                        configsList.add(new ItemEntity("单据编码", "code"));
-                        configsList.add(new ItemEntity("单据名称", "name"));
-                    } else if ("选择项目".equals(getActivityTitle())) {
-                        tv_scan_title.setText("项目编码");
-                        configsList.add(new ItemEntity("项目编码", "code"));
-                        configsList.add(new ItemEntity("项目名称", "name"));
+                    if (getString(R.string.SelectDepartment).equals(getActivityTitle())) {
+                        tv_scan_title.setText(getString(R.string.DepartmentCode));
+                        configsList.add(new ItemEntity(getString(R.string.DepartmentCode), "code"));
+                        configsList.add(new ItemEntity(getString(R.string.DepartmentName), "name"));
+                    } else if (getString(R.string.SelectDocumentType).equals(getActivityTitle())) {
+                        tv_scan_title.setText(getString(R.string.DocumentCode));
+                        configsList.add(new ItemEntity(getString(R.string.DocumentCode), "code"));
+                        configsList.add(new ItemEntity(getString(R.string.DocumentName), "name"));
+                    } else if (getString(R.string.SelectProject).equals(getActivityTitle())) {
+                        tv_scan_title.setText(getString(R.string.ProjectCode));
+                        configsList.add(new ItemEntity(getString(R.string.ProjectCode), "code"));
+                        configsList.add(new ItemEntity(getString(R.string.ProjectName), "name"));
                     }
                 } else {
                     resultIntent("rfSeleteDetail", (RfSeleteDetailEntity) adapter.getItem(adapterPosition));
@@ -302,7 +302,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     presenter.getRfSeeDetail();
                 } else if (isInit) {
-                    tv_scan_title.setText("商品编码");
+                    tv_scan_title.setText(getString(R.string.commodityCode));
                     tv_scan_title.setEnabled(false);
                     tv_scan_title.setCompoundDrawables(null, null, null, null);
                 }
@@ -346,9 +346,9 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 break;
             case "选择收货质检细则":
                 if (isInit == null) {
-                    showMsg("调用选择收货质检细则接口");
+                    showMsg(R.string.CallSelectReceiptQualityInspectionRulesAPI);
                 } else if (isInit) {
-                    tv_scan_title.setText("质检细则代码");
+                    tv_scan_title.setText(getString(R.string.InspectionRuleCode));
                     tv_scan_title.setEnabled(false);
                     tv_scan_title.setCompoundDrawables(null, null, null, null);
                 } else {
@@ -359,7 +359,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
                 if (isInit == null) {
                     presenter.getQcQualityControlTreeParentId();
                 } else if (isInit) {
-                    tv_scan_title.setText("缺陷代码");
+                    tv_scan_title.setText(getString(R.string.DefectCode));
                     tv_scan_title.setEnabled(false);
                     tv_scan_title.setCompoundDrawables(null, null, null, null);
                 } else {
@@ -504,7 +504,7 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
 
     public void setScanContent() {
         String scan;
-        if ("选择商品编码".equals(getActivityTitle())) {
+        if (getString(R.string.SelectProductCode).equals(getActivityTitle())) {
             if (!TextUtils.isEmpty(Utils.getProductCode(ed_scan_content.getText().toString().trim()))) {
                 ed_scan_content.setText(Utils.getProductCode(ed_scan_content.getText().toString().trim()));
             }

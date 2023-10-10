@@ -122,7 +122,7 @@ public class ScanSelectGoodsListActivity extends BaseRecyclerViewActivity<ScanSe
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(ed_scan_content.getText().toString().trim())) {
-                        showMsg("请扫描或输入查询条件");
+                        showMsg(R.string.ScanOrInputQueryCriteria);
                         return false;
                     }
                     setScanContent();
@@ -136,7 +136,7 @@ public class ScanSelectGoodsListActivity extends BaseRecyclerViewActivity<ScanSe
                     @Override
                     public void accept(Object o) throws Exception {
                         if (TextUtils.isEmpty(ed_scan_content.getText().toString().trim())) {
-                            showMsg("请扫描或输入查询条件");
+                            showMsg(R.string.ScanOrInputQueryCriteria);
                             return;
                         }
                         setScanContent();
@@ -217,7 +217,7 @@ public class ScanSelectGoodsListActivity extends BaseRecyclerViewActivity<ScanSe
                             adapter.addData(item);
                         }
                     } catch (Exception e) {
-                        showMsg("输入有误，预收数请输入数字！");
+                        showMsg(R.string.InputError);
                     }
                     break;
             }

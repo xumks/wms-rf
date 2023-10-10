@@ -72,7 +72,7 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     transferByVirtualSerialNoPresent.getRfQueryMovementSerialByVt();
@@ -93,12 +93,12 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
             case R.id.btn_confirm://确认移动
                 isVirtualStatus = false;
                 if (getToLoc().isEmpty()) {
-                    showMsg("请输入目标库位");
+                    showMsg(R.string.PleaseScanOrEnterTargetLocation);
                     playErrorSoundPool();
                     return;
                 }
                 if (productList.size() == 0) {
-                    showMsg("尚未获取序列号相关信息,请输入序列号！");
+                    showMsg(R.string.SerialNumberInfoNotAvailable);
                     playErrorSoundPool();
                     return;
                 }
@@ -112,8 +112,8 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
                 if (isVirtualStatus) {
                     new SweetAlertDialog(this, SweetAlertDialog.WARNING_TYPE)
                             .setTitleText("分配库位虚拟移库是否执行？")
-                            .setCancelText("取消")
-                            .setConfirmText("确定")
+                            .setCancelText(getString(R.string.cancel))
+                            .setConfirmText(getString(R.string.confirm))
                             .showCancelButton(true)
                             .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                                 @Override
@@ -152,7 +152,7 @@ public class TransferByVirtualSerialNoActivity extends BaseActivity implements I
     @Override
     public void addProduct(TransferProductEntity productEntity) {
         productList.add(productEntity);
-        showMsg("序列号:" + productEntity.getSerialNo() + " 商品添加成功");
+        showMsg("序列号:" + productEntity.getSerialNo() +R.string.ProductAddSuccess);
         skuName.setText(productEntity.getSkuName());
         totalCount++;
         totalQty.setText(totalCount + "");

@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.TaskContSerialDetailEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -22,11 +23,11 @@ public class InventoryBySerialNoPresenter extends BasePresenter {
 
     public void confirmTracking() {
         if (TextUtils.isEmpty(iInventBySerialNoView.getCountNo())) {
-            iInventBySerialNoView.showMsg("请输入盘点单号");
+            iInventBySerialNoView.showMsg(R.string.EnterInventoryOrderNumber);
             return;
         }
         if (TextUtils.isEmpty(iInventBySerialNoView.getLocCode())) {
-            iInventBySerialNoView.showMsg("请输入库位号");
+            iInventBySerialNoView.showMsg(R.string.EnterLocationNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -41,7 +42,7 @@ public class InventoryBySerialNoPresenter extends BasePresenter {
                         if (setSerialDetailList.size() > 0) {
                             iInventBySerialNoView.nextStep();
                         } else {
-                            iInventBySerialNoView.showMsg("查询记录条数为0");
+                            iInventBySerialNoView.showMsg(R.string.NoRecordsFound);
                         }
                     }
 

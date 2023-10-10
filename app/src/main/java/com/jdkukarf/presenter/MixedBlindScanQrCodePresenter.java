@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnHeardResponseEntity;
 import com.jdkukarf.model.entity.SkuCodeEntity;
@@ -26,7 +27,7 @@ public class MixedBlindScanQrCodePresenter extends BasePresenter {
     public void getCheckSkuCode() {
 
         if(TextUtils.isEmpty(iMixedBlindScanQrCodeView.getSkuCode())){
-            iMixedBlindScanQrCodeView.showMsg("请扫描或输入商品编码!");
+            iMixedBlindScanQrCodeView.showMsg(R.string.ScanOrEnterProductCode);
             return;
         }
 //        if(TextUtils.isEmpty(iMixedBlindScanQrCodeView.getOwnerCode())){

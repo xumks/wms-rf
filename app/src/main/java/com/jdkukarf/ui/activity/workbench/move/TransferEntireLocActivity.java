@@ -59,7 +59,7 @@ public class TransferEntireLocActivity extends BaseActivity implements ITransfer
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(fmLoc.getText().toString().trim())) {
-                        showMsg("请扫描或输入源库位！");
+                        showMsg(R.string.PleaseScanOrEnterSourceLocation);
                         return false;
                     }
                     toLoc.requestFocus();
@@ -75,24 +75,24 @@ public class TransferEntireLocActivity extends BaseActivity implements ITransfer
         switch (v.getId()) {
             case R.id.btn_queryMovement://根据库位号查询商品
                 if (fmLoc.getText().toString().trim().isEmpty()) {
-                    showMsg("请扫描或输入源库位！");
+                    showMsg(R.string.PleaseScanOrEnterSourceLocation);
                     return;
                 }
                 transferEntireLocPresenter.queryMovement(true);
                 break;
             case R.id.btn_confirm://确认移动
                 if (fmLoc.getText().toString().trim().isEmpty()) {
-                    showMsg("请输入源库位");
+                    showMsg(R.string.PleaseScanOrEnterSourceLocation);
                     return;
                 }
                 if (toLoc.getText().toString().trim().isEmpty()) {
-                    showMsg("请输入目标库位");
+                    showMsg(R.string.PleaseScanOrEnterTargetLocation);
                     return;
                 }
 
                 if (null == detailEntityList || detailEntityList.size() == 0) {
                     transferEntireLocPresenter.queryMovement(false);
-                    showMsg("源库位信息中,请重新确认移动");
+                    showMsg(R.string.ConfirmSourceLocation);
                     return;
                 } else {
                     transferEntireLocPresenter.saveMovement(detailEntityList);

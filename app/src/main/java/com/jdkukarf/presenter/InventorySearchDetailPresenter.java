@@ -5,6 +5,7 @@ import android.view.View;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.OwnerDetailResponseEntity;
@@ -61,7 +62,7 @@ public class InventorySearchDetailPresenter extends BasePresenter {
                         } else if (querySkuLocInvResponse.size() == 0) {
                             iInventorySearchDetailView.setAdapterEnableLoadMore(false);
                             iInventorySearchDetailView.setSRLEnabled(true);
-                            iInventorySearchDetailView.showMsg("已经没有数据了");
+                            iInventorySearchDetailView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iInventorySearchDetailView.setSRLVisibility(View.VISIBLE);
@@ -117,7 +118,7 @@ public class InventorySearchDetailPresenter extends BasePresenter {
                         } else if (querySkuLocInvResponse.size() == 0) {
                             iInventorySearchDetailView.setAdapterEnableLoadMore(false);
                             iInventorySearchDetailView.setSRLEnabled(true);
-                            iInventorySearchDetailView.showMsg("已经没有数据了");
+                            iInventorySearchDetailView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iInventorySearchDetailView.setSRLVisibility(View.VISIBLE);

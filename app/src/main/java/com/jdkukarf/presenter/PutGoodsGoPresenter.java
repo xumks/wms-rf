@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
@@ -46,7 +47,7 @@ public class PutGoodsGoPresenter extends BasePresenter {
     public void rfQueryLoadOrder(IPutGoodsGoView iPutGoodsGoView, boolean isSerialNo, boolean isJump) {
         String palletCode = iPutGoodsGoView.getPalletCode();
         if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
-            iPutGoodsGoView.showMsg("您扫描的预约单号有误！");
+            iPutGoodsGoView.showMsg(R.string.InvalidBookingNumber);
             return;
         }
 
@@ -77,13 +78,13 @@ public class PutGoodsGoPresenter extends BasePresenter {
     public void queryTraying(IPutGoodsGoView iPutGoodsGoView, boolean isSerialNo, boolean isJump) {
         String palletCode = iPutGoodsGoView.getPalletCode();
         if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
-            iPutGoodsGoView.showMsg("您扫描的预约单号有误！");
+            iPutGoodsGoView.showMsg(R.string.InvalidBookingNumber);
             return;
         }
 
         String loadPort = iPutGoodsGoView.getLoadPort();
         if (TextUtils.isEmpty(loadPort) || loadPort ==null) {
-            iPutGoodsGoView.showMsg("您选择的装车口有误！");
+            iPutGoodsGoView.showMsg(R.string.InvalidLoadingDock);
             return;
         }
 

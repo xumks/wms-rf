@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -20,7 +21,7 @@ public class LoadingNoPrintPresenter extends BasePresenter {
 
     public void RfPrintLabelScanLogisticNo(){
         if (TextUtils.isEmpty(iLoadingNoPrintView.getLogisticNo())){
-            iLoadingNoPrintView.showMsg("请扫描或输入装载号！");
+            iLoadingNoPrintView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
 

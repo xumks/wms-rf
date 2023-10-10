@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.ReceiveGoodEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -35,7 +36,7 @@ public class ReceiveGoodsSapPresenter extends BasePresenter {
     public void queryWarehouseBill(final int code, boolean isReceive, boolean isWarehouse) {
         // 非空检查
         if (TextUtils.isEmpty(iReceiveGoodsView.getReceiveBill()) && isReceive) {
-            iReceiveGoodsView.showMsg("送货单不能为空");
+            iReceiveGoodsView.showMsg(R.string.DeliveryNoteNotEmpty);
             return;
         }
 
@@ -60,7 +61,7 @@ public class ReceiveGoodsSapPresenter extends BasePresenter {
                     protected void onCodeError(ResponseBaseBean t) {
                         super.onCodeError(t);
                         if (!TextUtils.isEmpty(t.getIsPull()) && TextUtils.equals("Y",t.getIsPull())) {
-                            iReceiveGoodsView.showMsg("请获取订单!");
+                            iReceiveGoodsView.showMsg(R.string.PleaseGetOrder);
                             iReceiveGoodsView.setGetReceiveBill(true);
                         }
                         iReceiveGoodsView.setWarehouseBill("");
@@ -75,7 +76,7 @@ public class ReceiveGoodsSapPresenter extends BasePresenter {
     public void getRfReceiveDeliveryNoteGetLogisticNo(final int code) {
 
         if (TextUtils.isEmpty(iReceiveGoodsView.getReceiveBill())) {
-            iReceiveGoodsView.showMsg("送货单不能为空");
+            iReceiveGoodsView.showMsg(R.string.DeliveryNoteNotEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();

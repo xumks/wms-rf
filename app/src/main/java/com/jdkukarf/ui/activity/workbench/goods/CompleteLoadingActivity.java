@@ -85,7 +85,7 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
 
     @Override
     public void initView() {
-        setToolBarTitle("完工装车");
+        setToolBarTitle(getString(R.string.StartLoadingAfterCompletion));
 
         //车牌号获取焦点
         getWindow().getDecorView().post(new Runnable() {
@@ -135,7 +135,7 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
                         String carNo = getCarNo();
 
                         if (TextUtils.isEmpty(carNo)) {
-                            Utils.showLongToast(getApplicationContext(), "请填写车牌号");
+                            Utils.showLongToast(getApplicationContext(), getString(R.string.PleaseEnterLicensePlate));
                             return;
                         }
 
@@ -188,13 +188,13 @@ public class CompleteLoadingActivity extends BaseActivity implements ICompleteLo
 
     // 选择调入仓库
     public void showListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入仓库", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if (itemEntityList.get(position).getCode().lastIndexOf("_") == -1) {
-                    showMsg("sap库存地点配置错误！");
+                    showMsg(R.string.SAPInventoryLocationConfigurationError);
                 } else {
                     tv_trwh.setText(itemEntityList.get(position).getTitle());
                     moveInWhCode = itemEntityList.get(position).getCode();

@@ -13,7 +13,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="固定拣货位："
+            android:text="@string/FixedPickingLocation"
             android:gravity="center_vertical"
             android:textSize="18sp"
             android:textStyle="bold"/>
@@ -39,7 +39,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="固定拣货位库存可用数："
+            android:text="@string/FixedPickingLocationInventoryAvailable"
             android:gravity="center_vertical"
             android:textSize="18sp" />
 

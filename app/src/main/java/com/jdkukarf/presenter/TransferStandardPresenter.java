@@ -2,6 +2,7 @@ package com.jdkukarf.presenter;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SaveMovementRequest;
 import com.jdkukarf.model.entity.TransferDetailEntity;
@@ -49,7 +50,7 @@ public class TransferStandardPresenter extends BasePresenter {
                             }
                             iTransferStandardView.goToSkuActivity(productList);
                         } else {
-                            iTransferStandardView.showMsg("商品查询相关数据为空！");
+                            iTransferStandardView.showMsg(R.string.ProductQueryDataEmpty);
                         }
                     }
                 });
@@ -71,7 +72,7 @@ public class TransferStandardPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iTransferStandardView.cleanData();
                         iTransferStandardView.requestFocus();
-                        iTransferStandardView.showMsg("移库成功！");
+                        iTransferStandardView.showMsg(R.string.MoveStockSuccess);
                     }
 
                 });

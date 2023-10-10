@@ -81,11 +81,11 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
     public void queryTrackNo(boolean hasFocus) {
         if (!hasFocus) {
             if (TextUtils.isEmpty(iReceiveGoodAddView.getPallet())) {
-                iReceiveGoodAddView.showMsg("识别托盘不能为空");
+                iReceiveGoodAddView.showMsg(R.string.TrayRecognitionEmpty);
                 return;
             }
             if (entity != null && TextUtils.isEmpty(entity.getAsnNo())) {
-                iReceiveGoodAddView.showMsg("入库单号不能为空");
+                iReceiveGoodAddView.showMsg(R.string.WarehouseReceiptNumberNotEmpty);
                 return;
             }
             JSONObject jsonObject = new JSONObject();
@@ -108,7 +108,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
                         @Override
                         protected void onCodeError(ResponseBaseBean t) {
                             iReceiveGoodAddView.setPallet("");
-                            iReceiveGoodAddView.showMsg("请扫描已生成托盘号的条码");
+                            iReceiveGoodAddView.showMsg(R.string.PleaseScanBarcodeOfGeneratedPallet);
                         }
                     });
 
@@ -187,7 +187,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
 
     public void judgeSkuCodeCommon() {
         if (iReceiveGoodAddView.getAdapterData().size() == 0) {
-            iReceiveGoodAddView.showMsg("序列号列表不能为空");
+            iReceiveGoodAddView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -226,7 +226,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
 
     public void addOrCollectionComfire() {
         if (iReceiveGoodAddView.getAdapterData().size() == 0) {
-            iReceiveGoodAddView.showMsg("序列号列表不能为空");
+            iReceiveGoodAddView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -262,7 +262,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
      */
     public void delComfire() {
         if (iReceiveGoodAddView.getAdapterData().size() == 0) {
-            iReceiveGoodAddView.showMsg("序列号列表不能为空");
+            iReceiveGoodAddView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
 
@@ -295,7 +295,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
     public void receiveSubmit() {
         String trackNo = entity.getAsnNo();
         if (TextUtils.isEmpty(trackNo)) {
-            iReceiveGoodAddView.showMsg("入库单号不能为空");
+            iReceiveGoodAddView.showMsg(R.string.WarehouseReceiptNumberNotEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -343,7 +343,7 @@ public class ReceiveGoodAddPresenter extends BasePresenter {
      */
     public void getScannedAndUnRcvQty(String logisticNo) {
         if (TextUtils.isEmpty(logisticNo)) {
-            iReceiveGoodAddView.showMsg("送货单号不能为空");
+            iReceiveGoodAddView.showMsg(R.string.DeliveryOrderNumberNotEmpty);
             return;
         }
 

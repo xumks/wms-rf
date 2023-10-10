@@ -134,7 +134,7 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNumber())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
 
@@ -154,7 +154,7 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
                             // 校验03是否数字类型
                             boolean goodsQuantityIsNumber = Utils.chkGoodsQuantityIsNumber(serialNum);
                             if(!goodsQuantityIsNumber) {
-                                showMsg("二维码格式错误，03需为数量");
+                                showMsg(R.string.InvalidQRCodeFormat);
                                 serialNumber.setText("");
                                 return false;
                             }
@@ -162,7 +162,7 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
                     }
 
                     if (TextUtils.isEmpty(getTrackNo()) && CODE_100 == Integer.parseInt(getIntent().getStringExtra("type"))) {
-                        showMsg("请先识别托盘！");
+                        showMsg(R.string.IdentifyPalletFirst);
                         serialNumber.setText("");
                         return false;
 
@@ -186,11 +186,11 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
         switch (v.getId()) {
             case R.id.add://序列号加入
                 if (TextUtils.isEmpty(getSerialNumber())) {
-                    showMsg("请扫描或输入序列号！");
+                    showMsg(R.string.PleaseScanOrEnterSerialNumber);
                     return;
                 }
                 if (TextUtils.isEmpty(getTrackNo()) && CODE_100 == Integer.parseInt(getIntent().getStringExtra("type"))) {
-                    showMsg("请先识别托盘！");
+                    showMsg(R.string.IdentifyPalletFirst);
                     serialNumber.setText("");
                     return;
 
@@ -202,7 +202,7 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
                         // 校验03是否数字类型
                         boolean goodsQuantityIsNumber = Utils.chkGoodsQuantityIsNumber(serialNum);
                         if(!goodsQuantityIsNumber) {
-                            showMsg("二维码格式错误，03需为数量");
+                            showMsg(R.string.InvalidQRCodeFormat);
                             serialNumber.setText("");
                             return;
                         }
@@ -229,18 +229,18 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
     public void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
 
         if (TextUtils.equals("Y", scanPallet) && TextUtils.isEmpty(getTrackNo())) {
-            showMsg("请先扫描跟踪号（托盘码）！");
+            showMsg(R.string.PleaseScanTrackingNumber);
             serialNumber.setText("");
             return;
         }
@@ -256,13 +256,13 @@ public class ReceiveGoodAddSapActivity extends BaseActivity implements IReceiveG
                     }
                 }
             }
-            showMsg("该序列号未添加到列表！");
+            showMsg(R.string.SerialNumberNotAddedToList);
             playErrorSoundPool();
         } else {
             for (Object item : adapter.getData()) {
                 if (item instanceof SerialDetailEntity) {
                     if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailEntity) item).getSerialNo())) {
-                        showMsg("该序列号已存在列表！");
+                        showMsg(R.string.SerialNumberExistsInList);
                         playErrorSoundPool();
                         return;
                     }

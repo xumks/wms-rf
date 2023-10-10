@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -19,7 +20,7 @@ public class ExceptionTaskCancelPresenter extends BasePresenter {
     public void queryTraying() {
         String serialNo = iExceptionTaskCancelView.getSerialNo();
         if (TextUtils.isEmpty(serialNo)) {
-            iExceptionTaskCancelView.showMsg("您扫描的识别托盘有误！");
+            iExceptionTaskCancelView.showMsg(R.string.ScanError);
             return;
         }
 
@@ -34,7 +35,7 @@ public class ExceptionTaskCancelPresenter extends BasePresenter {
                         iExceptionTaskCancelView.setPalletCode(JSON.parseObject(body).getString("trayCode"));
 
                         if (TextUtils.isEmpty(JSON.parseObject(body).getString("trayCode"))) {
-                            iExceptionTaskCancelView.showMsg("托盘号不能为空！");
+                            iExceptionTaskCancelView.showMsg(R.string.TrayNumberEmpty);
                             return;
                         }
                     }
@@ -50,7 +51,7 @@ public class ExceptionTaskCancelPresenter extends BasePresenter {
 
     public void getToBeCanceledTaskWork() {
         if (TextUtils.isEmpty(iExceptionTaskCancelView.getPalletCode()) && TextUtils.isEmpty(iExceptionTaskCancelView.getPrepareGoodsLocation())) {
-            iExceptionTaskCancelView.showMsg("请扫描或输入托盘码或备货库位！");
+            iExceptionTaskCancelView.showMsg(R.string.ScanOrInputTrayCode);
             return;
         }
         JSONObject jsonObject = new JSONObject();

@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.GetToBeExceHandleTaskWorkEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -23,7 +24,7 @@ public class ElevatorPortAbnormalPresenter extends BasePresenter {
     public void queryTraying() {
         String serialNo = iElevatorPortAbnormalView.getSerialNo();
         if (TextUtils.isEmpty(serialNo)) {
-            iElevatorPortAbnormalView.showMsg("您扫描的识别托盘有误！");
+            iElevatorPortAbnormalView.showMsg(R.string.ScanError);
             return;
         }
 
@@ -38,7 +39,7 @@ public class ElevatorPortAbnormalPresenter extends BasePresenter {
                         iElevatorPortAbnormalView.setPalletCode(JSON.parseObject(body).getString("trayCode"));
 
                         if (TextUtils.isEmpty(JSON.parseObject(body).getString("trayCode"))) {
-                            iElevatorPortAbnormalView.showMsg("托盘号不能为空！");
+                            iElevatorPortAbnormalView.showMsg(R.string.TrayNumberEmpty);
                             return;
                         }
 
@@ -57,7 +58,7 @@ public class ElevatorPortAbnormalPresenter extends BasePresenter {
 
     public void getToBeExceHandleTaskWork(boolean isScanSerial) {
         if (TextUtils.isEmpty(iElevatorPortAbnormalView.getPalletCode())) {
-            iElevatorPortAbnormalView.showMsg("请扫描或输入托盘码！");
+            iElevatorPortAbnormalView.showMsg(R.string.ScanOrEnterTrayCode);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -83,7 +84,7 @@ public class ElevatorPortAbnormalPresenter extends BasePresenter {
 
     public void execHandle() {
         if (null == iElevatorPortAbnormalView.getList() || iElevatorPortAbnormalView.getList().size() == 0) {
-            iElevatorPortAbnormalView.showMsg("请扫描或输入识别托盘或托盘码！");
+            iElevatorPortAbnormalView.showMsg(R.string.ScanOrEnterTrayOrTrayCode);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -96,7 +97,7 @@ public class ElevatorPortAbnormalPresenter extends BasePresenter {
                         iElevatorPortAbnormalView.setSerialNo("");
                         iElevatorPortAbnormalView.setPalletCode("");
                         iElevatorPortAbnormalView.refresh(new ArrayList<>());
-                        iElevatorPortAbnormalView.showMsg("操作成功！");
+                        iElevatorPortAbnormalView.showMsg(R.string.OperationSuccessful);
                     }
 
                 });

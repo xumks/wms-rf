@@ -48,7 +48,7 @@ public class CancelLoadVehicleDetailPresenter extends BasePresenter {
         }
 
         if (TextUtils.isEmpty(iCancelLoadVehicleDetailView.getPalletCode())) {
-            iCancelLoadVehicleDetailView.showMsg("未查询到对应的托盘号！");
+            iCancelLoadVehicleDetailView.showMsg(R.string.NoCorrespondingTrayNumberFound);
             return;
         }
 

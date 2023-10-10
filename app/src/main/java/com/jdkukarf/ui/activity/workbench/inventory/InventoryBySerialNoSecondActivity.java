@@ -89,7 +89,7 @@ public class InventoryBySerialNoSecondActivity extends BaseActivity implements I
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(serialNo.getText().toString().trim())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     inventoryBySerialNoSecondPresenter.setScanValue();
@@ -139,9 +139,9 @@ public class InventoryBySerialNoSecondActivity extends BaseActivity implements I
                             addTotalQty();
                             serialNo.setText("");
                             inventoryList.add(entity);
-                            showMsg("序列号确认成功");
+                            showMsg(R.string.SerialNumberConfirmationSuccess);
                         } else {
-                            showMsg("序列号已盘");
+                            showMsg(R.string.SerialNumberAlreadyCounted);
                         }
                         break;
                     }
@@ -152,7 +152,7 @@ public class InventoryBySerialNoSecondActivity extends BaseActivity implements I
                     }
                 }
             } else {
-                showMsg("请输入序列号");
+                showMsg(R.string.PleaseEnterSerialNumber);
             }
         }
 

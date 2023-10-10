@@ -18,7 +18,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="3dp"
             android:paddingRight="3dp"
-            android:text="托盘码："
+            android:text="@string/pallet_code"
             android:textColor="@android:color/black"
             android:textSize="@dimen/fontsize_large" />
 
@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="3dp"
             android:paddingRight="3dp"
-            android:text="托盘码："
+            android:text="@string/pallet_code"
             android:textColor="@android:color/black"
             android:textSize="@dimen/fontsize_large" />
 
@@ -62,7 +62,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="3dp"
             android:paddingRight="3dp"
-            android:text="装载号："
+            android:text="@string/transferLoadNo"
             android:textColor="@android:color/black"
             android:textSize="@dimen/fontsize_large" />
 
@@ -86,7 +86,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="3dp"
             android:paddingRight="3dp"
-            android:text="客户名称："
+            android:text="@string/CustomerName"
             android:textColor="@android:color/black"
             android:textSize="@dimen/fontsize_large" />
 
@@ -96,7 +96,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="3dp"
             android:paddingRight="3dp"
-            tools:text="温州"
+            tools:text="@string/Wenzhou"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize45" />
     </LinearLayout>
@@ -120,7 +120,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="3dp"
             android:paddingRight="3dp"
-            tools:text="本托数/本装载号总数"
+            tools:text="@string/NumberOfPallets_TotalLoadNumber"
             android:textColor="@android:color/black"
             android:textSize="@dimen/fontsize_large" />
     </LinearLayout>
@@ -134,7 +134,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="3dp"
             android:paddingRight="3dp"
-            android:text="托数："
+            android:text="@string/BatchCount"
             android:textColor="@android:color/black"
             android:textSize="@dimen/fontsize_large" />
 
@@ -144,7 +144,7 @@
             android:layout_height="wrap_content"
             android:paddingLeft="3dp"
             android:paddingRight="3dp"
-            tools:text="本装载号总托数"
+            tools:text="@string/TotalNumberOfPallets"
             android:textColor="@android:color/black"
             android:textSize="@dimen/fontsize_large" />
     </LinearLayout>
@@ -154,7 +154,7 @@
         android:layout_height="match_parent"
         android:layout_marginTop="5dp"
         android:background="@android:color/transparent"
-        android:text="用来撑起下面空白区域的"
+        android:text="@string/UsedToSupportBlankSpace"
         android:visibility="invisible"
         android:textColor="@android:color/black"
         android:textSize="20dp" />

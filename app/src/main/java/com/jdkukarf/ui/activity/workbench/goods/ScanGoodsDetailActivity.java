@@ -155,7 +155,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
                     public void accept(Object o) throws Exception {
                         if ("Y".equals(asnResponse.getIsSerial())) {
                             if (adapter.getData() == null || adapter.getData().size() == 0) {
-                                showMsg("请扫描或输入商品序列号！");
+                                showMsg(R.string.ScanOrEnterProductSerialNumber);
                                 return;
                             }
                             requestInterface();
@@ -163,16 +163,16 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
                             try {
                                 if (TextUtils.isEmpty(ed_closeNunber.getText().toString().trim()) ||
                                         Double.parseDouble(ed_closeNunber.getText().toString().trim()) == 0) {
-                                    showMsg("请输入现收数！");
+                                    showMsg(R.string.EnterReceivedQuantity);
                                     return;
                                 }
                             } catch (Exception e) {
-                                showMsg("输入有误，现收数请输入数字！");
+                                showMsg(R.string.InvalidInputReceivedQuantity);
                                 return;
                             }
                             double closeNunber = Double.parseDouble(ed_closeNunber.getText().toString().trim()) * containerValue;
                             if (closeNunber > qtyPlanEa) {
-                                showMsg("您输入的现收数大于预收数量");
+                                showMsg(R.string.ReceivedQuantityGreaterThanExpected);
                             } else {
                                 requestInterface();
                             }
@@ -186,7 +186,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
         switch (v.getId()) {
             case R.id.tv_unit:
                 if (packageConfigsList.size() == 0) {
-                    showMsg("获取包装单位数据异常！");
+                    showMsg(R.string.GetUnitDataException);
                     return;
                 }
                 showListSelectDialog(packageConfigsList, "包装单位");
@@ -198,12 +198,12 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
         try {
             if ("R".equals(asnResponse.getLotConfigs().get(4).getIsNeed()) &&
                     TextUtils.isEmpty(ed_mash.getText().toString().trim())) {
-                showMsg("请输入番号");
+                showMsg(R.string.EnterProductCode);
                 return;
             }
             if ("R".equals(asnResponse.getLotConfigs().get(5).getIsNeed()) &&
                     TextUtils.isEmpty(ed_batch.getText().toString().trim())) {
-                showMsg("请输入批号");
+                showMsg(R.string.EnterBatchNumber);
                 return;
             }
         } catch (Exception e) {
@@ -237,7 +237,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
 
     private void setAdapterData() {
         if (TextUtils.isEmpty(getSerialNo())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
         if (cb_serialRemove.isChecked()) {
@@ -250,12 +250,12 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
                     }
                 }
             }
-            showMsg("该序列号未添加到列表！");
+            showMsg(R.string.SerialNumberNotAddedToList);
         } else {
             for (Object item : adapter.getData()) {
                 if (item instanceof SerialDetailEntity) {
                     if (Utils.getSerialNum(getSerialNo()).equals(((SerialDetailEntity) item).getSerialNo())) {
-                        showMsg("该序列号已存在列表！");
+                        showMsg(R.string.SerialNumberExistsInList);
                         return;
                     }
                 }
@@ -280,7 +280,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
             return Double.parseDouble(ed_advanceWeight.getText().toString().trim());
         } catch (Exception e) {
             if (!"Y".equals(asnResponse.isSerial)) {
-                showMsg("输入有误，预收重量已设为0！");
+                showMsg(R.string.InvalidInputPreReceivedWeightSetToZero);
                 ed_advanceWeight.setText("0");
             }
             return 0;
@@ -293,7 +293,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
             return Double.parseDouble(ed_closeNunber.getText().toString().trim());
         } catch (Exception e) {
             if (!"Y".equals(asnResponse.isSerial)) {
-                showMsg("输入有误，现收数已设为0！");
+                showMsg(R.string.InvalidInputCurrentQuantitySetToZero);
                 ed_closeNunber.setText("0");
             }
             return 0;
@@ -341,7 +341,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
         }else {
             Utils.start_Activity(this, ScanGoodsActivity.class);
         }
-        showMsg("扫描商品收货成功！");
+        showMsg(R.string.ScanProductReceivedSuccessfully);
     }
 
     @Override
@@ -420,7 +420,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
                 }
             }
         } else {
-            showMsg("获取包装单位数据异常！");
+            showMsg(R.string.GetUnitDataException);
             return;
         }
 

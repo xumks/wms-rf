@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.View;
 
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CommonResponseEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -26,7 +27,7 @@ public class PackagingDispatchPresenter extends BasePresenter {
     public void getRfScanOutBillNo() {
         String outBillNo = iPackagingDispatchView.getOutBillNo();
         if (TextUtils.isEmpty(outBillNo)) {
-            iPackagingDispatchView.showMsg("出库单号不能为空！");
+            iPackagingDispatchView.showMsg(R.string.OutboundNumberCannotBeEmpty);
             return;
         }
 
@@ -65,14 +66,14 @@ public class PackagingDispatchPresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iPackagingDispatchView) {
                     @Override
                     protected void onSucceesBaseBean(String response) {
-                        iPackagingDispatchView.showMsg("拣货派单成功！");
+                        iPackagingDispatchView.showMsg(R.string.PickingDispatchSuccess);
                         iPackagingDispatchView.cleanView();
                     }
 
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {
                         super.onCodeError(t);
-                        iPackagingDispatchView.showMsg("拣货派单失败:"+t.getReturnMessage());
+                        iPackagingDispatchView.showMsg(R.string.PickingDispatchFailure+t.getReturnMessage());
                         Log.d(TAG, "调用接口失败" + t.getReturnMessage());
                         iPackagingDispatchView.enableConfirmBtn();
                     }

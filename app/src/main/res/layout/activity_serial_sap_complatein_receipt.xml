@@ -105,7 +105,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/btn_selector_blue"
                 android:clickable="false"
-                android:text="库位补打"
+                android:text="@string/LocationReprint"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />
         </LinearLayout>

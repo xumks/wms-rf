@@ -92,7 +92,7 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-                        showMsg("您扫描的识别托盘有误！");
+                        showMsg(R.string.ScanError);
                         return false;
                     }
 
@@ -109,7 +109,7 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("您扫描的托盘码有误！");
+                        showMsg(R.string.FaultyTrayCodeIdentification);
                         return false;
                     }
 
@@ -126,7 +126,7 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPrepareGoodsLocation())) {
-                        showMsg("您扫描的备货库位有误！");
+                        showMsg(R.string.IncorrectStockLocationScan);
                         return false;
                     }
 

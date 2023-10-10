@@ -16,7 +16,7 @@
         android:background="@android:color/transparent"
         android:gravity="center"
         android:padding="@dimen/dp_10"
-        android:text="顾家家居"
+        android:text="@string/GuJiaJiaJu"
         android:textColor="@android:color/black"
         android:textSize="20sp" />
 
@@ -37,7 +37,7 @@
         android:paddingBottom="5dp"
         android:textColor="@android:color/black"
         android:textSize="@dimen/fontsize_large"
-        tools:text="装载号" />
+        tools:text="@string/LoadingNumber" />
 
     <!-- 客户名称 -->
     <LinearLayout
@@ -53,7 +53,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:maxEms="2"
-            android:text="终端客户名称"
+            android:text="@string/TerminalCustomerName"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17" />
 
@@ -73,7 +73,7 @@
             android:paddingRight="3dp"
             android:textColor="@android:color/black"
             android:textSize="@dimen/fontsize_large"
-            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分开了" />
+            tools:text="@string/MedicalExpression" />
 
     </LinearLayout>
 
@@ -109,7 +109,7 @@
             android:paddingRight="3dp"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17"
-            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分" />
+            tools:text="@string/MedicalExpression" />
 
     </LinearLayout>
 
@@ -126,7 +126,7 @@
             android:layout_gravity="center"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="货号"
+            android:text="@string/ProductCode3"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17" />
 
@@ -145,7 +145,7 @@
             android:paddingRight="3dp"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17"
-            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分开了" />
+            tools:text="@string/MedicalExpression" />
 
     </LinearLayout>
 
@@ -163,7 +163,7 @@
             android:layout_weight="1"
             android:background="@android:color/transparent"
             android:gravity="center"
-            android:text="型号"
+            android:text="@string/ModelNumber"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17" />
 
@@ -182,7 +182,7 @@
             android:paddingRight="3dp"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17"
-            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分开了" />
+            tools:text="@string/MedicalExpression" />
 
     </LinearLayout>
 
@@ -199,7 +199,7 @@
             android:layout_gravity="center"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="规格"
+            android:text="@string/Specification"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17" />
 
@@ -218,7 +218,7 @@
             android:paddingRight="3dp"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17"
-            tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分开了" />
+            tools:text="@string/MedicalExpression" />
 
     </LinearLayout>
 
@@ -227,7 +227,7 @@
         android:layout_height="match_parent"
         android:layout_marginTop="5dp"
         android:background="@android:color/transparent"
-        android:text="用来撑起下面空白区域的"
+        android:text="@string/UsedToSupportBlankSpace"
         android:textColor="@android:color/black"
         android:textSize="@dimen/textsize17"
         android:visibility="invisible" />

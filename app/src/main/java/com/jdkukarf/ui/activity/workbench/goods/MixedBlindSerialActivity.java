@@ -81,17 +81,17 @@ public class MixedBlindSerialActivity extends BaseActivity implements IMixedBlin
     @Override
     protected void initView() {
         if ("serialAdd".equals(getSerialStatus())) {
-            setToolBarTitle("序列号加入");
+            setToolBarTitle(getString(R.string.num_add));
             ll_identificationPallet.setVisibility(View.VISIBLE);
         } else if ("serialDelete".equals(getSerialStatus())) {
-            setToolBarTitle("序列号删除");
-            tv_numberHit.setText("剔除数量：");
+            setToolBarTitle(getString(R.string.DeleteSerialNumber));
+            tv_numberHit.setText(getString(R.string.ExcludeQuantity));
             ll_receiptNo.setVisibility(View.GONE);
             ll_palletNo.setVisibility(View.GONE);
         } else {
-            setToolBarTitle("混合盲收");
+            setToolBarTitle(getString(R.string.MixedBlindReceive));
             cb_serialRemove.setVisibility(View.VISIBLE);
-            tv_numberHit.setText("托盘件数：");
+            tv_numberHit.setText(getString(R.string.PalletQuantity));
         }
         adapter = new Adapter_ReceiveGood_Add(this);
         mRecyclerView.setAdapter(adapter);
@@ -194,7 +194,7 @@ public class MixedBlindSerialActivity extends BaseActivity implements IMixedBlin
             }
         }, 200);
         if (TextUtils.isEmpty(getSerialNo())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
         if (cb_serialRemove.isChecked()) {
@@ -209,13 +209,13 @@ public class MixedBlindSerialActivity extends BaseActivity implements IMixedBlin
                     }
                 }
             }
-            showMsg("该序列号未添加到列表！");
+            showMsg(R.string.SerialNumberNotAddedToList);
         } else {
             for (Object item : adapter.getData()) {
                 if (item instanceof SerialDetailEntity) {
                     if (Utils.getSerialNum(getSerialNo())
                             .equals(((SerialDetailEntity) item).getSerialNo())) {
-                        showMsg("该序列号已存在列表！");
+                        showMsg(R.string.SerialNumberExistsInList);
                         return;
                     }
                 }
@@ -295,7 +295,7 @@ public class MixedBlindSerialActivity extends BaseActivity implements IMixedBlin
     @Override
     public void startMixedBlindHome() {
         Utils.start_Activity(this, MixedBlindHomeActivity.class);
-        showMsg("收货成功！");
+        showMsg(R.string.ReceiveSuccess);
     }
 
     @Override

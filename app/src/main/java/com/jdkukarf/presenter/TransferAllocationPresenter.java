@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -19,7 +20,7 @@ public class TransferAllocationPresenter extends BasePresenter {
 
     public void WMSRF_RF_CheckLogisticNo(){
         if (TextUtils.isEmpty(iTransferAllocationView.getLogisticNo())){
-            iTransferAllocationView.showMsg("请扫描或输入装载号！");
+            iTransferAllocationView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
 

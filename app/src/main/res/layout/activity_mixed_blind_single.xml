@@ -15,7 +15,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="10dp"
-            android:text="新增托盘续收"
+            android:text="@string/AddPalletReplenishment"
             android:textColor="@color/text_color_blue"
             android:textSize="16sp" />
 
@@ -80,7 +80,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="10dp"
-            android:text="已有托盘续收"
+            android:text="@string/ExistingPalletReplenishment"
             android:textColor="@color/text_color_blue"
             android:textSize="16sp" />
 

@@ -25,8 +25,6 @@ import com.jdkukarf.model.entity.TransferLoadEntity;
 import com.jdkukarf.model.util.ArithUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.TransferLoadConfirmPresenter;
-import com.jdkukarf.ui.activity.workbench.goods.CompleteLoadingActivity;
-import com.jdkukarf.ui.adapter.Adapter_CompleteLoad_Add;
 import com.jdkukarf.ui.adapter.Adapter_TransferLoad_Add;
 import com.jdkukarf.ui.adapter.Adapter_TrayInfo_Add;
 import com.jdkukarf.view.ITransferLoadConfirmView;
@@ -34,12 +32,8 @@ import com.jdkukarf.widget.CleanEditText;
 import com.jdkukarf.widget.ListSelectDialog;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -169,7 +163,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
 
         TransferLoadEntity transferLoadEntity = (TransferLoadEntity) getIntent().getSerializableExtra("inParam");
         if (transferLoadEntity == null) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             return;
         }
 
@@ -217,7 +211,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
                 }
                 SerialDetailNewEntity data = (SerialDetailNewEntity) trayInfoAdapter.getData().get(position);
                 if (data == null) {
-                    showMsg("删除失败");
+                    showMsg(R.string.DeleteFailed);
                     playErrorSoundPool();
                     return;
                 }
@@ -372,24 +366,24 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         }
 
         if (TextUtils.isEmpty(whCode) && TextUtils.isEmpty(getEdLogisticsNo())) {
-//            showMsg("请扫描或输入装载号！");
-            showMsg("请输入【装载号】或【调入仓库】");
+//            showMsg(R.string.ScanOrEnterLoadNumber);
+            showMsg(R.string.PleaseEnterLoadingNumberOrDestinationWarehouse);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(getSerialNumber()) && TextUtils.isEmpty(getTrayNo())) {
-            showMsg("请扫描或输入序列号或托盘号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumberOrPalletNumber);
             playErrorSoundPool();
             return;
         }
         if (!TextUtils.isEmpty(getSerialNumber()) && TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
 
         if (TextUtils.isEmpty(getQty().toString()) || !(getQty() instanceof Integer)) {
-            showMsg("您输入的数量有误！");
+            showMsg(R.string.InvalidQuantityEntered);
             setQty(1);
             playErrorSoundPool();
             return;
@@ -666,14 +660,14 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if (TextUtils.isEmpty(itemEntityList.get(position).getCode()) || TextUtils.isEmpty(itemEntityList.get(position).getTitle())) {
-                    showMsg("基地配置有误！");
+                    showMsg(R.string.BaseConfigurationError);
                 } else {
                     if (!baseCode.equals(itemEntityList.get(position).getCode())) {
                         tv_trbase.setText(itemEntityList.get(position).getTitle());
                         baseCode = itemEntityList.get(position).getCode();
 
                         whCode = "";
-                        tv_trwh.setText("请选择调入仓库");
+                        tv_trwh.setText(R.string.PleaseSelectTheReceivingWarehouse);
                     }
                 }
                 dialog.dismiss();
@@ -689,14 +683,14 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         }
         List<ItemEntity> itemEntityListNew = filterByBaseCode(itemEntityList);
 
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入仓库", itemEntityListNew);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse);, itemEntityListNew);
         dialog.setCanceledOnTouchOutside(false);
 
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if (itemEntityListNew.get(position).getCode().lastIndexOf("_") == -1) {
-                    showMsg("sap库存地点配置错误！");
+                    showMsg(R.string.SAPInventoryLocationConfigurationError);
                 } else {
                     tv_trwh.setText(itemEntityListNew.get(position).getTitle());
                     whCode = itemEntityListNew.get(position).getCode();

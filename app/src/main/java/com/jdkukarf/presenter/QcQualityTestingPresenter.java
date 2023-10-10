@@ -7,6 +7,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
@@ -86,7 +87,7 @@ public class QcQualityTestingPresenter extends BasePresenter {
                             GetQcQualityControlTreeParentIdEntity data = datas.get(pos);
                             itemEntities.add(new ItemEntity(data.getQualityControlTreeId() + "", data.getQualityControlTreeName(), data.getCoding()));
                         }
-                        iQcQualityTestingView.showListSelectDialog(itemEntities, "质检类型");
+                        iQcQualityTestingView.showListSelectDialog(itemEntities, iQcQualityTestingView.getMsg(R.string.QualityInspectionType));
                     }
 
                     @Override
@@ -148,10 +149,10 @@ public class QcQualityTestingPresenter extends BasePresenter {
 
                         switch (key) {
                             case "QC_RESULT"://质检结果
-                                iQcQualityTestingView.showListSelectDialog(itemEntities, "质检结果");
+                                iQcQualityTestingView.showListSelectDialog(itemEntities, iQcQualityTestingView.getMsg(R.string.QualityInspectionResult));
                                 break;
                             case "RESPONSIBLE"://不良责任方
-                                iQcQualityTestingView.showListSelectDialog(itemEntities, "不良责任方");
+                                iQcQualityTestingView.showListSelectDialog(itemEntities, iQcQualityTestingView.getMsg(R.string.DefectiveParty));
                                 break;
 
                         }
@@ -174,7 +175,7 @@ public class QcQualityTestingPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iQcQualityTestingView.cleanDatas();
-                        iQcQualityTestingView.showMsg("操作成功！");
+                        iQcQualityTestingView.showMsg(R.string.OperationSuccessful);
                     }
 
                 });

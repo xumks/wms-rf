@@ -19,7 +19,7 @@ public class Constants {
     public static final String VERSION = "version";
     public static final String LANGUAGE_CODE = "languageCode";
 
-    // 系统语言 英语：en  中文：zh
+    // 系统语言 英语：en  中文：zh  越南语: vi
     public static String SYSTEM_LANGUAGE = "zh";
 
     /**
@@ -28,10 +28,21 @@ public class Constants {
     public static class SystemLanguage {
         public static final String ZH = "zh_CN";
         public static final String EN = "en_US";
+        public static final String VI = "vi_VN";
     }
 
     public static String getSystemLanguage() {
-        return SYSTEM_LANGUAGE == "en" ? SystemLanguage.EN : SystemLanguage.ZH;
+        if (SYSTEM_LANGUAGE == "en") {
+            return SystemLanguage.EN;
+        }
+        if (SYSTEM_LANGUAGE == "zh") {
+            return SystemLanguage.ZH;
+        }
+        if (SYSTEM_LANGUAGE == "vi") {
+            return SystemLanguage.VI;
+        }
+
+        return SystemLanguage.ZH;
     }
 
     //主页item

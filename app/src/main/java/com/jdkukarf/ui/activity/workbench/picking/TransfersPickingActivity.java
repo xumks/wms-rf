@@ -190,12 +190,12 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if (TextUtils.isEmpty(itemEntityList.get(position).getId())) {
-                    showMsg("获取基地列表数据错误");
+                    showMsg(R.string.ErrorRetrievingBaseListData);
                 } else {
                     tv_trbase.setText(itemEntityList.get(position).getTitle());
                     orgId = itemEntityList.get(position).getId();
                     tv_trwh.setText("");
-                    tv_trwh.setHint("请选择调入仓库");
+                    tv_trwh.setHint(R.string.PleaseSelectTheReceivingWarehouse);
                     moveInWhCode = "";
                     whId = "";
                 }
@@ -231,13 +231,13 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
                 }
             }
         }
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入仓库", showList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse);, showList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                 if (showList.get(position).getCode().lastIndexOf("_") == -1) {
-                    showMsg("sap库存地点配置错误！");
+                    showMsg(R.string.SAPInventoryLocationConfigurationError);
                 } else {
                     tv_trwh.setText(showList.get(position).getTitle());
                     moveInWhCode = showList.get(position).getCode();
@@ -279,12 +279,12 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
         int returnCode = jsonObject.getInteger("returnCode");
         List<SerialDetailRequest> detailArray = JSON.parseArray(serialDetail, SerialDetailRequest.class);
         if (returnCode!=0){
-            showMsg("请求失败！");
+            showMsg(R.string.RequestFailed);
             playErrorSoundPool();
             return;
         }
         if (detailArray.size()<1){
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             playErrorSoundPool();
             return;
         }
@@ -305,7 +305,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
             pickedNum.setText(num+"");//更新已扫描数量
             serialNumber.clearFocus();
             serialNumber.requestFocus();
-            showMsg("拣货成功！");
+            showMsg(R.string.PickSucceeded);
         }else{
             pickingNumber.setText(Utils.getGoodsQuantity(getSerialNumber()).intValue() + "");
             pickingNumber.setEnabled(true);

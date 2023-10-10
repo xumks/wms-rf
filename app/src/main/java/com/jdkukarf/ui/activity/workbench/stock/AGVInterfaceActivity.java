@@ -190,7 +190,7 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-                        showMsg("您扫描的识别托盘有误！");
+                        showMsg(R.string.ScanError);
                         focus(etSerialNo);
                         return false;
                     }
@@ -207,7 +207,7 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-//                        showMsg("您扫描的识别托盘有误！");
+//                        showMsg(R.string.ScanError);
 //                        return false;
                     }
 
@@ -224,7 +224,7 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("您扫描的托盘码有误！");
+                        showMsg(R.string.FaultyTrayCodeIdentification);
                         return false;
                     }
                     etInterCode.requestFocus();
@@ -239,7 +239,7 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getTargetLocation())) {
-                        showMsg("您扫描的目标库位有误！");
+                        showMsg(R.string.ScannedLocationError);
                         return false;
                     }
                     etRecommendLocation.requestFocus();

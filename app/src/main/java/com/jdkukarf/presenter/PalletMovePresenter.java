@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.QueryTrayingResponseEntity;
 import com.jdkukarf.model.util.Utils;
@@ -25,17 +26,17 @@ public class PalletMovePresenter extends BasePresenter {
 
     public void updateLocStock() {
         if (TextUtils.isEmpty(iPalletMoveView.getPalletCode())) {
-            iPalletMoveView.showMsg("未查询到对应的托盘码！");
+            iPalletMoveView.showMsg(R.string.NotFoundPaletteCode);
             return;
         }
 
         if (!TextUtils.equals(tracyCodeByRequest, iPalletMoveView.getPalletCode())) {
-            iPalletMoveView.showMsg("请输入或扫描识别托盘与托盘码有误！");
+            iPalletMoveView.showMsg(R.string.IncorrectTrayOrTrayCode);
             return;
         }
 
         if (TextUtils.isEmpty(iPalletMoveView.getTargetLocation())) {
-            iPalletMoveView.showMsg("请输入或扫描目标库位！");
+            iPalletMoveView.showMsg(R.string.EnterOrScanTargetLocation);
             return;
         }
 
@@ -50,7 +51,7 @@ public class PalletMovePresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iPalletMoveView.cleanData();
                         iPalletMoveView.requestFocus();
-                        iPalletMoveView.showMsg("移动成功！");
+                        iPalletMoveView.showMsg(R.string.SuccessfulTransfer);
                     }
 
                 });
@@ -60,12 +61,12 @@ public class PalletMovePresenter extends BasePresenter {
     public void queryTraying(String palletCode, boolean isSerialNo, boolean isJump) {
         String serialNo = iPalletMoveView.getSerialNo();
         if (TextUtils.isEmpty(serialNo) && isSerialNo) {
-            iPalletMoveView.showMsg("您扫描的识别托盘有误！");
+            iPalletMoveView.showMsg(R.string.ScanError);
             return;
         }
 
         if (TextUtils.isEmpty(palletCode) && !isSerialNo) {
-            iPalletMoveView.showMsg("您扫描的托盘码有误！");
+            iPalletMoveView.showMsg(R.string.FaultyTrayCodeIdentification);
             return;
         }
 
@@ -81,7 +82,7 @@ public class PalletMovePresenter extends BasePresenter {
                         iPalletMoveView.setPalletCode(tracyCodeByRequest);
 
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
-                            iPalletMoveView.showMsg("托盘码不能为空！");
+                            iPalletMoveView.showMsg(R.string.Traycodecannotbeempty);
                             return;
                         }
 

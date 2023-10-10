@@ -102,8 +102,8 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
     protected void initData() {
         caseJoinPresenter = new CaseJoinPresenter(this);
 
-        sizeOfList.add(new ItemEntity("小件", "SOLID"));
-        sizeOfList.add(new ItemEntity("大件", "LIQUID"));
+        sizeOfList.add(new ItemEntity(getString(R.string.SmallItem), "SOLID"));
+        sizeOfList.add(new ItemEntity(getString(R.string.LargeItem), "LIQUID"));
 
         body = getIntent().getStringExtra("body");
         try {
@@ -121,7 +121,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 splitAndSort();
             }
         } catch (Exception e) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             finish();
         }
     }
@@ -155,8 +155,8 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                     @Override
                     public void accept(Object o) throws Exception {
                         if(TextUtils.isEmpty(getSerialNumber())){
-                            showMsg("请输入箱号！");
-                            tv_sizeOf.setText("请选择");
+                            showMsg(R.string.PleaseEnterContainerNumber);
+                            tv_sizeOf.setText(getString(R.string.selectPlease));
                             return;
                         }
                         showListSelectDialog();
@@ -175,25 +175,25 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 break;
             case R.id.btn_confirm://确认
                 if (adapter.getData().size() == 0) {
-                    showMsg("请先扫描箱号！");
+                    showMsg(R.string.PleaseScanContainerFirst);
                     return;
                 }
-                if ("请选择".equals(tv_sizeOf.getText().toString().trim())) {
-                    showMsg("请选择大小件！");
+                if (getString(R.string.selectPlease).equals(tv_sizeOf.getText().toString().trim())) {
+                    showMsg(R.string.PleaseSelectSize);
                     return;
                 }
                 caseJoinPresenter.getRfCreatePreReceive();
                 break;
             case R.id.btn_view://查看
                 Utils.start_Activity(this, CaseJoinAndPackagingActivity.class,
-                        Utils.getBasicNameValuePair("title", "箱号查看"),
+                        Utils.getBasicNameValuePair("title", getString(R.string.ViewContainer)),
                         Utils.getBasicNameValuePair("item", JSON.toJSONString(advAsndetails)));
                 break;
         }
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "大小件", sizeOfList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.the_size_of), sizeOfList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -211,18 +211,18 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
     }
 
     private void changeCommodityNumber() {
-        if ("请选择".equals(tv_sizeOf.getText().toString().trim())) {
-            showMsg("请选择大小件！");
+        if (getString(R.string.selectPlease).equals(tv_sizeOf.getText().toString().trim())) {
+            showMsg(R.string.PleaseSelectSize);
             return;
         }
         if (TextUtils.isEmpty(getCommodityNumber())) {
-            showMsg("请输入商品数量！");
+            showMsg(R.string.please_enter_quantity);
             return;
         }
         try {
             Double.parseDouble(getCommodityNumber());
         } catch (Exception e) {
-            showMsg("商品数量输入有误！");
+            showMsg(R.string.QuantityInputError);
             return;
         }
         advAsndetailsEntity = null;
@@ -239,7 +239,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 goodsQuantity = Double.parseDouble(getCommodityNumber());
             } else {
                 addSplitAdapter(item);
-                showMsg("您输入的商品数量超过箱号中的商品数量！");
+                showMsg(R.string.quantityExceedsBoxError);
                 return;
             }
             if (goodsQuantity == item.getQty()) {
@@ -250,9 +250,9 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                 addSplitAdapter(item);
             }
             requestFocus();
-            showMsg("数量修改完成！");
+            showMsg(R.string.quantityModificationComplete);
         } else {
-            showMsg("数量确认的箱号有误！");
+            showMsg(R.string.quantityConfirmationBoxError);
         }
     }
 
@@ -260,22 +260,22 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
     public void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入箱号！");
+            showMsg(R.string.scanOrEnterBoxNumberFirst);
             playErrorSoundPool();
             return;
         }
         try {
             if (!TextUtils.isEmpty(getCommodityNumber()) && !cb_serialRemove.isChecked() &&
                     goodsQuantity != Double.parseDouble(getCommodityNumber())) {
-                showMsg("请先点击数量确认按钮！");
+                showMsg(R.string.clickQuantityConfirmationButtonFirst);
                 return;
             }
         } catch (Exception e) {
-            showMsg("商品数量输入有误！");
+            showMsg(R.string.QuantityInputError);
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的箱号有误！");
+            showMsg(R.string.incorrectBoxNumberEntered);
             playErrorSoundPool();
             return;
         }
@@ -293,25 +293,25 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                     }
                 }
             }
-            showMsg("该箱号未添加到列表！");
+            showMsg(R.string.BoxNumberNotAddedToList);
             playErrorSoundPool();
         } else {
             //倒叙查找，因为拆分的商品放在列表的最末端
             for (int i = advAsndetails.size() - 1; i >= 0; i--) {
                 AdvAsndetailsEntity item = advAsndetails.get(i);
                 if (getSerialNumber().equals(item.getQcCode())) {
-                    showMsg("该箱号已存在列表！");
+                    showMsg(R.string.BoxNumberAlreadyExistsInList);
                     playErrorSoundPool();
                     return;
                 }
                 //箱号为空，并且商品编码相同
                 if (TextUtils.isEmpty(item.getQcCode()) && Utils.getProductCode(getSerialNumber()).equals(item.getSkuCode())) {
                     if("SOLID".equals(item.getFormCode())){
-                        tv_sizeOf.setText("小件");
+                        tv_sizeOf.setText(getString(R.string.SmallItem));
                     }else if("LIQUID".equals(item.getFormCode())){
-                        tv_sizeOf.setText("大件");
+                        tv_sizeOf.setText(getString(R.string.LargeItem));
                     }else {
-                        tv_sizeOf.setText("请选择");
+                        tv_sizeOf.setText(getString(R.string.selectPlease));
                     }
                     goodsQuantity = Utils.getGoodsQuantity(getSerialNumber());
                     if (goodsQuantity == item.getQty()) {
@@ -325,14 +325,14 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
                         setCommodityNumber();
                         return;
                     } else {
-                        tv_sizeOf.setText("请选择");
-                        showMsg("扫描的数量超出商品的数量！");
+                        tv_sizeOf.setText(getString(R.string.selectPlease));
+                        showMsg(R.string.ScannedQuantityExceedsProductQuantity);
                         playErrorSoundPool();
                         return;
                     }
                 }
             }
-            showMsg("您扫描的箱号不存在！");
+            showMsg(R.string.ScannedBoxNumberDoesNotExist);
             playErrorSoundPool();
         }
     }
@@ -371,7 +371,7 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
 
     private void deleteAdapterData(Double goodsQuantity, AdvAsndetailsEntity entity, int position) {
         if (entity == null) {
-            showMsg("获取商品异常！");
+            showMsg(R.string.GetProductException);
             return;
         }
         entity.setQcCode("");
@@ -480,8 +480,8 @@ public class CaseJoinActivity extends BaseActivity implements ICaseJoinView {
     @Override
     public void caseJoinSuccessfully() {
         Utils.start_Activity(this, ReceivableInAdvanceActivity.class,
-                Utils.getBasicNameValuePair("title", "预收"));
-        showMsg("预收扫描成功！");
+                Utils.getBasicNameValuePair("title", getString(R.string.AdvancePayment)));
+        showMsg(R.string.PreScanSuccess);
     }
 
 }

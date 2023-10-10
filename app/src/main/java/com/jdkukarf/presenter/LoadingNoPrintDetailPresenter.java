@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.RfPrintLabelScanSerialNumberEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -19,7 +20,7 @@ public class LoadingNoPrintDetailPresenter extends BasePresenter {
 
     public void RfPrintLabelScanSerialNumber(){
         if (TextUtils.isEmpty(iLoadingNoPrintDetailView.getBarcode())){
-            iLoadingNoPrintDetailView.showMsg("请扫描或输入条码！");
+            iLoadingNoPrintDetailView.showMsg(R.string.ScanOrEnterBarcode);
             return;
         }
 
@@ -55,7 +56,7 @@ public class LoadingNoPrintDetailPresenter extends BasePresenter {
 
     public void RfPrintLabelScanLogisticNo(){
         if (TextUtils.isEmpty(iLoadingNoPrintDetailView.getLoadingNo())){
-            iLoadingNoPrintDetailView.showMsg("请扫描或输入装载号！");
+            iLoadingNoPrintDetailView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
 

@@ -92,7 +92,7 @@ public class ReceivableInAdvanceActivity extends BaseActivity implements IReceiv
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     receiptNoRequestFocus();
                     if (TextUtils.isEmpty(getDeliveryNo())) {
-                        showMsg("请扫描或输入送货单！");
+                        showMsg(R.string.ScanOrInputDeliveryNote);
                         return false;
                     }
                     if (isReceivableInAdvance()) {//预收
@@ -111,7 +111,7 @@ public class ReceivableInAdvanceActivity extends BaseActivity implements IReceiv
                     @Override
                     public void accept(Object o) throws Exception {
                         if (TextUtils.isEmpty(getDeliveryNo())) {
-                            showMsg("请扫描或输入送货单！");
+                            showMsg(R.string.ScanOrInputDeliveryNote);
                             return;
                         }
                         isRefuse = false;
@@ -128,7 +128,7 @@ public class ReceivableInAdvanceActivity extends BaseActivity implements IReceiv
                     @Override
                     public void accept(Object o) throws Exception {
                         if (TextUtils.isEmpty(getDeliveryNo())) {
-                            showMsg("请扫描或输入送货单！");
+                            showMsg(R.string.ScanOrInputDeliveryNote);
                             return;
                         }
                         isRefuse = true;
@@ -210,7 +210,7 @@ public class ReceivableInAdvanceActivity extends BaseActivity implements IReceiv
         List<AdvAsndetailsEntity> advAsndetails = JSON.parseArray(
                 JSON.parseObject(body).getString("advAsndetailsResponses"), AdvAsndetailsEntity.class);
         if (advAsndetails.size() == 0) {
-            showMsg("预收商品为空！");
+            showMsg(R.string.EmptyAdvancePaymentProducts);
             return;
         } else if (isRefuse) {
             startActivity(body, RefuseActivity.class);
