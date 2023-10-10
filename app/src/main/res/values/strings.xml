@@ -1127,4 +1127,26 @@
     <string name="ProjectCode3">项目编码：</string>
     <string name="TransferStatus3">移库状态：正常</string>
     <string name="TransferStatus4">移库状态：虚拟</string>
+    <string name="SerialNumberOnShelf3">序列号上架</string>
+    <string name="Loading3">装车</string>
+    <string name="ScanGoodsReceiptFromDeliveryNote">送货单扫描商品收货</string>
+    <string name="ReceiveWithDeliveryNoteSN">送货单序列号收货</string>
+
+
+    <string name="ReturnToWarehouseWithPalletizing">组托回库</string>
+    <string name="PickingForTransfer">调拨拣货</string>
+    <string name="StockLabel">备货标签</string>
+    <string name="Shelfing">上架</string>
+    <string name="Picking">拣货</string>
+    <string name="Shipping">发货</string>
+    <string name="Moving">移动</string>
+    <string name="Inventory">盘点</string>
+    <string name="Replenishment">补货</string>
+    <string name="Allocation">分配</string>
+    <string name="Stocking">备货</string>
+    <string name="QualityCheck">质检</string>
+    <string name="Receipt">收货</string>
+    <string name="StockTransfer">备货移库</string>
+    <string name="AGVHandover">AGV交接</string>
+    <string name="SelectWarehouse3">选择仓库</string>
 </resources>
