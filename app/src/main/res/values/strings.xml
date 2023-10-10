@@ -1101,6 +1101,7 @@
     <string name="CarrierName">承运商名称</string>
     <string name="InspectionRuleCode">质检细则代码</string>
     <string name="PleaseSelectProduct">请选择商品！</string>
+    <string name="IsEmptyEnterPrinterPairingSettings">列表空是否进入设置配对打印机？</string>
 
 
 </resources>
