@@ -118,7 +118,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setAdapter(adapter);
 
-        if ("打包".equals(getToolBarTitle())) {
+        if (getString(R.string.packaging).equals(getToolBarTitle())) {
             ll_cartonNo.setVisibility(View.GONE);
             ll_loadingNo.setVisibility(View.VISIBLE);
             ll_packaging.setVisibility(View.VISIBLE);
@@ -136,7 +136,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
             tv_loadingNo.setText(getIntent().getStringExtra("logisticNo"));
             String body = getIntent().getStringExtra("body");
             soNo = JSON.parseObject(body).getString("soNo");
-            if ("打包".equals(getToolBarTitle())) {
+            if (getString(R.string.packaging).equals(getToolBarTitle())) {
                 consigneeCode = JSON.parseObject(body).getString("consigneeCode");
                 setTraceId(getIntent().getStringExtra("traceId"));
                 advAsndetails = JSON.parseArray(JSON.parseObject(body).

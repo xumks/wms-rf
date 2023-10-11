@@ -46,7 +46,7 @@ public class MyPwdActivity extends BaseActivity implements IBaseNetView {
 
     @Override
     protected void initView() {
-        setToolBarTitle("修改密码");
+        setToolBarTitle(getString(R.string.ChangePassword));
     }
 
     @Override

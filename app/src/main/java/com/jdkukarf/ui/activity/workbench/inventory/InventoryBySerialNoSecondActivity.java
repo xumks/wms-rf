@@ -57,10 +57,10 @@ public class InventoryBySerialNoSecondActivity extends BaseActivity implements I
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号盘点");
+        setToolBarTitle(getString(R.string.SerialNumberInventory));
         toolBarRight = getToolBarRight();
         toolBarRight.setVisibility(View.VISIBLE);
-        toolBarRight.setText("查看");
+        toolBarRight.setText(getString(R.string.toView));
     }
 
     @Override

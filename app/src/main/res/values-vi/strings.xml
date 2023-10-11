@@ -1151,5 +1151,8 @@
     <string name="PackedQuantity">打包数量：</string>
 
 
+    <string name="PleaseSelectBase4">请先选择调入基地</string>
+
+
 
 </resources>

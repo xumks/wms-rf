@@ -193,7 +193,7 @@ public class ExceptionTaskActivity extends BaseActivity implements IExceptionTas
 
     @Override
     protected void initView() {
-        setToolBarTitle("AGV过度区异常件");
+        setToolBarTitle(getString(R.string.AGVTransitionZoneException));
 
         if(App.isDebug)
         {

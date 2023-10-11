@@ -19,15 +19,15 @@ public class Adapter_NumberPickingSelectListItem extends BaseQuickAdapter<Serial
     @Override
     protected void convert(BaseViewHolder helper, SerialDetailRequest item) {
         helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.ProductNumber) + item.getDef4() + "/" + item.getSkuCode());
-        helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">序列号：</font>" +
+        helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.serialNo)+"</font>" +
                 (TextUtils.isEmpty(item.getSerialNo())?item.getParentSerialNo():item.getSerialNo())));
-        helper.setText(R.id.textView01, Html.fromHtml("<font color=\"#999999\">商品名称：</font>" +
+        helper.setText(R.id.textView01, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.commodityName)+"</font>" +
                 item.getSkuName()));
-        helper.setText(R.id.textView1, Html.fromHtml("<font color=\"#999999\">番号：</font>" +
+        helper.setText(R.id.textView1, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.IDNumber)+"</font>" +
                 (item.getLotAtt05() == null ? "" : item.getLotAtt05())));
-        helper.setText(R.id.textView2, Html.fromHtml("<font color=\"#999999\">库位：</font>" +
+        helper.setText(R.id.textView2, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.location)+"</font>" +
                 item.getLocCode()));
-        helper.setText(R.id.textView3, Html.fromHtml("<font color=\"#999999\">数量：</font>" +
+        helper.setText(R.id.textView3, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.num)+"</font>" +
                 item.getQtyUnpkEa()));
         setItemCardView(helper);
     }

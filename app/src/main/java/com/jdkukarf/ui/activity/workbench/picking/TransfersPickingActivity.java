@@ -209,7 +209,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
     // 选择调入仓库
     public void showListSelectWhDialog(final List<ItemEntity> itemEntityList) {
         if (orgId == "") {
-            showMsg("请先选择调入基地");
+            showMsg(R.string.PleaseSelectBase4);
             playErrorSoundPool();
             return;
         }

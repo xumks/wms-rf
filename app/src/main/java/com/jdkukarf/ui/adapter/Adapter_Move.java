@@ -75,7 +75,7 @@ public class Adapter_Move extends BaseQuickAdapter<Object, BaseViewHolder> {
             }
         } else if (item instanceof SkuDetailsEntity) {
             helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.commodityCode) + ((SkuDetailsEntity) item).getCode());
-            helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">商品名称：</font>" +
+            helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.commodityName)+"</font>" +
                     ((SkuDetailsEntity) item).getName()));
 
             helper.addOnClickListener(R.id.carview);
@@ -85,9 +85,9 @@ public class Adapter_Move extends BaseQuickAdapter<Object, BaseViewHolder> {
             helper.setGone(R.id.textView1, true);
 
             helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.commodityCode) + ((SkuDetailResponseEntity) item).getSkuCode());
-            helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">货主：</font>" +
+            helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.Owner2)+"</font>" +
                     ((SkuDetailResponseEntity) item).getOwnerName()));
-            helper.setText(R.id.textView1, Html.fromHtml("<font color=\"#999999\">数量：</font>" +
+            helper.setText(R.id.textView1, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.num)+"</font>" +
                     ((SkuDetailResponseEntity) item).getQty()));
 
             helper.addOnClickListener(R.id.remove);

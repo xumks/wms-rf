@@ -78,7 +78,7 @@ public class TransferEntireLocDetailActivity extends BaseActivity {
                         getString(R.string.MovementPendingQuantity) + entity.getQtyMvOut()
                 };
                 new AlertDialog.Builder(TransferEntireLocDetailActivity.this)
-                        .setTitle("更多信息")
+                        .setTitle(getString(R.string.MoreInformation))
                         .setItems(strArray, new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {

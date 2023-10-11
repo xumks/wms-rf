@@ -189,7 +189,7 @@ public class ScanGoodsDetailActivity extends BaseActivity implements IScanGoodsD
                     showMsg(R.string.GetUnitDataException);
                     return;
                 }
-                showListSelectDialog(packageConfigsList, "包装单位");
+                showListSelectDialog(packageConfigsList, getString(R.string.PackagingUnit));
                 break;
         }
     }
