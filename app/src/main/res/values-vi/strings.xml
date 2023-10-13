@@ -1135,7 +1135,66 @@
     <string name="Receipt">收货</string>
     <string name="StockTransfer">备货移库</string>
     <string name="AGVHandover">AGV交接</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <string name="SelectWarehouse3">选择仓库</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <string name="SupplierName4">供应商名称：</string>
     <string name="CarrierName4">承运商名称：</string>
