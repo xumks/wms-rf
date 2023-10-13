@@ -103,19 +103,21 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
     public void getWMSRF_RC_QuerySupplier() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("ownerCode", iNoSingleBlindSelectView.getReceiptNo());
-        switch (iNoSingleBlindSelectView.getActivityTitle()) {
-            case "选择货主":
-                jsonObject.put("role", "OWNER");
-                jsonObject.put("isSubsupplier", "N");
-                break;
-            case "选择供应商":
-                jsonObject.put("isSubsupplier", "Y");
-                break;
-            case "选择承运商":
-                jsonObject.put("role", "CARRIER");
-                jsonObject.put("isSubsupplier", "N");
-                break;
+
+        if (iNoSingleBlindSelectView.getMsg(R.string.SelectShipper).equals(iNoSingleBlindSelectView.getActivityTitle())) {
+            jsonObject.put("role", "OWNER");
+            jsonObject.put("isSubsupplier", "N");
         }
+
+        if (iNoSingleBlindSelectView.getMsg(R.string.SelectSupplier).equals(iNoSingleBlindSelectView.getActivityTitle())) {
+            jsonObject.put("isSubsupplier", "Y");
+        }
+        if (iNoSingleBlindSelectView.getMsg(R.string.SelectCarrier).equals(iNoSingleBlindSelectView.getActivityTitle())) {
+            jsonObject.put("role", "CARRIER");
+            jsonObject.put("isSubsupplier", "N");
+        }
+
+
 
 
         HttpRequest.postString(ApiServer.WMSRF_RC_QuerySupplier, jsonObject)
@@ -316,8 +318,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
     public void getWMSRF_RC_QuerySelectBox() {
 
         JSONObject jsonObject = new JSONObject();
-        switch (iNoSingleBlindSelectView.getActivityTitle()) {
-            case "选择经手部门":
+            if(iNoSingleBlindSelectView.getMsg(R.string.SelectDepartment).equals(iNoSingleBlindSelectView.getActivityTitle())){
                 jsonObject.put("type", "SYS_WM_ASNDEPARTMENT");
                 if (!TextUtils.isEmpty(iNoSingleBlindSelectView.getAsnType())) {
                     jsonObject.put("orderType", iNoSingleBlindSelectView.getAsnType());
@@ -325,8 +326,9 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                 if (!TextUtils.isEmpty(iNoSingleBlindSelectView.getOrderType())) {
                     jsonObject.put("orderType", iNoSingleBlindSelectView.getOrderType());
                 }
-                break;
-            case "选择单据类型":
+            }
+
+            if (iNoSingleBlindSelectView.getMsg(R.string.SelectDocumentType).equals(iNoSingleBlindSelectView.getActivityTitle())){
                 jsonObject.put("type", "SYS_WM_ASNDEF8");
                 if ("AI".equals(iNoSingleBlindSelectView.getAsnType())) {
                     jsonObject.put("asnType", "DR");
@@ -341,11 +343,14 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                     jsonObject.put("asnType", "ZF");
                     jsonObject.put("orderType", iNoSingleBlindSelectView.getOrderType());
                 }
-                break;
-            case "选择项目":
+            }
+
+            if (iNoSingleBlindSelectView.getMsg(R.string.SelectProject).equals(iNoSingleBlindSelectView.getActivityTitle())){
                 jsonObject.put("type", "SYS_WM_ASNDEF7");
-                break;
-        }
+            }
+
+
+
 
         HttpRequest.postString(ApiServer.WMSRF_RC_QuerySelectBox, jsonObject)
                 .subscribe(new BaseObserver<String>(iNoSingleBlindSelectView) {

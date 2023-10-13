@@ -92,29 +92,52 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
 
     @Override
     protected BaseQuickAdapter getAdapter() {
-        switch (getIntent().getStringExtra("title")) {
-            case "选择入库单":
-            case "选择货主":
-            case "选择供应商":
-            case "选择承运商":
-            case "选择库位":
-            case "选择经手部门":
-            case "选择单据类型":
-            case "选择项目":
-            case "查询料号":
-            case "选择托盘号":
-            case "选择调入货主":
-            case "选择调入仓库":
-            case "选择成本中心":
-                return new Adapter_GoodsSelectListItem(R.layout.item_blind_select, this);
-            case "选择收货质检细则":
-            case "质检细则":
-                return new Adapter_GoodsSelectListItem(R.layout.item_blind_select2, this);
-            default:
-                return new Adapter_GoodsSelectListItem(R.layout.item_goods_list, this);
-        }
+//        switch (getIntent().getStringExtra("title")) {
+//            case "选择入库单":
+//            case "选择货主":
+//            case "选择供应商":
+//            case "选择承运商":
+//            case "选择库位":
+//            case "选择经手部门":
+//            case "选择单据类型":
+//            case "选择项目":
+//            case "查询料号":
+//            case "选择托盘号":
+//            case "选择调入货主":
+//            case "选择调入仓库":
+//            case "选择成本中心":
+        if (getString(R.string.SelectReceiptNote).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectOwner).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectSupplier).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectCarrier).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectLocation).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectDepartment).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectDocumentType).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectProject).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.queryMaterialsIssue).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectPalletNumber).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectTransferInOwner).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.SelectInboundWarehouse).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.CostCenterSelection).equals(getIntent().getStringExtra("title"))
+        ) {
+            return new Adapter_GoodsSelectListItem(R.layout.item_blind_select, this);
 
+        }
+//            case "选择收货质检细则":
+//            case "质检细则":
+        else if (getString(R.string.SelectReceiptQualityInspectionRules).equals(getIntent().getStringExtra("title"))
+                || getString(R.string.QualityInspectionRules).equals(getIntent().getStringExtra("title"))) {
+            return new Adapter_GoodsSelectListItem(R.layout.item_blind_select2, this);
+
+        }
+//            default:
+        else {
+            return new Adapter_GoodsSelectListItem(R.layout.item_goods_list, this);
+
+        }
     }
+
+//    }
 
     @Override
     protected int initContentView() {
@@ -200,173 +223,204 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
     }
 
     public void initAndClick(Boolean isInit) {
-        switch (getActivityTitle()) {
-            case "选择入库单":
-                if (isInit == null) {
-                    presenter.getWMSRF_QueryAsnHeader();
-                } else if (isInit) {
-                    tv_scan_title.setText(getString(R.string.InboundOrderNumber));
-                    tv_scan_title.setEnabled(false);
-                    tv_scan_title.setCompoundDrawables(null, null, null, null);
-                } else {
-                    Utils.start_Activity(NoSingleBlindSelectActivity.this, NoSingleBlindDetailActivity.class,
-                            "item", (AsnHeardResponseEntity) adapter.getItem(adapterPosition));
-                }
-                break;
-            case "选择货主":
-            case "选择供应商":
-            case "选择承运商":
-                if (isInit == null) {
-                    presenter.getWMSRF_RC_QuerySupplier();
-                } else if (isInit) {
-                    if (getString(R.string.SelectShipper).equals(getActivityTitle())) {
-                        tv_scan_title.setText(getString(R.string.OwnerCode));
-                        configsList.add(new ItemEntity(getString(R.string.OwnerCode), "pmCode"));
-                        configsList.add(new ItemEntity(getString(R.string.OwnerName), "ebcuNameCn"));
-                    } else if (getString(R.string.SelectSupplier).equals(getActivityTitle())) {
-                        tv_scan_title.setText(getString(R.string.SupplierCode));
-                        scanCode = "ebcuNameEn";
-                        configsList.add(new ItemEntity(getString(R.string.SupplierCode), "ebcuNameEn"));
-                        configsList.add(new ItemEntity(getString(R.string.SupplierName), "ebcuNameCn"));
-                    } else if (getString(R.string.SelectCarrier).equals(getActivityTitle())) {
-                        tv_scan_title.setText(getString(R.string.CarrierCode));
-                        configsList.add(new ItemEntity(getString(R.string.CarrierCode), "pmCode"));
-                        configsList.add(new ItemEntity(getString(R.string.CarrierName), "ebcuNameCn"));
-                    }
-                } else {
-                    resultIntent("ownerDetail", ((OwnerDetailResponseEntity) adapter.getItem(adapterPosition)));
-                }
-                break;
-            case "选择商品":
-                if (isInit == null) {
-                    presenter.getRfGetSkuDetail();
-                } else if (isInit) {
-                    tv_scan_title.setText(getString(R.string.ProductCode2));
-                    tv_scan_title.setEnabled(false);
-                    tv_scan_title.setCompoundDrawables(null, null, null, null);
-                    ed_scan_content.setText(getIntent().getStringExtra("skuCode"));
-                } else {
-                    resultIntent("skuItem", (SkuInfoEntity) adapter.getItem(adapterPosition));
-                }
-                break;
-            case "选择商品编码":
-                if (isInit == null) {
-                    presenter.getWMSRF_RC_QuerySkuByOwner();
-                } else if (isInit) {
-                    tv_scan_title.setText(getString(R.string.ProductCode2));
-                    tv_scan_title.setEnabled(false);
-                    tv_scan_title.setCompoundDrawables(null, null, null, null);
-                    ed_scan_content.setText(getIntent().getStringExtra("skuCode"));
-                } else {
-                    resultIntent("skuItem", (SkuResponseEntity) adapter.getItem(adapterPosition));
-                }
-                break;
-            case "选择库位":
-                if (isInit == null) {
-                    presenter.getWMSRF_RC_QueryLoc();
-                } else if (isInit) {
-                    tv_scan_title.setText(getString(R.string.LocationCode));
-                    scanCode = "locCode";
-                    configsList.add(new ItemEntity(getString(R.string.LocationCode), "locCode"));
-                    configsList.add(new ItemEntity(getString(R.string.WarehouseZone), "zoneCode"));
-                    configsList.add(new ItemEntity(getString(R.string.LocationType), "locType"));
-                } else {
-                    resultIntent(((LocCodeModelResponseEntity) adapter.getItem(adapterPosition)).getLocCode());
-                }
-                break;
-            case "选择经手部门":
-            case "选择单据类型":
-            case "选择项目":
-                if (isInit == null) {
-                    presenter.getWMSRF_RC_QuerySelectBox();
-                } else if (isInit) {
-                    scanCode = "code";
-                    if (getString(R.string.SelectDepartment).equals(getActivityTitle())) {
-                        tv_scan_title.setText(getString(R.string.DepartmentCode));
-                        configsList.add(new ItemEntity(getString(R.string.DepartmentCode), "code"));
-                        configsList.add(new ItemEntity(getString(R.string.DepartmentName), "name"));
-                    } else if (getString(R.string.SelectDocumentType).equals(getActivityTitle())) {
-                        tv_scan_title.setText(getString(R.string.DocumentCode));
-                        configsList.add(new ItemEntity(getString(R.string.DocumentCode), "code"));
-                        configsList.add(new ItemEntity(getString(R.string.DocumentName), "name"));
-                    } else if (getString(R.string.SelectProject).equals(getActivityTitle())) {
-                        tv_scan_title.setText(getString(R.string.ProjectCode));
-                        configsList.add(new ItemEntity(getString(R.string.ProjectCode), "code"));
-                        configsList.add(new ItemEntity(getString(R.string.ProjectName), "name"));
-                    }
-                } else {
-                    resultIntent("rfSeleteDetail", (RfSeleteDetailEntity) adapter.getItem(adapterPosition));
-                }
-                break;
-            case "查询料号":
-                if (isInit == null) {
-                    presenter.getRfSeeDetail();
-                } else if (isInit) {
-                    tv_scan_title.setText(getString(R.string.commodityCode));
-                    tv_scan_title.setEnabled(false);
-                    tv_scan_title.setCompoundDrawables(null, null, null, null);
-                }
-                break;
-            case "选择托盘号":
-                if (isInit == null) {
-                    presenter.getGetTraceIdByAsnNo();
-                } else if (isInit) {
-                    tv_scan_title.setVisibility(View.GONE);
-                    ed_scan_content.setText(getTraceId());
-                } else {
-                    resultIntent("traceIds", (TraceIdsEntity) adapter.getItem(adapterPosition));
-                }
-                break;
-            case "选择调入货主":
-                if (isInit == null) {
-                    presenter.getRfGetU9Id();
-                } else if (isInit) {
-                    tv_scan_title.setVisibility(View.GONE);
-                } else {
-                    resultIntent("rfU9Id", (RfU9IdEntity) adapter.getItem(adapterPosition));
-                }
-                break;
-            case "选择调入仓库":
-                if (isInit == null) {
-                    presenter.getRfGetU9WhCode();
-                } else if (isInit) {
-                    tv_scan_title.setVisibility(View.GONE);
-                } else {
-                    resultIntent("rfU9WhCode", (RfU9WhCodeEntity) adapter.getItem(adapterPosition));
-                }
-                break;
-            case "选择成本中心":
-                if (isInit == null) {
-                    presenter.getRfCostCenterData();
-                } else if (isInit) {
-                    tv_scan_title.setVisibility(View.GONE);
-                } else {
-                    resultIntent("rfCostCenterEntity", (RfCostCenterEntity) adapter.getItem(adapterPosition));
-                }
-                break;
-            case "选择收货质检细则":
-                if (isInit == null) {
-                    showMsg(R.string.CallSelectReceiptQualityInspectionRulesAPI);
-                } else if (isInit) {
-                    tv_scan_title.setText(getString(R.string.InspectionRuleCode));
-                    tv_scan_title.setEnabled(false);
-                    tv_scan_title.setCompoundDrawables(null, null, null, null);
-                } else {
-                    resultIntent("rfCostCenterEntity", (RfCostCenterEntity) adapter.getItem(adapterPosition));
-                }
-                break;
-            case "质检细则":
-                if (isInit == null) {
-                    presenter.getQcQualityControlTreeParentId();
-                } else if (isInit) {
-                    tv_scan_title.setText(getString(R.string.DefectCode));
-                    tv_scan_title.setEnabled(false);
-                    tv_scan_title.setCompoundDrawables(null, null, null, null);
-                } else {
-                    resultIntent("getQcQualityControlTreeParentIdEntity", (GetQcQualityControlTreeParentIdEntity) adapter.getItem(adapterPosition));
-                }
-                break;
+//        switch (getActivityTitle()) {
+//            case "选择入库单":
+        if (getString(R.string.SelectReceiptNote).equals(getActivityTitle())) {
+            if (isInit == null) {
+                presenter.getWMSRF_QueryAsnHeader();
+            } else if (isInit) {
+                tv_scan_title.setText(getString(R.string.InboundOrderNumber));
+                tv_scan_title.setEnabled(false);
+                tv_scan_title.setCompoundDrawables(null, null, null, null);
+            } else {
+                Utils.start_Activity(NoSingleBlindSelectActivity.this, NoSingleBlindDetailActivity.class,
+                        "item", (AsnHeardResponseEntity) adapter.getItem(adapterPosition));
+            }
         }
+//            case "选择货主":
+//            case "选择供应商":
+//            case "选择承运商":
+        if (getString(R.string.SelectShipper).equals(getActivityTitle())
+                || getString(R.string.SelectSupplier).equals(getActivityTitle())
+                || getString(R.string.SelectCarrier).equals(getActivityTitle())
+        ) {
+            if (isInit == null) {
+                presenter.getWMSRF_RC_QuerySupplier();
+            } else if (isInit) {
+                if (getString(R.string.SelectShipper).equals(getActivityTitle())) {
+                    tv_scan_title.setText(getString(R.string.OwnerCode));
+                    configsList.add(new ItemEntity(getString(R.string.OwnerCode), "pmCode"));
+                    configsList.add(new ItemEntity(getString(R.string.OwnerName), "ebcuNameCn"));
+                } else if (getString(R.string.SelectSupplier).equals(getActivityTitle())) {
+                    tv_scan_title.setText(getString(R.string.SupplierCode));
+                    scanCode = "ebcuNameEn";
+                    configsList.add(new ItemEntity(getString(R.string.SupplierCode), "ebcuNameEn"));
+                    configsList.add(new ItemEntity(getString(R.string.SupplierName), "ebcuNameCn"));
+                } else if (getString(R.string.SelectCarrier).equals(getActivityTitle())) {
+                    tv_scan_title.setText(getString(R.string.CarrierCode));
+                    configsList.add(new ItemEntity(getString(R.string.CarrierCode), "pmCode"));
+                    configsList.add(new ItemEntity(getString(R.string.CarrierName), "ebcuNameCn"));
+                }
+            } else {
+                resultIntent("ownerDetail", ((OwnerDetailResponseEntity) adapter.getItem(adapterPosition)));
+            }
+        }
+
+//            case "选择商品":
+        if (getString(R.string.SelectProduct).equals(getActivityTitle())) {
+            if (isInit == null) {
+                presenter.getRfGetSkuDetail();
+            } else if (isInit) {
+                tv_scan_title.setText(getString(R.string.ProductCode2));
+                tv_scan_title.setEnabled(false);
+                tv_scan_title.setCompoundDrawables(null, null, null, null);
+                ed_scan_content.setText(getIntent().getStringExtra("skuCode"));
+            } else {
+                resultIntent("skuItem", (SkuInfoEntity) adapter.getItem(adapterPosition));
+            }
+        }
+
+//            case "选择商品编码":
+        if (getString(R.string.SelectProductCode).equals(getActivityTitle())) {
+            if (isInit == null) {
+                presenter.getWMSRF_RC_QuerySkuByOwner();
+            } else if (isInit) {
+                tv_scan_title.setText(getString(R.string.ProductCode2));
+                tv_scan_title.setEnabled(false);
+                tv_scan_title.setCompoundDrawables(null, null, null, null);
+                ed_scan_content.setText(getIntent().getStringExtra("skuCode"));
+            } else {
+                resultIntent("skuItem", (SkuResponseEntity) adapter.getItem(adapterPosition));
+            }
+        }
+
+//            case "选择库位":
+        if (getString(R.string.SelectLocation).equals(getActivityTitle())) {
+            if (isInit == null) {
+                presenter.getWMSRF_RC_QueryLoc();
+            } else if (isInit) {
+                tv_scan_title.setText(getString(R.string.LocationCode));
+                scanCode = "locCode";
+                configsList.add(new ItemEntity(getString(R.string.LocationCode), "locCode"));
+                configsList.add(new ItemEntity(getString(R.string.WarehouseZone), "zoneCode"));
+                configsList.add(new ItemEntity(getString(R.string.LocationType), "locType"));
+            } else {
+                resultIntent(((LocCodeModelResponseEntity) adapter.getItem(adapterPosition)).getLocCode());
+            }
+        }
+
+//            case "选择经手部门":
+//            case "选择单据类型":
+//            case "选择项目":
+        if (getString(R.string.SelectDepartment).equals(getActivityTitle())
+                || getString(R.string.SelectDocumentType).equals(getActivityTitle())
+                || getString(R.string.SelectProject).equals(getActivityTitle())
+        ) {
+            if (isInit == null) {
+                presenter.getWMSRF_RC_QuerySelectBox();
+            } else if (isInit) {
+                scanCode = "code";
+                if (getString(R.string.SelectDepartment).equals(getActivityTitle())) {
+                    tv_scan_title.setText(getString(R.string.DepartmentCode));
+                    configsList.add(new ItemEntity(getString(R.string.DepartmentCode), "code"));
+                    configsList.add(new ItemEntity(getString(R.string.DepartmentName), "name"));
+                } else if (getString(R.string.SelectDocumentType).equals(getActivityTitle())) {
+                    tv_scan_title.setText(getString(R.string.DocumentCode));
+                    configsList.add(new ItemEntity(getString(R.string.DocumentCode), "code"));
+                    configsList.add(new ItemEntity(getString(R.string.DocumentName), "name"));
+                } else if (getString(R.string.SelectProject).equals(getActivityTitle())) {
+                    tv_scan_title.setText(getString(R.string.ProjectCode));
+                    configsList.add(new ItemEntity(getString(R.string.ProjectCode), "code"));
+                    configsList.add(new ItemEntity(getString(R.string.ProjectName), "name"));
+                }
+            } else {
+                resultIntent("rfSeleteDetail", (RfSeleteDetailEntity) adapter.getItem(adapterPosition));
+            }
+        }
+
+//            case "查询料号":
+        if (getString(R.string.queryMaterialsIssue).equals(getActivityTitle())) {
+            if (isInit == null) {
+                presenter.getRfSeeDetail();
+            } else if (isInit) {
+                tv_scan_title.setText(getString(R.string.commodityCode));
+                tv_scan_title.setEnabled(false);
+                tv_scan_title.setCompoundDrawables(null, null, null, null);
+            }
+        }
+
+//            case "选择托盘号":
+        if (getString(R.string.SelectPalletNumber).equals(getActivityTitle())) {
+            if (isInit == null) {
+                presenter.getGetTraceIdByAsnNo();
+            } else if (isInit) {
+                tv_scan_title.setVisibility(View.GONE);
+                ed_scan_content.setText(getTraceId());
+            } else {
+                resultIntent("traceIds", (TraceIdsEntity) adapter.getItem(adapterPosition));
+            }
+        }
+
+//            case "选择调入货主":
+        if (getString(R.string.SelectTransferInOwner).equals(getActivityTitle())) {
+            if (isInit == null) {
+                presenter.getRfGetU9Id();
+            } else if (isInit) {
+                tv_scan_title.setVisibility(View.GONE);
+            } else {
+                resultIntent("rfU9Id", (RfU9IdEntity) adapter.getItem(adapterPosition));
+            }
+        }
+
+//            case "选择调入仓库":
+        if (getString(R.string.SelectInboundWarehouse).equals(getActivityTitle())) {
+            if (isInit == null) {
+                presenter.getRfGetU9WhCode();
+            } else if (isInit) {
+                tv_scan_title.setVisibility(View.GONE);
+            } else {
+                resultIntent("rfU9WhCode", (RfU9WhCodeEntity) adapter.getItem(adapterPosition));
+            }
+        }
+
+//            case "选择成本中心":
+        if (getString(R.string.CostCenterSelection).equals(getActivityTitle())) {
+            if (isInit == null) {
+                presenter.getRfCostCenterData();
+            } else if (isInit) {
+                tv_scan_title.setVisibility(View.GONE);
+            } else {
+                resultIntent("rfCostCenterEntity", (RfCostCenterEntity) adapter.getItem(adapterPosition));
+            }
+        }
+
+//            case "选择收货质检细则":
+        if (getString(R.string.SelectReceiptQualityInspectionRules).equals(getActivityTitle())) {
+            if (isInit == null) {
+                showMsg(R.string.CallSelectReceiptQualityInspectionRulesAPI);
+            } else if (isInit) {
+                tv_scan_title.setText(getString(R.string.InspectionRuleCode));
+                tv_scan_title.setEnabled(false);
+                tv_scan_title.setCompoundDrawables(null, null, null, null);
+            } else {
+                resultIntent("rfCostCenterEntity", (RfCostCenterEntity) adapter.getItem(adapterPosition));
+            }
+        }
+
+//            case "质检细则":
+        if (getString(R.string.QualityInspectionRules).equals(getActivityTitle())) {
+
+            if (isInit == null) {
+                presenter.getQcQualityControlTreeParentId();
+            } else if (isInit) {
+                tv_scan_title.setText(getString(R.string.DefectCode));
+                tv_scan_title.setEnabled(false);
+                tv_scan_title.setCompoundDrawables(null, null, null, null);
+            } else {
+                resultIntent("getQcQualityControlTreeParentIdEntity", (GetQcQualityControlTreeParentIdEntity) adapter.getItem(adapterPosition));
+            }
+        }
+
     }
 
     @Override
@@ -510,146 +564,181 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
             }
         }
         scan = ed_scan_content.getText().toString().trim();
-        switch (getActivityTitle()) {
-            case "选择入库单":
-            case "选择商品":
-            case "选择商品编码":
-            case "选择托盘号":
-            case "选择调入货主":
-            case "选择调入仓库":
-                onRefresh();
-                break;
-            case "选择货主":
-            case "选择供应商":
-            case "选择承运商":
-                if (TextUtils.isEmpty(scan)) {
-                    adapter.setNewData(listData);
-                    return;
-                } else {
-                    adapter.setNewData(new ArrayList());
-                }
-                for (Object item : listData) {
-                    if (item instanceof OwnerDetailResponseEntity) {
-                        switch (scanCode) {
-                            case "pmCode":
-                                if (!TextUtils.isEmpty(((OwnerDetailResponseEntity) item).getPmCode()) && ((OwnerDetailResponseEntity) item).getPmCode().contains(scan)) {
-                                    adapter.addData(item);
-                                }
-                                break;
-                            case "ebcuNameCn":
-                                if (!TextUtils.isEmpty(((OwnerDetailResponseEntity) item).getEbcuNameCn()) && ((OwnerDetailResponseEntity) item).getEbcuNameCn().contains(scan)) {
-                                    adapter.addData(item);
-                                }
-                                break;
-                            case "ebcuNameEn":
-                                if (!TextUtils.isEmpty(((OwnerDetailResponseEntity) item).getEbcuNameEn()) && ((OwnerDetailResponseEntity) item).getEbcuNameEn().contains(scan)) {
-                                    adapter.addData(item);
-                                }
-                                break;
-                        }
+//        switch (getActivityTitle()) {
+//            case "选择入库单":
+//            case "选择商品":
+//            case "选择商品编码":
+//            case "选择托盘号":
+//            case "选择调入货主":
+//            case "选择调入仓库":
+        if (getString(R.string.SelectReceiptNote).equals(getActivityTitle())
+        ||getString(R.string.SelectProduct).equals(getActivityTitle())
+        ||getString(R.string.SelectProductCode).equals(getActivityTitle())
+        ||getString(R.string.SelectPalletNumber).equals(getActivityTitle())
+        ||getString(R.string.SelectTransferInOwner).equals(getActivityTitle())
+        ||getString(R.string.SelectInboundWarehouse).equals(getActivityTitle())
+        ){
+            onRefresh();
+        }
+
+//                break;
+//            case "选择货主":
+//            case "选择供应商":
+//            case "选择承运商":
+
+        if (getString(R.string.SelectOwner).equals(getActivityTitle())
+                ||getString(R.string.SelectSupplier).equals(getActivityTitle())
+                ||getString(R.string.SelectCarrier).equals(getActivityTitle())
+        ){
+            if (TextUtils.isEmpty(scan)) {
+                adapter.setNewData(listData);
+                return;
+            } else {
+                adapter.setNewData(new ArrayList());
+            }
+            for (Object item : listData) {
+                if (item instanceof OwnerDetailResponseEntity) {
+                    switch (scanCode) {
+                        case "pmCode":
+                            if (!TextUtils.isEmpty(((OwnerDetailResponseEntity) item).getPmCode()) && ((OwnerDetailResponseEntity) item).getPmCode().contains(scan)) {
+                                adapter.addData(item);
+                            }
+                            break;
+                        case "ebcuNameCn":
+                            if (!TextUtils.isEmpty(((OwnerDetailResponseEntity) item).getEbcuNameCn()) && ((OwnerDetailResponseEntity) item).getEbcuNameCn().contains(scan)) {
+                                adapter.addData(item);
+                            }
+                            break;
+                        case "ebcuNameEn":
+                            if (!TextUtils.isEmpty(((OwnerDetailResponseEntity) item).getEbcuNameEn()) && ((OwnerDetailResponseEntity) item).getEbcuNameEn().contains(scan)) {
+                                adapter.addData(item);
+                            }
+                            break;
                     }
                 }
-                break;
-            case "选择库位":
-                if (TextUtils.isEmpty(scan)) {
-                    adapter.setNewData(listData);
-                    return;
-                } else {
-                    adapter.setNewData(new ArrayList());
-                }
-                for (Object item : listData) {
-                    if (item instanceof LocCodeModelResponseEntity) {
-                        switch (scanCode) {
-                            case "locCode":
-                                if (!TextUtils.isEmpty(((LocCodeModelResponseEntity) item).getLocCode()) && ((LocCodeModelResponseEntity) item).getLocCode().contains(scan)) {
-                                    adapter.addData(item);
-                                }
-                                break;
-                            case "zoneCode":
-                                if (!TextUtils.isEmpty(((LocCodeModelResponseEntity) item).getZoneCode()) && ((LocCodeModelResponseEntity) item).getZoneCode().contains(scan)) {
-                                    adapter.addData(item);
-                                }
-                                break;
-                            case "locType":
-                                if (!TextUtils.isEmpty(((LocCodeModelResponseEntity) item).getLocType()) && ((LocCodeModelResponseEntity) item).getLocType().contains(scan)) {
-                                    adapter.addData(item);
-                                }
-                                break;
-                        }
+            }
+        }
+
+//                break;
+//            case "选择库位":
+        if (getString(R.string.SelectLocation).equals(getActivityTitle())){
+            if (TextUtils.isEmpty(scan)) {
+                adapter.setNewData(listData);
+                return;
+            } else {
+                adapter.setNewData(new ArrayList());
+            }
+            for (Object item : listData) {
+                if (item instanceof LocCodeModelResponseEntity) {
+                    switch (scanCode) {
+                        case "locCode":
+                            if (!TextUtils.isEmpty(((LocCodeModelResponseEntity) item).getLocCode()) && ((LocCodeModelResponseEntity) item).getLocCode().contains(scan)) {
+                                adapter.addData(item);
+                            }
+                            break;
+                        case "zoneCode":
+                            if (!TextUtils.isEmpty(((LocCodeModelResponseEntity) item).getZoneCode()) && ((LocCodeModelResponseEntity) item).getZoneCode().contains(scan)) {
+                                adapter.addData(item);
+                            }
+                            break;
+                        case "locType":
+                            if (!TextUtils.isEmpty(((LocCodeModelResponseEntity) item).getLocType()) && ((LocCodeModelResponseEntity) item).getLocType().contains(scan)) {
+                                adapter.addData(item);
+                            }
+                            break;
                     }
                 }
-                break;
-            case "选择经手部门":
-            case "选择单据类型":
-            case "选择项目":
-                if (TextUtils.isEmpty(scan)) {
-                    adapter.setNewData(listData);
-                    return;
-                } else {
-                    adapter.setNewData(new ArrayList());
-                }
-                for (Object item : listData) {
-                    if (item instanceof RfSeleteDetailEntity) {
-                        switch (scanCode) {
-                            case "code":
-                                if (!TextUtils.isEmpty(((RfSeleteDetailEntity) item).getCode()) && ((RfSeleteDetailEntity) item).getCode().contains(scan)) {
-                                    adapter.addData(item);
-                                }
-                                break;
-                            case "name":
-                                if (!TextUtils.isEmpty(((RfSeleteDetailEntity) item).getName()) && ((RfSeleteDetailEntity) item).getName().contains(scan)) {
-                                    adapter.addData(item);
-                                }
-                                break;
-                        }
+            }
+        }
+
+//                break;
+//            case "选择经手部门":
+//            case "选择单据类型":
+//            case "选择项目":
+        if (getString(R.string.SelectDepartment).equals(getActivityTitle())
+       || getString(R.string.SelectDocumentType).equals(getActivityTitle())
+       || getString(R.string.SelectProject).equals(getActivityTitle())
+        ){
+            if (TextUtils.isEmpty(scan)) {
+                adapter.setNewData(listData);
+                return;
+            } else {
+                adapter.setNewData(new ArrayList());
+            }
+            for (Object item : listData) {
+                if (item instanceof RfSeleteDetailEntity) {
+                    switch (scanCode) {
+                        case "code":
+                            if (!TextUtils.isEmpty(((RfSeleteDetailEntity) item).getCode()) && ((RfSeleteDetailEntity) item).getCode().contains(scan)) {
+                                adapter.addData(item);
+                            }
+                            break;
+                        case "name":
+                            if (!TextUtils.isEmpty(((RfSeleteDetailEntity) item).getName()) && ((RfSeleteDetailEntity) item).getName().contains(scan)) {
+                                adapter.addData(item);
+                            }
+                            break;
                     }
                 }
-                break;
-            case "查询料号":
-                if (TextUtils.isEmpty(scan)) {
-                    adapter.setNewData(listData);
-                    return;
-                } else {
-                    adapter.setNewData(new ArrayList());
-                }
-                for (Object item : listData) {
-                    if (item instanceof RfAsnDetailEntity) {
-                        switch (scanCode) {
-                            case "pmCode":
-                                if (!TextUtils.isEmpty(((RfAsnDetailEntity) item).getSkuCode()) && ((RfAsnDetailEntity) item).getSkuCode().contains(scan)) {
-                                    adapter.addData(item);
-                                }
-                                break;
-                        }
+            }
+        }
+//                break;
+//            case "查询料号":
+        if (getString(R.string.queryMaterialsIssue).equals(getActivityTitle())){
+            if (TextUtils.isEmpty(scan)) {
+                adapter.setNewData(listData);
+                return;
+            } else {
+                adapter.setNewData(new ArrayList());
+            }
+            for (Object item : listData) {
+                if (item instanceof RfAsnDetailEntity) {
+                    switch (scanCode) {
+                        case "pmCode":
+                            if (!TextUtils.isEmpty(((RfAsnDetailEntity) item).getSkuCode()) && ((RfAsnDetailEntity) item).getSkuCode().contains(scan)) {
+                                adapter.addData(item);
+                            }
+                            break;
                     }
                 }
-                break;
-            case "选择成本中心":
-                if (TextUtils.isEmpty(scan)) {
-                    adapter.setNewData(listData);
-                    return;
-                } else {
-                    adapter.setNewData(new ArrayList());
-                }
-                for (Object item : listData) {
-                    if (item instanceof RfCostCenterEntity) {
-                        if ((!TextUtils.isEmpty(((RfCostCenterEntity) item).getCostCenterCode())
-                                && ((RfCostCenterEntity) item).getCostCenterCode().contains(scan))
-                                || !TextUtils.isEmpty(((RfCostCenterEntity) item).getCostCenterName())
-                                && ((RfCostCenterEntity) item).getCostCenterName().contains(scan)) {
-                            adapter.addData(item);
-                        }
+            }
+        }
+
+//                break;
+//            case "选择成本中心":
+        if (getString(R.string.CostCenterSelection).equals(getActivityTitle())){
+            if (TextUtils.isEmpty(scan)) {
+                adapter.setNewData(listData);
+                return;
+            } else {
+                adapter.setNewData(new ArrayList());
+            }
+            for (Object item : listData) {
+                if (item instanceof RfCostCenterEntity) {
+                    if ((!TextUtils.isEmpty(((RfCostCenterEntity) item).getCostCenterCode())
+                            && ((RfCostCenterEntity) item).getCostCenterCode().contains(scan))
+                            || !TextUtils.isEmpty(((RfCostCenterEntity) item).getCostCenterName())
+                            && ((RfCostCenterEntity) item).getCostCenterName().contains(scan)) {
+                        adapter.addData(item);
                     }
                 }
-                break;
-            case "选择收货质检细则":
-            case "质检细则":
-                if (TextUtils.isEmpty(scan)) {
-                    adapter.setNewData(listData);
-                    return;
-                } else {
-                    adapter.setNewData(new ArrayList());
-                }
+            }
+        }
+
+//                break;
+//            case "选择收货质检细则":
+//            case "质检细则":
+        if (getString(R.string.SelectReceiptQualityInspectionRules).equals(getActivityTitle())
+        ||getString(R.string.QualityInspectionRules).equals(getActivityTitle())
+        ){
+            if (TextUtils.isEmpty(scan)) {
+                adapter.setNewData(listData);
+                return;
+            } else {
+                adapter.setNewData(new ArrayList());
+            }
+        }
+
 //                for (Object item : listData) {
 //                    if (item instanceof RfAsnDetailEntity) {
 //                        switch (scanCode) {
@@ -661,9 +750,9 @@ public class NoSingleBlindSelectActivity extends BaseRecyclerViewActivity<NoSing
 //                        }
 //                    }
 //                }
-                break;
+//                break;
         }
-    }
+//    }
 
     public void resultIntent(String key, BaseEntity item) {
         Bundle bundle = new Bundle();

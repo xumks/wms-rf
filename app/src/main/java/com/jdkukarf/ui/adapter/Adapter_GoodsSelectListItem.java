@@ -57,27 +57,37 @@ public class Adapter_GoodsSelectListItem extends BaseQuickAdapter<Object, BaseVi
             helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.shipperCode)+"</font>" +
                     ((AsnHeardResponseEntity) item).getOwnerCode()));
         } else if (item instanceof OwnerDetailResponseEntity) {
-            switch (((NoSingleBlindSelectActivity) mContext).getActivityTitle()) {
-                case "选择货主":
-                    helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.shipperCode) + ((OwnerDetailResponseEntity) item).getPmCode());
-                    helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.shipperName)+"</font>" +
-                            ((OwnerDetailResponseEntity) item).getEbcuNameCn()));
-                    break;
-                case "选择供应商":
-                    if (!TextUtils.isEmpty(((OwnerDetailResponseEntity) item).getEbcuNameEn())) {
-                        helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.VendorCode) + ((OwnerDetailResponseEntity) item).getEbcuNameEn());
-                    } else {
-                        helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.VendorCode) + ((OwnerDetailResponseEntity) item).getPmCode());
-                    }
-                    helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.SupplierName4)+"</font>" +
-                            ((OwnerDetailResponseEntity) item).getEbcuNameCn()));
-                    break;
-                case "选择承运商":
-                    helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.CarrierCode2) + ((OwnerDetailResponseEntity) item).getPmCode());
-                    helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.CarrierName4)+"</font>" +
-                            ((OwnerDetailResponseEntity) item).getEbcuNameCn()));
-                    break;
+//            switch (((NoSingleBlindSelectActivity) mContext).getActivityTitle()) {
+//                case "选择货主":
+            if (mContext.getString(R.string.SelectOwner).equals(((NoSingleBlindSelectActivity) mContext).getActivityTitle())) {
+                helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.shipperCode) + ((OwnerDetailResponseEntity) item).getPmCode());
+                helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">" + mContext.getString(R.string.shipperName) + "</font>" +
+                        ((OwnerDetailResponseEntity) item).getEbcuNameCn()));
             }
+
+//                    break;
+//                case "选择供应商":
+            if (mContext.getString(R.string.SelectSupplier).equals(((NoSingleBlindSelectActivity) mContext).getActivityTitle())) {
+                if (!TextUtils.isEmpty(((OwnerDetailResponseEntity) item).getEbcuNameEn())) {
+                    helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.VendorCode) + ((OwnerDetailResponseEntity) item).getEbcuNameEn());
+                } else {
+                    helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.VendorCode) + ((OwnerDetailResponseEntity) item).getPmCode());
+                }
+                helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">" + mContext.getString(R.string.SupplierName4) + "</font>" +
+                        ((OwnerDetailResponseEntity) item).getEbcuNameCn()));
+            }
+
+
+//                    break;
+//                case "选择承运商":
+            if (mContext.getString(R.string.SelectCarrier).equals(((NoSingleBlindSelectActivity) mContext).getActivityTitle())) {
+                helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.CarrierCode2) + ((OwnerDetailResponseEntity) item).getPmCode());
+                helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.CarrierName4)+"</font>" +
+                        ((OwnerDetailResponseEntity) item).getEbcuNameCn()));
+            }
+
+//                    break;
+
         } else if (item instanceof SkuResponseEntity) {
             //选择商品
             helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.commodityCode) + ((SkuResponseEntity) item).getSkuCode());
@@ -98,23 +108,31 @@ public class Adapter_GoodsSelectListItem extends BaseQuickAdapter<Object, BaseVi
             helper.setText(R.id.textView1, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.StorageType4)+"</font>" +
                     ((LocCodeModelResponseEntity) item).getLocType()));
         } else if (item instanceof RfSeleteDetailEntity) {
-            switch (((NoSingleBlindSelectActivity) mContext).getActivityTitle()) {
-                case "选择经手部门":
-                    helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.DepartmentCode2) + ((RfSeleteDetailEntity) item).getCode());
-                    helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.WarehouseArea4)+"</font>" +
-                            ((RfSeleteDetailEntity) item).getName()));
-                    break;
-                case "选择单据类型":
-                    helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.DocumentCode2) + ((RfSeleteDetailEntity) item).getCode());
-                    helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.DocumentName4)+"</font>" +
-                            ((RfSeleteDetailEntity) item).getName()));
-                    break;
-                case "选择项目":
-                    helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.ProjectCode3) + ((RfSeleteDetailEntity) item).getCode());
-                    helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.ProjectName4)+"</font>" +
-                            ((RfSeleteDetailEntity) item).getName()));
-                    break;
+//            switch (((NoSingleBlindSelectActivity) mContext).getActivityTitle()) {
+//                case "选择经手部门":
+            if (mContext.getString(R.string.SelectDepartment).equals(((NoSingleBlindSelectActivity) mContext).getActivityTitle())){
+                helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.DepartmentCode2) + ((RfSeleteDetailEntity) item).getCode());
+                helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.WarehouseArea4)+"</font>" +
+                        ((RfSeleteDetailEntity) item).getName()));
             }
+
+//                    break;
+//                case "选择单据类型":
+            if (mContext.getString(R.string.SelectDocumentType).equals(((NoSingleBlindSelectActivity) mContext).getActivityTitle())) {
+                helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.DocumentCode2) + ((RfSeleteDetailEntity) item).getCode());
+                helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.DocumentName4)+"</font>" +
+                        ((RfSeleteDetailEntity) item).getName()));
+            }
+
+//                    break;
+//                case "选择项目":
+            if (mContext.getString(R.string.SelectProject).equals(((NoSingleBlindSelectActivity) mContext).getActivityTitle())) {
+                helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.ProjectCode3) + ((RfSeleteDetailEntity) item).getCode());
+                helper.setText(R.id.textView0, Html.fromHtml("<font color=\"#999999\">"+mContext.getString(R.string.ProjectName4)+"</font>" +
+                        ((RfSeleteDetailEntity) item).getName()));
+            }
+
+//                    break;
         } else if (item instanceof RfAsnDetailEntity) {
             //查询料号
             helper.setText(R.id.tv_orderNo, this.mContext.getString(R.string.commodityCode) + ((RfAsnDetailEntity) item).getSkuCode());

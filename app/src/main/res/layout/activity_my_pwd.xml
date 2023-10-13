@@ -60,7 +60,7 @@
                     android:layout_marginLeft="5dp"
                     android:layout_marginRight="5dp"
                     android:background="@android:color/transparent"
-                    android:hint="新密码"
+                    android:hint="@string/NewPassword"
                     android:inputType="textPassword"
                     android:maxLength="11"
                     android:singleLine="true"

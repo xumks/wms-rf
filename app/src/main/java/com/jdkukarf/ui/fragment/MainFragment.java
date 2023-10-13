@@ -355,10 +355,10 @@ public class MainFragment extends BaseFragment {
                 break;
 
             case "595094":
-                entitys.add(new ItemEntity(CANCEL_LOAD_VEHICLE, CancelLoadVehicleActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.load_vehicle), CancelLoadVehicleActivity.class));
                 break;
             case "595095":
-                entitys.add(new ItemEntity(CANCEL_PALLET, CancelLoadVehicleActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ReleasePalletByPallet), CancelLoadVehicleActivity.class));
                 break;
             case "595096":
                 entitys.add(new ItemEntity(getString(R.string.ReturnToWarehouseWithPalletizing), ReturnLocationPalletActivity.class));
