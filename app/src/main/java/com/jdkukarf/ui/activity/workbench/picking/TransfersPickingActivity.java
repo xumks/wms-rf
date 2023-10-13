@@ -83,7 +83,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
 
     @Override
     public void initView() {
-        setToolBarTitle("调拨拣货确认");
+        setToolBarTitle(getString(R.string.AllocationPickingConfirmation));
         location.setEnabled(false);
         specifications.setEnabled(false);
         articleNumber.setEnabled(false);
@@ -184,7 +184,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
     @SuppressLint("CheckResult")
     // 选择调入基地
     public void showListSelectbaseDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入基地", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectHomeBase), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -209,7 +209,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
     // 选择调入仓库
     public void showListSelectWhDialog(final List<ItemEntity> itemEntityList) {
         if (orgId == "") {
-            showMsg("请先选择调入基地");
+            showMsg(R.string.PleaseSelectBase4);
             playErrorSoundPool();
             return;
         }
@@ -231,7 +231,7 @@ public class TransfersPickingActivity extends BaseActivity implements ITransfers
                 }
             }
         }
-        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse);, showList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse), showList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override

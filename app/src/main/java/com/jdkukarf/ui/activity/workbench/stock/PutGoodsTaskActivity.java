@@ -150,7 +150,7 @@ public class PutGoodsTaskActivity extends BaseActivity implements IPutGoodsTaskV
 
     @Override
     protected void initView() {
-        setToolBarTitle("装车任务");
+        setToolBarTitle(getString(R.string.LoadingTask));
 
         palletCode = getIntent().getStringExtra("palletCode");
         loadPort = getIntent().getStringExtra("loadPort");

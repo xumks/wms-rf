@@ -63,7 +63,7 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
 
     @Override
     protected void initView() {
-        setToolBarTitle("标准移库");
+        setToolBarTitle(getString(R.string.StandardTransfer));
     }
 
     @Override
@@ -102,7 +102,7 @@ public class TransferStandardActivity extends BaseActivity implements ITransferS
                 break;
             case R.id.btn_ebcuNameCn://货主选择
                 Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.SHIPPER_CODE,
-                        new BasicNameValuePair("title", "选择货主"));
+                        new BasicNameValuePair("title", getString(R.string.SelectOwner)));
                 break;
             case R.id.btn_confirm://确认移动
                 if (getToLoc().isEmpty()) {

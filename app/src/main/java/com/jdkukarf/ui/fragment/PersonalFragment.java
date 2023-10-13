@@ -106,7 +106,7 @@ public class PersonalFragment extends BaseFragment {
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(getActivity(), "选择仓库", configsList);
+        final ListSelectDialog dialog = new ListSelectDialog(getActivity(), getString(R.string.SelectWarehouse3), configsList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override

@@ -47,7 +47,7 @@ public class QcQualityTestingPresenter extends BasePresenter {
             itemEntities.add(new ItemEntity(item.getWareHouseName(), item.getWareHouseCode()));
         }
 
-        iQcQualityTestingView.showListSelectDialog(itemEntities, "发生仓库");
+        iQcQualityTestingView.showListSelectDialog(itemEntities, iQcQualityTestingView.getMsg(R.string.WarehouseIncidentOccurred));
     }
 
     /**

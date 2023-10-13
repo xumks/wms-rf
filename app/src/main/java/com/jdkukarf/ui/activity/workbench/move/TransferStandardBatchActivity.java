@@ -74,7 +74,7 @@ public class TransferStandardBatchActivity extends BaseActivity implements ITran
 
     @Override
     protected void initView() {
-        setToolBarTitle("标准批量移库");
+        setToolBarTitle(getString(R.string.StandardBatchTransfer));
 
         adapter_move = new Adapter_Move(R.layout.item_blind_select, this, 0);
         mRecyclerView.setAdapter(adapter_move);
@@ -219,7 +219,7 @@ public class TransferStandardBatchActivity extends BaseActivity implements ITran
                 showMsg(R.string.ItemFullyScanned);
                 return;
             } else if (skuDetailResponseEntity.getQty() < Utils.getGoodsQuantity(getSkuName())) {
-                showMsg("最多只能移动" + skuDetailResponseEntity.getQty() + R.string.Piece);
+                showMsg(getString(R.string.CanOnlyMoveUpTo) + skuDetailResponseEntity.getQty() + R.string.Piece);
                 return;
             } else {
                 skuDetail = skuDetailResponseEntity;
@@ -296,7 +296,7 @@ public class TransferStandardBatchActivity extends BaseActivity implements ITran
                 ed_toQtyUom.setText("");
                 ed_skuName.requestFocus();
             } else {
-                showMsg("最多只能移动" + skuDetail.getQty() + "件！");
+                showMsg(getString(R.string.CanOnlyMoveUpTo) + skuDetail.getQty() + getString(R.string.Piece));
                 return;
             }
             moveToPosition(adapter_move.getData().size() - 1);

@@ -37,7 +37,7 @@ public class InventoryBySerialNoActivity extends BaseActivity implements IInvent
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号盘点");
+        setToolBarTitle(getString(R.string.SerialNumberInventory));
     }
 
     @Override

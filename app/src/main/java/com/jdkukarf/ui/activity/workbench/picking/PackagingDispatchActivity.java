@@ -131,19 +131,19 @@ public class PackagingDispatchActivity extends BaseActivity implements IPackagin
         // 校验出库单号不能为空
         String outBillNo = this.getOutBillNo();
         if (TextUtils.isEmpty(outBillNo)) {
-            return "出库单号不能为空";
+            return getString(R.string.OutboundOrderNumberCannotBeEmpty);
         }
 
         // 校验装载号不能为空
         String loadingNo = this.getLoadingNo();
         if (TextUtils.isEmpty(loadingNo)) {
-            return "装载号不能为空";
+            return getString(R.string.LoadingNumberCannotBeEmpty);
         }
 
         // 校验工号不能为空
         String employeeNo = this.getEmployeeNo();
         if (TextUtils.isEmpty(employeeNo)) {
-            return "工号不能为空";
+            return getString(R.string.EmployeeIDCannotBeEmpty);
         }
 
         return "";

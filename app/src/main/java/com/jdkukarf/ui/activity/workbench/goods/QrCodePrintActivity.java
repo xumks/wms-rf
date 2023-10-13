@@ -312,10 +312,10 @@ public class QrCodePrintActivity extends BaseActivity implements IQrCodePrintVie
                     ";\n(07)KUKA-88888;(05)" + serialNums.get(serialNumsSize);
         }
 
-        tv_containerNumber.setText(getString(R.string.Model)+ skuInfo.getDef4() + getString(R.string.箱号) + getGoodsNumber());
-        tv_def4.setText("规格：" + skuInfo.getDef5());
-        tv_def5.setText("品名：" + skuInfo.getSkuName());
-        tv_skuName.setText("颜色：" + skuInfo.getColor());
+        tv_containerNumber.setText(getString(R.string.Model)+ skuInfo.getDef4() + getString(R.string.BoxNumber2) + getGoodsNumber());
+        tv_def4.setText(getString(R.string.Specification) + skuInfo.getDef5());
+        tv_def5.setText(getString(R.string.Brand) + skuInfo.getSkuName());
+        tv_skuName.setText(getString(R.string.Color) + skuInfo.getColor());
         tv_qrCode.setText(qrCodeContent);
         img_qrCode.setImageBitmap(QRUtils.getInstance().createQRCode(qrCodeContent.replace("\n", "")));
         //将view转成Bitmap进行打印

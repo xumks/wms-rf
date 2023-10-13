@@ -41,7 +41,7 @@ public class ExceptionTaskCancelDetailActivity extends BaseActivity implements I
 
     @Override
     protected void initView() {
-        setToolBarTitle("AGV异常任务详情");
+        setToolBarTitle(getString(R.string.AGVAbnormalTaskDetails));
     }
 
     public void initAdapter() {

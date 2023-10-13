@@ -76,7 +76,7 @@ public class ScanGoodsSapActivity extends BaseActivity implements IScanGoodsView
 
     @Override
     protected void initView() {
-        setToolBarTitle("扫描商品收货");
+        setToolBarTitle(getString(R.string.ScanGoodsActivity));
         getWindow().getDecorView().post(new Runnable() {
             @Override
             public void run() {
@@ -285,10 +285,10 @@ public class ScanGoodsSapActivity extends BaseActivity implements IScanGoodsView
 
     private void initBtn(boolean isOne){
         if (isOne){
-            btn_next.setText("获取订单");
+            btn_next.setText(getString(R.string.GetOrder));
             setGetDeliveryNote(false);
         }else{
-            btn_next.setText("下一步");
+            btn_next.setText(getString(R.string.Next));
             setGetDeliveryNote(true);
         }
     }

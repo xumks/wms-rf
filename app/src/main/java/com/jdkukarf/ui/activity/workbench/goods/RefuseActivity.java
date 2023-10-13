@@ -71,7 +71,7 @@ public class RefuseActivity extends BaseActivity implements IRefuseView {
 
     @Override
     protected void initView() {
-        setToolBarTitle("整箱拒收");
+        setToolBarTitle(getString(R.string.WholeBoxRejected));
 
         adapter = new Adapter_ReceiveGood_Add(this);
         mRecyclerView.setAdapter(adapter);
@@ -135,7 +135,7 @@ public class RefuseActivity extends BaseActivity implements IRefuseView {
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "拒收原因", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.RejectionReason), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -231,7 +231,7 @@ public class RefuseActivity extends BaseActivity implements IRefuseView {
     @Override
     public void refuseSuccessfully() {
         Utils.start_Activity(this, ReceivableInAdvanceActivity.class,
-                Utils.getBasicNameValuePair("title", "预收"));
+                Utils.getBasicNameValuePair("title", getString(R.string.AdvancePayment)));
         showMsg(R.string.WholeBoxRejectedSuccessfully);
     }
 

@@ -58,7 +58,7 @@ public class InventoryTrackingBySerialNoActivity extends BaseActivity implements
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号跟踪");
+        setToolBarTitle(getString(R.string.SerialNumberTracking));
     }
 
     @Override

@@ -37,7 +37,7 @@ public class QcQualityTestingProductListActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("QC质检查看");
+        setToolBarTitle(getString(R.string.QCAudit));
 
         initAdapter();
     }

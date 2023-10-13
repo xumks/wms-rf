@@ -40,7 +40,7 @@ public class TaskCancelActivity extends BaseActivity implements ITaskCancelView 
 
     @Override
     protected void initView() {
-        setToolBarTitle("任务取消");
+        setToolBarTitle(getString(R.string.task_cancel));
     }
 
     @Override

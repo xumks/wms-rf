@@ -44,7 +44,7 @@ public class TransferEntireLocActivity extends BaseActivity implements ITransfer
 
     @Override
     protected void initView() {
-        setToolBarTitle("整库位移库");
+        setToolBarTitle(getString(R.string.EntireLocationTransfer));
     }
 
     @Override

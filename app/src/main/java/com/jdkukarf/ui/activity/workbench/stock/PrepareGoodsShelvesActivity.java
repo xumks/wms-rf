@@ -62,7 +62,7 @@ public class PrepareGoodsShelvesActivity extends BaseActivity implements IPrepar
 
     @Override
     protected void initView() {
-        setToolBarTitle("备货上架");
+        setToolBarTitle(getString(R.string.StockShelving));
         initAdapter();
         showList(null);
     }

@@ -52,7 +52,7 @@ public class InventorySearchActivity extends BaseActivity implements IInventoryS
 
     @Override
     protected void initView() {
-        setToolBarTitle("库存查询");
+        setToolBarTitle(getString(R.string.InventoryQuery));
 
         getWindow().getDecorView().post(new Runnable() {
             public void run() {

@@ -167,7 +167,7 @@ public class AGVInterfaceActivity extends BaseActivity implements IAGVInterfaceV
 
     @Override
     protected void initView() {
-        setToolBarTitle("AGV接货扫码");
+        setToolBarTitle(getString(R.string.AGVPickupScanning));
         showList(null);
 
         if (App.isDebug) {

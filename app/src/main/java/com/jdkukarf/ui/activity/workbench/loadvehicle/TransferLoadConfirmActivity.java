@@ -157,7 +157,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
 
     @Override
     public void initData() {
-        setToolBarTitle("调拨装车");
+        setToolBarTitle(getString(R.string.AllocationLoading));
 
         transferLoadConfirmPresenter = new TransferLoadConfirmPresenter(this);
 
@@ -654,7 +654,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
 
     // 选择调入基地
     public void showListBaseSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择调入基地", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectHomeBase), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -683,7 +683,7 @@ public class TransferLoadConfirmActivity extends BaseActivity implements ITransf
         }
         List<ItemEntity> itemEntityListNew = filterByBaseCode(itemEntityList);
 
-        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse);, itemEntityListNew);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectInboundWarehouse), itemEntityListNew);
         dialog.setCanceledOnTouchOutside(false);
 
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {

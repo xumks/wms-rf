@@ -93,13 +93,13 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
         }
 
         if ("MISAP".equals(getOrderType())) {
-            setToolBarTitle("SAP完工入库");
+            setToolBarTitle(getString(R.string.blindSapCollection));
         } else if ("MIPI".equals(getOrderType())) {
-            setToolBarTitle("外协完工入库");
+            setToolBarTitle(getString(R.string.OutsourcingCompletionWarehousing));
         } else if ("MIPI_NM_RJ".equals(getOrderType())) {
-            setToolBarTitle("外协采购入库");
+            setToolBarTitle(getString(R.string.OutsourcingProcurementWarehousing));
         } else {
-            setToolBarTitle("SAP序列号调入");
+            setToolBarTitle(getString(R.string.SAPSerialNumberTransfer));
         }
 
 //        setToolBarTitle("MISAP".equals(getOrderType()) ? "SAP完工入库" : "外协完工入库");

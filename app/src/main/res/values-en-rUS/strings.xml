@@ -1086,10 +1086,68 @@
     <string name="InspectionRuleCode">质检细则代码</string>
     <string name="PleaseSelectProduct">请选择商品！</string>
     <string name="IsEmptyEnterPrinterPairingSettings">列表空是否进入设置配对打印机？</string>
+    <string name="BoxNumber2">\t\t箱号：</string>
+    <string name="ProductName2">商品名称</string>
+    <string name="CompletionWithOrder">完工入库(有单)</string>
+    <string name="ScanOrEnterBarcode2">请扫描或输入商品条码！</string>
+    <string name="Location2">库位</string>
+    <string name="SerialNumber_">序列号:</string>
+    <string name="ItemNumber">番  号：</string>
+    <string name="BatchNumber2">批  号：</string>
+    <string name="FreezeQuantity">冻结数：</string>
+    <string name="AllocatedQuantity2">分配数：</string>
+    <string name="PickedQuantity3">拣货数：</string>
+    <string name="PendingShelfQuantity">上架待出数：</string>
+    <string name="PendingInspectionQuantity">待质检数：</string>
+    <string name="PendingAdjustmentReductionQuantity">调整待减数：</string>
+    <string name="ReplenishmentPendingQuantity">补货待出数：</string>
+    <string name="MovementPendingQuantity">移动待出数：</string>
+    <string name="BatchNumber3">批次号</string>
+    <string name="ScanOrInputDefectCode">请扫描或输入缺陷代码！</string>
+    <string name="ScanOrInputSourceLocation3">请先扫描或输入源库位</string>
+    <string name="VendorCode">供应商编码：</string>
+    <string name="CarrierCode2">承运商编码：</string>
+    <string name="DocumentCode2">单据编码：</string>
+    <string name="ProjectCode3">项目编码：</string>
+    <string name="TransferStatus3">移库状态：正常</string>
+    <string name="TransferStatus4">移库状态：虚拟</string>
+    <string name="SerialNumberOnShelf3">序列号上架</string>
+    <string name="Loading3">装车</string>
+    <string name="ScanGoodsReceiptFromDeliveryNote">送货单扫描商品收货</string>
+    <string name="ReceiveWithDeliveryNoteSN">送货单序列号收货</string>
 
 
+    <string name="ReturnToWarehouseWithPalletizing">组托回库</string>
+    <string name="PickingForTransfer">调拨拣货</string>
+    <string name="StockLabel">备货标签</string>
+    <string name="Shelfing">上架</string>
+    <string name="Picking">拣货</string>
+    <string name="Shipping">发货</string>
+    <string name="Moving">移动</string>
+    <string name="Inventory">盘点</string>
+    <string name="Replenishment">补货</string>
+    <string name="Allocation">分配</string>
+    <string name="Stocking">备货</string>
+    <string name="QualityCheck">质检</string>
+    <string name="Receipt">收货</string>
+    <string name="StockTransfer">备货移库</string>
+    <string name="AGVHandover">AGV交接</string>
+    <string name="SelectWarehouse3">选择仓库</string>
 
+    <string name="SupplierName4">供应商名称：</string>
+    <string name="CarrierName4">承运商名称：</string>
+    <string name="WarehouseArea4">所属库区：</string>
+    <string name="StorageType4">库位类型：</string>
+    <string name="DocumentName4">单据名称：</string>
+    <string name="ProjectName4">项目名称：</string>
+    <string name="WarehouseName4">仓库名称：</string>
+    <string name="UnreceivedQuantity">未收数量：</string>
+    <string name="PickingQuantity">拣货数量：</string>
+    <string name="OrderQuantity">订单数量：</string>
+    <string name="ScannedQuantity">扫描数量：</string>
+    <string name="PackedQuantity">打包数量：</string>
 
+    <string name="PleaseSelectBase4">请先选择调入基地</string>
 
 
 

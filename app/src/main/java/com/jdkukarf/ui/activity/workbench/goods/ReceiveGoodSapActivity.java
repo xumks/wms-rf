@@ -46,7 +46,7 @@ public class ReceiveGoodSapActivity extends BaseActivity implements IReceiveGood
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号收货");
+        setToolBarTitle(getString(R.string.num_receive));
         setGetReceiveBill(false);
     }
 

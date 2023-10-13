@@ -64,7 +64,7 @@ public class StockSearchDetailPalletActivity extends BaseActivity implements ISt
 
     @Override
     protected void initView() {
-        setToolBarTitle("托盘详情");
+        setToolBarTitle(getString(R.string.PalletDetails));
     }
 
     @Override
@@ -114,7 +114,7 @@ public class StockSearchDetailPalletActivity extends BaseActivity implements ISt
     }
 
     public void goToCancelLoadVehicle() {
-        Utils.start_Activity(this, CancelLoadVehicleActivity.class, Utils.getBasicNameValuePair("title", "取货装车"));
+        Utils.start_Activity(this, CancelLoadVehicleActivity.class, Utils.getBasicNameValuePair("title", getString(R.string.load_vehicle)));
     }
 
     @Override

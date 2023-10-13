@@ -123,13 +123,13 @@ public class PackagingReceiptActivity extends BaseActivity implements IPackaging
         //校验出库单号不能为空
         String outBillNo = getOutBillNo();
         if (TextUtils.isEmpty(outBillNo)) {
-            return "出库单号不能为空";
+            return getString(R.string.OutboundOrderNumberCannotBeEmpty);
         }
 
         // 校验装载号不能为空
         String loadingNo = this.getLoadingNo();
         if (TextUtils.isEmpty(loadingNo)) {
-            return "装载号不能为空";
+            return getString(R.string.LoadingNumberCannotBeEmpty);
         }
 
         return "";
