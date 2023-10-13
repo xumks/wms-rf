@@ -203,7 +203,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="番        号："
+                    android:text="@string/fan_hao"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp"/>
 

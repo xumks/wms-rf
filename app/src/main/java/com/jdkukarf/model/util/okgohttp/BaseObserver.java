@@ -7,6 +7,7 @@ import android.view.View;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONException;
 import com.google.zxing.common.StringUtils;
+import com.jdkukarf.R;
 import com.jdkukarf.global.App;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.exception.BaseException;
@@ -42,7 +43,7 @@ public abstract class BaseObserver<T> implements Observer<Response<T>> {
     public void onNext(final Response<T> tResponse) {
         try {
             if (tResponse.body() == null) {
-                mBaseNetView.showMsg("服务器返回的body为空！");
+                mBaseNetView.showMsg(R.string.ServerErrorResponseBodyEmpty);
                 return;
             }
             Log.e("response",tResponse.body().toString());//打印返回值
@@ -72,7 +73,7 @@ public abstract class BaseObserver<T> implements Observer<Response<T>> {
         } catch (Exception e) {
             if (e instanceof JSONException) {//服务器返回的不是json格式。
                 ResponseBaseBean responseBaseBean = new ResponseBaseBean();
-                responseBaseBean.setReturnMessage("后端返回不属于json格式："+tResponse.body().toString());
+                responseBaseBean.setReturnMessage(R.string.BackendResponseNotJson+tResponse.body().toString());
                 onCodeError(responseBaseBean);
             }else{
                 onError(e);
@@ -93,7 +94,7 @@ public abstract class BaseObserver<T> implements Observer<Response<T>> {
                     ApiServer.HostUrl = mBaseNetView.getHostUrl();
                 }
                 if (App.isDebug) {
-                    mBaseNetView.showMsg("服务器繁忙，请稍后再试");
+                    mBaseNetView.showMsg(R.string.ServerBusyPleaseRetryLater);
                     return;
                 }
                 BaseException baseException = rxErrorHandler.handlerError(e);
@@ -116,7 +117,7 @@ public abstract class BaseObserver<T> implements Observer<Response<T>> {
                 } catch (Exception e1) {
                 }
             }
-            mBaseNetView.showMsg("请连接网络！");
+            mBaseNetView.showMsg(R.string.PleaseConnectToNetwork);
         }
 
     }

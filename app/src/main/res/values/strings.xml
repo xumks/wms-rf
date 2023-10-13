@@ -1176,5 +1176,15 @@
     <string name="PackedQuantity">打包数量：</string>
 
     <string name="PleaseSelectBase4">请先选择调入基地</string>
+    <string name="NewPassword">新密码</string>
+    <string name="fan_hao">番        号：</string>
+    <string name="confirm5">确认</string>
+    <string name="error_code">报错编码：</string>
+    <string name="view_solution">查看解决方案</string>
+    <string name="ServerErrorResponseBodyEmpty">服务器返回的body为空！</string>
+    <string name="BackendResponseNotJson">后端返回不属于json格式：</string>
+    <string name="ServerBusyPleaseRetryLater">服务器繁忙，请稍后再试</string>
+    <string name="PleaseConnectToNetwork">请连接网络！</string>
 
+    <string name="CostCenterSelection">选择成本中心</string>
 </resources>

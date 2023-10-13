@@ -37,7 +37,7 @@ public class UpdateService extends Service {
     private NotificationManager notificationManager;
     private Notification notification;
     String channel_id = "com.jdkukarf";
-    String channel_name = "新版本下载";
+    String channel_name = getString(R.string.DownloadNewVersion);
     String description = "/KukaAppUpdate/WMSJDC.apk";//新版本路径
 
     @Override

@@ -130,7 +130,7 @@
 					android:layout_height="fill_parent"
 					android:layout_marginLeft="5dp"
 					android:gravity="center_vertical"
-					android:text="修改密码"
+					android:text="@string/ChangePassword"
 					android:textColor="@color/text_color_hint"
 					android:textSize="15sp" />
 

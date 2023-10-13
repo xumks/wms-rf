@@ -216,26 +216,36 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
-                switch (typeName) {
-                    case "质检类型":
-                        tv_qualityTestingType.setText(itemEntityList.get(position).getTitle());
-                        qualityTestingType = itemEntityList.get(position).getCode();
-                        qualityTestingTypeId = itemEntityList.get(position).getId();
-                        setWrongCodeEnable(true, null);
-                        break;
-                    case "质检结果":
-                        tv_qualityTestingResult.setText(itemEntityList.get(position).getTitle());
-                        qualityTestingResult = itemEntityList.get(position).getCode();
-                        break;
-                    case "不良责任方":
-                        tv_badParty.setText(itemEntityList.get(position).getTitle());
-                        badParty = itemEntityList.get(position).getCode();
-                        break;
-                    case "发生仓库":
-                        tv_generationWarehouse.setText(itemEntityList.get(position).getTitle());
-                        generationWarehouse = itemEntityList.get(position).getCode();
-                        break;
+//                switch (typeName) {
+//                    case "质检类型":
+                if (getString(R.string.QualityInspectionType).equals(typeName)) {
+                    tv_qualityTestingType.setText(itemEntityList.get(position).getTitle());
+                    qualityTestingType = itemEntityList.get(position).getCode();
+                    qualityTestingTypeId = itemEntityList.get(position).getId();
+                    setWrongCodeEnable(true, null);
                 }
+
+//                        break;
+//                    case "质检结果":
+                if (getString(R.string.QualityInspectionResult).equals(typeName)) {
+                    tv_qualityTestingResult.setText(itemEntityList.get(position).getTitle());
+                    qualityTestingResult = itemEntityList.get(position).getCode();
+                }
+//                        break;
+//                    case "不良责任方":
+                if (getString(R.string.DefectiveParty).equals(typeName)) {
+                    tv_badParty.setText(itemEntityList.get(position).getTitle());
+                    badParty = itemEntityList.get(position).getCode();
+                }
+//                        break;
+//                    case "发生仓库":
+                if (getString(R.string.WarehouseIncidentOccurred).equals(typeName)) {
+                    tv_generationWarehouse.setText(itemEntityList.get(position).getTitle());
+                    generationWarehouse = itemEntityList.get(position).getCode();
+                }
+
+
+//                        break;
                 dialog.dismiss();
             }
         });
