@@ -166,7 +166,9 @@ public class InventorySearchActivity extends BaseActivity implements IInventoryS
 
             Utils.start_Activity(this, InventorySearchDetailActivity.class,
                     Utils.getBasicNameValuePair("location", getLocation()),
-                    Utils.getBasicNameValuePair("barcode", Utils.getProductCode(getBarcode())));
+                    Utils.getBasicNameValuePair("barcode", Utils.getProductCode(getBarcode())),
+                    Utils.getBasicNameValuePair("qrCode", getBarcode())
+            );
         }
     }
 
