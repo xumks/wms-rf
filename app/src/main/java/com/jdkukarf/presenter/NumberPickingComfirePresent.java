@@ -273,6 +273,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
             jsonObject.put("allocId", iNumberPickingComfireView.getSerialDetail().getAllocId());
             jsonObject.put("skuCode", iNumberPickingComfireView.getSerialDetail().getSkuCode());
             jsonObject.put("qty", iNumberPickingComfireView.getPickingNumber());
+            jsonObject.put("modelNo",Utils.getModelNo(iNumberPickingComfireView.getSerialNumber()));
         }
 
         jsonObject.put("logisticNo", iNumberPickingComfireView.getLogisticNo());

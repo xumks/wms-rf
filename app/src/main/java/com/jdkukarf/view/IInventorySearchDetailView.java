@@ -10,6 +10,8 @@ public interface IInventorySearchDetailView extends IRecyclerView {
 
     String getBarcode();//获取条码输入框的值
 
+    String getQrCode();
+
     String getProjectId();//获取仓库编码
 
     void addAllQueryLocInv(List<QueryLocInvEntity> queryLocInvResponse);

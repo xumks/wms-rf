@@ -47,6 +47,7 @@ public class InventorySearchPresenter extends BasePresenter {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("locationCode", iInventorySearchView.getLocation());
         jsonObject.put("skuCode",  Utils.getProductCode(iInventorySearchView.getBarcode()));
+        jsonObject.put("modelNo",  Utils.getModelNo(iInventorySearchView.getBarcode()));
         jsonObject.put("pageSize", "1");
         jsonObject.put("whCode", iInventorySearchView.getProjectId());
 
@@ -70,6 +71,7 @@ public class InventorySearchPresenter extends BasePresenter {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("locationCode", iInventorySearchView.getLocation());
         jsonObject.put("skuCode",  Utils.getProductCode(iInventorySearchView.getBarcode()));
+        jsonObject.put("modelNo",  Utils.getModelNo(iInventorySearchView.getBarcode()));
         jsonObject.put("pageSize", "1");
         jsonObject.put("whCode", iInventorySearchView.getProjectId());
 
