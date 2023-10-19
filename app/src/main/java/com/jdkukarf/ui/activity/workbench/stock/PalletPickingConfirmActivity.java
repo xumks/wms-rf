@@ -407,6 +407,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         JSONObject jsonObject = JSON.parseObject(body);
         String skuCode = jsonObject.getString("skuCode");
         String ownerCode = jsonObject.getString("ownerCode");
+        String checkModelNo = jsonObject.getString("checkModelNo");
 
         //搜索序列号商品
         serialNumber.clearFocus();
@@ -449,9 +450,16 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
                     }
                 }
             } else {
-                //搜索非序列号商品
-                setViewData(item);
-                return;
+                if (!"Y".equals(checkModelNo)) {
+                    //搜索非序列号商品
+                    setViewData(item);
+                    return;
+                } else {
+                    if (Utils.getModelNo(getSerialNumber()).equals(item.getLotAtt05())) {
+                        setViewData(item);
+                        return;
+                    }
+                }
             }
         }
 
