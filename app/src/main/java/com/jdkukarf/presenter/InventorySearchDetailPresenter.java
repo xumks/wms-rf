@@ -102,6 +102,9 @@ public class InventorySearchDetailPresenter extends BasePresenter {
         jsonObject.put("skuCode", iInventorySearchDetailView.getBarcode());
         jsonObject.put("pageSize", iInventorySearchDetailView.getPageindex());
         jsonObject.put("whCode", iInventorySearchDetailView.getProjectId());
+        if(!TextUtils.isEmpty(iInventorySearchDetailView.getQrCode())){
+            jsonObject.put("modelNo", Utils.getModelNo(iInventorySearchDetailView.getQrCode()));
+        }
 
         HttpRequest.postString(ApiServer.querySkuLocInv, jsonObject)
                 .subscribe(new BaseObserver<String>(iInventorySearchDetailView) {

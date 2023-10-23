@@ -37,6 +37,7 @@ public class InventorySearchDetailActivity extends BaseRecyclerViewActivity<Inve
 
 
     private String barcode = "";
+    private String qrCode = "";
 
     @Override
     protected SwipeRefreshLayout getSwipeRefreshLayout() {
@@ -66,6 +67,8 @@ public class InventorySearchDetailActivity extends BaseRecyclerViewActivity<Inve
     @Override
     protected void initData() {
         barcode = getIntent().getStringExtra("barcode");
+        qrCode = getIntent().getStringExtra("qrCode");
+        // setToolBarTitle(TextUtils.isEmpty(barcode)?"库存查询-库位":"库存查询-条码");
         setToolBarTitle(TextUtils.isEmpty(barcode)?getString(R.string.InventoryQueryLocation):getString(R.string.InventoryQueryBarcode));
     }
 
@@ -115,6 +118,11 @@ public class InventorySearchDetailActivity extends BaseRecyclerViewActivity<Inve
     @Override
     public String getBarcode() {
         return getIntent().getStringExtra("barcode");
+    }
+
+    @Override
+    public String getQrCode() {
+        return getIntent().getStringExtra("qrCode");
     }
 
     @Override

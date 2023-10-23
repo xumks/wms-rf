@@ -155,6 +155,7 @@ public class TransferPickingPresenter extends BasePresenter {
         jsonObject.put("moveInOrgId", orgId);
         jsonObject.put("moveInProjectId", whId);
         jsonObject.put("qty", Double.parseDouble(pickingNum));//拣货数量
+        jsonObject.put("modelNo",Utils.getModelNo(currentSerialNumber));
 //        jsonObject.put("allocWh", isEqual ? "" : Utils.getProductCode(currentSerialNumber));
         HttpRequest.postString(ApiServer.RFTransferpk, jsonObject)
                 .subscribe(new BaseObserver<String>(iTransfersPickingActivityView) {
