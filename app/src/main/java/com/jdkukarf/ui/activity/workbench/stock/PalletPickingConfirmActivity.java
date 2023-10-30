@@ -23,6 +23,7 @@ import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.RfPrintLabelScanSerialNumberEntity;
 import com.jdkukarf.model.entity.SerialDetailRequest;
+import com.jdkukarf.model.entity.StockLabelPrintEntity;
 import com.jdkukarf.model.util.BluetoothPrintUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.PalletPickingConfirmPresenter;
@@ -137,6 +138,11 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         if (!TextUtils.isEmpty(jsonObject.getString("qtypkPl"))) {
             pallets.setText(jsonObject.getString("qtypkPl"));
         }
+
+        if (!TextUtils.isEmpty(jsonObject.getString("traceId"))) {
+            palletCode.setText(jsonObject.getString("traceId"));
+        }
+
         serialDetailList = JSON.parseArray(jsonObject.getString("serialDetail"), SerialDetailRequest.class);
         serialDetailInitList = JSON.parseArray(jsonObject.getString("serialDetail"), SerialDetailRequest.class);
         Constants.BIGDATA = "";
@@ -223,6 +229,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
                             @Override
                             public void onClick(final SweetAlertDialog sDialog) {
                                 palletPickingConfirmPresenter.trayBinding();
+                                palletPickingConfirmPresenter.queryDetailStock(getTrayCode());
                                 requestFocus();
                                 sDialog.dismiss();
                             }
@@ -705,5 +712,43 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
                 Log.e("打印报错", e.getMessage());
             }
         }
+    }
+
+    @Override
+    public void printStockLabel(StockLabelPrintEntity.DetailListBean detailListBean) {
+        //初始化需要打印的页面
+        View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_stock_label, null);
+        ImageView img_qrCode = bluetoothPrintView.findViewById(R.id.img_qrCode);//托盘码二维码图片
+        TextView tv_1 = bluetoothPrintView.findViewById(R.id.tv_1);//装载号
+        TextView tv_customer_name = bluetoothPrintView.findViewById(R.id.tv_customer_name);//客户名称
+        TextView tv_3 = bluetoothPrintView.findViewById(R.id.tv_3);//包装件数
+        TextView tv_4 = bluetoothPrintView.findViewById(R.id.tv_4);//托数
+        TextView tv_4_title = bluetoothPrintView.findViewById(R.id.tv_4_title);//托数
+        TextView tv_5 = bluetoothPrintView.findViewById(R.id.tv_tray_no);//托盘码
+
+        String logisticNo = detailListBean.getLogisticNo();
+        tv_1.setText(Html.fromHtml("<strong><font>" + logisticNo + "</font></strong>"));
+        tv_customer_name.setText(Html.fromHtml("<strong><font>" + detailListBean.getConsigneeName() + "</font></strong>"));
+        tv_3.setText(String.format("%.1f", detailListBean.getQtyAll()));
+//        tv_4.setText(String.valueOf(detailListBean.getLoTrayQtyAll().intValue()));
+        tv_4.setVisibility(View.GONE);
+        tv_4_title.setVisibility(View.GONE);
+        tv_5.setText(String.valueOf(detailListBean.getTrayCode()));
+
+//        img_qrCode.setImageBitmap(QRUtils.getInstance().createBarCodeWithText(StockLabelDetailActivity.this, detailListBean.getTrayCode(), 700, 60));
+        img_qrCode.setImageBitmap(QRUtils.getInstance().createQRCode(detailListBean.getTrayCode(), 60, 60));
+        //将view转成Bitmap进行打印
+        Bitmap bmp = Utils.view2BitmapRotate90(bluetoothPrintView);
+        bluetoothPrintUtil.initBluetoothDevice(this, bmp);
+        bluetoothPrintUtil.setOnPrintSuccess(new BluetoothPrintUtil.ICallBack() {
+            @Override
+            public void onPrintSuccess() {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                    }
+                });
+            }
+        });
     }
 }
