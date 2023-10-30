@@ -328,4 +328,33 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                 });
     }
 
+    /**
+     * 托盘绑定
+     */
+    public void trayBinding() {
+        JSONObject jsonObject = new JSONObject();
+
+        HttpRequest.postString(ApiServer.WMSRF_TrayBinding, jsonObject)
+                .subscribe(new BaseObserver<String>(iPalletPickingConfirmView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        JSONObject object = JSON.parseObject(body);
+
+                        iPalletPickingConfirmView.setTrayCode(object.getString("traceId"));
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);;
+                        iPalletPickingConfirmView.playErrorSoundPool();
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iPalletPickingConfirmView.playErrorSoundPool();
+                    }
+                });
+    }
 }

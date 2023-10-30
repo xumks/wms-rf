@@ -138,6 +138,7 @@
     <string name="scanGoods">扫描收货</string>
     <string name="keyGoods">一键收货</string>
     <string name="toView">查看</string>
+    <string name="trayBinding">托盘绑定</string>
     <string name="receiveConfirmation">收货确认</string>
     <string name="commodityCode">商品编码：</string>
     <string name="commodityName">商品名称：</string>

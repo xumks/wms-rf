@@ -38,6 +38,8 @@ public interface IPalletPickingConfirmView extends IBaseNetView {
 
     String getTrayCode();
 
+    void setTrayCode(String traceId);
+
     void focus(boolean isTrayCode);
 
     void requestFocus();

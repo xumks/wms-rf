@@ -26,6 +26,7 @@ import com.jdkukarf.model.entity.SerialDetailRequest;
 import com.jdkukarf.model.util.BluetoothPrintUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.PalletPickingConfirmPresenter;
+import com.jdkukarf.ui.activity.workbench.delivery.DeliverSapBlindDetailActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingComfireActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingSelectActivity;
 import com.jdkukarf.view.IPalletPickingConfirmView;
@@ -40,6 +41,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.bertsir.zbar.utils.QRUtils;
+import cn.pedant.SweetAlert.SweetAlertDialog;
 
 /**
  * 码盘拣货页面
@@ -70,6 +72,8 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
     Button confirm;//确认按钮
     @BindView(R.id.statement)
     Button statement;//结单按钮
+    @BindView(R.id.trayBinding)
+    Button trayBinding;//托盘绑定
 
     private PalletPickingConfirmPresenter palletPickingConfirmPresenter;
     private SerialDetailRequest serialDetail;
@@ -192,7 +196,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         });
     }
 
-    @OnClick({R.id.query, R.id.statement, R.id.confirm})
+    @OnClick({R.id.query, R.id.statement, R.id.confirm,R.id.trayBinding})
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.query://查看（只能看，不能点，所以onActivityResult代码无效）
@@ -208,6 +212,23 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
                 break;
             case R.id.statement://结单
                 palletPickingConfirmPresenter.getWMSRF_PK_SavePick_new(false);
+                break;
+            case R.id.trayBinding://托盘绑定
+                new SweetAlertDialog(PalletPickingConfirmActivity.this, SweetAlertDialog.WARNING_TYPE)
+                        .setTitleText("是否绑定并生成新的跟踪号？")
+                        .setCancelText("取消")
+                        .setConfirmText("确定")
+                        .showCancelButton(true)
+                        .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
+                            @Override
+                            public void onClick(final SweetAlertDialog sDialog) {
+                                palletPickingConfirmPresenter.trayBinding();
+                                requestFocus();
+                                sDialog.dismiss();
+                            }
+                        })
+                        .show();
+
                 break;
         }
     }
@@ -502,6 +523,11 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
     @Override
     public String getTrayCode() {
         return null == palletCode ? "" : palletCode.getText().toString().trim();
+    }
+
+    @Override
+    public void setTrayCode(String traceId) {
+        palletCode.setText(traceId);
     }
 
     @Override
