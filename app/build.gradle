@@ -21,7 +21,7 @@ android {
         }
         vectorDrawables.useSupportLibrary = true
 
-        resConfigs('zh-rCN','en-rUS','vi-rVN')
+        resConfigs('zh-rCN','en-rUS','vi-rVN','es-rMX')
     }
     lintOptions {
         checkReleaseBuilds false

@@ -29,7 +29,7 @@ public class Constants {
         public static final String ZH = "zh_CN";
         public static final String EN = "en_US";
         public static final String VI = "vi_VN";
-        public static final String ES = "es_ES";
+        public static final String ES = "es_MX";
     }
 
     public static String getSystemLanguage() {
