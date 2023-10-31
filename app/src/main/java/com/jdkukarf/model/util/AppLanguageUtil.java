@@ -28,6 +28,7 @@ public class AppLanguageUtil {
         put(Constants.SystemLanguage.EN, Locale.ENGLISH);
         put(Constants.SystemLanguage.ZH, Locale.SIMPLIFIED_CHINESE);
         put(Constants.SystemLanguage.VI, new Locale("vi"));
+        put(Constants.SystemLanguage.ES, new Locale("es"));
     }};
 
 

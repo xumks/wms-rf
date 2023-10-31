@@ -29,6 +29,7 @@ public class Constants {
         public static final String ZH = "zh_CN";
         public static final String EN = "en_US";
         public static final String VI = "vi_VN";
+        public static final String ES = "es_ES";
     }
 
     public static String getSystemLanguage() {
@@ -40,6 +41,9 @@ public class Constants {
         }
         if (SYSTEM_LANGUAGE == "vi") {
             return SystemLanguage.VI;
+        }
+        if (SYSTEM_LANGUAGE == "es") {
+            return SystemLanguage.ES;
         }
 
         return SystemLanguage.ZH;
