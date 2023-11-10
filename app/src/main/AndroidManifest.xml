@@ -462,6 +462,12 @@
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
         <activity
+            android:name=".ui.activity.workbench.inventory.InventoryLocSearchBySaleOrderActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+        <activity
             android:name=".ui.activity.workbench.delivery.TransferAllocationActivity"
             android:configChanges="orientation|keyboardHidden"
             android:screenOrientation="portrait"

@@ -1,0 +1,114 @@
+package com.jdkukarf.ui.activity.workbench.inventory;
+
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
+import com.jdkukarf.R;
+import com.jdkukarf.model.base.BaseActivity;
+import com.jdkukarf.model.entity.GetLocBySaleOrderEntity;
+import com.jdkukarf.presenter.InventoryLocSearchBySaleOrderPresenter;
+import com.jdkukarf.view.IInventoryLocSearchBySaleOrderView;
+import com.jdkukarf.widget.CleanEditText;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import butterknife.BindView;
+import butterknife.OnClick;
+
+/**
+ * Description:订单库位查询页面
+ */
+public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implements IInventoryLocSearchBySaleOrderView {
+    @BindView(R.id.et_loading_no)
+    CleanEditText etLoadingNo;//装载号
+    @BindView(R.id.btn_query)
+    Button btn_query;//按钮
+    @BindView(R.id.recyclerview)
+    RecyclerView recyclerview;//按钮
+
+    private InventoryLocSearchBySaleOrderPresenter presenter;
+    BaseQuickAdapter<GetLocBySaleOrderEntity, BaseViewHolder> adapter;
+
+
+    @Override
+    protected int initContentView() {
+        return R.layout.activity_inventory_loc_search_by_sale_order;
+    }
+
+    @Override
+    protected void initView() {
+        setToolBarTitle(getResources().getString(R.string.sale_order_loc_query));
+        initAdapter();
+    }
+
+    @Override
+    protected void initData() {
+        presenter = new InventoryLocSearchBySaleOrderPresenter(this);
+    }
+
+    @Override
+    protected void setListener() {
+        etLoadingNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                if (actionId == EditorInfo.IME_ACTION_UNSPECIFIED || actionId == EditorInfo.IME_ACTION_DONE) {
+                    presenter.rfLogisticNoAllocNext();
+                }
+                return false;
+            }
+        });
+    }
+
+    @OnClick({R.id.btn_query})
+    void onClick(View v) {
+        switch (v.getId()) {
+            case R.id.btn_query://查询
+                presenter.rfLogisticNoAllocNext();
+                break;
+        }
+    }
+
+    @Override
+    public String getLoadingNo() {
+        return null == etLoadingNo ? "" : etLoadingNo.getText().toString().trim();
+    }
+
+    @Override
+    public void setDatas(List<GetLocBySaleOrderEntity> datas) {
+        if (null != adapter) {
+            adapter.setNewData(datas);
+        }
+    }
+
+    @Override
+    public void cleanDatas() {
+        etLoadingNo.requestFocus();
+        etLoadingNo.setText("");
+        if (null != adapter) {
+            adapter.setNewData(new ArrayList<>());
+        }
+    }
+
+    private void initAdapter() {
+        adapter = new BaseQuickAdapter<GetLocBySaleOrderEntity, BaseViewHolder>(R.layout.item_loc_search_by_sale_order, new ArrayList<GetLocBySaleOrderEntity>()) {
+            @Override
+            protected void convert(@NonNull BaseViewHolder helper, GetLocBySaleOrderEntity item) {
+                helper.setText(R.id.item_text1, item.getLogisticNo());
+                helper.setText(R.id.item_text2, item.getLogisticNoStatus());
+            }
+        };
+
+        recyclerview.setLayoutManager(new LinearLayoutManager(this));
+        recyclerview.setAdapter(adapter);
+    }
+}

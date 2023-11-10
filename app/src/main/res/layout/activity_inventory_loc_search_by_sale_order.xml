@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.activity.workbench.stock.StockSearchActivity">
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/dp_10"
+        android:layout_marginRight="@dimen/dp_10"
+        android:layout_marginTop="@dimen/dp_10"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/serialNo"
+            android:textSize="18sp" />
+
+        <com.jdkukarf.widget.CleanEditText
+            android:id="@+id/et_loading_no"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/hint_scan_input"
+            android:imeOptions="actionDone"
+            android:nextFocusDown="@id/et_serial_number"
+            android:nextFocusForward="@id/et_serial_number"
+            android:nextFocusLeft="@id/et_serial_number"
+            android:nextFocusRight="@id/et_serial_number"
+            android:nextFocusUp="@id/et_serial_number"
+            android:selectAllOnFocus="true"
+            android:singleLine="true"
+            android:textColor="@color/text_color"
+            android:textColorHint="@color/text_color_hint" />
+
+        <Button
+            android:id="@+id/btn_query"
+            android:layout_width="60dp"
+            android:layout_height="30dp"
+            android:background="@drawable/btn_selector_blue"
+            android:fitsSystemWindows="true"
+            android:text="@string/query"
+            android:textColor="@android:color/white" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerview"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+</androidx.appcompat.widget.LinearLayoutCompat>
