@@ -197,7 +197,7 @@
     <string name="barcode">barcode</string>
     <string name="print_num_total_num">Number of prints/total number</string>
     <string name="address">Address</string>
-    <string name="customer_name">Client's name</string>
+    <string name="customer_name">Client\'s name</string>
     <string name="print">Print</string>
     <string name="clean">Clear</string>
     <string name="already_can_num">Currently %1s have been scanned</string>
@@ -359,7 +359,7 @@
     <string name="ScanOrEnterProjectCode">Please scan or enter the project code!</string>
     <string name="AddSerialNumberSuccess">Add serial number successfully!</string>
     <string name="DeleteSerialNumberProductSuccess">Delete serial numbere product successfully!</string>
-    <string name="TrayRecognitionEmpty">The identification pallet can't be empty!</string>
+    <string name="TrayRecognitionEmpty">The identification pallet can\'t be empty!</string>
     <string name="ScanOrEnterReceiptNumber">Please scan or enter goods received note number!</string>
     <string name="EnterTransferDispatchNumber">Please enter the transfer outbound receipt note number!</string>
     <string name="SelectChildOrderTypeFirst">Please select the suborder type first!</string>
@@ -517,7 +517,7 @@
     <string name="BoxNumberNotAddedToList">The container number was not added to the list!</string>
     <string name="BoxNumberAlreadyExistsInList">This container number already exists in the list!</string>
     <string name="ScannedQuantityExceedsProductQuantity">Scaned quantity exceeds the product quantity!</string>
-    <string name="ScannedBoxNumberDoesNotExist">The container number you scanned doesn't exsit!</string>
+    <string name="ScannedBoxNumberDoesNotExist">The container number you scanned doesn\'t exsit!</string>
     <string name="GetProductException">Error in obtaining the prodcut!</string>
     <string name="PreScanSuccess">Pre-receive scan successfully!</string>
     <string name="NoBoxDataAvailable">No container number data yet</string>
@@ -599,7 +599,7 @@
     <string name="SerialNumberScanned">The serial number has been scanned</string>
     <string name="ScannedSerialNumberForParentItemOnly">Only the parent product can be scanned</string>
     <string name="_SerialNumber">Serial number of</string>
-    <string name="ProductNotExists">The product you scanned doesn't exsit！</string>
+    <string name="ProductNotExists">The product you scanned doesn\'t exsit！</string>
     <string name="PerformPutawayConfirmationBeforeExit">Please confirm the shelving before exiting the interface!</string>
     <string name="PutawayConfirmationSuccessful">Shelve confirmation successfully!</string>
     <string name="LocationReprint">Storage location reprint</string>
@@ -632,7 +632,7 @@
     <string name="FailedToGetRejectionReason">Failed to obtain rejection reason!</string>
     <string name="WholeBoxRejectedSuccessfully">The whole container was rejected successfully!</string>
     <string name="ScanOrEnterDeliveryNumber">Please scan or enter the delivery slip number!</string>
-    <string name="CannotScanSerialNumberProduct">Serial number product can't be scanned to receive!</string>
+    <string name="CannotScanSerialNumberProduct">Serial number product can\'t be scanned to receive!</string>
     <string name="EnterReceivedQuantity">Please enter current amount!</string>
     <string name="InvalidInputReceivedQuantity">Input error, please enter figure for the current amount!</string>
     <string name="ReceivedQuantityGreaterThanExpected">The current amount you entered is greater than the amount pre-received!</string>
@@ -898,7 +898,7 @@
     <string name="LoadingNumber">Loading number</string>
     <string name="Address">Address</string>
     <string name="LogisticsCompany">Logistics company</string>
-    <string name="CustomerName">Client's name</string>
+    <string name="CustomerName">Client\'s name</string>
     <string name="MaterialNumber2">Part No</string>
     <string name="ProductNumber2">Number</string>
     <string name="ProductCode3">Item number</string>
