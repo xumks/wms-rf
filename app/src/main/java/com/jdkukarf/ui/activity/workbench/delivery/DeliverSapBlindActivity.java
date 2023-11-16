@@ -275,7 +275,7 @@ public class DeliverSapBlindActivity extends BaseActivity implements IDeliverSap
             selectTitle = getString(R.string.SelectProject);
         } else if (v.getId() == R.id.btn_blind_cost_center) {
             resultCode = Constants.COST_CENTER_CODE;
-            selectTitle = getString(R.string.PleaseSelectCostCenter);
+            selectTitle = getString(R.string.CostCenterSelection);
         }
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, resultCode,
                 new BasicNameValuePair("orderType", orderType),
