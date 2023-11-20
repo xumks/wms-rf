@@ -20,7 +20,7 @@ public interface ISerialSapBlindReceiptDetailView extends IBaseNetView {
 
     void setViewEnabled(boolean b);
 
-    void addAdapterData(String ownerCode, String ownerName);
+    void addAdapterData(String ownerCode, String ownerName, String serialNum);
 
     String getOrderType();
 }
