@@ -25,10 +25,10 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
     }
 
     //扫描序列号带出货主信息并且将数据添加至适配器
-    public void getWMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo() {
+    public void getWMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo(String serialNum) {
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("serialNo", Utils.getSerialNum(iSerialSapBlindReceiptDetailView.getSerialNumber())); //序列号
-        jsonObject.put("workNo", Utils.getWorkCode(iSerialSapBlindReceiptDetailView.getSerialNumber()));    //工单号
+        jsonObject.put("serialNo", Utils.getSerialNum(serialNum)); //序列号
+        jsonObject.put("workNo", Utils.getWorkCode(serialNum));    //工单号
         HttpRequest.postString(ApiServer.WMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iSerialSapBlindReceiptDetailView) {
                     @Override
@@ -58,7 +58,7 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
                                 }
                             }
 
-                            iSerialSapBlindReceiptDetailView.addAdapterData(resultJsonObject.getString("ownerCode"), resultJsonObject.getString("ownerName"));
+                            iSerialSapBlindReceiptDetailView.addAdapterData(resultJsonObject.getString("ownerCode"), resultJsonObject.getString("ownerName"), serialNum);
                         } else {
                             iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【序列号盲收】功能收货");
                             iSerialSapBlindReceiptDetailView.playErrorSoundPool();

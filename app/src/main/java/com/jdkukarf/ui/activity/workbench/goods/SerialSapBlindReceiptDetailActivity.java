@@ -145,26 +145,36 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
 
     private void setAdapterData() {
         requestFocus();
-        if (TextUtils.isEmpty(getSerialNumber())) {
+        // 获取序列号
+        String serialNum = getSerialNumber();
+        if (TextUtils.isEmpty(serialNum)) {
             showMsg("请先扫描或输入序列号！");
             playErrorSoundPool();
             return;
         }
-        if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
+
+        String checkBarcodeResult = Utils.checkBarcode(serialNum);
+        if (!TextUtils.isEmpty(checkBarcodeResult)) {
+            showMsg(checkBarcodeResult);
+            playErrorSoundPool();
+            return;
+        }
+
+        if (TextUtils.isEmpty(Utils.getSerialNum(serialNum))) {
             showMsg("您输入的序列号有误！");
             playErrorSoundPool();
             return;
         }
         for (Object item : adapter.getData()) {
             if (item instanceof SerialDetailEntity) {
-                if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailEntity) item).getSerialNo())) {
+                if (Utils.getSerialNum(serialNum).equals(((SerialDetailEntity) item).getSerialNo())) {
                     showMsg("该序列号已存在列表！");
                     playErrorSoundPool();
                     return;
                 }
             }
         }
-        serialSapBlindReceiptDetailPresent.getWMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo();
+        serialSapBlindReceiptDetailPresent.getWMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo(serialNum);
     }
 
     @Override
@@ -253,14 +263,14 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
         adapter.notifyDataSetChanged();
     }
 
-    public void addAdapterData(String ownerCode, String ownerName) {
+    public void addAdapterData(String ownerCode, String ownerName, String serialNum) {
         SerialDetailEntity entity = new SerialDetailEntity();
         entity.setOwnerCode(ownerCode);
         entity.setOwnerName(ownerName);
-        entity.setSerialNo(Utils.getSerialNum(getSerialNumber()));//序列号
-        entity.setWorkNo(Utils.getWorkCode(getSerialNumber()));//工单号
-        entity.setModelNo(Utils.getModelNo(getSerialNumber()));//番号
-        entity.setLotNum(Utils.getLotNum(getSerialNumber()));//批次号
+        entity.setSerialNo(Utils.getSerialNum(serialNum));//序列号
+        entity.setWorkNo(Utils.getWorkCode(serialNum));//工单号
+        entity.setModelNo(Utils.getModelNo(serialNum));//番号
+        entity.setLotNum(Utils.getLotNum(serialNum));//批次号
         adapter.addData(entity);
         numberCounts.setText("" + adapter.getData().size());
     }

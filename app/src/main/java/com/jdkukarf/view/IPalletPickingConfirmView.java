@@ -1,6 +1,7 @@
 package com.jdkukarf.view;
 
 import com.jdkukarf.model.entity.SerialDetailRequest;
+import com.jdkukarf.model.entity.StockLabelPrintEntity;
 
 public interface IPalletPickingConfirmView extends IBaseNetView {
 
@@ -38,6 +39,8 @@ public interface IPalletPickingConfirmView extends IBaseNetView {
 
     String getTrayCode();
 
+    void setTrayCode(String traceId);
+
     void focus(boolean isTrayCode);
 
     void requestFocus();
@@ -49,4 +52,10 @@ public interface IPalletPickingConfirmView extends IBaseNetView {
     void setPrintData(String body);
 
     void printZZMB();
+
+    /**
+     * 打印托盘码
+     * @param detailListBean
+     */
+    void printStockLabel(StockLabelPrintEntity.DetailListBean detailListBean);
 }

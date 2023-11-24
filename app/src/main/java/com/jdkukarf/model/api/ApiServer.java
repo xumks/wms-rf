@@ -380,6 +380,8 @@ public class ApiServer {
     public static String WMSRF_TL_querySoHeaderByLogisticNo = "rfweb/rfController/WMSRF_TL_querySoHeaderByLogisticNo.shtml";
     // 组托回库--扫描托盘号
     public static String WMSRF_TL_CheckTrayCode = "rfweb/rfController/WMSRF_TL_CheckTrayCode.shtml";
+    // 生成新跟踪号
+    public static String WMSRF_TrayBinding = "rfweb/rfController/WMSRF_TrayBinding.shtml";
     // 组托回库--扫描托盘号、序列号
     public static String WMSRF_TL_GetInvBySerialNo = "rfweb/rfController/WMSRF_TL_GetInvBySerialNo.shtml";
     // 组托回库--回车确认

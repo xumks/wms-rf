@@ -23,9 +23,11 @@ import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.base.BaseActivity;
 import com.jdkukarf.model.entity.RfPrintLabelScanSerialNumberEntity;
 import com.jdkukarf.model.entity.SerialDetailRequest;
+import com.jdkukarf.model.entity.StockLabelPrintEntity;
 import com.jdkukarf.model.util.BluetoothPrintUtil;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.presenter.PalletPickingConfirmPresenter;
+import com.jdkukarf.ui.activity.workbench.delivery.DeliverSapBlindDetailActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingComfireActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingSelectActivity;
 import com.jdkukarf.view.IPalletPickingConfirmView;
@@ -40,6 +42,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.bertsir.zbar.utils.QRUtils;
+import cn.pedant.SweetAlert.SweetAlertDialog;
 
 /**
  * 码盘拣货页面
@@ -70,6 +73,8 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
     Button confirm;//确认按钮
     @BindView(R.id.statement)
     Button statement;//结单按钮
+    @BindView(R.id.trayBinding)
+    Button trayBinding;//托盘绑定
 
     private PalletPickingConfirmPresenter palletPickingConfirmPresenter;
     private SerialDetailRequest serialDetail;
@@ -133,6 +138,13 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         if (!TextUtils.isEmpty(jsonObject.getString("qtypkPl"))) {
             pallets.setText(jsonObject.getString("qtypkPl"));
         }
+
+        if (!TextUtils.isEmpty(jsonObject.getString("traceId"))) {
+            palletCode.setText(jsonObject.getString("traceId"));
+        } else {
+            trayBinding.setVisibility(View.GONE);
+        }
+
         serialDetailList = JSON.parseArray(jsonObject.getString("serialDetail"), SerialDetailRequest.class);
         serialDetailInitList = JSON.parseArray(jsonObject.getString("serialDetail"), SerialDetailRequest.class);
         Constants.BIGDATA = "";
@@ -192,7 +204,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         });
     }
 
-    @OnClick({R.id.query, R.id.statement, R.id.confirm})
+    @OnClick({R.id.query, R.id.statement, R.id.confirm,R.id.trayBinding})
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.query://查看（只能看，不能点，所以onActivityResult代码无效）
@@ -208,6 +220,24 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
                 break;
             case R.id.statement://结单
                 palletPickingConfirmPresenter.getWMSRF_PK_SavePick_new(false);
+                break;
+            case R.id.trayBinding://托盘绑定
+                new SweetAlertDialog(PalletPickingConfirmActivity.this, SweetAlertDialog.WARNING_TYPE)
+                        .setTitleText("是否绑定并生成新的跟踪号？")
+                        .setCancelText("取消")
+                        .setConfirmText("确定")
+                        .showCancelButton(true)
+                        .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
+                            @Override
+                            public void onClick(final SweetAlertDialog sDialog) {
+                                palletPickingConfirmPresenter.trayBinding();
+                                palletPickingConfirmPresenter.queryDetailStock(getTrayCode());
+                                requestFocus();
+                                sDialog.dismiss();
+                            }
+                        })
+                        .show();
+
                 break;
         }
     }
@@ -505,6 +535,11 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
     }
 
     @Override
+    public void setTrayCode(String traceId) {
+        palletCode.setText(traceId);
+    }
+
+    @Override
     public void focus(boolean isTrayCode) {
         if (isTrayCode) {
             palletCode.postDelayed(new Runnable() {
@@ -679,5 +714,43 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
                 Log.e("打印报错", e.getMessage());
             }
         }
+    }
+
+    @Override
+    public void printStockLabel(StockLabelPrintEntity.DetailListBean detailListBean) {
+        //初始化需要打印的页面
+        View bluetoothPrintView = LayoutInflater.from(this).inflate(R.layout.item_bluetooth_print_stock_label, null);
+        ImageView img_qrCode = bluetoothPrintView.findViewById(R.id.img_qrCode);//托盘码二维码图片
+        TextView tv_1 = bluetoothPrintView.findViewById(R.id.tv_1);//装载号
+        TextView tv_customer_name = bluetoothPrintView.findViewById(R.id.tv_customer_name);//客户名称
+        TextView tv_3 = bluetoothPrintView.findViewById(R.id.tv_3);//包装件数
+        TextView tv_4 = bluetoothPrintView.findViewById(R.id.tv_4);//托数
+        TextView tv_4_title = bluetoothPrintView.findViewById(R.id.tv_4_title);//托数
+        TextView tv_5 = bluetoothPrintView.findViewById(R.id.tv_tray_no);//托盘码
+
+        String logisticNo = detailListBean.getLogisticNo();
+        tv_1.setText(Html.fromHtml("<strong><font>" + logisticNo + "</font></strong>"));
+        tv_customer_name.setText(Html.fromHtml("<strong><font>" + detailListBean.getConsigneeName() + "</font></strong>"));
+        tv_3.setText(String.format("%.1f", detailListBean.getQtyAll()));
+//        tv_4.setText(String.valueOf(detailListBean.getLoTrayQtyAll().intValue()));
+        tv_4.setVisibility(View.GONE);
+        tv_4_title.setVisibility(View.GONE);
+        tv_5.setText(String.valueOf(detailListBean.getTrayCode()));
+
+//        img_qrCode.setImageBitmap(QRUtils.getInstance().createBarCodeWithText(StockLabelDetailActivity.this, detailListBean.getTrayCode(), 700, 60));
+        img_qrCode.setImageBitmap(QRUtils.getInstance().createQRCode(detailListBean.getTrayCode(), 60, 60));
+        //将view转成Bitmap进行打印
+        Bitmap bmp = Utils.view2BitmapRotate90(bluetoothPrintView);
+        bluetoothPrintUtil.initBluetoothDevice(this, bmp);
+        bluetoothPrintUtil.setOnPrintSuccess(new BluetoothPrintUtil.ICallBack() {
+            @Override
+            public void onPrintSuccess() {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                    }
+                });
+            }
+        });
     }
 }
