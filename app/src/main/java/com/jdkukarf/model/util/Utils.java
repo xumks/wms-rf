@@ -797,4 +797,53 @@ public class Utils {
         date = formatter.parse(strTime);
         return date;
     }
+
+    /**
+     * 检查序列号是否存在多个01，02
+     * @param serialNum
+     * @return
+     */
+    public static String checkBarcode(String serialNum) {
+        if (!TextUtils.isEmpty(serialNum)) {
+            if (serialNum.contains("(01)")) {
+                if (checkIsRepeat(serialNum, "(01)")) {
+                    return "二维码中(01)不能重复";
+                }
+            }
+
+            if (serialNum.contains("(02)")) {
+                if (checkIsRepeat(serialNum, "(02)")) {
+                    return "二维码中(02)不能重复";
+                }
+            }
+
+            if (serialNum.contains("(04)")) {
+                if (checkIsRepeat(serialNum, "(04)")) {
+                    return "二维码中(04)不能重复";
+                }
+            }
+
+            if (serialNum.contains("(09)")) {
+                if (checkIsRepeat(serialNum, "(09)")) {
+                    return "二维码中(09)不能重复";
+                }
+            }
+        }
+        return null;
+    }
+
+    public static boolean checkIsRepeat(String str, String target) {
+        int count = 0;
+        int index = 0;
+        while ((index = str.indexOf(target, index)) != -1) {
+            count++;
+            index += target.length();
+        }
+
+        if (count > 1) {
+            return true;
+        }
+
+        return false;
+    }
 }

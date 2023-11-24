@@ -152,6 +152,14 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
             playErrorSoundPool();
             return;
         }
+
+        String checkBarcodeResult = Utils.checkBarcode(serialNum);
+        if (!TextUtils.isEmpty(checkBarcodeResult)) {
+            showMsg(checkBarcodeResult);
+            playErrorSoundPool();
+            return;
+        }
+
         if (TextUtils.isEmpty(Utils.getSerialNum(serialNum))) {
             showMsg("您输入的序列号有误！");
             playErrorSoundPool();

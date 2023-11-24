@@ -141,6 +141,8 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
 
         if (!TextUtils.isEmpty(jsonObject.getString("traceId"))) {
             palletCode.setText(jsonObject.getString("traceId"));
+        } else {
+            trayBinding.setVisibility(View.GONE);
         }
 
         serialDetailList = JSON.parseArray(jsonObject.getString("serialDetail"), SerialDetailRequest.class);
