@@ -212,9 +212,9 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
         tv_logistics_companies.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getLicensePlateNumber() + "</font></strong>"));
         tv_customer_name.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getCustomerName() + "</font></strong>"));
-        tv_goods_code.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getSkuCode() + "</font></strong>"));
+        // tv_goods_code.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getSkuCode() + "</font></strong>"));
         // tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
-        // tv_goods_code.setText(rfPrintLabelScanSerialNumberEntity.getSkuCode());
+        tv_goods_code.setText(rfPrintLabelScanSerialNumberEntity.getSkuCode());
         tv_modelNo.setText(rfPrintLabelScanSerialNumberEntity.getModelNo());
         // tv_goods_no.setText(rfPrintLabelScanSerialNumberEntity.getItemNo());
 
