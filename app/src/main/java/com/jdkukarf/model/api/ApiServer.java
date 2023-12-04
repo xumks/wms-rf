@@ -468,4 +468,8 @@ public class ApiServer {
 
     // 序列号取消拣货
     public static String WMSRF_SERIAL_CANCEL_PICKING = "rfweb/rfController/rfSerialCancelPicking.shtml";
+
+    // 库存查询-订单库位查询
+    public static String rfQueryLocBySaleOrder = "rfweb/rfController/getLocCodeInfoByOrder.shtml";
+
 }

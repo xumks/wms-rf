@@ -29,8 +29,8 @@ import butterknife.OnClick;
  * Description:订单库位查询页面
  */
 public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implements IInventoryLocSearchBySaleOrderView {
-    @BindView(R.id.et_loading_no)
-    CleanEditText etLoadingNo;//装载号
+    @BindView(R.id.et_serial_no)
+    CleanEditText serialNo;//序列号
     @BindView(R.id.btn_query)
     Button btn_query;//按钮
     @BindView(R.id.recyclerview)
@@ -58,11 +58,11 @@ public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implemen
 
     @Override
     protected void setListener() {
-        etLoadingNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+        serialNo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (actionId == EditorInfo.IME_ACTION_UNSPECIFIED || actionId == EditorInfo.IME_ACTION_DONE) {
-                    presenter.rfLogisticNoAllocNext();
+                    presenter.rfQueryLocBySaleOrder();
                 }
                 return false;
             }
@@ -73,14 +73,14 @@ public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implemen
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_query://查询
-                presenter.rfLogisticNoAllocNext();
+                presenter.rfQueryLocBySaleOrder();
                 break;
         }
     }
 
     @Override
-    public String getLoadingNo() {
-        return null == etLoadingNo ? "" : etLoadingNo.getText().toString().trim();
+    public String getSerialNo() {
+        return null == serialNo ? "" : serialNo.getText().toString().trim();
     }
 
     @Override
@@ -92,8 +92,8 @@ public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implemen
 
     @Override
     public void cleanDatas() {
-        etLoadingNo.requestFocus();
-        etLoadingNo.setText("");
+        serialNo.requestFocus();
+        serialNo.setText("");
         if (null != adapter) {
             adapter.setNewData(new ArrayList<>());
         }
@@ -103,8 +103,8 @@ public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implemen
         adapter = new BaseQuickAdapter<GetLocBySaleOrderEntity, BaseViewHolder>(R.layout.item_loc_search_by_sale_order, new ArrayList<GetLocBySaleOrderEntity>()) {
             @Override
             protected void convert(@NonNull BaseViewHolder helper, GetLocBySaleOrderEntity item) {
-                helper.setText(R.id.item_text1, item.getLogisticNo());
-                helper.setText(R.id.item_text2, item.getLogisticNoStatus());
+                helper.setText(R.id.item_text1, item.getPiNo());
+                helper.setText(R.id.item_text2, item.getLocCode());
             }
         };
 

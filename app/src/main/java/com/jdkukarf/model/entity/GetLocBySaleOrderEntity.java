@@ -1,22 +1,22 @@
 package com.jdkukarf.model.entity;
 
 public class GetLocBySaleOrderEntity {
-    private String logisticNo;
-    private String logisticNoStatus;
+    private String piNo;
+    private String locCode;
 
-    public String getLogisticNo() {
-        return logisticNo;
+    public void setPiNo(String piNo) {
+        this.piNo = piNo;
     }
 
-    public void setLogisticNo(String logisticNo) {
-        this.logisticNo = logisticNo;
+    public String getPiNo() {
+        return piNo;
     }
 
-    public String getLogisticNoStatus() {
-        return logisticNoStatus;
+    public void setLocCode(String locCode) {
+        this.locCode = locCode;
     }
 
-    public void setLogisticNoStatus(String logisticNoStatus) {
-        this.logisticNoStatus = logisticNoStatus;
+    public String getLocCode() {
+        return locCode;
     }
 }

@@ -18,40 +18,22 @@ public class InventoryLocSearchBySaleOrderPresenter extends BasePresenter {
         this.view = view;
     }
 
-    public void rfLogisticNoAllocNext() {
-        if (TextUtils.isEmpty(view.getLoadingNo())) {
-            view.showMsg("请扫描或输入装载号！");
+    public void rfQueryLocBySaleOrder() {
+        if (TextUtils.isEmpty(view.getSerialNo())) {
+            view.showMsg("请扫描或输入条码！");
             return;
         }
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("logisticNo", view.getLoadingNo());
-        HttpRequest.postString(ApiServer.RfLogisticNoAllocNext, jsonObject)
+        jsonObject.put("qrCode", view.getSerialNo());
+        HttpRequest.postString(ApiServer.rfQueryLocBySaleOrder, jsonObject)
                 .subscribe(new BaseObserver<String>(view) {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         List<GetLocBySaleOrderEntity> list = JSON.parseArray(
-                                JSON.parseObject(body).getString("rfAllocLogisticNoInfoResponse"), GetLocBySaleOrderEntity.class);
+                                JSON.parseObject(body).getString("returnData"), GetLocBySaleOrderEntity.class);
                         view.setDatas(list);
                     }
-                });
-    }
-
-    public void rfLogisticNoAllocConfirm() {
-        if (TextUtils.isEmpty(view.getLoadingNo())) {
-            view.showMsg("请扫描或输入装载号！");
-            return;
-        }
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("logisticNo", view.getLoadingNo());
-        HttpRequest.postString(ApiServer.RfLogisticNoAllocConfirm, jsonObject)
-                .subscribe(new BaseObserver<String>(view) {
-                    @Override
-                    protected void onSucceesBaseBean(String body) {
-                        view.cleanDatas();
-                        view.showMsg(JSON.parseObject(body).getString("returnMessage"));
-                    }
-
                 });
     }
 }
