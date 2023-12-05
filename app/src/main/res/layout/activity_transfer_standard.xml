@@ -149,7 +149,8 @@
                     android:padding="5dp"
                     android:hint="@string/hint_scan_input"
                     android:imeOptions="actionDone"
-                    android:singleLine="true" />
+                    android:singleLine="true"
+                    android:inputType="number"/>
             </LinearLayout>
 
             <LinearLayout
