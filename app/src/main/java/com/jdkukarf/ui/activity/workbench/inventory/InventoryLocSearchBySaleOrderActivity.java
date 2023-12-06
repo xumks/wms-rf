@@ -62,7 +62,7 @@ public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implemen
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (actionId == EditorInfo.IME_ACTION_UNSPECIFIED || actionId == EditorInfo.IME_ACTION_DONE) {
-                    presenter.rfQueryLocBySaleOrder();
+                    presenter.rfQueryLocBySaleOrder(getSerialNo());
                 }
                 return false;
             }
@@ -73,7 +73,7 @@ public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implemen
     void onClick(View v) {
         switch (v.getId()) {
             case R.id.btn_query://查询
-                presenter.rfQueryLocBySaleOrder();
+                presenter.rfQueryLocBySaleOrder(getSerialNo());
                 break;
         }
     }

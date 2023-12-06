@@ -6,6 +6,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.GetLocBySaleOrderEntity;
+import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
 import com.jdkukarf.view.IInventoryLocSearchBySaleOrderView;
@@ -18,13 +19,15 @@ public class InventoryLocSearchBySaleOrderPresenter extends BasePresenter {
         this.view = view;
     }
 
-    public void rfQueryLocBySaleOrder() {
-        if (TextUtils.isEmpty(view.getSerialNo())) {
+    public void rfQueryLocBySaleOrder(String serialNo) {
+        if (TextUtils.isEmpty(serialNo)) {
             view.showMsg("请扫描或输入条码！");
             return;
         }
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("qrCode", view.getSerialNo());
+        jsonObject.put("serialNo", Utils.getSerialNum(serialNo));
+        jsonObject.put("workNo", Utils.getWorkCode(serialNo));
+
         HttpRequest.postString(ApiServer.rfQueryLocBySaleOrder, jsonObject)
                 .subscribe(new BaseObserver<String>(view) {
 
