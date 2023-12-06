@@ -29,6 +29,14 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("serialNo", Utils.getSerialNum(serialNum)); //序列号
         jsonObject.put("workNo", Utils.getWorkCode(serialNum));    //工单号
+
+        if (!TextUtils.isEmpty(Utils.getWorkCode(serialNum)) && !TextUtils.isEmpty(Utils.getSerialNum(serialNum))) {
+            if (!Utils.getSerialNum(serialNum).contains(Utils.getWorkCode(serialNum))) {
+                iSerialSapBlindReceiptDetailView.showMsg("序列号和工单号不匹配，请重新扫描");
+                return;
+            }
+        }
+
         HttpRequest.postString(ApiServer.WMSRF_RC_QueryOwnerCodeByWorkNoOrSerialNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iSerialSapBlindReceiptDetailView) {
                     @Override
