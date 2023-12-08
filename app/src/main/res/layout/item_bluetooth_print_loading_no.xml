@@ -251,7 +251,7 @@
             android:paddingRight="3dp"
             tools:text="福建省厦门市集美区省嘞卡积分多少积分快乐就是分开了"
             android:textColor="@android:color/black"
-            android:textSize="@dimen/textsize17" />
+            android:textSize="@dimen/fontsize_large" />
 
     </LinearLayout>
 
