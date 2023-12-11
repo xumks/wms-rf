@@ -67,8 +67,23 @@ public class ServerChangeActivity extends BaseActivity {
         supWms.setTitle(getString(R.string.SupplierWMS));
         supWms.setRemark("ServerChange");
 
+        ItemEntity ynWms = new ItemEntity();
+        ynWms.setTitle(getString(R.string.ynWMS));
+        ynWms.setRemark("ServerChange");
+
+        ItemEntity mxgWms = new ItemEntity();
+        mxgWms.setTitle(getString(R.string.mxgWMS));
+        mxgWms.setRemark("ServerChange");
+
+        ItemEntity usaWms = new ItemEntity();
+        usaWms.setTitle(getString(R.string.usaWMS));
+        usaWms.setRemark("ServerChange");
+
         dataLiset.add(jdcWms);
         dataLiset.add(supWms);
+        dataLiset.add(ynWms);
+        dataLiset.add(mxgWms);
+        dataLiset.add(usaWms);
         adapter.setNewData(dataLiset);
 
         if (App.isDebug) {
@@ -124,10 +139,13 @@ public class ServerChangeActivity extends BaseActivity {
                         ApiServer.HostUrl = Constants.HOST_URL_SUP_WMS;
                         break;
                     case 2:
-                        ApiServer.HostUrl = Constants.HostUrlUat;
+                        ApiServer.HostUrl = Constants.HOST_URL_YN_WMS_UAT;
                         break;
                     case 3:
-                        ApiServer.HostUrl = Constants.HOST_URL_SUP_WMS_UAT;
+                        ApiServer.HostUrl = Constants.HOST_URL_MXG_WMS_UAT;
+                        break;
+                    case 4:
+                        ApiServer.HostUrl = Constants.HOST_URL_USA_WMS_UAT;
                         break;
                 }
                 Utils.showLongToast(getApplicationContext(), getString(R.string.ModifiedTo) + ((ItemEntity) adapter.getItem(position)).getTitle());

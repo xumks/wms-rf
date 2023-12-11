@@ -465,6 +465,14 @@
     <string name="GoToAllow">to allow</string>
     <string name="SelectServerAddress">Select server address</string>
     <string name="BaseWarehouseWMS">Base warehouse WMS</string>
+    <string name="ynWMS">Tiếng Việt WMS</string>
+    <string name="mxgWMS">Mexican WMS</string>
+    <string name="usaWMS">USA WMS</string>
+
+    <string name="SupplierWMS">SUP WMS</string>
+    <string name="BaseWarehouseWMSUATEnvironment">Base WMS UAT环境</string>
+    <string name="SupplierWMSUATEnvironment">供应商WMS UAT环境</string>
+
     <string name="ModifiedTo">has been modified to</string>
     <string name="ChangePassword">change Password</string>
     <string name="EnterOldPassword">Please enter your old password!</string>

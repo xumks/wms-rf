@@ -113,6 +113,9 @@ public class Constants {
     // SUP-WMS PROD
     public static String HOST_URL_SUP_WMS = "https://supwms.kukasofa.com:4433/wms-web/";
     public static String HOST_URL_SUP_WMS_UAT = "http://uat-sup-wms.k8s.kukasofa.com:8080/wms-web/";
+    public static String HOST_URL_YN_WMS_UAT = "http://ynwms.kukasofa.com:8080/wms-web/";
+    public static String HOST_URL_MXG_WMS_UAT = "http://mxgwms.kukasofa.com:8080/wms-web/";
+    public static String HOST_URL_USA_WMS_UAT = "http://usawms.kukasofa.com:8070/wms-web/";
 
     public static Long currentTime = 0l;
 

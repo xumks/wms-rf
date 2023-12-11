@@ -476,6 +476,16 @@
     <string name="GoToAllow">Cho phép</string>
     <string name="SelectServerAddress">Chọn địa chỉ máy chủ</string>
     <string name="BaseWarehouseWMS">Kho cơ sở WMS</string>
+    <string name="ynWMS">Tiếng Việt WMS</string>
+    <string name="mxgWMS">Mexican WMS</string>
+    <string name="usaWMS">USA WMS</string>
+
+    <string name="SupplierWMS">SUP WMS</string>
+    <string name="BaseWarehouseWMSUATEnvironment">Base WMS UAT环境</string>
+    <string name="SupplierWMSUATEnvironment">供应商WMS UAT环境</string>
+
+
+
     <string name="ModifiedTo">Đã được sửa đổi thành</string>
     <string name="ChangePassword">Đổi mật khẩu</string>
     <string name="EnterOldPassword">Vui lòng nhập mật khẩu cũ của bạn!</string>

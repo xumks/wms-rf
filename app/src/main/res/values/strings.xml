@@ -578,11 +578,14 @@
     <string name="ClickAllowToUseOurApp">点击允许才可以使用我们的app哦</string>
     <string name="GoToAllow">去允许</string>
 
-
-
     <string name="SelectServerAddress">选择服务器地址</string>
     <string name="BaseWarehouseWMS">基地仓WMS</string>
     <string name="SupplierWMS">供应商WMS</string>
+    <string name="ynWMS">Tiếng Việt WMS</string>
+    <string name="mxgWMS">Mexican WMS</string>
+    <string name="usaWMS">USA WMS</string>
+
+
     <string name="BaseWarehouseWMSUATEnvironment">基地仓WMS UAT环境</string>
     <string name="SupplierWMSUATEnvironment">供应商WMS UAT环境</string>
     <string name="ModifiedTo">已修改为</string>
