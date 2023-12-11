@@ -25,6 +25,11 @@
     <string name="logout_info">Bạn có muốn đăng xuất không?</string>
     <string name="homePage">Trang chủ</string>
     <string name="my">Của tôi</string>
+
+    <string name="zero">0</string>
+    <string name="one">1</string>
+
+
     <string name="login">Đăng nhập</string>
     <string name="sysConfiguration">Cấu hình hệ thống</string>
     <string name="rememberPwd">Ghi nhớ mật mã</string>
@@ -206,7 +211,7 @@
 
     <string name="print">In</string>
     <string name="clean">Xóa</string>
-    <string name="already_can_num">Hiện tại % 1s đã được quét</string>
+    <string name="already_can_num">Hiện tại %1s đã được quét</string>
     <string name="pallet_picking">Chọn pallet</string>
     <string name="pallet_picking_comfire">Xác nhận chọn khay mã</string>
     <string name="pallet_code">Mã pallet：</string>
@@ -258,6 +263,14 @@
     <string name="update_download_start">bắt đầu tải</string>
     <string name="update_download_failed">tải thất bại</string>
     <string name="update_download_progressing">đang tải xuống</string>
+
+    <string name="apkUrl">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/WMSJDC.apk</string>
+    <string name="apkVer">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/ver.properties</string>
+
+    <string name="apkFile">/KukaAppUpdate/WMSJDC.apk</string>
+    <!--自动更新相关  end-->
+
+
     <string name="task_cancel">nhiệm vụ đã bị hủy</string>
     <string name="job_number">số công việc:</string>
     <string name="job_type">loại công việc:</string>
@@ -390,8 +403,26 @@
     <string name="SelectDepartment">Chọn bộ phận xử lý</string>
     <string name="SelectDocumentType">Chọn loại tài liệu</string>
     <string name="SelectProject">Chọn dự án</string>
+
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPI">调用WMSRF_PK_CheckSerialNo接口（调用接口）</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPIWithOrderConversion">调用WMSRF_PK_CheckSerialNo接口（入参处理包含工单转换）</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPISuccess">调用WMSRF_PK_CheckSerialNo接口（成功）</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPIFailed">调用WMSRF_PK_CheckSerialNo接口（失败）</string>
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPI">调用WMSRF_PK_GetInvBySerialNo接口（调用接口）</string>
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPIWithOrderConversion">调用WMSRF_PK_GetInvBySerialNo接口（入参处理包含工单转换）</string>
+
     <string name="PickSucceeded">Chọn hàng thành công!</string>
+
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPISuccess">调用WMSRF_PK_GetInvBySerialNo接口（成功）：</string>
+
     <string name="PrintError">Lỗi in</string>
+
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPIFailure">调用WMSRF_PK_GetInvBySerialNo接口（失败）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPI">调用WMSRF_PK_UpdateSoSerial接口（调用接口）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPIWithConversion">调用WMSRF_PK_UpdateSoSerial接口（入参处理包含工单转换）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPISuccess">调用WMSRF_PK_UpdateSoSerial接口（成功）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPIFailure">调用WMSRF_PK_UpdateSoSerial接口（失败）：</string>
+
     <string name="SelectItemsToPick">Vui lòng chọn hàng để chọn!</string>
     <string name="EnterPickingQuantity">Vui lòng nhập số lượng hàng đã chọn!</string>
     <string name="PickingQuantityExceedsStock">Số lượng hàng chọn vượt quá số lượng hàng tồn kho!</string>
@@ -411,6 +442,21 @@
     <string name="InterfaceCallFailure"></string>	Giao diện gọi không thành công
     <string name="IncorrectTrayOrTrayCode">Vui lòng nhập hoặc quét để xác định pallet và mã pallet sai!</string>
     <string name="EnterOrScanTargetLocation">Vui lòng nhập hoặc quét vị trí mục tiêu!</string>
+
+    <string name="CallWMSRF_PK_CheckSerialNoInterface">调用WMSRF_PK_CheckSerialNo接口（调用接口）：</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterfaceWithOrderConversion">调用WMSRF_PK_CheckSerialNo接口（入参处理包含工单转换）：</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterfaceSuccess">调用WMSRF_PK_CheckSerialNo接口（成功）：</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterfaceFailed">调用WMSRF_PK_CheckSerialNo接口（失败）：</string>
+    <string name="CallWMSRF_PK_GetInvBySerialNoInterface">调用WMSRF_PK_GetInvBySerialNo接口（调用接口）：</string>
+    <string name="CallWMSRF_PK_GetInvBySerialNoInterfaceWithOrderConversion">调用WMSRF_PK_GetInvBySerialNo接口（入参处理包含工单转换）：</string>
+    <string name="CallWMSRF_PK_ScanSerialNoAutoConfirmInterfaceSuccess">调用WMSRF_PK_ScanSerialNoAutoConfirm接口（成功）：</string>
+    <string name="CallWMSRF_PK_ScanSerialNoAutoConfirmInterfaceFailed">调用WMSRF_PK_ScanSerialNoAutoConfirm接口（失败）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterface">调用WMSRF_PK_UpdateSoSerial接口（调用接口）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterfaceWithOrderConversion">调用WMSRF_PK_UpdateSoSerial接口（入参处理包含工单转换）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterfaceSuccess">调用WMSRF_PK_UpdateSoSerial接口（成功）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterfaceFailed">调用WMSRF_PK_UpdateSoSerial接口（失败）：</string>
+
+
     <string name="EnterOrScanPickingLocation">Vui lòng nhập hoặc quét vị trí chuẩn bị hàng!</string>
     <string name="ShelfPlacementSuccess">lên kệ thành công!</string>
     <string name="InvalidBookingNumber">Số đơn đặt trước bạn scan sai!</string>
@@ -691,6 +737,10 @@
     <string name="PleaseEnterSerialNumber">Vui lòng nhập số sê-ri</string>
     <string name="SerialNumberInventoryList">Danh sách kiểm kê số sê-ri</string>
     <string name="TrackOrder">Cùng đơn</string>
+
+    <string name="ReadExcelAndDisplay">读取excel+展示：</string>
+    <string name="InitiateTrackOrderTime">初始化跟单时间：</string>
+
     <string name="ScanOrInputLocationBarcode">Vui lòng quét hoặc nhập mã vạch vị trí!</string>
     <string name="BarcodeInLocation_">Mã vạch nằm trong</string>
     <string name="LocationAlreadyScanned">Vị trí đã được quét và không thể quét lại!</string>
@@ -902,6 +952,9 @@
     <string name="SelectShelfRegion">Vui lòng chọn khu vực trên kệ</string>
     <string name="ConnectionAddressLabel">địa chỉ kết nối:</string>
     <string name="IsSuiteLabel">Cho dù bộ:</string>
+
+    <string name="ThreeSeater">三人位</string>
+
     <string name="IsMatchLabel">Nó có khớp không:</string>
     <string name="TrackingNumberLabel">số theo dõi mục tiêu:</string>
     <string name="More">Hơn</string>
@@ -938,13 +991,27 @@
     <string name="ShippingAddress3">Địa chỉ nhận</string>
     <string name="SerialNumber2">Số sê-ri</string>
     <string name="StorageZone">khu vực kho</string>
+
+    <string name="Wenzhou">温州</string>
+
+
     <string name="NumberOfPallets_TotalLoadNumber">Số ủy thác/tổng ​​số tải</string>
     <string name="TotalNumberOfPallets">Tổng số hỗ trợ cho số tải này</string>
     <string name="StockOnSameFloor">Thả hàng trên cùng một tầng</string>
     <string name="Pass">vượt qua</string>
     <string name="Create">tạo nên</string>
+
+    <string name="SofaWarehouse5Door">沙发仓5号门</string>
+
     <string name="Category">Loại sản phẩm</string>
+
+    <string name="BSoftBedAndDMattress">B软床，D床垫</string>
+
     <string name="IsFixedPickingLocation">Cho dù đó là một vị trí chọn cố định</string>
+    <string name="CompanyName">顾家家具（宁波）有限公司</string>
+    <string name="BirdsNest">燕窝</string>
+    <string name="SwallowsHouse">燕之屋</string>
+    <string name="MedicalExpression">福建省厦门市集美区省嘞卡积分多少积分快乐就是分</string>
     <string name="FixedPickingLocation">Vị trí chọn cố định</string>
     <string name="FixedPickingLocationInventoryAvailable">Đã sửa lỗi chọn vị trí tồn kho số lượng có sẵn</string>
     <string name="StorageLocation">bit bộ nhớ</string>

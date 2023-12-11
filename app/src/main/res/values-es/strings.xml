@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">WMS RF</string>
     <string name="ip_error">error de dirección IP</string>
     <string name="json_error">error json</string>
     <string name="unknow_error">error desconocido</string>
@@ -23,6 +24,10 @@
     <string name="logout_info">¿Quieres cerrar sesión?</string>
     <string name="homePage">página delantera</string>
     <string name="my">mío</string>
+
+    <string name="zero">0</string>
+    <string name="one">1</string>
+
     <string name="login">Acceso</string>
     <string name="sysConfiguration">Configuración del sistema</string>
     <string name="rememberPwd">Recordar contraseña</string>
@@ -251,6 +256,14 @@
     <string name="update_download_start">Comienza a descargar</string>
     <string name="update_download_failed">Descarga fracasó</string>
     <string name="update_download_progressing">descargando</string>
+
+    <string name="apkUrl">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/WMSJDC.apk</string>
+    <string name="apkVer">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/ver.properties</string>
+
+    <string name="apkFile">/KukaAppUpdate/WMSJDC.apk</string>
+    <!--自动更新相关  end-->
+
+
     <string name="task_cancel">Tarea cancelada</string>
     <string name="job_number">Número de empleo</string>
     <string name="job_type">El tipo de trabajo</string>
@@ -381,8 +394,26 @@
     <string name="SelectDepartment">Seleccione el departamento de manipulación</string>
     <string name="SelectDocumentType">Seleccionar tipo de documento</string>
     <string name="SelectProject">Seleccione un artículo</string>
+
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPI">调用WMSRF_PK_CheckSerialNo接口（调用接口）</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPIWithOrderConversion">调用WMSRF_PK_CheckSerialNo接口（入参处理包含工单转换）</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPISuccess">调用WMSRF_PK_CheckSerialNo接口（成功）</string>
+    <string name="InvokeWMSRF_PK_CheckSerialNoAPIFailed">调用WMSRF_PK_CheckSerialNo接口（失败）</string>
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPI">调用WMSRF_PK_GetInvBySerialNo接口（调用接口）</string>
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPIWithOrderConversion">调用WMSRF_PK_GetInvBySerialNo接口（入参处理包含工单转换）</string>
+
     <string name="PickSucceeded">¡Elección exitosa!</string>
+
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPISuccess">调用WMSRF_PK_GetInvBySerialNo接口（成功）：</string>
+
     <string name="PrintError">Error de impresión</string>
+
+    <string name="InvokeWMSRF_PK_GetInvBySerialNoAPIFailure">调用WMSRF_PK_GetInvBySerialNo接口（失败）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPI">调用WMSRF_PK_UpdateSoSerial接口（调用接口）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPIWithConversion">调用WMSRF_PK_UpdateSoSerial接口（入参处理包含工单转换）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPISuccess">调用WMSRF_PK_UpdateSoSerial接口（成功）：</string>
+    <string name="InvokeWMSRF_PK_UpdateSoSerialAPIFailure">调用WMSRF_PK_UpdateSoSerial接口（失败）：</string>
+
     <string name="SelectItemsToPick">¡Seleccione los productos que desea recoger!</string>
     <string name="EnterPickingQuantity">¡Por favor ingrese el número de selecciones!</string>
     <string name="PickingQuantityExceedsStock">¡La cantidad recogida es mayor que la cantidad del artículo!</string>
@@ -401,6 +432,21 @@
     <string name="InterfaceCallFailure">No se pudo llamar a la interfaz</string>
     <string name="IncorrectTrayOrTrayCode">¡Ingrese o escanee para identificar el palet y el código del palet es incorrecto!</string>
     <string name="EnterOrScanTargetLocation">¡Ingrese o escanee la ubicación de destino!</string>
+
+    <string name="CallWMSRF_PK_CheckSerialNoInterface">调用WMSRF_PK_CheckSerialNo接口（调用接口）：</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterfaceWithOrderConversion">调用WMSRF_PK_CheckSerialNo接口（入参处理包含工单转换）：</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterfaceSuccess">调用WMSRF_PK_CheckSerialNo接口（成功）：</string>
+    <string name="CallWMSRF_PK_CheckSerialNoInterfaceFailed">调用WMSRF_PK_CheckSerialNo接口（失败）：</string>
+    <string name="CallWMSRF_PK_GetInvBySerialNoInterface">调用WMSRF_PK_GetInvBySerialNo接口（调用接口）：</string>
+    <string name="CallWMSRF_PK_GetInvBySerialNoInterfaceWithOrderConversion">调用WMSRF_PK_GetInvBySerialNo接口（入参处理包含工单转换）：</string>
+    <string name="CallWMSRF_PK_ScanSerialNoAutoConfirmInterfaceSuccess">调用WMSRF_PK_ScanSerialNoAutoConfirm接口（成功）：</string>
+    <string name="CallWMSRF_PK_ScanSerialNoAutoConfirmInterfaceFailed">调用WMSRF_PK_ScanSerialNoAutoConfirm接口（失败）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterface">调用WMSRF_PK_UpdateSoSerial接口（调用接口）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterfaceWithOrderConversion">调用WMSRF_PK_UpdateSoSerial接口（入参处理包含工单转换）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterfaceSuccess">调用WMSRF_PK_UpdateSoSerial接口（成功）：</string>
+    <string name="CallWMSRF_PK_UpdateSoSerialInterfaceFailed">调用WMSRF_PK_UpdateSoSerial接口（失败）：</string>
+
+
     <string name="EnterOrScanPickingLocation">¡Ingrese o escanee la ubicación de almacenamiento!</string>
     <string name="ShelfPlacementSuccess">¡Lanzado con éxito!</string>
     <string name="InvalidBookingNumber">¡El número de reserva que escaneaste es incorrecto!</string>
@@ -676,6 +722,10 @@
     <string name="PleaseEnterSerialNumber">Por favor ingrese el número de serie</string>
     <string name="SerialNumberInventoryList">Lista de inventario de números de serie</string>
     <string name="TrackOrder">Seguir los pedidos</string>
+
+    <string name="ReadExcelAndDisplay">读取excel+展示：</string>
+    <string name="InitiateTrackOrderTime">初始化跟单时间：</string>
+
     <string name="ScanOrInputLocationBarcode">¡Escanee o ingrese el código de barras de la ubicación!</string>
     <string name="BarcodeInLocation_">El código de barras está en</string>
     <string name="LocationAlreadyScanned">¡La ubicación ha sido escaneada y no se puede volver a escanear!</string>
@@ -883,6 +933,9 @@
     <string name="SelectShelfRegion">Por favor seleccione el área de listado</string>
     <string name="ConnectionAddressLabel">dirección de conexión</string>
     <string name="IsSuiteLabel">Ya sea kit</string>
+
+    <string name="ThreeSeater">三人位</string>
+
     <string name="IsMatchLabel">¿Coincide?</string>
     <string name="TrackingNumberLabel">número de seguimiento objetivo</string>
     <string name="More">Más</string>
@@ -918,13 +971,27 @@
     <string name="ShippingAddress3">Dirección de envío</string>
     <string name="SerialNumber2">número de serie</string>
     <string name="StorageZone">área de inventario</string>
+
+    <string name="Wenzhou">温州</string>
+
+
     <string name="NumberOfPallets_TotalLoadNumber">Número de encomiendas/número total de números de carga</string>
     <string name="TotalNumberOfPallets">Número total de soportes para este número de carga.</string>
     <string name="StockOnSameFloor">Mercancía preparada en el mismo piso.</string>
     <string name="Pass">aprobar</string>
     <string name="Create">crear</string>
+
+    <string name="SofaWarehouse5Door">沙发仓5号门</string>
+
     <string name="Category">Categoría</string>
+
+    <string name="BSoftBedAndDMattress">B软床，D床垫</string>
+
     <string name="IsFixedPickingLocation">Si se trata de una posición de recogida fija</string>
+    <string name="CompanyName">顾家家具（宁波）有限公司</string>
+    <string name="BirdsNest">燕窝</string>
+    <string name="SwallowsHouse">燕之屋</string>
+    <string name="MedicalExpression">福建省厦门市集美区省嘞卡积分多少积分快乐就是分</string>
     <string name="FixedPickingLocation">Posición de recogida fija</string>
     <string name="FixedPickingLocationInventoryAvailable">Número disponible de inventario de ubicación de recolección fija</string>
     <string name="StorageLocation">bit de memoria</string>
