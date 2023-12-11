@@ -134,7 +134,7 @@ public class PersonalFragment extends BaseFragment {
                         Utils.putStringValue(getContext(), Constants.USER, "");
                         Utils.putBooleanValue(getContext(), Constants.RememberPwd, false);
                         Utils.putStringValue(getContext(), Constants.PASSWORD, "");
-                        Utils.putStringValue(getContext(), Constants.HOSTURL, "");
+                        // Utils.putStringValue(getContext(), Constants.HOSTURL, "");
                         Utils.start_Activity(getActivity(), LoginActivity.class);
                         App.getInstance().close();
                     }
