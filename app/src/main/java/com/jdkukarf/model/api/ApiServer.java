@@ -143,6 +143,8 @@ public class ApiServer {
     public static String WMSRF_RF_QuerySoSku = "rfweb/rfController/WMSRF_RF_QuerySoSku.shtml";
     //调入分配--调入分配确认
     public static String WMSRF_RF_TransferInAllocation = "rfweb/rfController/WMSRF_RF_TransferInAllocation.shtml";
+    // 调入分配-扫描(分配-拣货-结单)
+    public static String rfInAllocationScan = "rfweb/rfController/rfInAllocationScan.shtml";
     //研发件收货--扫描商品
     public static String RfProductDevelopmentSku = "rfweb/rfController/RfProductDevelopmentSku.shtml";
     //研发件收货--确认收货

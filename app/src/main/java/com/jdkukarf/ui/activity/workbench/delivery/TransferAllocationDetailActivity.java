@@ -85,7 +85,9 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
             @Override
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
-                    transferAllocationDetailPresenter.WMSRF_RF_QuerySoSku();
+//                    transferAllocationDetailPresenter.WMSRF_RF_QuerySoSku();
+                    // 扫描-分配-拣货-结单
+                    transferAllocationDetailPresenter.rfInAllocationScan();
                 }
                 return false;
             }
@@ -126,6 +128,12 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
             tv_match.setText(getScanData(data,"isMatch"));
 
             btn_confirm.setEnabled(TextUtils.equals("是",getScanData(data,"isMatch")));
+            // 提示音
+            if (TextUtils.equals("是",getScanData(data,"isMatch"))) {
+                playSuccessfulSoundPool();
+            } else {
+                playErrorSoundPool();
+            }
         }else{
             serialNo.setText("");
             tv_item.setText("");
@@ -134,6 +142,7 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
             tv_specs.setText("");
             tv_skuNo.setText("");
             tv_match.setText("");
+            playErrorSoundPool();
         }
     }
 
@@ -184,5 +193,10 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
             str = data.get(paramsName).toString();
         }
         return str;
+    }
+
+    @Override
+    public boolean isPlaySoundPool() {
+        return true;
     }
 }

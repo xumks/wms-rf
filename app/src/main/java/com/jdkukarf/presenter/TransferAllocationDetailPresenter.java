@@ -30,6 +30,23 @@ public class TransferAllocationDetailPresenter extends BasePresenter {
 
     }
 
+    public void rfInAllocationScan(){
+        if (iTransferAllocationDetailView.getDataRequest()==null){
+            return;
+        }
+
+        HttpRequest.postString(ApiServer.rfInAllocationScan, iTransferAllocationDetailView.getDataRequest())
+                .subscribe(new BaseObserver<String>(iTransferAllocationDetailView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iTransferAllocationDetailView.showData(JSONObject.parseObject(body).getJSONObject("querySoSkuBean"));
+                    }
+
+                });
+
+    }
+
     public void WMSRF_RF_TransferInAllocation(){
         if (iTransferAllocationDetailView.getConfirmRequest()==null){
             return;
