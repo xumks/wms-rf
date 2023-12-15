@@ -40,7 +40,7 @@ public class TransferAllocationDetailPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iTransferAllocationDetailView.showData(JSONObject.parseObject(body).getJSONObject("querySoSkuBean"));
+                        iTransferAllocationDetailView.showDataNew(JSONObject.parseObject(body));
                     }
 
                 });
@@ -58,6 +58,21 @@ public class TransferAllocationDetailPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iTransferAllocationDetailView.showData(null);
+                    }
+                });
+
+    }
+    public void query(){
+        if (iTransferAllocationDetailView.getUnAllocationRequest()==null){
+            return;
+        }
+
+        HttpRequest.postString(ApiServer.rfInAllocationQuery, iTransferAllocationDetailView.getUnAllocationRequest())
+                .subscribe(new BaseObserver<String>(iTransferAllocationDetailView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iTransferAllocationDetailView.showUnAllocData(JSONObject.parseObject(body));
                     }
                 });
 

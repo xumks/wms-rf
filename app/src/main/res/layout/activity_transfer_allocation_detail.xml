@@ -37,29 +37,96 @@
             </LinearLayout>
 
             <!--序列号-->
+<!--            <LinearLayout-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:orientation="horizontal">-->
+<!--                    <TextView-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:text="@string/serialNo"-->
+<!--                        android:textSize="18sp" />-->
+<!--                    <LinearLayout-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:background="@drawable/ed_select_line"-->
+<!--                        android:orientation="horizontal">-->
+
+<!--                        <com.jdkukarf.widget.CleanEditText-->
+<!--                            android:id="@+id/serialNo"-->
+<!--                            android:layout_width="1"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:hint="@string/hint_scan_input"-->
+<!--                            android:imeOptions="actionDone"-->
+<!--                            android:selectAllOnFocus="true"-->
+<!--                            android:singleLine="true"-->
+<!--                            android:textColor="@color/text_color"-->
+<!--                            android:textColorHint="@color/text_color_hint" />-->
+
+<!--                        <Button-->
+<!--                            android:id="@+id/query"-->
+<!--                            android:layout_width="65dp"-->
+<!--                            android:layout_height="33dp"-->
+<!--                            android:layout_gravity="center"-->
+<!--                            android:layout_marginRight="3dp"-->
+<!--                            android:background="@drawable/btn_selector_blue"-->
+<!--                            android:fitsSystemWindows="true"-->
+<!--                            android:text="@string/toView"-->
+<!--                            android:textColor="@android:color/white" />-->
+<!--                    </LinearLayout>-->
+<!--                </LinearLayout>-->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginTop="10dp"
                 android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="center"
                     android:text="@string/serialNo"
+                    android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
-                <com.jdkukarf.widget.CleanEditText
-                    android:id="@+id/serialNo"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_scan_input"
-                    android:selectAllOnFocus="true"
-                    android:imeOptions="actionDone"
-                    android:singleLine="true"
-                    android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint" />
-            </LinearLayout>
+                    android:background="@drawable/ed_select_line"
+                    android:orientation="horizontal">
 
+                    <com.jdkukarf.widget.CleanEditText
+                        android:id="@+id/serialNo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:imeOptions="actionDone"
+                        android:selectAllOnFocus="true"
+                        android:singleLine="true"
+                        android:hint="@string/hint_scan_input"
+                        android:background="@null"
+                        android:textColor="@color/text_color"
+                        android:textColorHint="@color/text_color_hint"
+                        android:padding="5dp"
+                        android:nextFocusDown="@id/serialNo"
+                        android:nextFocusForward="@id/serialNo"
+                        android:nextFocusLeft="@id/serialNo"
+                        android:nextFocusRight="@id/serialNo"
+                        android:nextFocusUp="@id/serialNo"/>
+
+                    <Button
+                        android:id="@+id/query"
+                        android:layout_width="60dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:layout_marginRight="3dp"
+                        android:background="@drawable/btn_selector_blue"
+                        android:fitsSystemWindows="true"
+                        android:text="@string/toView"
+                        android:textColor="@android:color/white" />
+                </LinearLayout>
+
+            </LinearLayout>
             <!--是否套件-->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -92,6 +159,51 @@
                     android:paddingRight="5dp"
                     tools:text="4" />
             </LinearLayout>
+
+            <!--料号-->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/dp_10">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="料号："
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tv_sku_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    tools:text="91.A9858.01-21" />
+            </LinearLayout>
+
+
+            <!--库位-->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/dp_10">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="库位："
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tv_loc_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    tools:text="M-10" />
+            </LinearLayout>
+
+
 
             <!--番号-->
             <LinearLayout
