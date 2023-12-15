@@ -9,7 +9,10 @@ import com.jdkukarf.model.entity.GetLocBySaleOrderEntity;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
 import com.jdkukarf.view.IInventoryLocSearchBySaleOrderView;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class InventoryLocSearchBySaleOrderPresenter extends BasePresenter {
@@ -33,9 +36,31 @@ public class InventoryLocSearchBySaleOrderPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
+                        JSONObject res = JSONObject.parseObject(body);
+                        if (0 != res.getIntValue("returnCode")) {
+                            view.showMsg(res.getString("returnMessage"));
+                            view.cleanDatas();
+                            return;
+                        }
                         List<GetLocBySaleOrderEntity> list = JSON.parseArray(
                                 JSON.parseObject(body).getString("returnData"), GetLocBySaleOrderEntity.class);
-                        view.setDatas(list);
+                        if (list != null && list.size() > 0) {
+                            view.setDatas(list);
+                        } else {
+                            view.cleanDatas();
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        view.cleanDatas();
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        view.cleanDatas();
                     }
                 });
     }
