@@ -79,6 +79,8 @@ public class ExcelUtils {
                             inventoryExcelEntity.setLocation(title[pos]);
                         } else if (pos == 2) {
                             inventoryExcelEntity.setDate(title[pos]);
+                        } else if (pos == 3) {
+                            inventoryExcelEntity.setBarCode(title[pos]);
                         }
                     }
                 }
@@ -116,6 +118,8 @@ public class ExcelUtils {
                             cell.setCellValue(item.getLocation());
                         } else if (j == 2) {
                             cell.setCellValue(item.getDate());
+                        } else if (j == 3) {
+                            cell.setCellValue(item.getBarCode());
                         }
 
                         String cellValue = cell.getStringCellValue();
@@ -206,6 +210,8 @@ public class ExcelUtils {
                         item.setLocation(cell.getStringCellValue());
                     } else if (j == 2) {
                         item.setDate(cell.getStringCellValue());
+                    } else if (j == 3) {
+                        item.setBarCode(cell.getStringCellValue());
                     }
                 }
                 datas.add(item);
