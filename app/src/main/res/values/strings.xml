@@ -301,5 +301,6 @@
 
     <string name="cancel_picking">取消拣货</string>
 
+    <string name="sale_order_loc_query">订单库位查询</string>
 
 </resources>
