@@ -126,6 +126,7 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
         boolean isEqual = TextUtils.equals(getSerialNo(),Utils.getProductCode(getSerialNo()));
         params.put("serialNo",isEqual?"":Utils.getSerialNum(getSerialNo()));
         params.put("whCode",getProjectId());
+        params.put("modelNo",Utils.getModelNo(getSerialNo()));
         return params;
     }
 
