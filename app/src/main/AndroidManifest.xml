@@ -462,6 +462,12 @@
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
         <activity
+            android:name=".ui.activity.workbench.inventory.InventoryLocSearchBySaleOrderActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+        <activity
             android:name=".ui.activity.workbench.delivery.TransferAllocationActivity"
             android:configChanges="orientation|keyboardHidden"
             android:screenOrientation="portrait"
@@ -835,6 +841,13 @@
         <!-- 序列号取消拣货 -->
         <activity
             android:name=".ui.activity.workbench.picking.CancelSerialPickingActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+        <!-- 调入分配-查看页面 -->
+        <activity
+            android:name=".ui.activity.workbench.allocation.TransferAllocationSelectActivity"
             android:configChanges="orientation|keyboardHidden"
             android:screenOrientation="portrait"
             android:theme="@style/activityFinish"

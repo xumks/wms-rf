@@ -4,6 +4,7 @@ public class InventoryExcelEntity extends BaseEntity {
     private String location;
     private String goods;
     private String date;
+    private String barCode;
 
     public InventoryExcelEntity() {
     }
@@ -38,12 +39,21 @@ public class InventoryExcelEntity extends BaseEntity {
         this.date = date;
     }
 
+    public String getBarCode() {
+        return barCode;
+    }
+
+    public void setBarCode(String barCode) {
+        this.barCode = barCode;
+    }
+
     @Override
     public String toString() {
         return "InventoryExcelEntity{" +
                 "location='" + location + '\'' +
                 ", goods='" + goods + '\'' +
                 ", date='" + date + '\'' +
+                ", barCode='" + barCode + '\'' +
                 '}';
     }
 }

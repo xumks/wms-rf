@@ -143,6 +143,10 @@ public class ApiServer {
     public static String WMSRF_RF_QuerySoSku = "rfweb/rfController/WMSRF_RF_QuerySoSku.shtml";
     //调入分配--调入分配确认
     public static String WMSRF_RF_TransferInAllocation = "rfweb/rfController/WMSRF_RF_TransferInAllocation.shtml";
+    // 调入分配-扫描(分配-拣货-结单)
+    public static String rfInAllocationScan = "rfweb/rfController/rfInAllocationScan.shtml";
+    // 调入分配-查看
+    public static String rfInAllocationQuery = "rfweb/rfController/rfInAllocationQuery.shtml";
     //研发件收货--扫描商品
     public static String RfProductDevelopmentSku = "rfweb/rfController/RfProductDevelopmentSku.shtml";
     //研发件收货--确认收货
@@ -470,4 +474,8 @@ public class ApiServer {
 
     // 序列号取消拣货
     public static String WMSRF_SERIAL_CANCEL_PICKING = "rfweb/rfController/rfSerialCancelPicking.shtml";
+
+    // 库存查询-订单库位查询
+    public static String rfQueryLocBySaleOrder = "rfweb/rfController/getLocCodeInfoByOrder.shtml";
+
 }

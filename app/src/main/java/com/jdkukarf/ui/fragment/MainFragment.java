@@ -43,6 +43,7 @@ import com.jdkukarf.ui.activity.workbench.goods.SerialTransferInActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialSapBlindReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryExcelActivity;
+import com.jdkukarf.ui.activity.workbench.inventory.InventoryLocSearchBySaleOrderActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventorySearchActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryTrackingBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity;
@@ -403,6 +404,9 @@ public class MainFragment extends BaseFragment {
                 break;
             case "5950400":
                 entitys.add(new ItemEntity("序列号取消拣货", CancelSerialPickingActivity.class));
+                break;
+            case "595083":
+                entitys.add(new ItemEntity("订单库位查询", InventoryLocSearchBySaleOrderActivity.class));
                 break;
         }
     }

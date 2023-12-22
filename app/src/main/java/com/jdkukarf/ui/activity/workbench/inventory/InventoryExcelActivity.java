@@ -193,7 +193,15 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
     }
 
     private InventoryExcelEntity getInventoryExcelEntity(String date) {
-        return new InventoryExcelEntity(getLocation(), getGoods(), date);
+        InventoryExcelEntity entity = new InventoryExcelEntity(getLocation(), getGoods(), date);
+        // 存储扫描得条码
+        entity.setBarCode(entity.getGoods());
+        // 针对二维码得情况-解析序列号
+        String serialNo =  Utils.getSerialNum(entity.getBarCode());
+        if (!TextUtils.isEmpty(serialNo)) {
+            entity.setGoods(serialNo);
+        }
+        return entity;
     }
 
     private void requestPermission(InventoryExcelEntity data) {
@@ -357,7 +365,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         String excelFileName = "/checkgoods.xlsx";
         filePath = filePath + excelFileName;
         String sheetName = "demoSheetName";
-        String[] title = {"条码", "库位", "时间"};
+        String[] title = {"条码", "库位", "时间", "新条码"};
 
         Constants.currentTime = new Date().getTime();
         Log.d("跟单", "存储excel开始时间：" + Constants.currentTime);

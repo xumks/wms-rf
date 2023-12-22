@@ -30,6 +30,23 @@ public class TransferAllocationDetailPresenter extends BasePresenter {
 
     }
 
+    public void rfInAllocationScan(){
+        if (iTransferAllocationDetailView.getDataRequest()==null){
+            return;
+        }
+
+        HttpRequest.postString(ApiServer.rfInAllocationScan, iTransferAllocationDetailView.getDataRequest())
+                .subscribe(new BaseObserver<String>(iTransferAllocationDetailView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iTransferAllocationDetailView.showDataNew(JSONObject.parseObject(body));
+                    }
+
+                });
+
+    }
+
     public void WMSRF_RF_TransferInAllocation(){
         if (iTransferAllocationDetailView.getConfirmRequest()==null){
             return;
@@ -41,6 +58,21 @@ public class TransferAllocationDetailPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iTransferAllocationDetailView.showData(null);
+                    }
+                });
+
+    }
+    public void query(){
+        if (iTransferAllocationDetailView.getUnAllocationRequest()==null){
+            return;
+        }
+
+        HttpRequest.postString(ApiServer.rfInAllocationQuery, iTransferAllocationDetailView.getUnAllocationRequest())
+                .subscribe(new BaseObserver<String>(iTransferAllocationDetailView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iTransferAllocationDetailView.showUnAllocData(JSONObject.parseObject(body));
                     }
                 });
 

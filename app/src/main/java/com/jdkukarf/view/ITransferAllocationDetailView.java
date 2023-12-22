@@ -8,4 +8,10 @@ public interface ITransferAllocationDetailView extends IBaseNetView {
     void showData(JSONObject data);
 
     JSONObject getConfirmRequest();
+
+    void showDataNew(JSONObject data);
+
+    void showUnAllocData(JSONObject data);
+
+    JSONObject getUnAllocationRequest();
 }
