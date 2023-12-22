@@ -214,7 +214,7 @@
                 android:padding="5dp"
                 android:textColor="@color/text_color"
                 android:textSize="18sp"
-                tools:text="包装材料脏污" />
+                tools:text="@string/DirtyPackagingMaterials" />
         </LinearLayout>
 
         <!--质检结果-->

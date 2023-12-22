@@ -78,7 +78,7 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
 
     @Override
     public void initData() {
-        setToolBarTitle("完工移动");
+        setToolBarTitle(getString(R.string.CompleteMovement));
 
         completeMovePresenter = new CompleteMovePresenter(this);
     }
@@ -100,7 +100,7 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
             @Override
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
                 //删除后台数据
-//                showMsg("序列号移除成功");
+//                showMsg(R.string.TheSerialNumberHasBeenSuccessfullyRemoved);
 //                removeAdaptData(position);
                 SerialDetailNewEntity data = (SerialDetailNewEntity) adapter.getData().get(position);
                 long jobId = data.getJobId();
@@ -147,19 +147,19 @@ public class CompleteMoveActivity extends BaseActivity implements ICompleteMoveV
     private void setAdapterData() {
         requestSerialNumFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
         for (Object item : adapter.getData()) {
             if (item instanceof SerialDetailNewEntity) {
                 if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailNewEntity) item).getSerialNo())) {
-                    showMsg("该序列号已存在列表！");
+                    showMsg(R.string.SerialNumberExistsInList);
                     playErrorSoundPool();
                     return;
                 }

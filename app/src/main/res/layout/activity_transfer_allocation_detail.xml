@@ -25,7 +25,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="装载号："
+                    android:text="@string/transferLoadNo"
                     android:textSize="18sp" />
 
                 <TextView
@@ -136,7 +136,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="是否套件："
+                    android:text="@string/IsSuiteLabel"
                     android:textSize="18sp" />
 
                 <TextView
@@ -147,7 +147,7 @@
                     android:textSize="18sp"
                     android:paddingLeft="5dp"
                     android:paddingRight="5dp"
-                    tools:text="是" />
+                    tools:text="@string/Is" />
 
                 <TextView
                     android:id="@+id/tv_item_no"
@@ -215,7 +215,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="番号："
+                    android:text="@string/IDNumber"
                     android:textSize="18sp" />
 
                 <TextView
@@ -236,7 +236,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="规格："
+                    android:text="@string/Specification"
                     android:textSize="18sp" />
 
                 <TextView
@@ -244,7 +244,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="18sp"
-                    tools:text="三人位" />
+                    tools:text="@string/ThreeSeater" />
             </LinearLayout>
 
             <!--货号-->
@@ -257,7 +257,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="货号："
+                    android:text="@string/ProductNumber"
                     android:textSize="18sp" />
 
                 <TextView
@@ -278,7 +278,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="是否匹配："
+                    android:text="@string/IsMatchLabel"
                     android:textSize="18sp" />
 
                 <TextView
@@ -286,7 +286,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="18sp"
-                    tools:text="是" />
+                    tools:text="@string/Is" />
             </LinearLayout>
         </LinearLayout>
 

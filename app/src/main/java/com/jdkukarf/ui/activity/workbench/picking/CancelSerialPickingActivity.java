@@ -77,7 +77,7 @@ public class CancelSerialPickingActivity extends BaseActivity implements ICancel
     @Override
     protected void initData() {
         cancelSerialPickingPresent = new CancelSerialPickingPresent(this);
-        setToolBarTitle("序列号取消拣货");
+        setToolBarTitle(getString(R.string.SerialNumberCancellationOfPicking));
     }
 
     @Override
@@ -117,19 +117,19 @@ public class CancelSerialPickingActivity extends BaseActivity implements ICancel
     private void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
         for (Object item : adapter.getData()) {
             if (item instanceof SerialDetailEntity) {
                 if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailEntity) item).getSerialNo())) {
-                    showMsg("该序列号已存在列表！");
+                    showMsg(R.string.SerialNumberExistsInList);
                     playErrorSoundPool();
                     return;
                 }

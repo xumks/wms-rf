@@ -46,7 +46,7 @@ public class MyPwdActivity extends BaseActivity implements IBaseNetView {
 
     @Override
     protected void initView() {
-        setToolBarTitle("修改密码");
+        setToolBarTitle(getString(R.string.ChangePassword));
     }
 
     @Override
@@ -78,27 +78,27 @@ public class MyPwdActivity extends BaseActivity implements IBaseNetView {
 
         // 非空检查
         if (TextUtils.isEmpty(oldpassword)) {
-            Utils.showLongToast(getApplicationContext(), "请输入旧密码！");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.EnterOldPassword));
             return;
         }
         if (TextUtils.isEmpty(newpassword)) {
-            Utils.showLongToast(getApplicationContext(), "请输入新密码！");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.password_input));
             return;
         }
         if (TextUtils.isEmpty(password)) {
-            Utils.showLongToast(getApplicationContext(), "请输入确认新密码！");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.EnterConfirmPassword));
             return;
         }
         if (txtNewPassword.length() < 6) {
-            Utils.showLongToast(getApplicationContext(), "新密码长度不能少于6位");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.PasswordLengthError));
             return;
         }
         if (txtPassword.length() < 6) {
-            Utils.showLongToast(getApplicationContext(), "确认新密码长度不能少于6位");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.ConfirmPasswordLengthError));
             return;
         }
         if (!newpassword.equals(password)) {
-            Utils.showLongToast(getApplicationContext(), "两次输入的新密码不一致！");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.PasswordMismatchError));
             return;
         }
 
@@ -115,7 +115,7 @@ public class MyPwdActivity extends BaseActivity implements IBaseNetView {
 
                     @Override
                     protected void onSuccees(String result) {
-                        Utils.showLongToast(getApplicationContext(), "密码修改成功！");
+                        Utils.showLongToast(getApplicationContext(), getString(R.string.PasswordChangeSuccess));
                         //清掉SP
                         Utils.putStringValue(MyPwdActivity.this, Constants.USER, "");
                         Utils.putStringValue(MyPwdActivity.this, Constants.USERNAME, "");

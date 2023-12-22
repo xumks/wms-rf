@@ -62,7 +62,7 @@ public class SerialTransferInActivity extends BaseActivity implements ISerialTra
                     @Override
                     public void accept(Object o) throws Exception {
                         if (configsList.size() == 0) {
-                            showMsg("选择商家列表为空！");
+                            showMsg(R.string.EmptyMerchantList);
                             return;
                         }
                         showListSelectDialog();
@@ -81,7 +81,7 @@ public class SerialTransferInActivity extends BaseActivity implements ISerialTra
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择上架区域", configsList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectShelfArea), configsList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override

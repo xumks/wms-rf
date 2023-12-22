@@ -75,7 +75,7 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
 
     @Override
     protected void initView() {
-        setToolBarTitle("备货查询");
+        setToolBarTitle(getString(R.string.stock_search));
     }
 
     @Override
@@ -154,7 +154,7 @@ public class StockSearchDetailActivity extends BaseActivity implements IStockSea
 
     public void goToCancelLoadVehicle() {
         Utils.start_Activity(this, CancelLoadVehicleActivity.class,
-                Utils.getBasicNameValuePair("title", "取货装车"),
+                Utils.getBasicNameValuePair("title", getString(R.string.load_vehicle)),
                 Utils.getBasicNameValuePair("logisticNo", content),
                 Utils.getBasicNameValuePair("appointNo", appointNo));
     }

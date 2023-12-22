@@ -2,6 +2,7 @@ package com.jdkukarf.presenter;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SaveMovementRequest;
 import com.jdkukarf.model.entity.SkuDetailResponseEntity;
@@ -27,11 +28,11 @@ public class TransferStandardBatchPresenter extends BasePresenter {
     public void getRfScanSkuMovement() {
         iTransferStandardBatchView.requestFocus();
         if (iTransferStandardBatchView.getFmLoc().isEmpty()) {
-            iTransferStandardBatchView.showMsg("请输入源库位！");
+            iTransferStandardBatchView.showMsg(R.string.EnterSourceLocation);
             return;
         }
         if ("STAGE".equals(iTransferStandardBatchView.getFmLoc().toUpperCase())) {
-            iTransferStandardBatchView.showMsg("源库位不能是”STAGE”库位！请重新扫描或输入...");
+            iTransferStandardBatchView.showMsg(R.string.SourceLocationCannotBeStage);
             return;
         }
 
@@ -50,11 +51,11 @@ public class TransferStandardBatchPresenter extends BasePresenter {
 
     public void getRfQuerySkuMovement() {
         if (iTransferStandardBatchView.getFmLoc().isEmpty()) {
-            iTransferStandardBatchView.showMsg("请输入源库位！");
+            iTransferStandardBatchView.showMsg(R.string.EnterSourceLocation);
             return;
         }
         if ("STAGE".equals(iTransferStandardBatchView.getFmLoc().toUpperCase())) {
-            iTransferStandardBatchView.showMsg("源库位不能是”STAGE”库位！请重新扫描或输入...");
+            iTransferStandardBatchView.showMsg(R.string.SourceLocationCannotBeStage);
             return;
         }
 
@@ -69,7 +70,7 @@ public class TransferStandardBatchPresenter extends BasePresenter {
                         if (skuDetails.size() > 0) {
                             iTransferStandardBatchView.goToSkuActivity(JSON.parseObject(body).getString("skuDetails"));
                         } else {
-                            iTransferStandardBatchView.showMsg("商品查询相关数据为空！");
+                            iTransferStandardBatchView.showMsg(R.string.ProductQueryDataEmpty);
                         }
                     }
 
@@ -79,11 +80,11 @@ public class TransferStandardBatchPresenter extends BasePresenter {
     public void getRfSaveMovement() {
 
         if (iTransferStandardBatchView.getToLoc().isEmpty()) {
-            iTransferStandardBatchView.showMsg("请输入目标库位！");
+            iTransferStandardBatchView.showMsg(R.string.EnterTargetLocation);
             return;
         }
         if (iTransferStandardBatchView.getAdapterData().size() == 0) {
-            iTransferStandardBatchView.showMsg("请选择要移动的商品！");
+            iTransferStandardBatchView.showMsg(R.string.SelectProductToMove);
             return;
         }
 
@@ -101,7 +102,7 @@ public class TransferStandardBatchPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iTransferStandardBatchView.cleanData();
-                        iTransferStandardBatchView.showMsg("移库成功！");
+                        iTransferStandardBatchView.showMsg(R.string.MoveStockSuccess);
                     }
 
                 });

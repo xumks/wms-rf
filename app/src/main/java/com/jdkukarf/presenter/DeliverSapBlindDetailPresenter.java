@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.RfScanBlindShipsEntity;
 import com.jdkukarf.model.util.Utils;
@@ -53,7 +54,7 @@ public class DeliverSapBlindDetailPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         RfScanBlindShipsEntity entity = JSON.parseObject(body, RfScanBlindShipsEntity.class);
                         if (TextUtils.equals("U9",entity.getSourceSystem())){
-                            iDeliverSapBlindDetailView.showMsg("请扫描MES序列号!");
+                            iDeliverSapBlindDetailView.showMsg(R.string.PleaseScanTheMESSerialNumber);
                             iDeliverSapBlindDetailView.playErrorSoundPool();
                             return;
                         }
@@ -71,7 +72,7 @@ public class DeliverSapBlindDetailPresenter extends BasePresenter {
     public void getRfBlindShips() {
 
         if (iDeliverSapBlindDetailView.getAdapterData().size() == 0) {
-            iDeliverSapBlindDetailView.showMsg("请扫描或输入序列号！");
+            iDeliverSapBlindDetailView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             iDeliverSapBlindDetailView.playErrorSoundPool();
             return;
         }
@@ -90,7 +91,7 @@ public class DeliverSapBlindDetailPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iDeliverSapBlindDetailView.showMsg("盲发成功！");
+                        iDeliverSapBlindDetailView.showMsg(R.string.BlindDeliverySuccessful);
                         iDeliverSapBlindDetailView.finish();
                     }
                 });

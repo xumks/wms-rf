@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnResponseEntity;
 import com.jdkukarf.model.util.Utils;
@@ -77,7 +78,7 @@ public class ScanGoodsPresenter extends BasePresenter {
                     protected void onCodeError(ResponseBaseBean t) {
                         super.onCodeError(t);
                         if (!TextUtils.isEmpty(t.getIsPull()) && TextUtils.equals("Y",t.getIsPull())) {
-                            iScanGoodsView.showMsg("请获取订单!");
+                            iScanGoodsView.showMsg(R.string.PleaseGetOrder);
                             iScanGoodsView.setGetDeliveryNote(true);
                         }
                         iScanGoodsView.setReceiptNo("");

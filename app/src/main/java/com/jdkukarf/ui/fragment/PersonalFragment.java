@@ -106,7 +106,7 @@ public class PersonalFragment extends BaseFragment {
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(getActivity(), "选择仓库", configsList);
+        final ListSelectDialog dialog = new ListSelectDialog(getActivity(), getString(R.string.SelectWarehouse3), configsList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -124,8 +124,8 @@ public class PersonalFragment extends BaseFragment {
         new SweetAlertDialog(getContext(), SweetAlertDialog.WARNING_TYPE)
                 .setTitleText(getResources()
                         .getString(R.string.logout_info))
-                .setCancelText("取消")
-                .setConfirmText("确定")
+                .setCancelText(getString(R.string.cancel))
+                .setConfirmText(getString(R.string.confirm))
                 .showCancelButton(true)
                 .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                     @Override
@@ -134,7 +134,7 @@ public class PersonalFragment extends BaseFragment {
                         Utils.putStringValue(getContext(), Constants.USER, "");
                         Utils.putBooleanValue(getContext(), Constants.RememberPwd, false);
                         Utils.putStringValue(getContext(), Constants.PASSWORD, "");
-                        Utils.putStringValue(getContext(), Constants.HOSTURL, "");
+                        // Utils.putStringValue(getContext(), Constants.HOSTURL, "");
                         Utils.start_Activity(getActivity(), LoginActivity.class);
                         App.getInstance().close();
                     }

@@ -1,6 +1,13 @@
 package com.jdkukarf.ui.fragment;
 
+import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_LOAD_VEHICLE;
+import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_PALLET;
+
 import android.view.View;
+
+import androidx.recyclerview.widget.DefaultItemAnimator;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -12,7 +19,6 @@ import com.jdkukarf.model.entity.ItemEntity;
 import com.jdkukarf.model.entity.MenuFirstEntity;
 import com.jdkukarf.model.entity.MenuSecondEntity;
 import com.jdkukarf.model.util.Utils;
-import com.jdkukarf.presenter.TaskCancelPresenter;
 import com.jdkukarf.ui.activity.home.HomePageActivity;
 import com.jdkukarf.ui.activity.workbench.allocation.LogisticNoAllocationActivity;
 import com.jdkukarf.ui.activity.workbench.allocation.WaveNoAllocationActivity;
@@ -32,15 +38,13 @@ import com.jdkukarf.ui.activity.workbench.goods.NoSingleBlindActivity;
 import com.jdkukarf.ui.activity.workbench.goods.QrCodePrintActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ReceivableInAdvanceActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ReceiveGoodActivity;
-//import com.jdkukarf.ui.activity.workbench.goods.ReceiveQualityTestingActivity;
-//import com.jdkukarf.ui.activity.workbench.goods.ReceiveVehicleActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ReceiveGoodSapActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ScanGoodsActivity;
 import com.jdkukarf.ui.activity.workbench.goods.ScanGoodsSapActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialBlindReceiptActivity;
+import com.jdkukarf.ui.activity.workbench.goods.SerialSapBlindReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialSapCompleteInActivity;
 import com.jdkukarf.ui.activity.workbench.goods.SerialTransferInActivity;
-import com.jdkukarf.ui.activity.workbench.goods.SerialSapBlindReceiptActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryBySerialNoActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryExcelActivity;
 import com.jdkukarf.ui.activity.workbench.inventory.InventoryLocSearchBySaleOrderActivity;
@@ -59,7 +63,6 @@ import com.jdkukarf.ui.activity.workbench.move.TransferStandardBatchActivity;
 import com.jdkukarf.ui.activity.workbench.picking.BoxLabelPrintActivity;
 import com.jdkukarf.ui.activity.workbench.picking.CancelSerialPickingActivity;
 import com.jdkukarf.ui.activity.workbench.picking.FirstPackActivity;
-import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingNoPrintDetailActivity;
 import com.jdkukarf.ui.activity.workbench.picking.LoadingRecordActivity;
 import com.jdkukarf.ui.activity.workbench.picking.NumberPickingActivity;
@@ -88,14 +91,7 @@ import org.apache.http.message.BasicNameValuePair;
 import java.util.ArrayList;
 import java.util.List;
 
-import androidx.recyclerview.widget.DefaultItemAnimator;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import butterknife.BindView;
-
-import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_LOAD_VEHICLE;
-import static com.jdkukarf.ui.activity.workbench.loadvehicle.CancelLoadVehicleActivity.CANCEL_PALLET;
 
 public class MainFragment extends BaseFragment {
 
@@ -158,25 +154,27 @@ public class MainFragment extends BaseFragment {
             initSecondMenu(item);
         }
         if (entitys.size() != 0) {
-            final ListSelectDialog dialog = new ListSelectDialog(getActivity(), "请选择", entitys);
+            final ListSelectDialog dialog = new ListSelectDialog(getActivity(), getString(R.string.selectPlease), entitys);
             dialog.setCanceledOnTouchOutside(false);
             dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
                 @Override
                 public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
                     try {
-                        if ("外协完工入库".equals(entitys.get(position).getTitle())) {
+                        ItemEntity itemEntity = entitys.get(position);
+                        itemEntity.getStartClass();
+                        if (getString(R.string.OutsourcingCompletionWarehousing).equals(entitys.get(position).getTitle())) {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
                                     new BasicNameValuePair("orderType", "MIPI"));
-                        } else if ("SAP完工入库".equals(entitys.get(position).getTitle())) {
+                        } else if (getString(R.string.blindSapCollection).equals(entitys.get(position).getTitle())) {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
                                     new BasicNameValuePair("orderType", "MISAP"));
-                        } else if ("SAP序列号调入".equals(entitys.get(position).getTitle())) {
+                        } else if (getString(R.string.SAPSerialNumberTransfer).equals(entitys.get(position).getTitle())) {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
                                     new BasicNameValuePair("orderType", "AI_IN_SEQ_SAP"));
-                        } else if ("外协采购入库".equals(entitys.get(position).getTitle())) {
+                        } else if (getString(R.string.OutsourcingProcurementWarehousing).equals(entitys.get(position).getTitle())) {
                             Utils.start_Activity(getActivity(), entitys.get(position).getStartClass(),
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()),
                                     new BasicNameValuePair("orderType", "MIPI_NM_RJ"));
@@ -185,225 +183,225 @@ public class MainFragment extends BaseFragment {
                                     Utils.getBasicNameValuePair("title", entitys.get(position).getTitle()));
                         }
                     } catch (Exception e) {
-                        ((HomePageActivity) getActivity()).showMsg("请重新选择菜单！");
+                        ((HomePageActivity) getActivity()).showMsg(getString(R.string.please_config_menu));
                     }
                     dialog.dismiss();
                 }
             });
             dialog.show();
         } else {
-            ((HomePageActivity) getActivity()).showMsg("请先配置二级菜单！");
+            ((HomePageActivity) getActivity()).showMsg(getString(R.string.config_menu));
         }
     }
 
     private void initSecondMenu(MenuSecondEntity item) {
         switch (item.getMenuCode()) {
             case "595012":
-                entitys.add(new ItemEntity("扫描商品收货", ScanGoodsActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ScanGoodsActivity), ScanGoodsActivity.class));
 //                entitys.add(new ItemEntity("整车收货", ReceiveVehicleActivity.class));
 //                entitys.add(new ItemEntity("收货质检", ReceiveQualityTestingActivity.class));
 //                entitys.add(new ItemEntity("QC质检", QcQualityTestingActivity.class));
                 break;
             case "595014":
-                entitys.add(new ItemEntity("无单盲收", NoSingleBlindActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.NoSingleBlindActivity), NoSingleBlindActivity.class));
                 break;
             case "595015":
-                entitys.add(new ItemEntity("序列号收货", ReceiveGoodActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.num_receive), ReceiveGoodActivity.class));
                 break;
             case "595016":
-                entitys.add(new ItemEntity("序列号盲收", SerialBlindReceiptActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.blindCollection), SerialBlindReceiptActivity.class));
                 break;
             case "595017":
-                entitys.add(new ItemEntity("非序列号盲收", NoSerialBlindReceiptActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.NonSerialBlindReceipt), NoSerialBlindReceiptActivity.class));
                 break;
             case "595018":
-                entitys.add(new ItemEntity("混合盲收", MixedBlindHomeActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.MixedBlindReceive), MixedBlindHomeActivity.class));
                 break;
             case "595019":
-                entitys.add(new ItemEntity("调拨收货", LoadingGoodsActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ReceiveTransfer), LoadingGoodsActivity.class));
                 break;
             case "595023":
-                entitys.add(new ItemEntity("序列号上架", ShelvesBySerialNoActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.SerialNumberOnShelf3), ShelvesBySerialNoActivity.class));
                 break;
             case "595033":
-                entitys.add(new ItemEntity("序列号拣货", NumberPickingActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.number_picking), NumberPickingActivity.class));
                 break;
             case "595034":
-                entitys.add(new ItemEntity("打包", FirstPackActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.packaging), FirstPackActivity.class));
                 break;
             case "595035":
-                entitys.add(new ItemEntity("箱标签补打", BoxLabelPrintActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.BoxLabelReprint), BoxLabelPrintActivity.class));
                 break;
             case "595042":
-                entitys.add(new ItemEntity("按订单发货", DeliverGoodsActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ShipByOrder), DeliverGoodsActivity.class));
                 break;
             case "595045":
-                entitys.add(new ItemEntity("盲发", DeliverBlindActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.BlindSend), DeliverBlindActivity.class));
                 break;
             case "595046":
-                entitys.add(new ItemEntity("装车", LoadingRecordActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.Loading3), LoadingRecordActivity.class));
                 break;
             case "595053":
-                entitys.add(new ItemEntity("序列号移库", TransferBySerialNoActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.SerialNumberTransfer), TransferBySerialNoActivity.class));
                 break;
             case "595054":
-                entitys.add(new ItemEntity("整库位移库", TransferEntireLocActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.EntireLocationTransfer), TransferEntireLocActivity.class));
                 break;
             case "595055":
-                entitys.add(new ItemEntity("标准移库", TransferStandardActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.StandardTransfer), TransferStandardActivity.class));
                 break;
             case "595056":
-                entitys.add(new ItemEntity("标准批量移库", TransferStandardBatchActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.StandardBatchTransfer), TransferStandardBatchActivity.class));
                 break;
             case "595057":
-                entitys.add(new ItemEntity("序列号虚拟移库", TransferByVirtualSerialNoActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.SerialNumberVirtualTransfer), TransferByVirtualSerialNoActivity.class));
                 break;
             case "595072":
-                entitys.add(new ItemEntity("扫描序列号商品盘点", InventoryBySerialNoActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.SerialNumberInventoryCheck), InventoryBySerialNoActivity.class));
                 break;
             case "595073":
-                entitys.add(new ItemEntity("序列号跟踪", InventoryTrackingBySerialNoActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.SerialNumberTracking), InventoryTrackingBySerialNoActivity.class));
                 break;
             case "595101":
-                entitys.add(new ItemEntity("预收", ReceivableInAdvanceActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.AdvancePayment), ReceivableInAdvanceActivity.class));
                 break;
             case "595102":
-                entitys.add(new ItemEntity("二维码补打", QrCodePrintActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.QRCodeReprint), QrCodePrintActivity.class));
                 break;
             case "595103":
-                entitys.add(new ItemEntity("一步收货", ReceivableInAdvanceActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.OneStepReceipt), ReceivableInAdvanceActivity.class));
                 break;
             case "595203":
-                entitys.add(new ItemEntity("SAP完工入库", SerialSapBlindReceiptActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.blindSapCollection), SerialSapBlindReceiptActivity.class));
                 break;
             case "595208":
-                entitys.add(new ItemEntity("完工入库(有单)", SerialSapCompleteInActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.CompletionWithOrder), SerialSapCompleteInActivity.class));
                 break;
             case "595047":
-                entitys.add(new ItemEntity("SAP杂发", DeliverSapBlindActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.SAPMiscellaneousIssue), DeliverSapBlindActivity.class));
                 break;
             case "595204":
-                entitys.add(new ItemEntity("外协完工入库", SerialSapBlindReceiptActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.OutsourcingCompletionWarehousing), SerialSapBlindReceiptActivity.class));
                 break;
             case "595207":
-                entitys.add(new ItemEntity("外协采购入库", SerialSapBlindReceiptActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.OutsourcingProcurementWarehousing), SerialSapBlindReceiptActivity.class));
                 break;
             case "595205":
-                entitys.add(new ItemEntity("SAP杂收入库", MixedSapBlindHomeActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.SapMiscellaneousReceipt), MixedSapBlindHomeActivity.class));
                 break;
             case "595104":
-                entitys.add(new ItemEntity("序列号调入", SerialTransferInActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.transferIn), SerialTransferInActivity.class));
                 break;
             case "595206":
-                entitys.add(new ItemEntity("SAP序列号调入", SerialSapBlindReceiptActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.SAPSerialNumberTransfer), SerialSapBlindReceiptActivity.class));
                 break;
             case "595081":
-                entitys.add(new ItemEntity("库存查询", InventorySearchActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.InventoryQuery), InventorySearchActivity.class));
                 break;
             case "595048":
-                entitys.add(new ItemEntity("调入分配", TransferAllocationActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.InboundAllocation), TransferAllocationActivity.class));
                 break;
             case "595036":
-                entitys.add(new ItemEntity("面单打印", LoadingNoPrintDetailActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.PrintShippingLabel), LoadingNoPrintDetailActivity.class));
                 break;
             case "595209":
-                entitys.add(new ItemEntity("研发件收货", DevelopmentPartActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ReceiveRnDItems), DevelopmentPartActivity.class));
                 break;
             case "595301":
-                entitys.add(new ItemEntity("送货单扫描商品收货", ScanGoodsSapActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ScanGoodsReceiptFromDeliveryNote), ScanGoodsSapActivity.class));
                 break;
             case "595302":
-                entitys.add(new ItemEntity("送货单序列号收货", ReceiveGoodSapActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ReceiveWithDeliveryNoteSN), ReceiveGoodSapActivity.class));
                 break;
             case "509700001":
-                entitys.add(new ItemEntity("QC质检", QcQualityTestingActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.QCInspection), QcQualityTestingActivity.class));
                 break;
             case "595074":
-                entitys.add(new ItemEntity("跟单", InventoryExcelActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.TrackOrder), InventoryExcelActivity.class));
                 break;
             case "595300":
-                entitys.add(new ItemEntity("研发件序列号收货", DevelopmentSerialActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ReceiveRnDSerialNumber), DevelopmentSerialActivity.class));
                 break;
             case "595201":
-                entitys.add(new ItemEntity("码盘拣货", PalletPickingActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.pallet_picking), PalletPickingActivity.class));
                 break;
             case "595202":
-                entitys.add(new ItemEntity("备货上架", PrepareGoodsShelvesActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.StockShelving), PrepareGoodsShelvesActivity.class));
                 break;
             case "595603":
-                entitys.add(new ItemEntity("组盘变更", PalletChangeActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.TrayConfigurationChange), PalletChangeActivity.class));
                 break;
             case "595604":
-                entitys.add(new ItemEntity("备货查询", StockSearchActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.stock_search), StockSearchActivity.class));
                 break;
             case "595605":
-                entitys.add(new ItemEntity("备货移库", PalletMoveActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.StockTransfer), PalletMoveActivity.class));
                 break;
 
             case "595800":
-                entitys.add(new ItemEntity("AGV交接", AGVInterfaceActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.AGVHandover), AGVInterfaceActivity.class));
                 break;
 //            case "595100":
 //                entitys.add(new ItemEntity("装车下楼", PutGoodsGoActivity.class));
 //                break;
             case "595099":
-                entitys.add(new ItemEntity("任务取消", TaskCancelActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.task_cancel), TaskCancelActivity.class));
                 break;
             case "595098":
-                entitys.add(new ItemEntity("AGV过度区异常件", ExceptionTaskActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.AGVTransitionZoneException), ExceptionTaskActivity.class));
                 break;
 
             case "595606":
-                entitys.add(new ItemEntity("装车下楼", PutGoodsGoActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.LoadingDownstairs), PutGoodsGoActivity.class));
                 break;
 
             case "595094":
-                entitys.add(new ItemEntity(CANCEL_LOAD_VEHICLE, CancelLoadVehicleActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.load_vehicle), CancelLoadVehicleActivity.class));
                 break;
             case "595095":
-                entitys.add(new ItemEntity(CANCEL_PALLET, CancelLoadVehicleActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ReleasePalletByPallet), CancelLoadVehicleActivity.class));
                 break;
             case "595096":
-                entitys.add(new ItemEntity("组托回库", ReturnLocationPalletActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ReturnToWarehouseWithPalletizing), ReturnLocationPalletActivity.class));
                 break;
             case "5950301":
-                entitys.add(new ItemEntity("装载号分配", LogisticNoAllocationActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.logistic_no_allocation), LogisticNoAllocationActivity.class));
                 break;
             case "5950302":
-                entitys.add(new ItemEntity("订单波次分配", WaveNoAllocationActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.wave_no_allocation), WaveNoAllocationActivity.class));
                 break;
             case "595037":
-                entitys.add(new ItemEntity("拣货派单", PackagingDispatchActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.packaging_dispatch), PackagingDispatchActivity.class));
                 break;
             case "595038":
-                entitys.add(new ItemEntity("拣货回单", PackagingReceiptActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.packaging_receipt), PackagingReceiptActivity.class));
                 break;
             case "595401":
-                entitys.add(new ItemEntity("完工移动", CompleteMoveActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.CompleteMovement), CompleteMoveActivity.class));
                 break;
             case "595402":
-                entitys.add(new ItemEntity("完工装车", CompleteLoadingActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.StartLoadingAfterCompletion), CompleteLoadingActivity.class));
                 break;
             case "595097":
-                entitys.add(new ItemEntity("调拨装车", TransferLoadActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.AllocationLoading), TransferLoadActivity.class));
                 break;
             case "595039":
-                entitys.add(new ItemEntity("调拨拣货", TransfersPickingActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.PickingForTransfer), TransfersPickingActivity.class));
                 break;
             case "595061":
-                entitys.add(new ItemEntity("标准补货", StrandardRPActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.StandardReplenishment), StrandardRPActivity.class));
                 break;
             case "595607":
-                entitys.add(new ItemEntity("AGV异常任务取消", ExceptionTaskCancelActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.AGVAbnormalTaskCancel), ExceptionTaskCancelActivity.class));
                 break;
             case "595608":
-                entitys.add(new ItemEntity("提升机口异常", ElevatorPortAbnormalActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.ElevatorMouthAbnormal), ElevatorPortAbnormalActivity.class));
                 break;
             case "595801":
-                entitys.add(new ItemEntity("备货标签", StockLabelActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.StockLabel), StockLabelActivity.class));
                 break;
             case "5950400":
-                entitys.add(new ItemEntity("序列号取消拣货", CancelSerialPickingActivity.class));
+                entitys.add(new ItemEntity(getString(R.string.SerialNumberCancellationOfPicking), CancelSerialPickingActivity.class));
                 break;
             case "595083":
                 entitys.add(new ItemEntity("订单库位查询", InventoryLocSearchBySaleOrderActivity.class));
@@ -415,67 +413,67 @@ public class MainFragment extends BaseFragment {
         item.setVisible(true);
         switch (item.getMenuCode()) {
             case "595010":
-                item.setTitle("收货");
+                item.setTitle(getString(R.string.Receipt));
                 item.setStatus(Constants.GOODS);
                 dataList.add(item);
                 break;
             case "595020":
-                item.setTitle("上架");
+                item.setTitle(getString(R.string.Shelfing));
                 item.setStatus(Constants.SHELVES);
                 dataList.add(item);
                 break;
             case "595030":
-                item.setTitle("拣货");
+                item.setTitle(getString(R.string.Picking));
                 item.setStatus(Constants.PICKING);
                 dataList.add(item);
                 break;
             case "595040":
-                item.setTitle("发货");
+                item.setTitle(getString(R.string.Shipping));
                 item.setStatus(Constants.DELIVERY);
                 dataList.add(item);
                 break;
             case "595050":
-                item.setTitle("移动");
+                item.setTitle(getString(R.string.Moving));
                 item.setStatus(Constants.MOVE);
                 dataList.add(item);
                 break;
             case "595070":
-                item.setTitle("盘点");
+                item.setTitle(getString(R.string.Inventory));
                 item.setStatus(Constants.INVENTORY);
                 dataList.add(item);
                 break;
             case "595080":
-                item.setTitle("库存查询");
+                item.setTitle(getString(R.string.InventoryQuery));
                 item.setStatus(Constants.INVENTORY_SEARCH);
                 dataList.add(item);
                 break;
             case "5097000":
-                item.setTitle("质检");
+                item.setTitle(getString(R.string.QualityCheck));
                 item.setStatus(Constants.QUANLITY_TESTING);
                 dataList.add(item);
                 break;
             case "595200":
-                item.setTitle("备货");
+                item.setTitle(getString(R.string.Stocking));
                 item.setStatus(Constants.PREPARE_GOODS);
                 dataList.add(item);
                 break;
             case "595090":
-                item.setTitle("装车");
+                item.setTitle(getString(R.string.Loading));
                 item.setStatus(Constants.LOAD_VEHICLE);
                 dataList.add(item);
                 break;
             case "595300":
-                item.setTitle("分配");
+                item.setTitle(getString(R.string.Allocation));
                 item.setStatus(Constants.ALLOCATION);
                 dataList.add(item);
                 break;
             case "595400":
-                item.setTitle("非园区仓完工");
+                item.setTitle(getString(R.string.NonParkWarehouseCompletion));
                 item.setStatus(Constants.NOT_BASE_WH);
                 dataList.add(item);
                 break;
             case "595060":
-                item.setTitle("补货");
+                item.setTitle(getString(R.string.Replenishment));
                 item.setStatus(Constants.REPLENISH_GOODS);
                 dataList.add(item);
                 break;

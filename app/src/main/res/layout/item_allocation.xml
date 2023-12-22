@@ -24,7 +24,7 @@
         android:layout_gravity="center_vertical"
         android:textSize="18sp"
         android:textColor="@color/text_color"
-        tools:text="部分分配"
+        tools:text="@string/PartialAllocation"
         android:ems="4"/>
 
 </LinearLayout>

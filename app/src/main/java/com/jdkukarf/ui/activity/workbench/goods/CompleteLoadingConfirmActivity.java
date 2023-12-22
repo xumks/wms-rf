@@ -92,14 +92,14 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
 
     @Override
     public void initData() {
-        setToolBarTitle("完工装车");
+        setToolBarTitle(getString(R.string.StartLoadingAfterCompletion));
 
         completeLoadingConfirmPresenter = new CompleteLoadingConfirmPresenter(this);
 
 //        CompleteLoadingEntity completeLoadingEntity = (CompleteLoadingEntity) getIntent().getSerializableExtra("inParam");
         CompleteLoadingEntity completeLoadingEntity = JSON.parseObject(getIntent().getStringExtra("inParam"), CompleteLoadingEntity.class);
         if (completeLoadingEntity == null) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             return;
         }
 
@@ -209,19 +209,19 @@ public class CompleteLoadingConfirmActivity extends BaseActivity implements ICom
     private void setAdapterData() {
         requestSerialNumFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
         for (Object item : adapter.getData()) {
             if (item instanceof SerialDetailNewEntity) {
                 if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailNewEntity) item).getSerialNo())) {
-                    showMsg("该序列号已存在列表！");
+                    showMsg(R.string.SerialNumberExistsInList);
                     playErrorSoundPool();
                     return;
                 }

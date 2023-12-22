@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AdvAsndetailsEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -50,7 +51,7 @@ public class PackagingPresent extends BasePresenter {
     public void getRfUpdateTraceId() {
 
         if (iPackagingView.getAdapterData().size() == 0) {
-            iPackagingView.showMsg("请先扫描商品！");
+            iPackagingView.showMsg(R.string.PleaseScanTheProductFirst);
             return;
         }
 
@@ -89,7 +90,7 @@ public class PackagingPresent extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iPackagingView.setTraceId(JSON.parseObject(body).getString("traceId"));
                         recoveryData();
-                        iPackagingView.showMsg("关箱操作成功！");
+                        iPackagingView.showMsg(R.string.SuccessfulBoxClosure);
                         iPackagingView.initBluetoothDevice();
                         iPackagingView.setBtnEnable(false);
                     }
@@ -154,7 +155,7 @@ public class PackagingPresent extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iPackagingView.showMsg("取消打包成功！");
+                        iPackagingView.showMsg(R.string.CancelPackingSuccess);
                         iPackagingView.cleanDataView();
                     }
 

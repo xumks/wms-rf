@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -42,13 +43,13 @@ public class OneReceivePresent extends BasePresenter {
     public void getRfConfirmPreReceive() {
 
         if (iOneReceiveView.getAdapterData().size() == 0) {
-            iOneReceiveView.showMsg("请扫描或输入序列号！");
+            iOneReceiveView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             iOneReceiveView.playErrorSoundPool();
             return;
         }
 
         if (TextUtils.isEmpty(iOneReceiveView.getToLoc())) {
-            iOneReceiveView.showMsg("请输入上架库位！");
+            iOneReceiveView.showMsg(R.string.EnterShelfLocation);
             return;
         }
 

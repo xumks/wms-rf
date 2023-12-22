@@ -48,8 +48,8 @@ public class MixedBlindHomeActivity extends BaseActivity {
 
     @Override
     protected void initData() {
-        dataList.add(new HomeEntity("无单收货", R.mipmap.home_order, MixedBlindNoSingleActivity.class));
-        dataList.add(new HomeEntity("有单续货", R.mipmap.home_order, MixedBlindSingleActivity.class));
+        dataList.add(new HomeEntity(getString(R.string.ReceiveWithoutOrder), R.mipmap.home_order, MixedBlindNoSingleActivity.class));
+        dataList.add(new HomeEntity(getString(R.string.ContinueWithOrder), R.mipmap.home_order, MixedBlindSingleActivity.class));
         adapter.setNewData(dataList);
     }
 

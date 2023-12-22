@@ -92,7 +92,7 @@ public class ReturnLocationPalletDetailActivity extends BaseActivity implements 
 
         JSONObject jsonObject = JSON.parseObject(Constants.BIGDATA);
         if (jsonObject == null) {
-            showMsg("获取数据异常");
+            showMsg(R.string.GetDataException);
             finish();
             return;
         }
@@ -120,7 +120,7 @@ public class ReturnLocationPalletDetailActivity extends BaseActivity implements 
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
                         || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(palletCode.getText().toString().trim())) {
-                        showMsg("请扫描托盘码！");
+                        showMsg(R.string.ScanPalletCodeFirst);
                         return true;
                     } else {
                         returnLocationPalletDetailPresenter.checkTrayCode();
@@ -136,7 +136,7 @@ public class ReturnLocationPalletDetailActivity extends BaseActivity implements 
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
                         || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(palletCode.getText().toString().trim())) {
-                        showMsg("请扫描托盘码！");
+                        showMsg(R.string.ScanPalletCodeFirst);
                         return true;
                     }
                     time = new Date().getTime();
@@ -239,7 +239,7 @@ public class ReturnLocationPalletDetailActivity extends BaseActivity implements 
         String currentSerialNumber = getSerialNumber();
 
         if (seriallMap.get(currentSerialNumber) != null) {
-            showMsg("该序列号已扫描过了！");
+            showMsg(R.string.SerialNumberScanned);
             playErrorSoundPool();
             return;
         }

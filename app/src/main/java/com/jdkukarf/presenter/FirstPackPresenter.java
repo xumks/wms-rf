@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -26,7 +27,7 @@ public class FirstPackPresenter extends BasePresenter {
     public void getRfPackQuerySoByLogisticNo() {
 
         if (TextUtils.isEmpty(iFirstPackView.getLogisticNo())) {
-            iFirstPackView.showMsg("请扫描或输入装载号！");
+            iFirstPackView.showMsg(R.string.ScanOrEnterLoadNumber);
             return ;
         }
 
@@ -64,7 +65,7 @@ public class FirstPackPresenter extends BasePresenter {
     public void getRfPackToPicking() {
 
         if (TextUtils.isEmpty(iFirstPackView.getLogisticNo())) {
-            iFirstPackView.showMsg("请扫描或输入装载号！");
+            iFirstPackView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
 
@@ -76,7 +77,7 @@ public class FirstPackPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iFirstPackView.showMsg("拣货完成！");
+                        iFirstPackView.showMsg(R.string.PickingCompleted);
                         getRfPackQuerySoByLogisticNo();
                     }
 
@@ -87,11 +88,11 @@ public class FirstPackPresenter extends BasePresenter {
     public void getWMSRF_RC_CreateTraceIdByAsnNo() {
 
         if (TextUtils.isEmpty(iFirstPackView.getLogisticNo())) {
-            iFirstPackView.showMsg("请扫描或输入装载号！");
+            iFirstPackView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
         if (TextUtils.isEmpty(iFirstPackView.getBody())) {
-            iFirstPackView.showMsg("请点击回车获取数据！");
+            iFirstPackView.showMsg(R.string.PressEnterToRetrieveData);
             return;
         }
 

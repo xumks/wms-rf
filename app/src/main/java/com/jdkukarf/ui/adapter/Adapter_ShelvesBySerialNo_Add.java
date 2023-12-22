@@ -25,7 +25,7 @@ public class Adapter_ShelvesBySerialNo_Add extends BaseQuickAdapter<Object, Base
         if (item instanceof String) {
             helper.setGone(R.id.tv_traceIdTitle, false);
             helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));
-            helper.setText(R.id.traceId, "跟踪号：" + item);
+            helper.setText(R.id.traceId, this.mContext.getString(R.string.traceId) + item);
             helper.getView(R.id.remove).setEnabled(isRemove);
         }
         helper.addOnClickListener(R.id.remove);

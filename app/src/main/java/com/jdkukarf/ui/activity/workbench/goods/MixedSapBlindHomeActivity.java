@@ -36,7 +36,7 @@ public class MixedSapBlindHomeActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("SAP杂收入库");
+        setToolBarTitle(getString(R.string.SapMiscellaneousReceipt));
         adapter = new Adapter_Home_Common(R.layout.item_home, this);
         mRecyclerView.setLayoutManager(new GridLayoutManager(this, 2));
         mRecyclerView.setAdapter(adapter);
@@ -48,8 +48,8 @@ public class MixedSapBlindHomeActivity extends BaseActivity {
 
     @Override
     protected void initData() {
-        dataList.add(new HomeEntity("无单收货", R.mipmap.home_order, MixedSapBlindNoSingleActivity.class));
-        dataList.add(new HomeEntity("有单续货", R.mipmap.home_order, MixedSapBlindSingleActivity.class));
+        dataList.add(new HomeEntity(getString(R.string.ReceiveWithoutOrder), R.mipmap.home_order, MixedSapBlindNoSingleActivity.class));
+        dataList.add(new HomeEntity(getString(R.string.ContinueWithOrder), R.mipmap.home_order, MixedSapBlindSingleActivity.class));
         adapter.setNewData(dataList);
 
 

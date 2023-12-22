@@ -107,7 +107,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="收货数量："
+                    android:text="@string/ReceivedQuantity"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -132,7 +132,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="单位："
+                    android:text="@string/Unit2"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -160,7 +160,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="收货数EA："
+                    android:text="@string/ReceivedQuantityEA"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -182,7 +182,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="商品重量："
+                    android:text="@string/ProductWeight"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -208,7 +208,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="收货重量："
+                    android:text="@string/ReceivedWeight"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -282,7 +282,7 @@
                     android:id="@+id/ed_tracking"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:hint="请扫描"
+                    android:hint="@string/PleaseScan"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
                     android:textColorHint="@color/text_color_hint"/>
@@ -297,7 +297,7 @@
             android:layout_height="wrap_content"
             android:padding="10dp"
             android:visibility="gone"
-            android:text="序列号列表"
+            android:text="@string/SerialNumberList"
             android:textColor="@color/text_color_blue"
             android:textSize="16sp" />
 
@@ -351,7 +351,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="5dp"
-                android:text="移除序列号"
+                android:text="@string/RemoveSerialNumber"
                 android:textColor="@color/text_color_hint" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -367,7 +367,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="10dp"
-            android:text="商品批次"
+            android:text="@string/ProductBatch"
             android:visibility="gone"
             android:textColor="@color/text_color_blue"
             android:textSize="16sp" />
@@ -394,7 +394,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:text="番号："
+                    android:text="@string/IDNumber"
                     android:textSize="18sp"
                     android:textColor="@color/text_color_hint"/>
 
@@ -405,7 +405,7 @@
                     android:background="@drawable/ed_select_line"
                     android:layout_weight="1"
                     android:paddingLeft="3dp"
-                    android:hint="请输入番号"
+                    android:hint="@string/EnterProductCode"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
                     android:textColorHint="@color/text_color_hint" />
@@ -425,7 +425,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:text="批号："
+                    android:text="@string/BatchNumber"
                     android:textSize="18sp"
                     android:textColor="@color/text_color_hint"/>
 
@@ -435,7 +435,7 @@
                     android:layout_height="match_parent"
                     android:background="@drawable/ed_select_line"
                     android:layout_weight="1"
-                    android:hint="请输入批号"
+                    android:hint="@string/EnterBatchNumber"
                     android:paddingLeft="3dp"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
@@ -468,7 +468,7 @@
                 android:layout_weight="1"
                 android:layout_margin="5dp"
                 android:background="@drawable/btn_selector_blue"
-                android:text="完成收货"
+                android:text="@string/CompleteDelivery"
                 android:textColor="@android:color/white"
                 android:textSize="16sp"/>
 

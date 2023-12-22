@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
 import com.jdkukarf.model.entity.EsCompany;
@@ -37,24 +38,24 @@ public class DeliverSapBlindPresenter extends BasePresenter {
     public void getRfCreateBlindShips() {
 
         if(TextUtils.isEmpty(iDeliverSapBlindView.getSoType())){
-            iDeliverSapBlindView.showMsg("请先选择订单类型");
+            iDeliverSapBlindView.showMsg(R.string.UpperCamelCase);
             iDeliverSapBlindView.playErrorSoundPool();
             return;
         }
         if(TextUtils.isEmpty(iDeliverSapBlindView.getSubOrderType())){
-            iDeliverSapBlindView.showMsg("请先选择子单类型");
+            iDeliverSapBlindView.showMsg(R.string.SelectChildOrderTypeFirst);
             iDeliverSapBlindView.playErrorSoundPool();
             return;
         }
 
 //        if("AO".equals(iDeliverSapBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverSapBlindView.getDef1())){
-//            iDeliverSapBlindView.showMsg("调拨出库必须选择调入仓库");
+//            iDeliverSapBlindView.showMsg(R.string.OutboundTransferMustSelectDestinationWarehouse);
 //            iDeliverSapBlindView.playErrorSoundPool();
 //            return;
 //        }
 //
 //        if("AO".equals(iDeliverSapBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverSapBlindView.getDefCombobox1())){
-//            iDeliverSapBlindView.showMsg("调拨出库必须选择单据类型");
+//            iDeliverSapBlindView.showMsg(R.string.OutboundTransferMustSelectDocumentType);
 //            iDeliverSapBlindView.playErrorSoundPool();
 //            return;
 //        }
@@ -66,7 +67,7 @@ public class DeliverSapBlindPresenter extends BasePresenter {
 //        }
 //
 //        if("OO".equals(iDeliverSapBlindView.getSoType() ) && TextUtils.isEmpty(iDeliverSapBlindView.getDefCombobox1())){
-//            iDeliverSapBlindView.showMsg("调拨出库必须选择单据类型");
+//            iDeliverSapBlindView.showMsg(R.string.OutboundTransferMustSelectDocumentType);
 //            iDeliverSapBlindView.playErrorSoundPool();
 //            return;
 //        }
@@ -78,7 +79,7 @@ public class DeliverSapBlindPresenter extends BasePresenter {
 ////            }
 //
 //            if(TextUtils.isEmpty(iDeliverSapBlindView.getMoveInWhCode())){
-//                iDeliverSapBlindView.showMsg("请选择调入仓库");
+//                iDeliverSapBlindView.showMsg(R.string.PleaseSelectTheReceivingWarehouse);
 //                return;
 //            }
 //        }
@@ -86,21 +87,21 @@ public class DeliverSapBlindPresenter extends BasePresenter {
         //库间调拨
         if ("AO_TRAN_SAP".equals(iDeliverSapBlindView.getSubOrderType())){
             if(TextUtils.isEmpty(iDeliverSapBlindView.getMoveInWhCode())){
-                iDeliverSapBlindView.showMsg("请选择调入仓库");
+                iDeliverSapBlindView.showMsg(R.string.PleaseSelectTheReceivingWarehouse);
                 return;
             }
         }
 
         //杂发
         if("OO".equals(iDeliverSapBlindView.getSoType()) && TextUtils.isEmpty(iDeliverSapBlindView.getCostCenter())){
-            iDeliverSapBlindView.showMsg("请选择成本中心");
+            iDeliverSapBlindView.showMsg(R.string.SelectCostCenter);
             return;
         }
 
         //返工、报废
         if ("OO_FG_SAP".equals(iDeliverSapBlindView.getSubOrderType()) || "OO_BF_SAP".equals(iDeliverSapBlindView.getSubOrderType())){
             if (TextUtils.isEmpty(iDeliverSapBlindView.getMoveType())){
-                iDeliverSapBlindView.showMsg("请填写移动原因");
+                iDeliverSapBlindView.showMsg(R.string.PleaseFillInMoveReason);
                 return;
             }
         }
@@ -241,14 +242,14 @@ public class DeliverSapBlindPresenter extends BasePresenter {
                     @Override
                     protected void onSuccees(String body) {
                         if (TextUtils.isEmpty(body)) {
-                            iDeliverSapBlindView.showMsg("未获取到基地数据");
+                            iDeliverSapBlindView.showMsg(R.string.FailedToRetrieveBaseData);
                             return;
                         }
 
                         JSONObject bodyJsonObject = JSON.parseObject(body);
                         Boolean isSuccess = bodyJsonObject.getBoolean("isSuccess");
                         if (!isSuccess) {
-                            iDeliverSapBlindView.showMsg("未获取到基地数据");
+                            iDeliverSapBlindView.showMsg(R.string.FailedToRetrieveBaseData);
                             return;
                         }
 
@@ -281,7 +282,7 @@ public class DeliverSapBlindPresenter extends BasePresenter {
                     @Override
                     protected void onSuccees(String body) {
                         if (TextUtils.isEmpty(body)) {
-                            iDeliverSapBlindView.showMsg("未获取到仓库数据");
+                            iDeliverSapBlindView.showMsg(R.string.FailedToRetrieveWarehouseData);
                             return;
                         }
                         ArrayList<CodeMaster> codeMasterList = JSON.parseObject(body, new TypeReference<ArrayList<CodeMaster>>() {

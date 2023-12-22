@@ -21,7 +21,7 @@ public class DeliverGoodsPresenter extends BasePresenter {
 
     public void confirmDelivery() {
         if (TextUtils.isEmpty(iDeliveryGoodsView.getSoNo())) {
-            iDeliveryGoodsView.showMsg("请输入出库单号");
+            iDeliveryGoodsView.showMsg(R.string.EnterDeliveryOrderNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -41,7 +41,7 @@ public class DeliverGoodsPresenter extends BasePresenter {
     public void querySoNo() {
 
         if (TextUtils.isEmpty(iDeliveryGoodsView.getSoNo())) {
-            iDeliveryGoodsView.showMsg("请输入出库单号");
+            iDeliveryGoodsView.showMsg(R.string.EnterDeliveryOrderNumber);
             return;
         }
 

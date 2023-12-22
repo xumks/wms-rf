@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -32,12 +33,12 @@ public class LoginPresenter extends BasePresenter {
     public void onLogin() {
 
         if (TextUtils.isEmpty(iLoginView.getPhone())) {
-            iLoginView.showMsg("请输入用户名！");
+            iLoginView.showMsg(R.string.EnterUsername);
             return;
         }
 
         if (TextUtils.isEmpty(iLoginView.getPassWord())) {
-            iLoginView.showMsg("请输入密码！");
+            iLoginView.showMsg(R.string.EnterPassword);
             return;
         }
 

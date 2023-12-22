@@ -50,7 +50,7 @@ public class ReceiveGoodActivity extends BaseActivity implements IReceiveGoodsVi
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号收货");
+        setToolBarTitle(getString(R.string.num_receive));
     }
 
     @Override

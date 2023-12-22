@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
 import com.jdkukarf.model.entity.CompleteLoadingEntity;
@@ -42,7 +43,7 @@ public class CompleteLoadingPresenter extends BasePresenter {
                     @Override
                     protected void onSuccees(String body) {
                         if (TextUtils.isEmpty(body)) {
-                            iCompleteLoadView.showMsg("未获取到仓库数据");
+                            iCompleteLoadView.showMsg(R.string.FailedToRetrieveWarehouseData);
                             return;
                         }
                         ArrayList<CodeMaster> codeMasterList = JSON.parseObject(body, new TypeReference<ArrayList<CodeMaster>>() {
@@ -92,7 +93,7 @@ public class CompleteLoadingPresenter extends BasePresenter {
                         String resultData = ResultUtils.getResultData(body);
                         CompleteLoadingEntity completeLoadingEntity = JSON.parseObject(resultData, CompleteLoadingEntity.class);
                         if (completeLoadingEntity == null || TextUtils.isEmpty(completeLoadingEntity.getLoadNo())) {
-                            iCompleteLoadView.showMsg("生成装车单号失败，请重试！");
+                            iCompleteLoadView.showMsg(R.string.FailedToGenerateLoadingNumber);
                             return;
                         }
                         iCompleteLoadView.setLoadNo(completeLoadingEntity.getLoadNo());

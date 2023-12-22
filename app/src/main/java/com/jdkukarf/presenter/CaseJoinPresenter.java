@@ -2,6 +2,7 @@ package com.jdkukarf.presenter;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AdvAsndetailsEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -29,7 +30,7 @@ public class CaseJoinPresenter extends BasePresenter {
     public void getRfCreatePreReceive() {
 
         if (iCaseJoinView.getAdapterData().size() == 0) {
-            iCaseJoinView.showMsg("请先扫描商品！");
+            iCaseJoinView.showMsg(R.string.PleaseScanTheProductFirst);
             return;
         }
 

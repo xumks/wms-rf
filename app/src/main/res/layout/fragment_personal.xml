@@ -37,7 +37,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:padding="10dp"
-			android:text="个人资料"
+			android:text="@string/PersonalInformation"
 			android:textColor="@color/text_color_blue" />
 
 		<LinearLayout
@@ -58,7 +58,7 @@
 				<TextView
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:text="用户名"
+					android:text="@string/UserName"
 					android:textColor="@color/text_color_hint"
 					android:textSize="15sp" />
 
@@ -90,7 +90,7 @@
 				<TextView
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:text="仓库名称"
+					android:text="@string/WarehouseName"
 					android:textColor="@color/text_color_hint"
 					android:textSize="15sp" />
 
@@ -130,7 +130,7 @@
 					android:layout_height="fill_parent"
 					android:layout_marginLeft="5dp"
 					android:gravity="center_vertical"
-					android:text="修改密码"
+					android:text="@string/ChangePassword"
 					android:textColor="@color/text_color_hint"
 					android:textSize="15sp" />
 
@@ -150,7 +150,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:padding="10dp"
-			android:text="关于系统"
+			android:text="@string/AboutSystem"
 			android:textColor="@color/text_color_blue" />
 
 		<LinearLayout
@@ -172,7 +172,7 @@
 					android:id="@+id/textView5"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:text="系统名称"
+					android:text="@string/SystemName"
 					android:textColor="@color/text_color_hint"
 					android:textSize="15sp" />
 
@@ -184,7 +184,7 @@
 					android:layout_marginRight="5dp"
 					android:gravity="right"
 					android:singleLine="true"
-					android:text="仓储管理系统"
+					android:text="@string/WarehouseManagementSystem"
 					android:textColor="@color/text_color"
 					android:textSize="15sp" />
 			</LinearLayout>
@@ -204,7 +204,7 @@
 					android:id="@+id/textView6"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:text="当前版本"
+					android:text="@string/CurrentVersion"
 					android:textColor="@color/text_color_hint"
 					android:textSize="15sp" />
 
@@ -234,7 +234,7 @@
 					android:layout_width="fill_parent"
 					android:layout_height="fill_parent"
 					android:gravity="center_vertical"
-					android:text="检查更新"
+					android:text="@string/CheckForUpdates"
 					android:textColor="@color/text_color_hint"
 					android:textSize="15sp" />
 
@@ -257,7 +257,7 @@
 			android:layout_margin="10dp"
 			android:background="@drawable/btn_selector_orange"
 			android:textColor="@android:color/white"
-			android:text="退出登录"
+			android:text="@string/Logout"
 			android:textSize="16sp" />
 	</LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailEntity;
 import com.jdkukarf.model.entity.SkuDetailEntity;
@@ -31,7 +32,7 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
 
     public void getRfScanSerialByLoad() {
         if (TextUtils.isEmpty(Utils.getSerialNum(iLoadingGoodsDetailView.getSerialNo()))) {
-            iLoadingGoodsDetailView.showMsg("请扫描或输入序列号错误！");
+            iLoadingGoodsDetailView.showMsg(R.string.ScanOrInputSerialNumberError);
             iLoadingGoodsDetailView.playErrorSoundPool();
             return;
         }
@@ -86,13 +87,13 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
 
     public void getRfReceiveByLoad() {
         if (iLoadingGoodsDetailView.getAdapterData().size() == 0) {
-            iLoadingGoodsDetailView.showMsg("请扫描或输入序列号！");
+            iLoadingGoodsDetailView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             iLoadingGoodsDetailView.playErrorSoundPool();
             return;
         }
 
         if (TextUtils.isEmpty(iLoadingGoodsDetailView.getLocCode())) {
-            iLoadingGoodsDetailView.showMsg("请扫描或输入暂存库位！");
+            iLoadingGoodsDetailView.showMsg(R.string.ScanOrEnterTemporaryStorageLocation);
             iLoadingGoodsDetailView.playErrorSoundPool();
             return;
         }
@@ -124,7 +125,7 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iLoadingGoodsDetailView.showMsg("装载号收货成功！");
+                        iLoadingGoodsDetailView.showMsg(R.string.LoadReceiptSuccess);
                         iLoadingGoodsDetailView.finish();
                     }
 

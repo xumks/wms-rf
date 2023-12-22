@@ -86,7 +86,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="扫描数量："
+                    android:text="@string/scan_num"
                     android:textSize="18sp" />
 
                 <com.jdkukarf.widget.CleanEditText
@@ -96,7 +96,7 @@
                     android:selectAllOnFocus="true"
                     android:background="@android:drawable/editbox_background_normal"
                     android:inputType="number"
-                    android:hint="请输入数量"
+                    android:hint="@string/PleaseEnterQuantity"
                     android:singleLine="true"
                     android:textSize="18sp" />
             </LinearLayout>
@@ -156,7 +156,7 @@
                 android:layout_weight="1"
                 android:layout_margin="5dp"
                 android:background="@drawable/btn_selector_blue"
-                android:text="数量确认"
+                android:text="@string/number_comfire"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />
 

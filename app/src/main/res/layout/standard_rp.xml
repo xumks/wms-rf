@@ -31,7 +31,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
-                    android:text="目 标 库 位："
+                    android:text="@string/TargetLocation"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -56,7 +56,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
-                    android:text="商 品 编 码："
+                    android:text="@string/ProductCode"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -81,7 +81,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
-                    android:text="库 区 编 码："
+                    android:text="@string/LibraryAreaCode"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -100,7 +100,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
-                    android:text=" 至 "
+                    android:text="@string/To"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -125,7 +125,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
-                    android:text="补 货 单 号："
+                    android:text="@string/SupplyOrderNumber"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -150,7 +150,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
-                    android:text="补 货 任 务 ID："
+                    android:text="@string/SupplyTaskID"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -175,7 +175,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
-                    android:text="补货计划单号："
+                    android:text="@string/ReplenishmentPlanNumber"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 

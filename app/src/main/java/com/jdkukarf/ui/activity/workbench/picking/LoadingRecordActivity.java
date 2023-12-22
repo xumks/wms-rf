@@ -56,7 +56,7 @@ public class LoadingRecordActivity extends BaseActivity implements ILoadingRecor
 
     @Override
     protected void initView() {
-        setToolBarTitle("装车记录");
+        setToolBarTitle(getString(R.string.LoadingRecord));
     }
 
     @Override
@@ -147,7 +147,7 @@ public class LoadingRecordActivity extends BaseActivity implements ILoadingRecor
     @Override
     public String getToLdTime() {
         if (TextUtils.isEmpty(tv_completionTime.getText().toString().trim()) ||
-                "请选择完成时间".equals(tv_completionTime.getText().toString().trim())) {
+                getString(R.string.PleaseSelectCompletionTime).equals(tv_completionTime.getText().toString().trim())) {
             return Utils.getNetTimeYMDHMS();
         } else {
             return tv_completionTime.getText().toString().trim();
@@ -162,11 +162,11 @@ public class LoadingRecordActivity extends BaseActivity implements ILoadingRecor
             //标识：1  开始装车 ,2 装车中 ,3 装车完成
             if ("1".equals(loadingRecord.getFlag())) {
                 tv_startTime.setText(Utils.getNetTimeYMDHMS());
-                tv_completionTime.setText("请选择完成时间");
+                tv_completionTime.setText(getString(R.string.PleaseSelectCompletionTime));
                 btn_loadingFinished.setEnabled(true);
             } else if ("2".equals(loadingRecord.getFlag())) {
                 tv_startTime.setText(loadingRecord.getFmLdTime());
-                tv_completionTime.setText("请选择完成时间");
+                tv_completionTime.setText(getString(R.string.PleaseSelectCompletionTime));
                 btn_loadingFinished.setEnabled(true);
             } else {
                 tv_startTime.setText(loadingRecord.getFmLdTime());
@@ -174,7 +174,7 @@ public class LoadingRecordActivity extends BaseActivity implements ILoadingRecor
                 btn_loadingFinished.setEnabled(false);
             }
         } else {
-            showMsg("暂无车牌信息！");
+            showMsg(R.string.NoLicensePlateInformationAvailable);
             btn_loadingFinished.setEnabled(false);
         }
 
@@ -184,8 +184,8 @@ public class LoadingRecordActivity extends BaseActivity implements ILoadingRecor
     public void cleanView() {
         ed_reservationNo.setText("");
         tv_carNo.setText("");
-        tv_startTime.setText("请选择开始时间");
-        tv_completionTime.setText("请选择完成时间");
+        tv_startTime.setText(R.string.SelectStartTime);
+        tv_completionTime.setText(getString(R.string.PleaseSelectCompletionTime));
         btn_loadingFinished.setEnabled(false);
         requestFocus();
     }

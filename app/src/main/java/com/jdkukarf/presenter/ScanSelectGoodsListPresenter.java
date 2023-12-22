@@ -5,6 +5,7 @@ import android.view.View;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnResponseEntity;
@@ -74,7 +75,7 @@ public class ScanSelectGoodsListPresenter extends BasePresenter {
                         } else if (currentAsnResponse.size() == 0) {
                             iScanSelectGoodsListView.setAdapterEnableLoadMore(false);
                             iScanSelectGoodsListView.setSRLEnabled(true);
-                            iScanSelectGoodsListView.showMsg("已经没有数据了");
+                            iScanSelectGoodsListView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iScanSelectGoodsListView.setSRLVisibility(View.VISIBLE);

@@ -25,7 +25,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="补货任务ID:" />
+                android:text="@string/ReplenishmentTaskID" />
 
             <TextView
                 android:id="@+id/tv_replenish_good_task_id"
@@ -47,7 +47,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="商品编码：" />
+                android:text="@string/ProductCode2" />
 
             <TextView
                 android:id="@+id/tv_commodity_code"
@@ -73,7 +73,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="商品名称：" />
+                android:text="@string/commodityName" />
 
             <TextView
                 android:id="@+id/tv_goods_name"
@@ -82,7 +82,7 @@
                 android:layout_gravity="center_vertical"
                 android:ellipsize="end"
                 android:singleLine="true"
-                tools:text="燕窝" />
+                tools:text="@string/BirdsNest" />
         </LinearLayout>
 
         <!--货主-->
@@ -97,7 +97,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="货        主：" />
+                android:text="@string/GoodsMaster" />
 
             <TextView
                 android:id="@+id/tv_shipper"
@@ -106,7 +106,7 @@
                 android:layout_gravity="center_vertical"
                 android:ellipsize="end"
                 android:singleLine="true"
-                tools:text="燕之屋" />
+                tools:text="@string/SwallowsHouse" />
         </LinearLayout>
 
         <!--批次号-->
@@ -143,7 +143,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="包装规格：" />
+                android:text="@string/PackagingSpecifications" />
 
             <TextView
                 android:id="@+id/tv_packing_specification"
@@ -172,7 +172,7 @@
                     android:layout_width="90dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:text="计划补货数：" />
+                    android:text="@string/PlannedReplenishmentAmount" />
 
                 <TextView
                     android:id="@+id/tv_plan_replenish_good_num"
@@ -196,7 +196,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:text="补货数:" />
+                    android:text="@string/ReplenishmentAmount" />
 
                 <com.jdkukarf.widget.CleanDecimalEditText
                     android:id="@+id/cet_replenish_good_num"
@@ -237,7 +237,7 @@
                     android:layout_width="90dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:text="包装单位：" />
+                    android:text="@string/PackagingUnit2" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -271,7 +271,7 @@
                     android:layout_width="90dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:text="补货数:" />
+                    android:text="@string/ReplenishmentAmount" />
 
                 <com.jdkukarf.widget.CleanDecimalEditText
                     android:id="@+id/cet_replenish_good_num"
@@ -302,7 +302,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="源  库  位：" />
+                android:text="@string/SourceLocation" />
 
             <TextView
                 android:id="@+id/tv_source_sink_location"
@@ -343,7 +343,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="源跟踪号:" />
+                android:text="@string/SourceTrackingNumber2" />
 
             <TextView
                 android:id="@+id/tv_source_tracking_no"
@@ -385,7 +385,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="目标库位：" />
+                android:text="@string/targetLocation" />
 
             <TextView
                 android:id="@+id/tv_target_library"
@@ -427,7 +427,7 @@
                 android:layout_width="90dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
-                android:text="目标跟踪号：" />
+                android:text="@string/TrackingNumberLabel" />
 
             <TextView
                 android:id="@+id/tv_target_tracking_no"

@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -18,7 +19,7 @@ public class StockSearchDetailPresenter extends BasePresenter {
 
     public void queryDetailStock(String palletCode) {
         if (null == palletCode || palletCode.isEmpty()) {
-            iStockSearchDetailView.showMsg("托盘码不能为空！");
+            iStockSearchDetailView.showMsg(R.string.Traycodecannotbeempty);
             return;
         }
 

@@ -23,7 +23,7 @@ public class InventoryTrackingSOActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("跟踪SO和ASN");
+        setToolBarTitle(getString(R.string.TrackingSOandASN));
     }
 
     @Override

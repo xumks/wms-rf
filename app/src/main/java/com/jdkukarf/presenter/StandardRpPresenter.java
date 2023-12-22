@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
 import com.jdkukarf.model.entity.ItemEntity;
@@ -43,7 +44,7 @@ public class StandardRpPresenter extends BasePresenter {
                 && TextUtils.isEmpty(zoneCodeOne)
                 && TextUtils.isEmpty(zoneCodeTwo)
         ) {
-            iStandardRPView.showMsg("请输入查询条件！");
+            iStandardRPView.showMsg(R.string.EnterSearchCondition);
             return;
         }
 

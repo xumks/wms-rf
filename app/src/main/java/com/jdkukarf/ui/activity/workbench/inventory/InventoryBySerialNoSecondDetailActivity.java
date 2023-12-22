@@ -34,7 +34,7 @@ public class InventoryBySerialNoSecondDetailActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号盘点清单");
+        setToolBarTitle(getString(R.string.SerialNumberInventoryList));
 
         adapter_inventory = new Adapter_Inventory(R.layout.activity_inventory_by_serial_no_second_detail_item, this);
         mRecyclerView.setAdapter(adapter_inventory);

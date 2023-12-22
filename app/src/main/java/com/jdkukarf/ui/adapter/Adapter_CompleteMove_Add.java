@@ -30,8 +30,8 @@ public class Adapter_CompleteMove_Add extends BaseQuickAdapter<Object, BaseViewH
             if (TextUtils.isEmpty(((SerialDetailNewEntity) item).getSerialNo())) {
                 helper.setGone(R.id.tv_serialTitle, false);
                 helper.setText(R.id.num, String.valueOf(helper.getAdapterPosition() + 1));             //序号
-                helper.setText(R.id.serialNumber, "料号：" + ((SerialDetailNewEntity) item).getSkuCode() +
-                        "，数量：" + ((SerialDetailNewEntity) item).getQty());
+                helper.setText(R.id.serialNumber, this.mContext.getString(R.string.PartNumber) + ((SerialDetailNewEntity) item).getSkuCode() +
+                        this.mContext.getString(R.string.Quantity2) + ((SerialDetailNewEntity) item).getQty());
                 helper.getView(R.id.remove).setEnabled(isRemove);
             } else {
                 if (helper.getAdapterPosition() + 1 <= 9) {

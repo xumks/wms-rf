@@ -56,7 +56,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
 
     @Override
     protected void initView() {
-        setToolBarTitle("装车下楼");
+        setToolBarTitle(getString(R.string.LoadingDownstairs));
         showList(null);
 
         if (App.isDebug) {
@@ -78,7 +78,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("您扫描的预约单号有误！");
+                        showMsg(R.string.InvalidBookingNumber);
                         return false;
                     }
                     tv_loadingPort.requestFocus();
@@ -93,7 +93,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getLoadPort())) {
-                        showMsg("您选择的装车口有误！");
+                        showMsg(R.string.InvalidLoadingDock);
                         return false;
                     }
                     tv_loadingPort.requestFocus();
@@ -115,7 +115,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
                 break;
             case R.id.tv_loadingPort://装车口
                 if (itemEntityList == null || itemEntityList.size() == 0) {
-                    showMsg("获取装车口失败！");
+                    showMsg(R.string.FailedToRetrieveLoadingDockInformation);
                 } else {
                     showListSelectDialog();
                 }
@@ -124,7 +124,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
     }
 
     public void showListSelectDialog() {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "选择装车口", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.SelectLoadingDock2), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -161,7 +161,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
     @Override
     public void setBody(String body) {
         if (itemEntityList == null || itemEntityList.size() == 0) {
-            showMsg("请联系管理员配置装车口！");
+            showMsg(R.string.PleaseContactAdministratorToConfigureLoadingDock);
             return;
         }
         this.body = body;
@@ -180,8 +180,8 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
             tv_loadingPort.setText(temp);
             loadPortCode = loadPort;
         } else {
-            showMsg("请选择装车口！");
-            tv_loadingPort.setText("请选择装车口");
+            showMsg(R.string.SelectLoadingDock);
+            tv_loadingPort.setText(getString(R.string.SelectLoadingDock));
             setBtnNextEnable(false);
             setBtnConfirmEnable(true);
             return;
@@ -224,7 +224,7 @@ public class PutGoodsGoActivity extends BaseActivity implements IPutGoodsGoView 
     public void setItemData(List<ItemEntity> itemEntity) {
         itemEntityList = itemEntity;
         if (itemEntityList == null || itemEntityList.size() == 0) {
-            showMsg("获取装车口失败！");
+            showMsg(R.string.FailedToRetrieveLoadingDockInformation);
         }
     }
 

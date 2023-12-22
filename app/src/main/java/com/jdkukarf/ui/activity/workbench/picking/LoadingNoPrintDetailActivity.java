@@ -69,7 +69,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
 
     @Override
     protected void initView() {
-        setToolBarTitle("面单打印");
+        setToolBarTitle(getString(R.string.PrintShippingLabel));
 
         requestFocus();
     }
@@ -207,7 +207,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         TextView tv_specs = bluetoothPrintView.findViewById(R.id.tv_specs);//规格(父件/子件)
         TextView tv_outdate = bluetoothPrintView.findViewById(R.id.tv_outdate);//出库日期
 
-        tv_containerNumber.setText(Html.fromHtml("<strong><font></font></strong>"));
+        tv_containerNumber.setText(Html.fromHtml("<strong><font>"+getString(R.string.GuJiaJiaJu)+"</font></strong>"));
         tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
         tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
         tv_logistics_companies.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getLicensePlateNumber() + "</font></strong>"));
@@ -257,7 +257,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         TextView tv_type = bluetoothPrintView.findViewById(R.id.tv_type);//型号
         TextView tv_specs = bluetoothPrintView.findViewById(R.id.tv_specs);//规格(父件/子件)
 
-        tv_containerNumber.setText(Html.fromHtml("<strong><font>顾家家居</font></strong>"));
+        tv_containerNumber.setText(Html.fromHtml("<strong><font>"+getString(R.string.GuJiaJiaJu)+"</font></strong>"));
         tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
         tv_address.setText(rfPrintLabelScanSerialNumberEntity.getConsigneeAddress());
         tv_customer_name.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getCustomerName()+ "</font></strong>"));

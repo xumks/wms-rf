@@ -40,7 +40,7 @@ public class TransferEntireLocDetailActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("库存查询");
+        setToolBarTitle(getString(R.string.InventoryQuery));
 
         adapter_move = new Adapter_Move(R.layout.activity_transfer_entire_loc_detail_item,
                 this, Constants.TRANSFERENTIRELOC);
@@ -66,26 +66,26 @@ public class TransferEntireLocDetailActivity extends BaseActivity {
             public void onItemChildClick(BaseQuickAdapter adapter, View view, int position) {
                 TransferDetailEntity entity = (TransferDetailEntity) dataList.get(position);
                 String[] strArray = new String[]{
-                        "番  号：" + entity.getLotAtt05(),
-                        "批  号：" + entity.getLotNum(),
-                        "冻结数：" + entity.getQtyHold(),
-                        "分配数：" + entity.getQtyAlloc(),
-                        "拣货数：" + entity.getQtyPk(),
-                        "上架待出数：" + entity.getQtyPaOut(),
-                        "待质检数：" + entity.getQtyQc(),
-                        "调整待减数：" + entity.getQtyAdOut(),
-                        "补货待出数：" + entity.getQtyRpOut(),
-                        "移动待出数：" + entity.getQtyMvOut()
+                        getString(R.string.ItemNumber) + entity.getLotAtt05(),
+                        getString(R.string.BatchNumber2) + entity.getLotNum(),
+                        getString(R.string.FreezeQuantity) + entity.getQtyHold(),
+                        getString(R.string.AllocatedQuantity) + entity.getQtyAlloc(),
+                        getString(R.string.pickingNumber) + entity.getQtyPk(),
+                        getString(R.string.ShelfPendingOutQuantity) + entity.getQtyPaOut(),
+                        getString(R.string.PendingInspectionQuantity) + entity.getQtyQc(),
+                        getString(R.string.PendingAdjustmentReductionQuantity) + entity.getQtyAdOut(),
+                        getString(R.string.ReplenishmentPendingQuantity) + entity.getQtyRpOut(),
+                        getString(R.string.MovementPendingQuantity) + entity.getQtyMvOut()
                 };
                 new AlertDialog.Builder(TransferEntireLocDetailActivity.this)
-                        .setTitle("更多信息")
+                        .setTitle(getString(R.string.MoreInformation))
                         .setItems(strArray, new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
 
                             }
                         })
-//                    .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+//                    .setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
 //                        @Override
 //                        public void onClick(DialogInterface dialog, int which) {
 //                        }

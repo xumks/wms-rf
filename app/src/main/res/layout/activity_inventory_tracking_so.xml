@@ -20,7 +20,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="最新使用单号："
+                android:text="@string/LatestOrderNumber"
                 android:textSize="18sp" />
 
             <com.jdkukarf.widget.CleanEditText
@@ -40,7 +40,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="系统单号："
+                android:text="@string/SystemOrderNumber"
                 android:textSize="18sp" />
 
             <com.jdkukarf.widget.CleanEditText

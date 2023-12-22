@@ -50,7 +50,7 @@ public class ServerChangeActivity extends BaseActivity {
     @Override
     protected void initView() {
         App.getInstance().addActivity(this);
-        setToolBarTitle("选择服务器地址");
+        setToolBarTitle(getString(R.string.SelectServerAddress));
         GridLayoutManager categroyTypeLayout = new GridLayoutManager(this, 1);
         adapter = new Adapter_ListSelect(R.layout.item_text, this);
         mRecyclerView.setAdapter(adapter);
@@ -61,14 +61,29 @@ public class ServerChangeActivity extends BaseActivity {
     @Override
     protected void initData() {
         ItemEntity jdcWms = new ItemEntity();
-        jdcWms.setTitle("基地仓WMS");
+        jdcWms.setTitle(getString(R.string.BaseWarehouseWMS));
         jdcWms.setRemark("ServerChange");
         ItemEntity supWms = new ItemEntity();
-        supWms.setTitle("供应商WMS");
+        supWms.setTitle(getString(R.string.SupplierWMS));
         supWms.setRemark("ServerChange");
+
+        ItemEntity ynWms = new ItemEntity();
+        ynWms.setTitle(getString(R.string.ynWMS));
+        ynWms.setRemark("ServerChange");
+
+        ItemEntity mxgWms = new ItemEntity();
+        mxgWms.setTitle(getString(R.string.mxgWMS));
+        mxgWms.setRemark("ServerChange");
+
+        ItemEntity usaWms = new ItemEntity();
+        usaWms.setTitle(getString(R.string.usaWMS));
+        usaWms.setRemark("ServerChange");
 
         dataLiset.add(jdcWms);
         dataLiset.add(supWms);
+        dataLiset.add(ynWms);
+        dataLiset.add(mxgWms);
+        dataLiset.add(usaWms);
         adapter.setNewData(dataLiset);
 
         if (App.isDebug) {
@@ -79,11 +94,11 @@ public class ServerChangeActivity extends BaseActivity {
             }
 
             ItemEntity jdcWmsUat = new ItemEntity();
-            jdcWmsUat.setTitle("基地仓WMS UAT环境");
+            jdcWmsUat.setTitle(getString(R.string.BaseWarehouseWMSUATEnvironment));
             jdcWmsUat.setRemark("ServerChange");
 
             ItemEntity supWmsUat = new ItemEntity();
-            supWmsUat.setTitle("供应商WMS UAT环境");
+            supWmsUat.setTitle(getString(R.string.SupplierWMSUATEnvironment));
             supWmsUat.setRemark("ServerChange");
 
             dataLiset.add(jdcWmsUat);
@@ -109,7 +124,7 @@ public class ServerChangeActivity extends BaseActivity {
                     public void accept(Object o) throws Exception {
                         ApiServer.HostUrl = et_change.getText().toString().trim();
                         Utils.putStringValue(ServerChangeActivity.this, Constants.HOSTURL, ApiServer.HostUrl);
-                        Utils.showLongToast(getApplicationContext(), "已修改为" + ApiServer.HostUrl);
+                        Utils.showLongToast(getApplicationContext(), getString(R.string.ModifiedTo) + ApiServer.HostUrl);
                         finish();
                     }
                 });
@@ -124,13 +139,16 @@ public class ServerChangeActivity extends BaseActivity {
                         ApiServer.HostUrl = Constants.HOST_URL_SUP_WMS;
                         break;
                     case 2:
-                        ApiServer.HostUrl = Constants.HostUrlUat;
+                        ApiServer.HostUrl = Constants.HOST_URL_YN_WMS_UAT;
                         break;
                     case 3:
-                        ApiServer.HostUrl = Constants.HOST_URL_SUP_WMS_UAT;
+                        ApiServer.HostUrl = Constants.HOST_URL_MXG_WMS_UAT;
+                        break;
+                    case 4:
+                        ApiServer.HostUrl = Constants.HOST_URL_USA_WMS_UAT;
                         break;
                 }
-                Utils.showLongToast(getApplicationContext(), "已修改为" + ((ItemEntity) adapter.getItem(position)).getTitle());
+                Utils.showLongToast(getApplicationContext(), getString(R.string.ModifiedTo) + ((ItemEntity) adapter.getItem(position)).getTitle());
                 Utils.putStringValue(ServerChangeActivity.this, Constants.HOSTURL, ApiServer.HostUrl);
                 finish();
             }

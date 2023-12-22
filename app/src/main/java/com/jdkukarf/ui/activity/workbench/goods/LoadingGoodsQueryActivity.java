@@ -30,7 +30,7 @@ public class LoadingGoodsQueryActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("查看货物");
+        setToolBarTitle(getString(R.string.ViewItems));
         adapter = new Adapter_GoodsSelectListItem(R.layout.item_blind_select, this);
         mRecyclerView.setAdapter(adapter);
         layoutManager = new GridLayoutManager(this, 1);

@@ -73,7 +73,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
     @Override
     protected void initView() {
-        setToolBarTitle("非序列号盲收");
+        setToolBarTitle(getString(R.string.NonSerialBlindReceipt));
         comfireGrounding.setEnabled(false);
         adapter = new Adapter_ReceiveGood_Add(this);
         layoutManager = new LinearLayoutManager(this);
@@ -139,17 +139,17 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
     private void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getWorkCode(getSerialNumber()))) {
-            showMsg("您输入的序列号中没有工单号！");
+            showMsg(R.string.NoWorkOrderInSerial);
             playErrorSoundPool();
             return;
         }
         if (Utils.getGoodsQuantity(getSerialNumber()) == 0) {
-            showMsg("您输入的序列号中数量不能为0！");
+            showMsg(R.string.QuantityCannotBeZeroInSerialNumber);
             playErrorSoundPool();
             return;
         }
@@ -157,7 +157,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
         //工单号、流水单号一样的情况
         if (transitionNumMap.get(Utils.getWorkCode(getSerialNumber()) + Utils.getTransitionNum(getSerialNumber())) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             return;
         }
 
@@ -205,7 +205,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
         //工单号、流水单号一样的情况
         if (transitionNumMap.get(queryOwnerSkuDetailsEntity.getWorkNo() + Utils.getTransitionNum(getSerialNumber())) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             return;
         }
 

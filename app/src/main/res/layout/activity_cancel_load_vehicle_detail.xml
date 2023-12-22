@@ -173,7 +173,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="10dp"
         android:background="@drawable/btn_selector_blue"
-        tools:text="取货完成"
+        tools:text="@string/PickupCompleted"
         android:textColor="@android:color/white"
         android:textSize="16sp" />
 </androidx.appcompat.widget.LinearLayoutCompat>
