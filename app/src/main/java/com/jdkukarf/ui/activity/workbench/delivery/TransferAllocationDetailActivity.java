@@ -201,6 +201,10 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
         }
     }
 
+    public void playErrorSound() {
+        playErrorSoundPool();
+    }
+
     @Override
     public JSONObject getConfirmRequest() {
         if (data == null){
@@ -254,6 +258,8 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
     public boolean isPlaySoundPool() {
         return true;
     }
+
+
 
     @Override
     public void showUnAllocData(JSONObject data) {
