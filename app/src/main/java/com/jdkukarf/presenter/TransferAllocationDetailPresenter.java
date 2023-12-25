@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
+import com.jdkukarf.model.util.okgohttp.ResponseBaseBean;
 import com.jdkukarf.view.ITransferAllocationDetailView;
 
 public class TransferAllocationDetailPresenter extends BasePresenter {
@@ -42,7 +43,16 @@ public class TransferAllocationDetailPresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iTransferAllocationDetailView.showDataNew(JSONObject.parseObject(body));
                     }
-
+                    @Override
+                    public void onError(Throwable e) {
+                        super.onError(e);
+                        iTransferAllocationDetailView.playErrorSound();
+                    }
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iTransferAllocationDetailView.playErrorSound();
+                    }
                 });
 
     }
