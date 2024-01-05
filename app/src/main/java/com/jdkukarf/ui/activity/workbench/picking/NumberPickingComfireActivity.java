@@ -78,6 +78,8 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
     private List<SerialDetailRequest> serialDetailInitList;//能扫描的商品列表（接口提供）
     private Map<String, Map<Integer, String>> serialMap = new HashMap<>();//key:【skuCode;serialNo】，value:（key:在serialDetailList的pos;,value:能拣货的pickNum）
 
+    // key skuCode;parentSerialNo;ownercode
+    private Map<String, List<Integer>> parentSerialNoMap = new HashMap<>();
     public static final String TAG = "序列号拣货";
     public long time;
     public long startTime;
@@ -144,6 +146,13 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
             }
             pickNoMap.put(pos, serialDetailRequest.getQtyUnpkEa());
             serialMap.put(key, pickNoMap);
+            String parentSerialKey = serialDetailRequest.getSkuCode() + ";" + serialDetailRequest.getParentSerialNo() + ";" + serialDetailRequest.getOwnerCode() + ";" + serialDetailRequest.getLocCode();
+            List<Integer> serialKeyList = parentSerialNoMap.get(parentSerialKey);
+            if (serialKeyList == null) {
+                serialKeyList = new ArrayList<>();
+                parentSerialNoMap.put(parentSerialKey, serialKeyList);
+            }
+            serialKeyList.add(pos);
         }
 
         bluetoothPrintUtil = new BluetoothPrintUtil();
@@ -292,7 +301,13 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
             Map<Integer, String> pickNoMap = new HashMap<>();
             if (serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";" + serialDetail.getOwnerCode()) != null) {//取相同商品、相同序列号、相同货主的HashMap
                 pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";" + serialDetail.getOwnerCode());
-            } else if (serialMap.get(serialDetail.getSkuCode() + ";;" + serialDetail.getOwnerCode()) != null) {
+            } else if(parentSerialNoMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getParentSerialNo() + ";" + serialDetail.getOwnerCode() + ";" + serialDetail.getLocCode()) != null) {
+                List<Integer> posList = parentSerialNoMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getParentSerialNo() + ";" + serialDetail.getOwnerCode() + ";" + serialDetail.getLocCode());
+                pickNoMap = new HashMap<>();
+                for (Integer pos : posList) {
+                    pickNoMap.put(pos, serialDetailInitList.get(pos).getQtyUnpkEa());
+                }
+            }  else if (serialMap.get(serialDetail.getSkuCode() + ";;" + serialDetail.getOwnerCode()) != null) {
                 pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";;" + serialDetail.getOwnerCode());
             } else if (serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";") != null) {
                 pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";");
@@ -383,7 +398,8 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         String skuCode = jsonObject.getString("skuCode");
         String ownerCode = jsonObject.getString("ownerCode");
         String checkModelNo = jsonObject.getString("checkModelNo");
-
+        String parentSerialNo = jsonObject.getString("parentSerialNo");
+        String locCode = jsonObject.getString("locCode");
         //搜索序列号商品
         serialNumber.clearFocus();
         serialNumber.requestFocus();
@@ -402,6 +418,12 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         Map<Integer, String> pickNoMap = new HashMap<>();
         if (serialMap.get(skuCode + ";" + serialNum + ";" + ownerCode) != null) {//商品列表有扫描的（商品编码;序列号;货主）
             pickNoMap = serialMap.get(skuCode + ";" + serialNum + ";" + ownerCode);
+        } else if(parentSerialNoMap.get(skuCode + ";" + parentSerialNo + ";" + ownerCode + ";" + locCode) != null) {
+            List<Integer> posList = parentSerialNoMap.get(skuCode + ";" + parentSerialNo + ";" + ownerCode + ";" + locCode);
+            pickNoMap = new HashMap<>();
+            for (Integer pos : posList) {
+                pickNoMap.put(pos, serialDetailInitList.get(pos).getQtyUnpkEa());
+            }
         } else if (serialMap.get(skuCode + ";;" + ownerCode) != null) {
             pickNoMap = serialMap.get(skuCode + ";;" + ownerCode);
         } else if (serialMap.get(skuCode + ";" + serialNum + ";") != null) {
