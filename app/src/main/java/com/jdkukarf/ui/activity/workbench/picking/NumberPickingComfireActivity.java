@@ -274,6 +274,9 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
     @SuppressLint("SetTextI18n")
     public void setCounts(SerialDetailRequest serialDetail) {
 //        setTime(new Date().getTime());
+        System.out.println("serialDetail1111---->"+ JSON.toJSONString(serialDetail));
+        System.out.println("serialDetailList1--```1111```-->"+ JSON.toJSONString(serialDetailList));
+
         try {
             int count = Integer.parseInt(counts.getText().toString().trim());//未扫件数
             int finishCount = Integer.parseInt(finishCounts.getText().toString().trim());//已完成件数
@@ -290,10 +293,14 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
                 finishCounts.setText("" + (finishCount + picking));
                 serialDetail.setQtyUnpkEa("" + (qtyUnpkEa - picking));
             }
+
+            System.out.println("serialDetail-22222---->"+ JSON.toJSONString(serialDetail));
+            System.out.println("serialDetailList1--```2222```-->"+ JSON.toJSONString(serialDetailList));
+
             if (Integer.parseInt(serialDetail.getQtyUnpkEa()) <= 0) {//判断商品的qtyUnpkEa是否小于等于0
 
                 System.out.println("asdfasdfasdfasdfasdfads");
-                serialDetailList.remove(serialDetail);//在拣货列表删除商品
+                //serialDetailList.remove(serialDetail);//在拣货列表删除商品
 
                 for (int i = 0; i < serialDetailList.size(); i++) {
                     SerialDetailRequest serialDetailRequest = serialDetailList.get(i);
@@ -303,6 +310,8 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
                     }
                 }
             }
+            System.out.println("serialDetailList1--```33333```-->"+ JSON.toJSONString(serialDetailList));
+
 
             for (SerialDetailRequest serialDetailRequest : serialDetailList) {
                 System.out.println("serialDetailRequest.getAllocId()--->"+serialDetailRequest.getAllocId());
