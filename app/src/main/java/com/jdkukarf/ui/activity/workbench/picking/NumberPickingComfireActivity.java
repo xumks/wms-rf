@@ -274,8 +274,6 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
     @SuppressLint("SetTextI18n")
     public void setCounts(SerialDetailRequest serialDetail) {
 //        setTime(new Date().getTime());
-        System.out.println("serialDetail1111---->"+ JSON.toJSONString(serialDetail));
-        System.out.println("serialDetailList1--```1111```-->"+ JSON.toJSONString(serialDetailList));
 
         try {
             int count = Integer.parseInt(counts.getText().toString().trim());//未扫件数
@@ -294,27 +292,16 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
                 serialDetail.setQtyUnpkEa("" + (qtyUnpkEa - picking));
             }
 
-            System.out.println("serialDetail-22222---->"+ JSON.toJSONString(serialDetail));
-            System.out.println("serialDetailList1--```2222```-->"+ JSON.toJSONString(serialDetailList));
-
             if (Integer.parseInt(serialDetail.getQtyUnpkEa()) <= 0) {//判断商品的qtyUnpkEa是否小于等于0
+                serialDetailList.remove(serialDetail);//在拣货列表删除商品
 
-                System.out.println("asdfasdfasdfasdfasdfads");
-                //serialDetailList.remove(serialDetail);//在拣货列表删除商品
-
-                for (int i = 0; i < serialDetailList.size(); i++) {
-                    SerialDetailRequest serialDetailRequest = serialDetailList.get(i);
-
-                    if (serialDetailRequest.getAllocId().equals(serialDetail.getAllocId())) {
-                        serialDetailList.remove(i);
-                    }
-                }
-            }
-            System.out.println("serialDetailList1--```33333```-->"+ JSON.toJSONString(serialDetailList));
-
-
-            for (SerialDetailRequest serialDetailRequest : serialDetailList) {
-                System.out.println("serialDetailRequest.getAllocId()--->"+serialDetailRequest.getAllocId());
+//                for (int i = 0; i < serialDetailList.size(); i++) {
+//                    SerialDetailRequest serialDetailRequest = serialDetailList.get(i);
+//
+//                    if (serialDetailRequest.getAllocId().equals(serialDetail.getAllocId())) {
+//                        serialDetailList.remove(i);
+//                    }
+//                }
             }
 
             //非序列号商品在扫完之后需要点击确认才能放开序列号输入框，并添加到搜索框
