@@ -430,7 +430,7 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
         boolean isEqual = TextUtils.equals(currentSerialNumber, Utils.getProductCode(currentSerialNumber));
         skuCode = isEqual ? skuCode : Utils.getProductCode(currentSerialNumber);
         String serialNum = Utils.getSerialNum(currentSerialNumber);
-
+        Map<Integer, String> originPickNoMap = null;
         Map<Integer, String> pickNoMap = new HashMap<>();
         if (serialMap.get(skuCode + ";" + serialNum + ";" + ownerCode) != null) {//商品列表有扫描的（商品编码;序列号;货主）
             pickNoMap = serialMap.get(skuCode + ";" + serialNum + ";" + ownerCode);
@@ -449,7 +449,8 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
 //        }
         else if (serialMap.get(skuCode + ";;" + ownerCode) != null && !TextUtils.isEmpty(ownerCode)) {
             pickNoMap = serialMap.get(skuCode + ";;" + ownerCode);
-
+            // 存储原始map对象得引用
+            originPickNoMap = serialMap.get(skuCode + ";;" + ownerCode);
             Map<Integer, String> pickNoMapNew = new HashMap<>();
             for (Integer pos : pickNoMap.keySet()) {
                 SerialDetailRequest serialDetailRequest = serialDetailInitList.get(pos);
@@ -480,8 +481,12 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
             if (!TextUtils.isEmpty(item.getParentSerialNo()) && !item.getParentSerialNo().equals(parentSerialNo)) {
                 continue;
             }
-            // 设置匹配到pickNoMap,后面setCount方法内用到
-            item.setPickNoMap(pickNoMap);
+            // 设置匹配到pickNoMap,后面setCount方法内用到,传入serialMap内得对象引用
+            if (originPickNoMap == null) {
+                item.setPickNoMap(pickNoMap);
+            } else {
+                item.setPickNoMap(originPickNoMap);
+            }
             if ("Y".equals(item.getIsSerial())) {//判断是否是序列号商品
                 // 如果是分配到套前缀的，则当成分配到库位的处理，即新增出库序列号信息
                 if (TextUtils.isEmpty(item.getSerialNo()) || !TextUtils.isEmpty(item.getParentSerialNo())) {//商品中的序列号为空
