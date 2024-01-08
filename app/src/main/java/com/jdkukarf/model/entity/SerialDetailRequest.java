@@ -1,5 +1,7 @@
 package com.jdkukarf.model.entity;
 
+import java.util.Map;
+
 /**
  * Created by 89005386 on 2019/1/10.
  */
@@ -20,6 +22,8 @@ public class SerialDetailRequest extends BaseEntity {
     public String lotAtt05;//番号
     public String ownerCode;//货主
     private String parentSerialNo;//父序列号
+    // 匹配到的待拣清单
+    private Map<Integer, String> pickNoMap;
 
     public String getSoNo() {
         return soNo;
@@ -131,5 +135,13 @@ public class SerialDetailRequest extends BaseEntity {
 
     public void setSkuName(String skuName) {
         this.skuName = skuName;
+    }
+
+    public Map<Integer, String> getPickNoMap() {
+        return pickNoMap;
+    }
+
+    public void setPickNoMap(Map<Integer, String> pickNoMap) {
+        this.pickNoMap = pickNoMap;
     }
 }

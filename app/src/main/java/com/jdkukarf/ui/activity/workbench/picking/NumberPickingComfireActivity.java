@@ -309,26 +309,27 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
             //非序列号商品可以重复扫描序列号
 //            seriallList.add(getSerialNumber());
 
-            Map<Integer, String> pickNoMap = new HashMap<>();
-            if (serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";" + serialDetail.getOwnerCode()) != null) {//取相同商品、相同序列号、相同货主的HashMap
-                pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";" + serialDetail.getOwnerCode());
-            }
-//            else if(parentSerialNoMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getParentSerialNo() + ";" + serialDetail.getOwnerCode() + ";" + serialDetail.getLocCode()) != null) {
-//                List<Integer> posList = parentSerialNoMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getParentSerialNo() + ";" + serialDetail.getOwnerCode() + ";" + serialDetail.getLocCode());
-//                pickNoMap = new HashMap<>();
-//                for (Integer pos : posList) {
-//                    pickNoMap.put(pos, serialDetailInitList.get(pos).getQtyUnpkEa());
-//                }
+//            Map<Integer, String> pickNoMap = new HashMap<>();
+//            if (serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";" + serialDetail.getOwnerCode()) != null) {//取相同商品、相同序列号、相同货主的HashMap
+//                pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";" + serialDetail.getOwnerCode());
 //            }
-            else if (serialMap.get(serialDetail.getSkuCode() + ";;" + serialDetail.getOwnerCode()) != null) {
-                pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";;" + serialDetail.getOwnerCode());
-
-            } else if (serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";") != null) {
-                pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";");
-            } else if (serialMap.get(serialDetail.getSkuCode() + ";;") != null) {
-                pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";;");
-            }
-
+////            else if(parentSerialNoMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getParentSerialNo() + ";" + serialDetail.getOwnerCode() + ";" + serialDetail.getLocCode()) != null) {
+////                List<Integer> posList = parentSerialNoMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getParentSerialNo() + ";" + serialDetail.getOwnerCode() + ";" + serialDetail.getLocCode());
+////                pickNoMap = new HashMap<>();
+////                for (Integer pos : posList) {
+////                    pickNoMap.put(pos, serialDetailInitList.get(pos).getQtyUnpkEa());
+////                }
+////            }
+//            else if (serialMap.get(serialDetail.getSkuCode() + ";;" + serialDetail.getOwnerCode()) != null) {
+//                pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";;" + serialDetail.getOwnerCode());
+//
+//            } else if (serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";") != null) {
+//                pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";" + serialDetail.getSerialNo() + ";");
+//            } else if (serialMap.get(serialDetail.getSkuCode() + ";;") != null) {
+//                pickNoMap = serialMap.get(serialDetail.getSkuCode() + ";;");
+//            }
+            // 直接使用扫描时匹配到得pickNoMap,不需要上面重复匹配
+            Map<Integer, String> pickNoMap = serialDetail.getPickNoMap();
             for (Integer pos : pickNoMap.keySet()) {
                 if (!TextUtils.isEmpty(serialDetail.getAllocId()) && TextUtils.equals(serialDetail.getAllocId(), serialDetailInitList.get(pos).getAllocId())) {
                     if (Integer.parseInt(serialDetail.getQtyUnpkEa()) <= 0) {//如果该未拣货数量小于等于0，从HashMap移除
@@ -464,8 +465,10 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
                     }
                 }
             }
-
-            pickNoMap = pickNoMapNew;
+            // pickNoMapNew匹配到了,覆盖pickNoMap。否则,使用pickNoMap
+            if (pickNoMapNew.size() > 0) {
+                pickNoMap = pickNoMapNew;
+            }
         } else if (serialMap.get(skuCode + ";" + serialNum + ";") != null) {
             pickNoMap = serialMap.get(skuCode + ";" + serialNum + ";");
         } else if (serialMap.get(skuCode + ";;") != null) {
@@ -477,7 +480,8 @@ public class NumberPickingComfireActivity extends BaseActivity implements INumbe
             if (!TextUtils.isEmpty(item.getParentSerialNo()) && !item.getParentSerialNo().equals(parentSerialNo)) {
                 continue;
             }
-
+            // 设置匹配到pickNoMap,后面setCount方法内用到
+            item.setPickNoMap(pickNoMap);
             if ("Y".equals(item.getIsSerial())) {//判断是否是序列号商品
                 // 如果是分配到套前缀的，则当成分配到库位的处理，即新增出库序列号信息
                 if (TextUtils.isEmpty(item.getSerialNo()) || !TextUtils.isEmpty(item.getParentSerialNo())) {//商品中的序列号为空
