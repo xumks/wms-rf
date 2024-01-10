@@ -208,7 +208,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         TextView tv_specs = bluetoothPrintView.findViewById(R.id.tv_specs);//规格(父件/子件)
         TextView tv_outdate = bluetoothPrintView.findViewById(R.id.tv_outdate);//出库日期
         if (!TextUtils.isEmpty(rfPrintLabelScanSerialNumberEntity.getCategoryName()) &&
-                rfPrintLabelScanSerialNumberEntity.getCategoryName().toUpperCase().indexOf("LAZBOY") > 0) {
+                rfPrintLabelScanSerialNumberEntity.getCategoryName().toUpperCase().indexOf("LAZBOY") >= 0) {
             tv_containerNumber.setText(Html.fromHtml("<strong><font>乐至宝</font></strong>"));
         } else {
             tv_containerNumber.setText(Html.fromHtml("<strong><font></font></strong>"));
