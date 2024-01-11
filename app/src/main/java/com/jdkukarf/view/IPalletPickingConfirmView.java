@@ -58,4 +58,8 @@ public interface IPalletPickingConfirmView extends IBaseNetView {
      * @param detailListBean
      */
     void printStockLabel(StockLabelPrintEntity.DetailListBean detailListBean);
+    /*
+     * 清除扫描的的序列号信息
+     */
+    void clearScanInfo();
 }

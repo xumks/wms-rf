@@ -753,4 +753,12 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
             }
         });
     }
+
+    @Override
+    public void clearScanInfo() {
+        serialNumber.setText("");
+        storehouse.setText("");
+        norms.setText("");
+        pickingNumber.setText("");
+    }
 }
