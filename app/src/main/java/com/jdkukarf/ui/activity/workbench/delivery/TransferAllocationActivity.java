@@ -55,7 +55,7 @@ public class TransferAllocationActivity extends BaseActivity implements ITransfe
                     @Override
                     public void accept(Object o) throws Exception {
                         transferAllocationPresenter.WMSRF_RF_CheckLogisticNo();
-                        RequestFocus();
+//                        RequestFocus();
                     }
                 });
 
