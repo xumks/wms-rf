@@ -852,6 +852,13 @@
             android:screenOrientation="portrait"
             android:theme="@style/activityFinish"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+        <!-- 装车复核页面 -->
+        <activity
+            android:name=".ui.activity.workbench.loadvehicle.LoadingReviewActivity"
+            android:configChanges="orientation|keyboardHidden"
+            android:screenOrientation="portrait"
+            android:theme="@style/activityFinish"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
     </application>
 
 </manifest>
