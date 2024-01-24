@@ -478,4 +478,7 @@ public class ApiServer {
     // 库存查询-订单库位查询
     public static String rfQueryLocBySaleOrder = "rfweb/rfController/getLocCodeInfoByOrder.shtml";
 
+    // 装车复核-查询
+    public static String rfQueryLoadingReview = "rfweb/rfController/rfQueryLoadingReview.shtml";
+
 }
