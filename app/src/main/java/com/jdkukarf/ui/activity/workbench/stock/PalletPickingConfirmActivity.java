@@ -141,6 +141,8 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
 
         if (!TextUtils.isEmpty(jsonObject.getString("traceId"))) {
             palletCode.setText(jsonObject.getString("traceId"));
+            // 页面进来,托盘码如果有了,光标移动到扫描序列号文本框
+            focus(false);
         } else {
             trayBinding.setVisibility(View.GONE);
         }
