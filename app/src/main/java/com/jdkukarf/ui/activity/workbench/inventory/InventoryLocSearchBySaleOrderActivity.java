@@ -105,6 +105,7 @@ public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implemen
             protected void convert(@NonNull BaseViewHolder helper, GetLocBySaleOrderEntity item) {
                 helper.setText(R.id.item_text1, item.getPiNo());
                 helper.setText(R.id.item_text2, item.getLocCode());
+                helper.setText(R.id.item_text3,item.getNum());
             }
         };
 

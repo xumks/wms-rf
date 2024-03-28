@@ -3,6 +3,7 @@ package com.jdkukarf.model.entity;
 public class GetLocBySaleOrderEntity {
     private String piNo;
     private String locCode;
+    private String num;
 
     public void setPiNo(String piNo) {
         this.piNo = piNo;
@@ -18,5 +19,13 @@ public class GetLocBySaleOrderEntity {
 
     public String getLocCode() {
         return locCode;
+    }
+
+    public String getNum() {
+        return num;
+    }
+
+    public void setNum(String num) {
+        this.num = num;
     }
 }
