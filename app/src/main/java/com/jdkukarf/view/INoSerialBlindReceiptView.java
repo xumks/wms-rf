@@ -23,4 +23,6 @@ public interface INoSerialBlindReceiptView extends IBaseNetView {
     void requestFocus();
 
     void resetQtyMap();
+
+    void checkReceiveQtyAndAddAdapterData(String checkReceiveQtyParameter);
 }
