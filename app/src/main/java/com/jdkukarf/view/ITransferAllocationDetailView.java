@@ -14,4 +14,6 @@ public interface ITransferAllocationDetailView extends IBaseNetView {
     void showUnAllocData(JSONObject data);
 
     JSONObject getUnAllocationRequest();
+
+    void playErrorSound();
 }

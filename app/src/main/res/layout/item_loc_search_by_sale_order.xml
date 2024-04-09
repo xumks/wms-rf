@@ -1,26 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:orientation="vertical">
+
     <LinearLayout
-        android:layout_width="0dp"
+        android:id="@+id/pi_layout"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="4"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:layout_marginLeft="50dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:text="     PI号："
+            android:text=""
             android:textSize="18sp"
             android:textStyle="normal" />
 
         <TextView
             android:id="@+id/item_text1"
-            android:layout_width="147dp"
-            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:textColor="@color/text_color"
@@ -30,26 +33,58 @@
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="3"
-        android:layout_marginLeft="5dp"
-        android:orientation="horizontal">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="库位："
-            android:gravity="center_vertical"
-            android:textSize="18sp" />
+        android:layout_marginLeft="50dp">
 
-        <TextView
-            android:id="@+id/item_text2"
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:textSize="18sp"
-            android:textColor="@color/text_color"
-            tools:text="01-01-02"/>
+            android:layout_marginLeft="5dp"
+            android:layout_weight="3"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="库位："
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/item_text2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                tools:text="01-01-02" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_weight="3"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="数量："
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/item_text3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:textColor="@color/text_color"
+                android:textSize="18sp"
+                tools:text="01-01-02" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

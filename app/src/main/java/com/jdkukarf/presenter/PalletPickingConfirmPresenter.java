@@ -347,6 +347,8 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                         JSONObject object = JSON.parseObject(body);
 
                         iPalletPickingConfirmView.setTrayCode(object.getString("traceId"));
+                        // 清除扫的序列号信息
+                        iPalletPickingConfirmView.clearScanInfo();
                     }
 
                     @Override
@@ -390,7 +392,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
 
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {
-//                        super.onCodeError(t);
+                        super.onCodeError(t);
                     }
                 });
     }

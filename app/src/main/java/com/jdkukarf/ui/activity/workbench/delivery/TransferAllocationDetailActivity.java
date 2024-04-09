@@ -55,6 +55,9 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
     @BindView(R.id.btn_confirm)
     Button btn_confirm;
 
+    @BindView(R.id.tv_item_scan_no)
+    TextView tv_item_scan_no; //已扫描数
+
     private String logisticNo;
     private JSONObject data = null;
 
@@ -182,6 +185,11 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
             if (TextUtils.equals("是",getScanData(data,"isMatch"))) {
                 showMsg("分配拣货成功!");
                 playSuccessfulSoundPool();
+                if (TextUtils.isEmpty(tv_item_scan_no.getText())) {
+                    tv_item_scan_no.setText("1");
+                } else {
+                    tv_item_scan_no.setText((Integer.valueOf(tv_item_scan_no.getText().toString()).intValue() + 1) + "");
+                }
             } else {
                 showMsg(res.getString("returnMessage"));
                 playErrorSoundPool();
@@ -199,6 +207,10 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
             showMsg(res.getString("returnMessage"));
             playErrorSoundPool();
         }
+    }
+
+    public void playErrorSound() {
+        playErrorSoundPool();
     }
 
     @Override
@@ -254,6 +266,8 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
     public boolean isPlaySoundPool() {
         return true;
     }
+
+
 
     @Override
     public void showUnAllocData(JSONObject data) {

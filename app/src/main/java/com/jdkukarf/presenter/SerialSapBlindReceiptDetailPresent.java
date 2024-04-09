@@ -30,6 +30,7 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("serialNo", Utils.getSerialNum(serialNum)); //序列号
         jsonObject.put("workNo", Utils.getWorkCode(serialNum));    //工单号
+        jsonObject.put("qrCode", serialNum);    //扫描的条码
 
         if (!TextUtils.isEmpty(Utils.getWorkCode(serialNum)) && !TextUtils.isEmpty(Utils.getSerialNum(serialNum))) {
             if (!Utils.getSerialNum(serialNum).contains(Utils.getWorkCode(serialNum))) {
