@@ -4,6 +4,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -103,7 +104,15 @@ public class InventoryLocSearchBySaleOrderActivity extends BaseActivity implemen
         adapter = new BaseQuickAdapter<GetLocBySaleOrderEntity, BaseViewHolder>(R.layout.item_loc_search_by_sale_order, new ArrayList<GetLocBySaleOrderEntity>()) {
             @Override
             protected void convert(@NonNull BaseViewHolder helper, GetLocBySaleOrderEntity item) {
-                helper.setText(R.id.item_text1, item.getPiNo());
+                LinearLayout piLayout = helper.getView(R.id.pi_layout); // 假设你给存放PI号TextView那个LinearLayout指定了id为pi_layout
+                if (helper.getLayoutPosition() == 0) {
+                    piLayout.setVisibility(View.VISIBLE);
+                    helper.setText(R.id.item_text1, "PI号：" + item.getPiNo());
+                } else {
+                    piLayout.setVisibility(View.GONE); // 隐藏整个布局
+                }
+
+                // 设置其他字段值
                 helper.setText(R.id.item_text2, item.getLocCode());
                 helper.setText(R.id.item_text3,item.getNum());
             }
