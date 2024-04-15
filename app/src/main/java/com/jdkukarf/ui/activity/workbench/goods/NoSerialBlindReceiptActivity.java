@@ -218,13 +218,11 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
                     noSerialBlindReceiptPresent.getRfQuerySkuByOwnerSku(qty);
                 }
             } else {
-                // 不校验收货数走原逻辑
-                if (Utils.getGoodsQuantity(getSerialNumber()) == 0) {
-                    showMsg("您输入的序列号中数量不能为0！");
-                    playErrorSoundPool();
-                    return;
-                }
                 Double qty = Utils.getGoodsQuantity(getSerialNumber());//计算汇总
+                // 如果条码中没有获取到商品数量,则默认为1
+                if (qty == 0) {
+                    qty = 1D;
+                }
 
                 if (qtyMap.get(Utils.getWorkCode(getSerialNumber())) != null) {
                     qty = qty + qtyMap.get(Utils.getWorkCode(getSerialNumber()));
@@ -290,7 +288,13 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
         if ("Y".equals(checkReceiveQty)) {
             queryOwnerSkuDetailsEntity.setQty(Double.valueOf(getReceiveQty()));
         } else {
-            queryOwnerSkuDetailsEntity.setQty(Utils.getGoodsQuantity(getSerialNumber()));//数量
+            Double qty = Utils.getGoodsQuantity(getSerialNumber());
+            // 如果条码中获取不到商品数量,则默认为1
+            if (qty == 0) {
+                qty = 1D;
+            }
+            queryOwnerSkuDetailsEntity.setQty(qty);//数量
+
         }
         queryOwnerSkuDetailsEntity.setTransitionNum(Utils.getTransitionNum(getSerialNumber()));//流水号
 
