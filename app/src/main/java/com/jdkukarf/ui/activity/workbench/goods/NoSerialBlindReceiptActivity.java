@@ -38,6 +38,8 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
     @BindView(R.id.serialNumber)
     CleanEditText serialNumber;     //序列号
+    @BindView(R.id.receiveQty)
+    CleanEditText receiveQty;     //收货数
     @BindView(R.id.recycleView)
     RecyclerView mRecyclerView;
     @BindView(R.id.grounding)
@@ -60,6 +62,8 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
     private String serialNo;//扫描得到到值
     private Map<String, Double> qtyMap = new HashMap<>();//key:工单号、value：qty
     private Map<String, String> transitionNumMap = new HashMap<>();//key:工单号+流水单号、value：工单号
+    // 仓库级配置是否校验收货数量 N不校验,Y校验
+    private String checkReceiveQty;
 
     @Override
     public boolean isPlaySoundPool() {
@@ -94,6 +98,39 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
     @Override
     protected void initData() {
         noSerialBlindReceiptPresent = new NoSerialBlindReceiptPresent(this);
+        // 收货数默认不可编辑
+        disableReceiveQty();
+    }
+    /*
+     * 收货数不可编辑
+     */
+    private void disableReceiveQty() {
+        // 收货数默认不可编辑
+        receiveQty.setEnabled(false);
+        // 设置背景色
+        receiveQty.setBackground(getResources().getDrawable(R.drawable.gray_button_background));
+        // 清空输入框
+        receiveQty.setText("");
+        // 确认收货按钮启用
+        comfireReceive.setEnabled(true);
+        // 清空序列号
+        serialNumber.setText("");
+        // 光标移动到扫描序列号框
+        requestFocus();
+    }
+    /*
+     * 收货数可编辑
+     */
+    private void enableReceiveQty() {
+        // 收货数可编辑
+        receiveQty.setEnabled(true);
+        // 设置背景色
+        receiveQty.setBackground(null);
+        // 确认收货按钮启用
+        comfireReceive.setEnabled(false);
+        receiveQty.clearFocus();
+        // 光标移动到收货数输入框
+        receiveQty.requestFocus();
     }
 
     @Override
@@ -104,7 +141,8 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
                         || i == EditorInfo.IME_ACTION_DONE) {
                     serialNo = textView.getText().toString().trim();
-                    serialNumber.setText("");
+                    // 收货数每次扫描条码都置空
+                    receiveQty.setText("");
                     setAdapterData();
                 }
                 return true;
@@ -137,7 +175,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
     }
 
     private void setAdapterData() {
-        requestFocus();
+//        requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
             showMsg("请先扫描或输入序列号！");
             playErrorSoundPool();
@@ -148,24 +186,51 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
             playErrorSoundPool();
             return;
         }
-        if (Utils.getGoodsQuantity(getSerialNumber()) == 0) {
-            showMsg("您输入的序列号中数量不能为0！");
-            playErrorSoundPool();
-            return;
-        }
-        Double qty = Utils.getGoodsQuantity(getSerialNumber());//计算汇总
 
         //工单号、流水单号一样的情况
         if (transitionNumMap.get(Utils.getWorkCode(getSerialNumber()) + Utils.getTransitionNum(getSerialNumber())) != null) {
             showMsg("该序列号已存在列表！");
             return;
         }
+        // 如果仓库级配置是否校验收货数量为空,查询接口获取配置
+        if (checkReceiveQty == null) {
+            // 查询仓库级收货数确认校验控制参考,并走后面的扫描逻辑
+            noSerialBlindReceiptPresent.getCheckReceiveQtyParameter();
+        } else {
+           // 收货数确认
+            if (checkReceiveQty.equals("Y")) {
+                // 校验收货数
+                String receiveQty = getReceiveQty();
+                if (TextUtils.isEmpty(receiveQty)) {
+                    // 如果条码中存在数量,则将数量带入到收货数量中
+                    if (Utils.getGoodsQuantity(getSerialNumber()) > 0) {
+                        setReceiveQty(Utils.getGoodsQuantity(getSerialNumber()).intValue() + "");
+                    }
+                    // 收货数可编辑
+                    enableReceiveQty();
+                } else {
+                    Double qty = Double.valueOf(receiveQty);
 
-        if (qtyMap.get(Utils.getWorkCode(getSerialNumber())) != null) {
-            qty = qty + qtyMap.get(Utils.getWorkCode(getSerialNumber()));
+                    if (qtyMap.get(Utils.getWorkCode(getSerialNumber())) != null) {
+                        qty = qty + qtyMap.get(Utils.getWorkCode(getSerialNumber()));
+                    }
+
+                    noSerialBlindReceiptPresent.getRfQuerySkuByOwnerSku(qty);
+                }
+            } else {
+                Double qty = Utils.getGoodsQuantity(getSerialNumber());//计算汇总
+                // 如果条码中没有获取到商品数量,则默认为1
+                if (qty == 0) {
+                    qty = 1D;
+                }
+
+                if (qtyMap.get(Utils.getWorkCode(getSerialNumber())) != null) {
+                    qty = qty + qtyMap.get(Utils.getWorkCode(getSerialNumber()));
+                }
+
+                noSerialBlindReceiptPresent.getRfQuerySkuByOwnerSku(qty);
+            }
         }
-
-        noSerialBlindReceiptPresent.getRfQuerySkuByOwnerSku(qty);
     }
 
     @Override
@@ -189,6 +254,14 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
     public String getGrounding() {
         return grounding.getText().toString().trim();
     }
+    // 获取收货数
+    public String getReceiveQty() {
+        return receiveQty.getText().toString().trim();
+    }
+    // 设置收货数
+    public void setReceiveQty(String qty) {
+        receiveQty.setText(qty);
+    }
 
     @Override
     public List<Object> getAdapterData() {
@@ -211,11 +284,22 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
         queryOwnerSkuDetailsEntity.setLotAtt05(Utils.getModelNo(getSerialNumber()));//番号
         queryOwnerSkuDetailsEntity.setLotAtt06(Utils.getLotNum(getSerialNumber()));//批次号
-        queryOwnerSkuDetailsEntity.setQty(Utils.getGoodsQuantity(getSerialNumber()));//数量
+        // 仓库下开启了收货数校验,数量不从序列号里面截取
+        if ("Y".equals(checkReceiveQty)) {
+            queryOwnerSkuDetailsEntity.setQty(Double.valueOf(getReceiveQty()));
+        } else {
+            Double qty = Utils.getGoodsQuantity(getSerialNumber());
+            // 如果条码中获取不到商品数量,则默认为1
+            if (qty == 0) {
+                qty = 1D;
+            }
+            queryOwnerSkuDetailsEntity.setQty(qty);//数量
+
+        }
         queryOwnerSkuDetailsEntity.setTransitionNum(Utils.getTransitionNum(getSerialNumber()));//流水号
 
         adapter.addData(queryOwnerSkuDetailsEntity);
-        sumCounts += Utils.getGoodsQuantity(getSerialNumber());
+        sumCounts += queryOwnerSkuDetailsEntity.getQty();
         numberCounts.setText("" + sumCounts);
 
         transitionNumMap.put(queryOwnerSkuDetailsEntity.getWorkNo() + queryOwnerSkuDetailsEntity.getTransitionNum(), queryOwnerSkuDetailsEntity.getWorkNo());
@@ -225,6 +309,8 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
         } else {
             qtyMap.put(queryOwnerSkuDetailsEntity.getWorkNo(), qtyMap.get(queryOwnerSkuDetailsEntity.getWorkNo()) + queryOwnerSkuDetailsEntity.getQty());
         }
+        // 收货数不可编辑
+        disableReceiveQty();
     }
 
     @Override
@@ -256,5 +342,15 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
     @Override
     public void resetQtyMap(){
         qtyMap = new HashMap<>();
+    }
+
+    @Override
+    public void checkReceiveQtyAndAddAdapterData(String checkReceiveQtyParameter) {
+        if (TextUtils.isEmpty(checkReceiveQtyParameter)) {
+            checkReceiveQty = "N";
+        } else {
+            checkReceiveQty = checkReceiveQtyParameter;
+        }
+        setAdapterData();
     }
 }

@@ -305,4 +305,6 @@
 
     <string name="loading_review">装车复核</string>
 
+    <string name="receive_qty">收货数：</string>
+
 </resources>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -13,9 +12,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@android:color/white"
             android:orientation="vertical"
-            android:padding="10dp"
-            android:background="@android:color/white">
+            android:padding="10dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -32,19 +31,47 @@
                     android:id="@+id/serialNumber"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:imeOptions="actionDone"
-                    android:singleLine="true"
-                    android:selectAllOnFocus="true"
                     android:layout_weight="1"
                     android:hint="@string/hint_scan_input"
-                    android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint"
-                    android:nextFocusDown="@id/serialNumber"
-                    android:nextFocusForward="@id/serialNumber"
+                    android:imeOptions="actionDone"
+                    android:nextClusterForward="@id/serialNumber"
                     android:nextFocusLeft="@id/serialNumber"
                     android:nextFocusRight="@id/serialNumber"
                     android:nextFocusUp="@id/serialNumber"
-                    android:nextClusterForward="@id/serialNumber"/>
+                    android:nextFocusDown="@id/serialNumber"
+                    android:nextFocusForward="@id/serialNumber"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:textColor="@color/text_color"
+                    android:textColorHint="@color/text_color_hint" />
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/receive_qty"
+                    android:textSize="18sp" />
+
+                <com.jdkukarf.widget.CleanEditText
+                    android:id="@+id/receiveQty"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:imeOptions="actionDone"
+                    android:inputType="number"
+                    android:nextClusterForward="@id/receiveQty"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="false"
+                    android:text=""
+                    android:textColor="@color/text_color"
+                    android:textColorHint="@color/text_color_hint" />
 
                 <Button
                     android:id="@+id/add"
@@ -54,13 +81,14 @@
                     android:fitsSystemWindows="true"
                     android:text="@string/comfire"
                     android:textColor="@android:color/white" />
+
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycleView"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
-                android:background="@drawable/ed_select_line"/>
+                android:background="@drawable/ed_select_line" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -119,14 +147,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/hint_scan_input"
-                    android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint"
-                    android:nextFocusDown="@id/grounding"
-                    android:nextFocusForward="@id/grounding"
+                    android:nextClusterForward="@id/grounding"
                     android:nextFocusLeft="@id/grounding"
                     android:nextFocusRight="@id/grounding"
                     android:nextFocusUp="@id/grounding"
-                    android:nextClusterForward="@id/grounding"/>
+                    android:nextFocusDown="@id/grounding"
+                    android:nextFocusForward="@id/grounding"
+                    android:textColor="@color/text_color"
+                    android:textColorHint="@color/text_color_hint" />
             </LinearLayout>
 
         </LinearLayout>
@@ -142,8 +170,8 @@
                 android:id="@+id/comfireReceive"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_margin="5dp"
+                android:layout_weight="1"
                 android:background="@drawable/btn_selector_blue"
                 android:text="@string/comfire_receive"
                 android:textColor="@android:color/white"
@@ -151,12 +179,12 @@
 
             <Button
                 android:id="@+id/comfireGrounding"
-                android:clickable="false"
-                android:background="@drawable/btn_selector_blue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/btn_selector_blue"
+                android:clickable="false"
                 android:text="@string/comfireGrounding"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />
