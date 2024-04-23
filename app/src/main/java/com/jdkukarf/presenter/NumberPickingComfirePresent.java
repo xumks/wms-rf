@@ -47,6 +47,8 @@ public class NumberPickingComfirePresent extends BasePresenter {
         jsonObject.put("skuCode", isEqual ? "" : Utils.getProductCode(currentSerialNumber));
         // 仅记录扫描错误日志用,写死得原因在于,扫描得时候除了输入出库单号得情况下能拿到出库单类型,其它情况下取不到,此处设置个默认值
         jsonObject.put("orderType", "SO_SAP");
+        // 记录日志用-新增得字段
+        jsonObject.put("orderNo", iNumberPickingComfireView.getLogisticNo());
         Log.d(TAG, "调用WMSRF_PK_CheckSerialNo接口（入参处理包含工单转换）：" + iNumberPickingComfireView.getTime());
         HttpRequest.postString(ApiServer.WMSRF_PK_CheckSerialNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iNumberPickingComfireView) {
