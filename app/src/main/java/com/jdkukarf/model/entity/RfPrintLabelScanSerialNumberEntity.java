@@ -31,6 +31,8 @@ public class RfPrintLabelScanSerialNumberEntity extends BaseEntity{
     private String printTemplate;
     // 客户类别名称
     private String categoryName;
+    // 物流公司名称
+    private String carrierName;
 
     public String getLogisticNo() {
         return logisticNo;
@@ -158,5 +160,13 @@ public class RfPrintLabelScanSerialNumberEntity extends BaseEntity{
 
     public void setCategoryName(String categoryName) {
         this.categoryName = categoryName;
+    }
+
+    public String getCarrierName() {
+        return carrierName;
+    }
+
+    public void setCarrierName(String carrierName) {
+        this.carrierName = carrierName;
     }
 }
