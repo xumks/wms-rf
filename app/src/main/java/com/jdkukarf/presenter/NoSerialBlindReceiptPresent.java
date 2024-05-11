@@ -122,4 +122,25 @@ public class NoSerialBlindReceiptPresent extends BasePresenter {
                 });
     }
 
+    // 获取收货数量校验是否开启参数
+    public void getCheckReceiveQtyParameter() {
+
+        JSONObject jsonObject = new JSONObject();
+
+        HttpRequest.postString(ApiServer.RfQueryCheckReceiveQtyParameter, jsonObject)
+                .subscribe(new BaseObserver<String>(iNoSerialBlindReceiptView) {
+
+                    @Override
+                    protected void onSucceesBaseBean(String body) {
+                        iNoSerialBlindReceiptView.checkReceiveQtyAndAddAdapterData(JSON.parseObject(body).getString("returnData"));
+                    }
+
+                    @Override
+                    protected void onCodeError(ResponseBaseBean t) {
+                        super.onCodeError(t);
+                        iNoSerialBlindReceiptView.playErrorSoundPool();
+                        iNoSerialBlindReceiptView.requestFocus();
+                    }
+                });
+    }
 }

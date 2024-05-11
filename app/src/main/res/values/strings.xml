@@ -312,6 +312,8 @@
 
     <string name="loading_review">装车复核</string>
 
+    <string name="receive_qty">收货数：</string>
+
     <!-- 菜单名 start -->
     <!--  请先配置二级菜单！  -->
     <string name="config_menu">请先配置二级菜单！</string>

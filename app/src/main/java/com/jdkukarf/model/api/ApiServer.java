@@ -106,6 +106,9 @@ public class ApiServer {
     public static String RfSkuReceiveAsn = "rfweb/rfController/RfSkuReceiveAsn.shtml";
     //非序列号盲收--上架确认(与序列号盲收--上架确认共用)（与研发件序列号收货--上架确认公用）
     public static String RfExecPaTaskByTraceID = "rfweb/rfController/RfExecPaTaskByTraceID.shtml";
+
+    //非序列号盲收--获取收货数校验配置参数
+    public static String RfQueryCheckReceiveQtyParameter = "rfweb/rfController/RfQueryCheckReceiveQtyParameter.shtml";
     //预收--预收扫描方法
     public static String RfQueryPreAsnHeader = "rfweb/rfController/RfQueryPreAsnHeader.shtml";
     //预收扫描--确认

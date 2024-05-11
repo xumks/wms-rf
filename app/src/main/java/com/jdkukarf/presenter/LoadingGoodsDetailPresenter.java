@@ -47,6 +47,8 @@ public class LoadingGoodsDetailPresenter extends BasePresenter {
         jsonObject.put("serialNo", Utils.getSerialNum(iLoadingGoodsDetailView.getSerialNo())); //序列号。
         jsonObject.put("modelNo", isEqual ? "" : Utils.getModelNo(iLoadingGoodsDetailView.getSerialNo())); //番号
 
+        // 仅记录扫描错误日志用,写死得原因在于,扫描得时候除了输入出库单号得情况下能拿到出库单类型,其它情况下取不到,此处设置个默认值
+        jsonObject.put("orderType", "AI");
         HttpRequest.postString(ApiServer.rfScanSerialByLoad, jsonObject)
                 .subscribe(new BaseObserver<String>(iLoadingGoodsDetailView) {
 
