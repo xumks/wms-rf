@@ -215,7 +215,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
                     // 收货数可编辑
                     enableReceiveQty();
                 } else {
-                    Double qty = Double.valueOf(receiveQty);
+                     qty = Double.valueOf(receiveQty);
 
                     if (qtyMap.get(Utils.getWorkCode(getSerialNumber())) != null) {
                         qty = qty + qtyMap.get(Utils.getWorkCode(getSerialNumber()));
@@ -224,7 +224,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
                     noSerialBlindReceiptPresent.getRfQuerySkuByOwnerSku(qty);
                 }
             } else {
-                Double qty = Utils.getGoodsQuantity(getSerialNumber());//计算汇总
+                 qty = Utils.getGoodsQuantity(getSerialNumber());//计算汇总
                 // 如果条码中没有获取到商品数量,则默认为1
                 if (qty == 0) {
                     qty = 1D;
