@@ -186,11 +186,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
             playErrorSoundPool();
             return;
         }
-        if (Utils.getGoodsQuantity(getSerialNumber()) == 0) {
-            showMsg(R.string.QuantityCannotBeZeroInSerialNumber);
-            playErrorSoundPool();
-            return;
-        }
+
         Double qty = Utils.getGoodsQuantity(getSerialNumber());//计算汇总
 
         //工单号、流水单号一样的情况
