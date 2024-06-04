@@ -323,6 +323,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
         grounding.setText("");
         location.setText("");
         adapter.setNewData(new ArrayList());
+        sumCounts=0.0;
         numberCounts.setText("0");
         setViewEnabled(true);
     }
