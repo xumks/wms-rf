@@ -450,7 +450,9 @@
                     android:hint="请输入番号"
                     android:singleLine="true"
                     android:textColor="@color/text_color"
-                    android:textColorHint="@color/text_color_hint" />
+                    android:textColorHint="@color/text_color_hint"
+                    android:enabled="false"
+                    />
 
             </LinearLayout>
 
