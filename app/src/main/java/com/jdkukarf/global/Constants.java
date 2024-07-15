@@ -19,6 +19,10 @@ public class Constants {
     public static final String VERSION = "version";
     public static final String LANGUAGE_CODE = "languageCode";
 
+    public static final String AUTOUPDATEURL = "autoUpdateUrl";
+    public static final String AUTOUPDATEVER = "autoUpdateVer";
+
+
     // 系统语言 英语：en  中文：zh  越南语: vi
     public static String SYSTEM_LANGUAGE = "zh";
 
@@ -116,6 +120,21 @@ public class Constants {
     public static String HOST_URL_YN_WMS_UAT = "http://ynwms.kukasofa.com:8080/wms-web/";
     public static String HOST_URL_MXG_WMS_UAT = "http://mxgwms.kukasofa.com:8080/wms-web/";
     public static String HOST_URL_USA_WMS_UAT = "http://usawms.kukasofa.com:8070/wms-web/";
+
+
+    //自动更新请求地址
+    //国内
+    public static final String AUTO_UPDATE_URL_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/WMSJDC.apk";
+    public static final String AUTO_UPDATE_VER_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/ver.properties";
+    //越南
+    public static final String AUTO_UPDATE_URL_YN_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/yn_wms/WMSJDC.apk";
+    public static final String AUTO_UPDATE_VER_YN_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/yn-wms/ver.properties";
+    //墨西哥
+    public static final String AUTO_UPDATE_URL_MXG_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/mxg-wms/WMSJDC.apk";
+    public static final String AUTO_UPDATE_VER_MXG_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/mxg-wms/ver.properties";
+    //美国
+    public static final String AUTO_UPDATE_URL_USA_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/usa-wms/WMSJDC.apk";
+    public static final String AUTO_UPDATE_VER_USA_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/usa-wms/ver.properties";
 
     public static Long currentTime = 0l;
 

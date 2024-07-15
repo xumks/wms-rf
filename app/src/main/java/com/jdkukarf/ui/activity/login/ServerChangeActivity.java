@@ -134,22 +134,36 @@ public class ServerChangeActivity extends BaseActivity {
                 switch (position) {
                     case 0:
                         ApiServer.HostUrl = Constants.HostUrlProduction;
+                        ApiServer.AutoUpdateUrl=Constants.AUTO_UPDATE_URL_WMS;
+                        ApiServer.AutoUpdateVer=Constants.AUTO_UPDATE_VER_WMS;
                         break;
                     case 1:
                         ApiServer.HostUrl = Constants.HOST_URL_SUP_WMS;
+                        ApiServer.AutoUpdateUrl=Constants.AUTO_UPDATE_URL_WMS;
+                        ApiServer.AutoUpdateVer=Constants.AUTO_UPDATE_VER_WMS;
                         break;
                     case 2:
                         ApiServer.HostUrl = Constants.HOST_URL_YN_WMS_UAT;
+                        ApiServer.AutoUpdateUrl=Constants.AUTO_UPDATE_URL_YN_WMS;
+                        ApiServer.AutoUpdateVer=Constants.AUTO_UPDATE_VER_YN_WMS;
                         break;
                     case 3:
                         ApiServer.HostUrl = Constants.HOST_URL_MXG_WMS_UAT;
+                        ApiServer.AutoUpdateUrl=Constants.AUTO_UPDATE_URL_MXG_WMS;
+                        ApiServer.AutoUpdateVer=Constants.AUTO_UPDATE_VER_MXG_WMS;
                         break;
                     case 4:
                         ApiServer.HostUrl = Constants.HOST_URL_USA_WMS_UAT;
+                        ApiServer.AutoUpdateUrl=Constants.AUTO_UPDATE_URL_USA_WMS;
+                        ApiServer.AutoUpdateVer=Constants.AUTO_UPDATE_VER_USA_WMS;
                         break;
                 }
                 Utils.showLongToast(getApplicationContext(), getString(R.string.ModifiedTo) + ((ItemEntity) adapter.getItem(position)).getTitle());
                 Utils.putStringValue(ServerChangeActivity.this, Constants.HOSTURL, ApiServer.HostUrl);
+
+                //自动更新地址
+                Utils.putStringValue(ServerChangeActivity.this, Constants.AUTOUPDATEURL, ApiServer.AutoUpdateUrl);
+                Utils.putStringValue(ServerChangeActivity.this, Constants.AUTOUPDATEVER, ApiServer.AutoUpdateVer);
                 finish();
             }
         });

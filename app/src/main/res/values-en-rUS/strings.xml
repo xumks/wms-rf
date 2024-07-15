@@ -258,8 +258,8 @@
     <string name="update_download_failed">download failed</string>
     <string name="update_download_progressing">downloading</string>
 
-    <string name="apkUrl">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/WMSJDC.apk</string>
-    <string name="apkVer">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/ver.properties</string>
+    <string name="apkUrl">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/WMSJDCUSA.apk</string>
+    <string name="apkVer">https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/verUSA.properties</string>
 
     <string name="apkFile">/KukaAppUpdate/WMSJDC.apk</string>
     <!--自动更新相关  end-->

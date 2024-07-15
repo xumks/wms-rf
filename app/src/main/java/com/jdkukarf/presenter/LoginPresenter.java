@@ -1,5 +1,6 @@
 package com.jdkukarf.presenter;
 
+import android.app.Activity;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSONObject;
@@ -43,12 +44,14 @@ public class LoginPresenter extends BasePresenter {
         }
 
         iLoginView.saveHostUrl();
-
         HttpParams params = new HttpParams();
         params.put("username", iLoginView.getPhone());
         params.put("password", iLoginView.getPassWord());
         params.put("language", Constants.getSystemLanguage());
 
+        if(!TextUtils.isEmpty(ApiServer.AutoUpdateUrl)&&!TextUtils.isEmpty(ApiServer.AutoUpdateVer)) {
+            iLoginView.checkVersion();
+        }
         HttpRequest.postStringLogin(ApiServer.login, params)
                 .subscribe(new BaseObserver<String>(iLoginView) {
 
@@ -100,8 +103,7 @@ public class LoginPresenter extends BasePresenter {
      * 检测更新
      */
     public void checkVersion() {
-        ApiServer.HostUrl = "";
-        HttpRequest.getString(verurl)
+        HttpRequest.getString(ApiServer.AutoUpdateVer)
                 .subscribe(new NormalObserver<String>(iLoginView) {
                     @Override
                     protected void onSuccees(String result) {
