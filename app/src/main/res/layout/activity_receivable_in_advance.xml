@@ -70,7 +70,7 @@
         android:layout_margin="10dp"
         android:visibility="gone"
         android:background="@drawable/btn_selector_blue"
-        android:text="一步收货"
+        android:text="@string/OneStepReceipt"
         android:textColor="@android:color/white"
         android:textSize="16sp" />
 
@@ -88,7 +88,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="10dp"
             android:background="@drawable/btn_selector_blue"
-            android:text="获取订单"
+            android:text="@string/GetOrder"
             android:textColor="@android:color/white"
             android:textSize="16sp" />
 
@@ -104,7 +104,7 @@
                 android:layout_margin="3dp"
                 android:layout_weight="1"
                 android:background="@drawable/btn_selector_blue"
-                android:text="预收扫描"
+                android:text="@string/GetOrder"
                 android:textColor="@android:color/white"
                 android:textSize="16sp"/>
 
@@ -115,7 +115,7 @@
                 android:layout_margin="3dp"
                 android:layout_weight="1"
                 android:background="@drawable/btn_selector_blue"
-                android:text="拒收扫描"
+                android:text="@string/RejectScanning"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />
         </LinearLayout>

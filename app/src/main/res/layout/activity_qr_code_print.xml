@@ -93,7 +93,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:hint="@string/hint_scan_input"
-                android:text="装修装饰仓补打供应商"
+                android:text="@string/SupplierForDecorationWarehouseReplenishment"
                 android:singleLine="true"
                 android:textColor="@color/text_color"
                 android:textColorHint="@color/text_color_hint" />

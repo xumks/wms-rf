@@ -123,7 +123,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="货主："
+            android:text="@string/Owner2"
             android:textSize="18sp" />
 
         <TextView
@@ -182,7 +182,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="可用数："
+            android:text="@string/AvailableQuantity_"
             android:textSize="18sp" />
 
         <TextView

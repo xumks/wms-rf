@@ -53,7 +53,7 @@
             android:layout_marginLeft="5dp"
             android:layout_weight="1"
             android:singleLine="true"
-            android:text="移库状态："
+            android:text="@string/TransferStatus"
             android:textSize="18sp"
             android:visibility="gone" />
     </LinearLayout>

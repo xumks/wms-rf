@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailNewEntity;
 import com.jdkukarf.model.util.ResultUtils;
@@ -73,7 +74,7 @@ public class CompleteLoadingConfirmPresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iCompleteLoadConfirmView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iCompleteLoadConfirmView.showMsg("序列号移除成功");
+                        iCompleteLoadConfirmView.showMsg(R.string.TheSerialNumberHasBeenSuccessfullyRemoved);
                         iCompleteLoadConfirmView.removeAdaptData(position);
                     }
 

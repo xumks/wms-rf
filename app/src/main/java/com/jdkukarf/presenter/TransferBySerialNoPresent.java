@@ -2,6 +2,7 @@ package com.jdkukarf.presenter;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.TransferProductEntity;
 import com.jdkukarf.model.util.Utils;
@@ -34,7 +35,7 @@ public class TransferBySerialNoPresent extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iTransferBySerialNoView.cleanData();
-                        iTransferBySerialNoView.showMsg("移库成功！");
+                        iTransferBySerialNoView.showMsg(R.string.MoveStockSuccess);
                     }
 
                     @Override
@@ -47,7 +48,7 @@ public class TransferBySerialNoPresent extends BasePresenter {
 
     public void queryProductList() {
         if (Utils.getSerialNum(iTransferBySerialNoView.getSerialNo()).isEmpty()) {
-            iTransferBySerialNoView.showMsg("您扫描的序列号有误！");
+            iTransferBySerialNoView.showMsg(R.string.ScannedSerialNumberError);
             iTransferBySerialNoView.playErrorSoundPool();
             return;
         }
@@ -55,7 +56,7 @@ public class TransferBySerialNoPresent extends BasePresenter {
         String serialNum = Utils.getSerialNum(iTransferBySerialNoView.getSerialNo());
         for (TransferProductEntity item : iTransferBySerialNoView.getProductList()) {
             if (serialNum.equals(item.getSerialNo())) {
-                iTransferBySerialNoView.showMsg("该序列号已存在列表！");
+                iTransferBySerialNoView.showMsg(R.string.SerialNumberExistsInList);
                 iTransferBySerialNoView.cleanView();
                 iTransferBySerialNoView.playErrorSoundPool();
                 return;
@@ -74,7 +75,7 @@ public class TransferBySerialNoPresent extends BasePresenter {
                         if (productList.size() > 0) {
                             iTransferBySerialNoView.addProduct(productList.get(0));
                         } else {
-                            iTransferBySerialNoView.showMsg("序列号相关数据为空");
+                            iTransferBySerialNoView.showMsg(R.string.SerialNumberDataEmpty);
                             iTransferBySerialNoView.playErrorSoundPool();
                         }
                     }

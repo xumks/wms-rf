@@ -83,14 +83,14 @@ public class MixedBlindNoSingleActivity extends BaseActivity implements IMixedBl
 
     @Override
     protected void initView() {
-        setToolBarTitle("录入订单信息");
+        setToolBarTitle(getString(R.string.EnterOrderInformation));
     }
 
     @Override
     protected void initData() {
         mixedBlindNoSinglePresenter = new MixedBlindNoSinglePresenter(this);
-        warehouseConfigsList.add(new ItemEntity("调拨入库", "AI"));
-        warehouseConfigsList.add(new ItemEntity("杂收", "OI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.TransferIn), "AI"));
+        warehouseConfigsList.add(new ItemEntity(getString(R.string.MiscellaneousReceipt), "OI"));
     }
 
     @SuppressLint("CheckResult")
@@ -137,25 +137,25 @@ public class MixedBlindNoSingleActivity extends BaseActivity implements IMixedBl
     void onClick(View v) {
         if (v.getId() == R.id.btn_shipper) {//货主选择
             Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.SHIPPER_CODE,
-                    new BasicNameValuePair("title", "选择货主"));
+                    new BasicNameValuePair("title", getString(R.string.SelectShipper)));
             return;
         } else if (v.getId() == R.id.btn_handlingDepartment) {//经手部门选择
             if (TextUtils.isEmpty(asnType)) {
-                showMsg("请先选择入库单类型！");
+                showMsg(R.string.SelectReceiptTypeFirst);
                 return;
             }
             resultCode = Constants.HANDLINGDEPARTMENT_CODE;
-            selectTitle = "选择经手部门";
+            selectTitle = getString(R.string.SelectDepartment);
         } else if (v.getId() == R.id.btn_documentType) {//单据类型选择
             if (TextUtils.isEmpty(asnType)) {
-                showMsg("请先选择入库单类型！");
+                showMsg(R.string.SelectReceiptTypeFirst);
                 return;
             }
             resultCode = Constants.DOCUMENTTYPE_CODE;
-            selectTitle = "选择单据类型";
+            selectTitle = getString(R.string.SelectDocumentType);
         } else if (v.getId() == R.id.btn_project) {//项目选择
             resultCode = Constants.PROJECT_CODE;
-            selectTitle = "选择项目";
+            selectTitle = getString(R.string.SelectProject);
         }
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, resultCode,
                 new BasicNameValuePair("asnType", asnType),
@@ -190,7 +190,7 @@ public class MixedBlindNoSingleActivity extends BaseActivity implements IMixedBl
     }
 
     public void showListSelectDialog(final List<ItemEntity> itemEntityList) {
-        final ListSelectDialog dialog = new ListSelectDialog(this, "入库单类型", itemEntityList);
+        final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.InboundOrderType), itemEntityList);
         dialog.setCanceledOnTouchOutside(false);
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override

@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.ReceiveGoodEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -30,12 +31,12 @@ public class PalletChangePresenter extends BasePresenter {
     public void queryTraying(boolean isSerialNo) {
         // 非空检查
         if (TextUtils.isEmpty(iPalletChangeView.getSerialNo()) && isSerialNo) {
-            iPalletChangeView.showMsg("您扫描的识别托盘有误！");
+            iPalletChangeView.showMsg(R.string.ScanError);
             return;
         }
 
         if (TextUtils.isEmpty(iPalletChangeView.getPalletCode()) && !isSerialNo) {
-            iPalletChangeView.showMsg("您扫描的托盘码有误！");
+            iPalletChangeView.showMsg(R.string.FaultyTrayCodeIdentification);
             return;
         }
 
@@ -58,7 +59,7 @@ public class PalletChangePresenter extends BasePresenter {
                         iPalletChangeView.setPalletCode(tracyCodeByRequest);
 
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
-                            iPalletChangeView.showMsg("托盘码不能为空！");
+                            iPalletChangeView.showMsg(R.string.Traycodecannotbeempty);
                             iPalletChangeView.setButtons(false);
                             return;
                         }

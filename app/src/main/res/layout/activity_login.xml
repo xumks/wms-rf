@@ -50,7 +50,7 @@
                         android:layout_marginRight="5dp"
                         android:background="@android:color/transparent"
                         android:drawableRight="@mipmap/icon_mobile"
-                        android:hint="请输入用户名"
+                        android:hint="@string/userName"
                         android:singleLine="true"
                         android:textColorHint="@color/text_color_hint"/>
                 </LinearLayout>
@@ -72,7 +72,7 @@
                         android:layout_marginRight="5dp"
                         android:background="@android:color/transparent"
                         android:drawableRight="@mipmap/icon_lock"
-                        android:hint="请输入密码"
+                        android:hint="@string/pwd"
                         android:inputType="textPassword"
                         android:singleLine="true"
                         android:textColorHint="@color/text_color_hint"/>
@@ -93,7 +93,7 @@
                     android:textColor="@color/text_color_hint"
                     android:gravity="right|center_vertical|start"
                     android:paddingLeft="5dp"
-                    android:text="记住密码"/>
+                    android:text="@string/rememberPwd"/>
             </LinearLayout>
 
             <Button
@@ -105,7 +105,7 @@
                 android:background="@drawable/btn_selector_blue"
                 android:paddingBottom="@dimen/btnpadding"
                 android:paddingTop="@dimen/btnpadding"
-                android:text="登   录"
+                android:text="@string/login"
                 android:textSize="16sp" />
 
             <LinearLayout
@@ -122,7 +122,7 @@
                     android:drawableLeft="@mipmap/icon_setting"
                     android:drawablePadding="5dp"
                     android:layout_gravity="center_vertical"
-                    android:text="系统配置"
+                    android:text="@string/sysConfiguration"
                     android:textColor="@color/text_color_hint" />
 
                 <Spinner

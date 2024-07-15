@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -20,7 +21,7 @@ public class StockLabelPresenter extends BasePresenter {
         String serialNo = iStockLabelView.getSerialNo();
         String palletCode = iStockLabelView.getPalletCode();
         if (TextUtils.isEmpty(serialNo) && TextUtils.isEmpty(palletCode)) {
-            iStockLabelView.showMsg("请扫描或输入识别托盘或托盘码！");
+            iStockLabelView.showMsg(R.string.ScanOrEnterTrayOrTrayCode);
             return;
         }
 
@@ -35,7 +36,7 @@ public class StockLabelPresenter extends BasePresenter {
                         iStockLabelView.setPalletCode(JSON.parseObject(body).getString("trayCode"));
 
                         if (TextUtils.isEmpty(JSON.parseObject(body).getString("trayCode"))) {
-                            iStockLabelView.showMsg("托盘号不能为空！");
+                            iStockLabelView.showMsg(R.string.TrayNumberEmpty);
                             return;
                         }
 

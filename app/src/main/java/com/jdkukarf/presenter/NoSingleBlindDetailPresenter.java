@@ -5,6 +5,7 @@ import android.view.View;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnDetailRequestEntity;
 import com.jdkukarf.model.entity.SerialDetailEntity;
@@ -77,19 +78,19 @@ public class NoSingleBlindDetailPresenter extends BasePresenter {
 
         if(TextUtils.isEmpty(iNoSingleBlindDetailView.getQtyAsnEa()) &&
                 !"Y".equals(iNoSingleBlindDetailView.getSkuResponse().getIsSerial())){
-            iNoSingleBlindDetailView.showMsg("请输入收货数量！");
+            iNoSingleBlindDetailView.showMsg(R.string.PleaseEnterReceivedQuantity);
             return;
         }
 
         if(TextUtils.isEmpty(iNoSingleBlindDetailView.getSkuWeight()) && //非标品-平均重
                 "NON_STANDARD_AVGWEIGHT".equals(iNoSingleBlindDetailView.getSkuResponse().getFormatCode())){
-            iNoSingleBlindDetailView.showMsg("请输入商品重量！");
+            iNoSingleBlindDetailView.showMsg(R.string.PleaseEnterProductWeight);
             return;
         }
 
 
         if(TextUtils.isEmpty(iNoSingleBlindDetailView.getLocCode())){
-            iNoSingleBlindDetailView.showMsg("请输入收货库位！");
+            iNoSingleBlindDetailView.showMsg(R.string.PleaseEnterReceivingLocation);
             return;
         }
 
@@ -120,7 +121,7 @@ public class NoSingleBlindDetailPresenter extends BasePresenter {
         try {
             asnDetailRequest.setRcvWeight(Double.parseDouble(iNoSingleBlindDetailView.getRcvWeight()));//预收重量
         }catch (Exception e){
-            iNoSingleBlindDetailView.showMsg("收货重量输入错误！");
+            iNoSingleBlindDetailView.showMsg(R.string.InvalidReceivedWeight);
             return;
         }
         if(TextUtils.isEmpty(iNoSingleBlindDetailView.getSkuWeight())){
@@ -129,7 +130,7 @@ public class NoSingleBlindDetailPresenter extends BasePresenter {
             try {
                 asnDetailRequest.setSkuWeight(Double.parseDouble(iNoSingleBlindDetailView.getSkuWeight()));//商品重量
             }catch (Exception e){
-                iNoSingleBlindDetailView.showMsg("商品重量输入错误！");
+                iNoSingleBlindDetailView.showMsg(R.string.InvalidProductWeight);
                 return;
             }
         }
@@ -144,7 +145,7 @@ public class NoSingleBlindDetailPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iNoSingleBlindDetailView.showMsg("收货成功！");
+                        iNoSingleBlindDetailView.showMsg(R.string.ReceiveSuccess);
                         iNoSingleBlindDetailView.cleanViewData();
                     }
                 });

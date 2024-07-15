@@ -76,7 +76,7 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
 
     @Override
     public void initData() {
-        setToolBarTitle("标准补货-详情");
+        setToolBarTitle(getString(R.string.StandardReplenishmentDetails));
 
         standardRpConfirmPresenter = new StandardRpConfirmPresenter(this);
 
@@ -153,39 +153,39 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
         Double tempEa = CalculateUtils.stringToDouble(cetReplenishGoodNum.toString()) * taskDetailResponseBean.getPackageConfigs().get(currentUom).getContainerValue();
 
         if (TextUtils.isEmpty(cetReplenishGoodNum.getText().toString().trim())) {
-            Utils.showLongToast(getApplicationContext(), "请输入补货数");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.EnterReplenishmentQuantity));
             return null;
         } else if (planEa < tempEa) {
-            Utils.showLongToast(getApplicationContext(), "补货数不能大于计划补货数");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.ReplenishmentQuantityExceedsPlanQuantity));
             cetReplenishGoodNum.requestFocus();
         }
         // modified by yuxueqing on 2022/11/14
         // 计划源跟踪号为*，则源库位不能为空
         else if (TextUtils.isEmpty(cetSourceSinkLocation.getText().toString().trim()) && "*".equals(planSourceTrackingNo.getText().toString().trim())) {
-            Utils.showLongToast(getApplicationContext(), "请先扫描或输入源库位");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.ScanOrInputSourceLocation3));
             cetSourceSinkLocation.requestFocus();
             return null;
         }
         // modified by yuxueqing on 2022/11/14
         // 计划源跟踪号为*，则源库位不能为空
         else if ("*".equals(planSourceTrackingNo.getText().toString().trim()) && !cetSourceSinkLocation.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getFmLoc())) {
-            Utils.showLongToast(getApplicationContext(), "输入源库位必须与计划源库位一致");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.SourceLocationMustMatchPlanSourceLocation));
             cetSourceSinkLocation.requestFocus();
             return null;
         } else if (!TextUtils.isEmpty(cetSourceTrackingNo.getText().toString().trim()) && !cetSourceTrackingNo.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getFmId())) {
-            Utils.showLongToast(getApplicationContext(), "输入源跟踪号必须与计划源跟踪号一致");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.SourceTrackingNumberMustMatchPlanTrackingNumber));
             cetSourceTrackingNo.requestFocus();
             return null;
         } else if (TextUtils.isEmpty(cetTargetLibrary.getText().toString().trim())) {
-            Utils.showLongToast(getApplicationContext(), "请先扫描或输入目标库位");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.PleaseScanOrEnterTargetLocation2));
             cetTargetLibrary.requestFocus();
             return null;
         } else if (!cetTargetLibrary.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getToLoc())) {
-            Utils.showLongToast(getApplicationContext(), "输入目标库位必须与计划目标库位一致");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.TargetLocationMustMatchPlanTargetLocation));
             cetTargetLibrary.requestFocus();
             return null;
         } else if (!TextUtils.isEmpty(cetTargetTrackingNo.getText().toString().trim()) && !cetTargetTrackingNo.getText().toString().trim().equals(queryTaskResponse.getTaskDetailResponse().get(0).getToId())) {
-            Utils.showLongToast(getApplicationContext(), "输入目标跟踪号必须与计划目标跟踪号一致");
+            Utils.showLongToast(getApplicationContext(), getString(R.string.TargetTrackingNumberMustMatchPlanTrackingNumber));
             cetTargetTrackingNo.requestFocus();
             return null;
         } else {
@@ -264,14 +264,14 @@ public class StrandardRPConfirmActivity extends BaseActivity implements IStandar
 //        String rpInfoStr = getIntent().getSerializableExtra("inParam").toString();
 
         if (TextUtils.isEmpty(rpInfoStr)) {
-            showMsg("未获取到补货信息！");
+            showMsg(R.string.FailedToRetrieveReplenishmentInformation);
             toLastPage();
             return;
         }
 
         queryTaskResponse = JSONObject.toJavaObject(JSONObject.parseObject(JSONObject.toJSON(rpInfoStr).toString().trim()), QueryTaskResponse.class);
         if (null == queryTaskResponse) {
-            showMsg("未获取到补货信息！");
+            showMsg(R.string.FailedToRetrieveReplenishmentInformation);
             toLastPage();
             return;
         }

@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnResponseEntity;
 import com.jdkukarf.model.entity.SerialDetailEntity;
@@ -52,7 +53,7 @@ public class ScanGoodsDetailPresenter extends BasePresenter {
     public void setWMSRF_RC_SaveAsnDetailByTraceID() {
 
         if (TextUtils.isEmpty(iScanGoodsDetailView.getToLoc())) {
-            iScanGoodsDetailView.showMsg("请输入收货库位！");
+            iScanGoodsDetailView.showMsg(R.string.PleaseEnterReceivingLocation);
             return;
         }
 

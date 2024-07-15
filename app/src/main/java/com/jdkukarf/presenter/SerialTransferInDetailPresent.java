@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailEntity;
 import com.jdkukarf.model.util.Utils;
@@ -46,7 +47,7 @@ public class SerialTransferInDetailPresent extends BasePresenter {
     //确认接口
     public void comfire() {
         if (iSerialTransferInDetailView.getAdapterData().size() == 0) {
-            iSerialTransferInDetailView.showMsg("序列号列表不能为空");
+            iSerialTransferInDetailView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -60,7 +61,7 @@ public class SerialTransferInDetailPresent extends BasePresenter {
                         JSONObject jsonObject = JSONObject.parseObject(body);
                         traceId = jsonObject.getString("traceId");                 //源跟踪号
                         iSerialTransferInDetailView.setLocation(jsonObject.getString("locCode"));//推荐库位
-                        iSerialTransferInDetailView.showMsg("提交成功");
+                        iSerialTransferInDetailView.showMsg(R.string.SubmissionSuccessful);
                         iSerialTransferInDetailView.setViewEnabled(false);
                     }
 
@@ -76,11 +77,11 @@ public class SerialTransferInDetailPresent extends BasePresenter {
     //上架确认
     public void putawayConfirm() {
         if (TextUtils.isEmpty(iSerialTransferInDetailView.getGrounding())) {
-            iSerialTransferInDetailView.showMsg("上架库位不能为空");
+            iSerialTransferInDetailView.showMsg(R.string.ShelfLocationCannotBeEmpty);
             return;
         }
         if (TextUtils.isEmpty(traceId)) {
-            iSerialTransferInDetailView.showMsg("源跟踪号不能为空");
+            iSerialTransferInDetailView.showMsg(R.string.SourceTrackingNumberCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();

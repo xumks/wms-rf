@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailRequest;
 import com.jdkukarf.model.util.Utils;
@@ -32,10 +33,10 @@ public class NumberPickingComfirePresent extends BasePresenter {
 
     //校验序列号是不是存在方法
     public void getWMSRF_PK_CheckSerialNo() {
-        Log.d(TAG, "调用WMSRF_PK_CheckSerialNo接口（调用接口）：" + iNumberPickingComfireView.getTime());
+        Log.d(TAG, iNumberPickingComfireView.getMsg(R.string.CallWMSRF_PK_CheckSerialNoInterface)+ iNumberPickingComfireView.getTime());
         String currentSerialNumber = iNumberPickingComfireView.getSerialNumber();
         if (TextUtils.isEmpty(currentSerialNumber)) {
-            iNumberPickingComfireView.showMsg("请扫描或输入序列号！");
+            iNumberPickingComfireView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
 
@@ -49,7 +50,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
         jsonObject.put("orderType", "SO_SAP");
         // 记录日志用-新增得字段
         jsonObject.put("orderNo", iNumberPickingComfireView.getLogisticNo());
-        Log.d(TAG, "调用WMSRF_PK_CheckSerialNo接口（入参处理包含工单转换）：" + iNumberPickingComfireView.getTime());
+        Log.d(TAG, iNumberPickingComfireView.getMsg(R.string.CallWMSRF_PK_CheckSerialNoInterfaceWithOrderConversion) + iNumberPickingComfireView.getTime());
         HttpRequest.postString(ApiServer.WMSRF_PK_CheckSerialNo, jsonObject)
                 .subscribe(new BaseObserver<String>(iNumberPickingComfireView) {
 
@@ -99,7 +100,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iNumberPickingComfireView.showMsg("拣货成功！");
+                        iNumberPickingComfireView.showMsg(R.string.PickSucceeded);
                         Log.d(TAG, "调用WMSRF_PK_GetInvBySerialNo接口（成功）：" + iNumberPickingComfireView.getTime());
                         item.setLocCode(JSON.parseObject(body).getString("locCode"));
                         item.setDef4(JSON.parseObject(body).getString("def4"));
@@ -149,7 +150,7 @@ public class NumberPickingComfirePresent extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         Log.d(TAG, "调用WMSRF_PK_UpdateSoSerial接口（成功）：" + iNumberPickingComfireView.getTime());
-                        iNumberPickingComfireView.showMsg("拣货成功！");
+                        iNumberPickingComfireView.showMsg(R.string.PickSucceeded);
                         iNumberPickingComfireView.setViewData(item);
                         iNumberPickingComfireView.setCounts(item);
                         iNumberPickingComfireView.requestFocus();
@@ -244,24 +245,24 @@ public class NumberPickingComfirePresent extends BasePresenter {
     public void getWMSRF_PK_SavePick_new(final boolean isConfirm) {
 
         if (isConfirm && iNumberPickingComfireView.getSerialDetail() == null) {
-            iNumberPickingComfireView.showMsg("请选择待拣货物！");
+            iNumberPickingComfireView.showMsg(R.string.SelectItemsToPick);
             return;
         }
 
         if (isConfirm && TextUtils.isEmpty(iNumberPickingComfireView.getPickingNumber()) &&
                 "N".equals(iNumberPickingComfireView.getSerialDetail().getIsSerial())) {
-            iNumberPickingComfireView.showMsg("请输入拣货数！");
+            iNumberPickingComfireView.showMsg(R.string.EnterPickingQuantity);
             return;
         }
 
         try {
             if (isConfirm && Double.parseDouble(iNumberPickingComfireView.getPickingNumber()) >
                     Double.parseDouble(iNumberPickingComfireView.getSerialDetail().getQtyUnpkEa())) {
-                iNumberPickingComfireView.showMsg("拣货数量大于商品数量！");
+                iNumberPickingComfireView.showMsg(R.string.PickingQuantityExceedsStock);
                 return;
             }
         } catch (Exception e) {
-            iNumberPickingComfireView.showMsg("拣货数量输入异常！");
+            iNumberPickingComfireView.showMsg(R.string.PickingQuantityInputException);
             return;
         }
 

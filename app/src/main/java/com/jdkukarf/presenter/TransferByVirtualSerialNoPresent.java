@@ -2,6 +2,7 @@ package com.jdkukarf.presenter;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.TransferProductEntity;
 import com.jdkukarf.model.util.Utils;
@@ -28,7 +29,7 @@ public class TransferByVirtualSerialNoPresent extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iTransferByVirtualSerialNoView.cleanData();
-                        iTransferByVirtualSerialNoView.showMsg("移库成功！");
+                        iTransferByVirtualSerialNoView.showMsg(R.string.MoveStockSuccess);
                     }
 
                     @Override
@@ -41,7 +42,7 @@ public class TransferByVirtualSerialNoPresent extends BasePresenter {
 
     public void getRfQueryMovementSerialByVt() {
         if (Utils.getSerialNum(iTransferByVirtualSerialNoView.getSerialNo()).isEmpty()) {
-            iTransferByVirtualSerialNoView.showMsg("您扫描的序列号有误！");
+            iTransferByVirtualSerialNoView.showMsg(R.string.ScannedSerialNumberError);
             iTransferByVirtualSerialNoView.playErrorSoundPool();
             return;
         }
@@ -49,7 +50,7 @@ public class TransferByVirtualSerialNoPresent extends BasePresenter {
         String serialNum = Utils.getSerialNum(iTransferByVirtualSerialNoView.getSerialNo());
         for (TransferProductEntity item : iTransferByVirtualSerialNoView.getProductList()) {
             if (serialNum.equals(item.getSerialNo())) {
-                iTransferByVirtualSerialNoView.showMsg("该序列号已存在列表！");
+                iTransferByVirtualSerialNoView.showMsg(R.string.SerialNumberExistsInList);
                 iTransferByVirtualSerialNoView.cleanView();
                 iTransferByVirtualSerialNoView.playErrorSoundPool();
                 return;
@@ -70,7 +71,7 @@ public class TransferByVirtualSerialNoPresent extends BasePresenter {
                         if (productList.size() > 0) {
                             iTransferByVirtualSerialNoView.addProduct(productList.get(0));
                         } else {
-                            iTransferByVirtualSerialNoView.showMsg("序列号相关数据为空");
+                            iTransferByVirtualSerialNoView.showMsg(R.string.SerialNumberDataEmpty);
                             iTransferByVirtualSerialNoView.playErrorSoundPool();
                         }
                     }

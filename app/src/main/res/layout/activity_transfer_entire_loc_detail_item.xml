@@ -32,7 +32,7 @@
             android:layout_height="30dp"
             android:layout_gravity="center"
             android:background="@drawable/btn_selector_blue"
-            android:text="更多"
+            android:text="@string/More"
             android:textColor="@android:color/white" />
     </LinearLayout>
 
@@ -127,7 +127,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="库存重量："
+            android:text="@string/InventoryWeight"
             android:textSize="18sp" />
 
         <TextView
@@ -161,7 +161,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="可用数："
+            android:text="@string/AvailableQuantity2"
             android:textSize="18sp" />
 
         <TextView

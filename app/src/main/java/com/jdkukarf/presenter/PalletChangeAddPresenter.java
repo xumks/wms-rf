@@ -113,7 +113,7 @@ public class PalletChangeAddPresenter extends BasePresenter {
 
     public void addOrCollectionComfire() {
         if (iPalletChangeAddView.getAdapterData().size() == 0) {
-            iPalletChangeAddView.showMsg("序列号列表不能为空");
+            iPalletChangeAddView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONArray jsonArray = new JSONArray();
@@ -144,7 +144,7 @@ public class PalletChangeAddPresenter extends BasePresenter {
      */
     public void delComfire() {
         if (iPalletChangeAddView.getAdapterData().size() == 0) {
-            iPalletChangeAddView.showMsg("序列号列表不能为空");
+            iPalletChangeAddView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
 

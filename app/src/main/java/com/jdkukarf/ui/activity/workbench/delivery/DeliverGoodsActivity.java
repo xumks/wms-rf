@@ -37,7 +37,7 @@ public class DeliverGoodsActivity extends BaseActivity implements IDeliveryGoods
 
     @Override
     protected void initView() {
-        setToolBarTitle("按订单发货");
+        setToolBarTitle(getString(R.string.ShipByOrder));
     }
 
     @Override
@@ -52,7 +52,7 @@ public class DeliverGoodsActivity extends BaseActivity implements IDeliveryGoods
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSoNo())) {
-                        showMsg("请扫描或输入入库单号！");
+                        showMsg(R.string.ScanOrEnterReceiptNumber);
                         return false;
                     }
                     cleanDate(false);
@@ -75,7 +75,7 @@ public class DeliverGoodsActivity extends BaseActivity implements IDeliveryGoods
                 if (isQuerySuccess) {
                     deliverGoodsPresenter.confirmDelivery();
                 } else {
-                    showMsg("未查到出库单号数据");
+                    showMsg(R.string.NoOutboundData);
                 }
                 break;
         }

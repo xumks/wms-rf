@@ -82,7 +82,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="已扫件数"
+                    android:text="@string/ScannedItemCount"
                     android:textColor="#FFA500"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -93,7 +93,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="托数"
+                    android:text="@string/BatchCount"
                     android:textSize="20sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -274,7 +274,7 @@
                 android:layout_weight="1"
                 android:layout_margin="5dp"
                 android:background="@drawable/btn_selector_blue"
-                android:text="关闭"
+                android:text="@string/Close"
                 android:textColor="@android:color/white"
                 android:textSize="16sp" />
         </LinearLayout>

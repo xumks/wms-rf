@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -32,13 +33,13 @@ public class LoadingRecordPresenter extends BasePresenter {
 
     public void getRFLoadConfirm() {
         if(TextUtils.isEmpty(iLoadingRecordView.getFlag())){
-            iLoadingRecordView.showMsg("装车数据出错！");
+            iLoadingRecordView.showMsg(R.string.LoadingDataError);
             return;
         }
 
         if(TextUtils.isEmpty(iLoadingRecordView.getFmLdTime()) ||
-                "请选择开始时间".equals(iLoadingRecordView.getFmLdTime())){
-            iLoadingRecordView.showMsg("请选择开始时间！");
+                iLoadingRecordView.getMsg(R.string.SelectStartTime).equals(iLoadingRecordView.getFmLdTime())){
+            iLoadingRecordView.showMsg(R.string.SelectStartTime);
             return;
         }
 
@@ -54,7 +55,7 @@ public class LoadingRecordPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iLoadingRecordView.showMsg("装车完成！");
+                        iLoadingRecordView.showMsg(R.string.LoadingComplete);
                         iLoadingRecordView.cleanView();
                     }
                 });

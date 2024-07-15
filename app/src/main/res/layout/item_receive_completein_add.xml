@@ -58,7 +58,7 @@
                 android:id="@+id/recommendLoc"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="推荐库位：" />
+                android:text="@string/recommentLocation" />
 
             <TextView
                 android:id="@+id/locCode"

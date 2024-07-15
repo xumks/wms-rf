@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
 import com.jdkukarf.model.entity.CompleteLoadingEntity;
@@ -60,7 +61,7 @@ public class TransferLoadPresenter extends BasePresenter {
                         String resultData = ResultUtils.getResultData(body);
                         TransferLoadEntity transferLoadEntity = JSON.parseObject(resultData, TransferLoadEntity.class);
                         if (transferLoadEntity == null || TextUtils.isEmpty(transferLoadEntity.getLdNo())) {
-                            iTransferLoadView.showMsg("生成装车单号失败，请重试！");
+                            iTransferLoadView.showMsg(R.string.FailedToGenerateLoadingNumber);
                             return;
                         }
                         iTransferLoadView.setLdNo(transferLoadEntity.getLdNo());

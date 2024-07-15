@@ -53,7 +53,7 @@ public class StockLabelActivity extends BaseActivity implements IStockLabelView 
 
     @Override
     protected void initView() {
-        setToolBarTitle("标签打印");
+        setToolBarTitle(getString(R.string.PrintLabel));
     }
 
     @Override

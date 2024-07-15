@@ -134,7 +134,7 @@ public class HomePageActivity extends BaseNoToolBarActivity implements IHomePage
         if (keyCode == KeyEvent.KEYCODE_BACK) {
             switch (keyBackClickCount++) {
                 case 0:
-                    Utils.showLongToast(this, "再次按返回键退出");
+                    Utils.showLongToast(this, getString(R.string.PressBackAgainToExit));
                     Timer timer = new Timer();
                     timer.schedule(new TimerTask() {
                         @Override

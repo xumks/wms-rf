@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -54,7 +55,7 @@ public class NoSerialBlindReceiptPresent extends BasePresenter {
     public void getRfSkuReceiveAsn() {
 
         if (iNoSerialBlindReceiptView.getAdapterData().size() == 0) {
-            iNoSerialBlindReceiptView.showMsg("序列号列表不能为空");
+            iNoSerialBlindReceiptView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
 
@@ -68,7 +69,7 @@ public class NoSerialBlindReceiptPresent extends BasePresenter {
                         JSONObject jsonObject = JSONObject.parseObject(body);
                         traceId = jsonObject.getString("traceId");                 //源跟踪号
                         iNoSerialBlindReceiptView.setLocation(jsonObject.getString("locCode"));//推荐库位
-                        iNoSerialBlindReceiptView.showMsg("提交成功");
+                        iNoSerialBlindReceiptView.showMsg(R.string.SubmissionSuccessful);
                         iNoSerialBlindReceiptView.setViewEnabled(false);
                     }
 
@@ -85,11 +86,11 @@ public class NoSerialBlindReceiptPresent extends BasePresenter {
     public void getRfExecPaTaskByTraceID() {
 
         if (TextUtils.isEmpty(iNoSerialBlindReceiptView.getGrounding())) {
-            iNoSerialBlindReceiptView.showMsg("上架库位不能为空");
+            iNoSerialBlindReceiptView.showMsg(R.string.ShelfLocationCannotBeEmpty);
             return;
         }
         if (TextUtils.isEmpty(traceId)) {
-            iNoSerialBlindReceiptView.showMsg("源跟踪号不能为空");
+            iNoSerialBlindReceiptView.showMsg(R.string.SourceTrackingNumberCannotBeEmpty);
             return;
         }
 

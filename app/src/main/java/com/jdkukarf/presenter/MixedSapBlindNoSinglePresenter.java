@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnHeardResponseEntity;
 import com.jdkukarf.model.entity.CodeMaster;
@@ -34,7 +35,7 @@ public class MixedSapBlindNoSinglePresenter extends BasePresenter {
     public void getWMSRF_RC_QueryAllotSo() {
 
         if (TextUtils.isEmpty(iMixedSapBlindNoSingleView.getSoNo())) {
-            iMixedSapBlindNoSingleView.showMsg("请输入调拨出库单号！");
+            iMixedSapBlindNoSingleView.showMsg(R.string.EnterTransferOutOrderNumber);
             return;
         }
 
@@ -54,51 +55,51 @@ public class MixedSapBlindNoSinglePresenter extends BasePresenter {
     public void getSaveAsnHeader() {
 
 //        if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getOwnerCode())){
-//            iMixedSapBlindNoSingleView.showMsg("请扫描或输入货主编码!");
+//            iMixedSapBlindNoSingleView.showMsg(R.string.ScanOrEnterOwnerCode);
 //            return;
 //        }
 
 //        if(!TextUtils.isEmpty(iMixedSapBlindNoSingleView.getSoNo())){
 //            if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getInOrganization())){
-//                iMixedSapBlindNoSingleView.showMsg("请输入调入组织");
+//                iMixedSapBlindNoSingleView.showMsg(R.string.EnterTransferInOrganization);
 //                return;
 //            }
 //            if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getOutOrganization())){
-//                iMixedSapBlindNoSingleView.showMsg("请输入调出组织");
+//                iMixedSapBlindNoSingleView.showMsg(R.string.EnterTransferOutOrganization);
 //                return;
 //            }
 //            if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getU9WhCode())){
-//                iMixedSapBlindNoSingleView.showMsg("请输入调出存储地点");
+//                iMixedSapBlindNoSingleView.showMsg(R.string.EnterTransferOutStorageLocation);
 //                return;
 //            }
 //        }
 //
 //        if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getAsnType())){
-//            iMixedSapBlindNoSingleView.showMsg("请先选择入库单类型！");
+//            iMixedSapBlindNoSingleView.showMsg(R.string.SelectReceiptTypeFirst);
 //            return;
 //        }else if("AI".equals(iMixedSapBlindNoSingleView.getAsnType())){
 //            //调拨入库
 //            if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getOwnerCode())){
-//                iMixedSapBlindNoSingleView.showMsg("请扫描或输入货主编码!");
+//                iMixedSapBlindNoSingleView.showMsg(R.string.ScanOrEnterOwnerCode);
 //                return;
 //            }
 //            if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getDef8())){
-//                iMixedSapBlindNoSingleView.showMsg("请扫描或输入单据类型!");
+//                iMixedSapBlindNoSingleView.showMsg(R.string.ScanOrEnterDocumentType);
 //                return;
 //            }
 //        }else if("OI".equals(iMixedSapBlindNoSingleView.getAsnType())){
 //            //杂收
 //            if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getDef8())){
-//                iMixedSapBlindNoSingleView.showMsg("请扫描或输入单据类型!");
+//                iMixedSapBlindNoSingleView.showMsg(R.string.ScanOrEnterDocumentType);
 //                return;
 //            }
 //            if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getDepartment())){
-//                iMixedSapBlindNoSingleView.showMsg("请扫描或输入经手部门!");
+//                iMixedSapBlindNoSingleView.showMsg(R.string.ScanOrEnterHandlingDepartment);
 //                return;
 //            }
 //            if(iMixedSapBlindNoSingleView.getDocumentType().getIsNeed() == 1){
 //                if(TextUtils.isEmpty(iMixedSapBlindNoSingleView.getDef7())){
-//                    iMixedSapBlindNoSingleView.showMsg("请扫描或输入项目编码!");
+//                    iMixedSapBlindNoSingleView.showMsg(R.string.ScanOrEnterProjectCode);
 //                    return;
 //                }
 //            }
@@ -106,23 +107,23 @@ public class MixedSapBlindNoSinglePresenter extends BasePresenter {
 //        }
 
         if (TextUtils.isEmpty(iMixedSapBlindNoSingleView.getAsnType())) {
-            iMixedSapBlindNoSingleView.showMsg("请先选择入库单类型！");
+            iMixedSapBlindNoSingleView.showMsg(R.string.SelectReceiptTypeFirst);
             return;
         }
 
         if (TextUtils.isEmpty(iMixedSapBlindNoSingleView.getOrderSubType())) {
-            iMixedSapBlindNoSingleView.showMsg("请先选择子单类型！");
+            iMixedSapBlindNoSingleView.showMsg(R.string.SelectChildOrderTypeFirst);
             return;
         }
 
         if (TextUtils.isEmpty(iMixedSapBlindNoSingleView.getOwnerCode())) {
-            iMixedSapBlindNoSingleView.showMsg("请扫描或输入货主编码!");
+            iMixedSapBlindNoSingleView.showMsg(R.string.ScanOrEnterOwnerCode);
             return;
         }
 
         if (iMixedSapBlindNoSingleView.getOrderSubType() != null && iMixedSapBlindNoSingleView.getOrderSubType().contains("OI")) {
             if (TextUtils.isEmpty(iMixedSapBlindNoSingleView.getCostCenter())) {
-                iMixedSapBlindNoSingleView.showMsg("请选择成本中心!");
+                iMixedSapBlindNoSingleView.showMsg(R.string.SelectCostCenter);
                 return;
             }
 

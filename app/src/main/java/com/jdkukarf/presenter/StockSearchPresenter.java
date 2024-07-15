@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -39,7 +40,7 @@ public class StockSearchPresenter extends BasePresenter {
 
     private void queryStockByLogisticNo() {
         if (TextUtils.isEmpty(iStockSearchView.getContent()) && TextUtils.isEmpty(iStockSearchView.getAppointNo())) {
-            iStockSearchView.showMsg("请扫描装载号或预约单号！");
+            iStockSearchView.showMsg(R.string.ScanLoadNumberOrBookingNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -60,7 +61,7 @@ public class StockSearchPresenter extends BasePresenter {
 
     private void queryStockByLocCode() {
         if (TextUtils.isEmpty(iStockSearchView.getContent())) {
-            iStockSearchView.showMsg("您扫描库位有误！");
+            iStockSearchView.showMsg(R.string.ScannedLocationError);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -81,12 +82,12 @@ public class StockSearchPresenter extends BasePresenter {
     private void queryStockByTrayNo(boolean isSerialNo) {
         // 非空检查
         if (TextUtils.isEmpty(iStockSearchView.getSerialNo()) && isSerialNo) {
-            iStockSearchView.showMsg("您扫描的识别托盘有误！");
+            iStockSearchView.showMsg(R.string.ScanError);
             return;
         }
 
         if (TextUtils.isEmpty(iStockSearchView.getContent()) && !isSerialNo) {
-            iStockSearchView.showMsg("您扫描的托盘码有误！");
+            iStockSearchView.showMsg(R.string.FaultyTrayCodeIdentification);
             return;
         }
 
@@ -112,7 +113,7 @@ public class StockSearchPresenter extends BasePresenter {
                         iStockSearchView.setContent(tracyCodeByRequest);
 
                         if (TextUtils.isEmpty(tracyCodeByRequest)) {
-                            iStockSearchView.showMsg("托盘码不能为空！");
+                            iStockSearchView.showMsg(R.string.Traycodecannotbeempty);
                             return;
                         }
 
@@ -129,7 +130,7 @@ public class StockSearchPresenter extends BasePresenter {
 
     public void queryDetailStock(String palletCode) {
         if (null == palletCode || palletCode.isEmpty()) {
-            iStockSearchView.showMsg("托盘码不能为空！");
+            iStockSearchView.showMsg(R.string.Traycodecannotbeempty);
             return;
         }
 

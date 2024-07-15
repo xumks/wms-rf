@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -20,7 +21,7 @@ public class InventoryTrackingBySerialNoPresenter extends BasePresenter {
     public void queryBySerialNo() {
 
         if (TextUtils.isEmpty(iInventTrackingBySerialNoView.getSerialNo())) {
-            iInventTrackingBySerialNoView.showMsg("请扫描或输入序列号！");
+            iInventTrackingBySerialNoView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
         iInventTrackingBySerialNoView.cleanDate();
@@ -43,7 +44,7 @@ public class InventoryTrackingBySerialNoPresenter extends BasePresenter {
 
     public void confirmTracking() {
         if (TextUtils.isEmpty(iInventTrackingBySerialNoView.getSerialNo())) {
-            iInventTrackingBySerialNoView.showMsg("请输入出库单号");
+            iInventTrackingBySerialNoView.showMsg(R.string.EnterDeliveryOrderNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();

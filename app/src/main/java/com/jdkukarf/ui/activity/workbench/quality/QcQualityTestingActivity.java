@@ -83,7 +83,7 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
 
     @Override
     protected void initView() {
-        setToolBarTitle("QC质检");
+        setToolBarTitle(getString(R.string.QCInspection));
         tv_serialNumber.setText(totalNumber+"");
     }
 
@@ -111,7 +111,7 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNumber())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     qcQualityTestingPresenter.rfQcScanSerialNumber();
@@ -147,11 +147,11 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(qualityTestingType)) {
-                        showMsg("请选择质检类型！");
+                        showMsg(R.string.PleaseSelectInspectionType);
                         return false;
                     }
                     if (TextUtils.isEmpty(wrong_code.getText().toString().trim())) {
-                        showMsg("请扫描或输入缺陷代码！");
+                        showMsg(getString(R.string.ScanOrInputDefectCode));
                         return false;
                     }
                     qualityTestingRules = wrong_code.getText().toString().trim();
@@ -169,7 +169,7 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
                     @Override
                     public void accept(Object o) throws Exception {
                         if (TextUtils.isEmpty(qualityTestingType)) {
-                            showMsg("请选择质检类型！");
+                            showMsg(R.string.PleaseSelectInspectionType);
                             return;
                         }
                         gotoSelectWrongCode();
@@ -216,26 +216,36 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
         dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
-                switch (typeName) {
-                    case "质检类型":
-                        tv_qualityTestingType.setText(itemEntityList.get(position).getTitle());
-                        qualityTestingType = itemEntityList.get(position).getCode();
-                        qualityTestingTypeId = itemEntityList.get(position).getId();
-                        setWrongCodeEnable(true, null);
-                        break;
-                    case "质检结果":
-                        tv_qualityTestingResult.setText(itemEntityList.get(position).getTitle());
-                        qualityTestingResult = itemEntityList.get(position).getCode();
-                        break;
-                    case "不良责任方":
-                        tv_badParty.setText(itemEntityList.get(position).getTitle());
-                        badParty = itemEntityList.get(position).getCode();
-                        break;
-                    case "发生仓库":
-                        tv_generationWarehouse.setText(itemEntityList.get(position).getTitle());
-                        generationWarehouse = itemEntityList.get(position).getCode();
-                        break;
+//                switch (typeName) {
+//                    case "质检类型":
+                if (getString(R.string.QualityInspectionType).equals(typeName)) {
+                    tv_qualityTestingType.setText(itemEntityList.get(position).getTitle());
+                    qualityTestingType = itemEntityList.get(position).getCode();
+                    qualityTestingTypeId = itemEntityList.get(position).getId();
+                    setWrongCodeEnable(true, null);
                 }
+
+//                        break;
+//                    case "质检结果":
+                if (getString(R.string.QualityInspectionResult).equals(typeName)) {
+                    tv_qualityTestingResult.setText(itemEntityList.get(position).getTitle());
+                    qualityTestingResult = itemEntityList.get(position).getCode();
+                }
+//                        break;
+//                    case "不良责任方":
+                if (getString(R.string.DefectiveParty).equals(typeName)) {
+                    tv_badParty.setText(itemEntityList.get(position).getTitle());
+                    badParty = itemEntityList.get(position).getCode();
+                }
+//                        break;
+//                    case "发生仓库":
+                if (getString(R.string.WarehouseIncidentOccurred).equals(typeName)) {
+                    tv_generationWarehouse.setText(itemEntityList.get(position).getTitle());
+                    generationWarehouse = itemEntityList.get(position).getCode();
+                }
+
+
+//                        break;
                 dialog.dismiss();
             }
         });
@@ -245,7 +255,7 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
     @Override
     public void gotoSelectWrongCode() {
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, SELECT_WRONG_CODE,
-                new BasicNameValuePair("title", "质检细则"), new BasicNameValuePair("qualityControlTreeParentId", qualityTestingTypeId));
+                new BasicNameValuePair("title", getString(R.string.QualityInspectionRules)), new BasicNameValuePair("qualityControlTreeParentId", qualityTestingTypeId));
     }
 
     @Override
@@ -273,14 +283,14 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
         String serialNum = Utils.getSerialNum(getSerialNumber());
 
         if (serialNum.isEmpty()) {
-            showMsg("您扫描的序列号有误！");
+            showMsg(R.string.ScannedSerialNumberError);
             playErrorSoundPool();
             return;
         }
 
         for (QcScanSerialNumberEntity item : getSerialList()) {
             if (qcScanSerialNumberEntity.getRealSerialNumber().equals(item.getRealSerialNumber()) && !TextUtils.isEmpty(item.getRealSerialNumber())) {
-                showMsg("该序列号已存在列表！");
+                showMsg(R.string.SerialNumberExistsInList);
                 playErrorSoundPool();
                 return;
             }
@@ -352,17 +362,17 @@ public class QcQualityTestingActivity extends BaseActivity implements IQcQuality
     public RfQcInspectionConfirmRequestEntity getRequest() {
         RfQcInspectionConfirmRequestEntity requestEntity = null;
         if (TextUtils.isEmpty(generationWarehouse)) {
-            showMsg("请选择发生仓库！");
+            showMsg(R.string.SelectWhereWarehouse);
         } else if (null == dataList || dataList.size() == 0) {
-            showMsg("请扫描序列号！");
+            showMsg(R.string.ScanSerialNumber);
         } else if (TextUtils.isEmpty(qualityTestingType)) {
-            showMsg("请选择质检类型！");
+            showMsg(R.string.PleaseSelectInspectionType);
         } else if (TextUtils.isEmpty(wrong_code.getText().toString().trim())) {
-            showMsg("请选择缺陷代码！");
+            showMsg(R.string.SelectDefectCode);
         } else if (TextUtils.isEmpty(qualityTestingResult)) {
-            showMsg("请选择质检结果！");
+            showMsg(R.string.SelectQCResult);
         } else if (TextUtils.isEmpty(badParty)) {
-            showMsg("请选择不良责任方！");
+            showMsg(R.string.SelectResponsibility);
         } else {
             requestEntity = new RfQcInspectionConfirmRequestEntity();
             requestEntity.setCargoLoadingDoor(loadingPort.getText().toString().trim());//装车口

@@ -141,6 +141,17 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
     }
 
     @Override
+    public void showMsg(int msgId) {
+        String msg = getResources().getString(msgId);
+        showMsg(msg);
+    }
+
+    @Override
+    public String getMsg(int msgId) {
+        return getString(msgId);
+    }
+
+    @Override
     public void showMsg(String msg) {
         Utils.showLongToast(getApplicationContext(), msg);
     }
@@ -186,7 +197,7 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
     public void toLogin(String msg){
         Utils utils = new Utils();
         utils.setDialogListener(this);
-        Utils.showAlertDialog(this, "提示", msg, "确认", "", R.id.btn_confirmSerial);
+        Utils.showAlertDialog(this, getString(R.string.Prompt), msg, getString(R.string.comfire), "", R.id.btn_confirmSerial);
     }
 
     @Override
@@ -213,9 +224,9 @@ public abstract class BaseActivity extends BaseSwipeBackActivity implements IBas
 //                dialog.dismiss();
 //            }
 //        });
-        dialog.setTitle("报错编码："+code);
+        dialog.setTitle(getString(R.string.error_code)+code);
         dialog.setContent(message);
-        dialog.setConfirmButtonText("查看解决方案");
+        dialog.setConfirmButtonText(getString(R.string.view_solution));
         dialog.setConfirmButtonClickListener(new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {

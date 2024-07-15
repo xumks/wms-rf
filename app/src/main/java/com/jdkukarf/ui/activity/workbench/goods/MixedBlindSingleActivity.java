@@ -43,7 +43,7 @@ public class MixedBlindSingleActivity extends BaseActivity implements IMixedBlin
 
     @Override
     protected void initView() {
-        setToolBarTitle("有单续收");
+        setToolBarTitle(getString(R.string.ContinuedReceipt));
     }
 
     @Override
@@ -106,7 +106,7 @@ public class MixedBlindSingleActivity extends BaseActivity implements IMixedBlin
     @Override
     public void setAndStart(String ownerCode) {
         if (TextUtils.isEmpty(ownerCode)) {
-            showMsg("货主编码为空！");
+            showMsg(R.string.OwnerCodeIsEmpty);
             return;
         }
         asnHeardResponse = new AsnHeardResponseEntity();

@@ -22,7 +22,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="托盘号：" />
+        android:text="@string/trayNo" />
 
     <TextView
         android:id="@+id/trayNo"

@@ -7,6 +7,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import com.jdkukarf.R;
 import com.jdkukarf.global.App;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.ItemPutGoodsGoEntity;
@@ -35,7 +36,7 @@ public class ExceptionTaskPresenter extends BasePresenter {
     public void getMoveTask(String serialNo, String trayCode) {
 
         if (TextUtils.isEmpty(serialNo) && TextUtils.isEmpty(trayCode)) {
-            iExceptionTaskView.showMsg("您扫描的序列号或托盘号有误！");
+            iExceptionTaskView.showMsg(R.string.InvalidScanOrTrayNumber);
             return;
         }
 
@@ -101,7 +102,7 @@ public class ExceptionTaskPresenter extends BasePresenter {
     public void moveTask(String serialNo, String trayCode ) {
 
         if (TextUtils.isEmpty(serialNo) && TextUtils.isEmpty(trayCode)) {
-            iExceptionTaskView.showMsg("您扫描的序列号或托盘号有误！");
+            iExceptionTaskView.showMsg(R.string.InvalidScanOrTrayNumber);
             return;
         }
 

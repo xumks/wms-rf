@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -24,7 +25,7 @@ public class LoadingGoodsPresenter extends BasePresenter{
 
     public void getRfScanLoad() {
         if(TextUtils.isEmpty(iLoadingGoodsView.getLogisticNo()) && TextUtils.isEmpty(iLoadingGoodsView.getLdNo())){
-            iLoadingGoodsView.showMsg("请扫描或输入[装载号]或[装车号]！");
+            iLoadingGoodsView.showMsg(R.string.ScanOrEnterLoadOrVehicleNumber);
             iLoadingGoodsView.playErrorSoundPool();
             return;
         }
@@ -52,13 +53,13 @@ public class LoadingGoodsPresenter extends BasePresenter{
 
     public void getRfReceiveByOne() {
         if(TextUtils.isEmpty(iLoadingGoodsView.getLogisticNo()) && TextUtils.isEmpty(iLoadingGoodsView.getLdNo())){
-            iLoadingGoodsView.showMsg("请扫描或输入[装载号]或[装车号]！");
+            iLoadingGoodsView.showMsg(R.string.ScanOrEnterLoadOrVehicleNumber);
             iLoadingGoodsView.playErrorSoundPool();
             return;
         }
 
         if(TextUtils.isEmpty(iLoadingGoodsView.getLocCode())){
-            iLoadingGoodsView.showMsg("请扫描或输入暂存库位！");
+            iLoadingGoodsView.showMsg(R.string.ScanOrEnterTemporaryStorageLocation);
             iLoadingGoodsView.playErrorSoundPool();
             return;
         }
@@ -73,7 +74,7 @@ public class LoadingGoodsPresenter extends BasePresenter{
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iLoadingGoodsView.showMsg("一键收货成功！");
+                        iLoadingGoodsView.showMsg(R.string.OneClickReceiptSuccess);
                         iLoadingGoodsView.cleanView();
                     }
 

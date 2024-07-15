@@ -34,7 +34,7 @@ public class WebViewActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("知识库");
+        setToolBarTitle(getString(R.string.KnowledgeBase));
         webview.setWebViewClient(new WebViewClient() {
             @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
             @Override

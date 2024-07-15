@@ -51,7 +51,7 @@ public class CaseJoinAndPackagingActivity extends BaseActivity {
         if (advAsndetails.size() == 0) {
             mRecyclerView.setVisibility(View.GONE);
             tv_hint.setVisibility(View.VISIBLE);
-            tv_hint.setText("暂无箱号数据");
+            tv_hint.setText(getString(R.string.NoBoxDataAvailable));
         } else {
             adapter.addData(advAsndetails);
         }
@@ -66,9 +66,9 @@ public class CaseJoinAndPackagingActivity extends BaseActivity {
     }
 
     private Boolean isCaseJoin() {
-        if ("箱号查看".equals(getToolBarTitle())) {
+        if (getString(R.string.ViewContainer).equals(getToolBarTitle())) {
             return true;
-        } else if ("打包查看".equals(getToolBarTitle())) {
+        } else if (getString(R.string.PackageView).equals(getToolBarTitle())) {
             return false;
         } else {
             return null;

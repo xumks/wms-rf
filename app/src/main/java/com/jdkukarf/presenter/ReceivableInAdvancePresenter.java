@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
 import com.jdkukarf.model.util.okgohttp.HttpRequest;
@@ -88,7 +89,7 @@ public class ReceivableInAdvancePresenter extends BasePresenter {
     public void getRfReceiveDeliveryNoteGetLogisticNo() {
 
         if (TextUtils.isEmpty(iReceivableInAdvanceView.getDeliveryNo())) {
-            iReceivableInAdvanceView.showMsg("送货单不能为空");
+            iReceivableInAdvanceView.showMsg(R.string.DeliveryNoteNotEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -101,7 +102,7 @@ public class ReceivableInAdvancePresenter extends BasePresenter {
                     protected void onSucceesBaseBean(String body) {
                         iReceivableInAdvanceView.setAsnNo(
                                 JSON.parseObject(body).getString("asnNo"));
-                        iReceivableInAdvanceView.showMsg("获取成功!");
+                        iReceivableInAdvanceView.showMsg(R.string.FetchSuccess);
                     }
 
                     @Override
