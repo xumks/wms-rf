@@ -4,11 +4,13 @@ android {
     compileSdkVersion 29
     useLibrary 'org.apache.http.legacy'
     defaultConfig {
+//        applicationId "com.jdkukarf.usa"
         applicationId "com.jdkukarf"
         minSdkVersion 16
         targetSdkVersion 28
-        versionCode 410
-        versionName "1.04.10T_${versionTime()}"
+        versionCode 326
+//        versionName "USA1.03.26T_${versionTime()}"
+        versionName "1.03.26T_${versionTime()}"
 
         // Enabling multidex support.
         multiDexEnabled true

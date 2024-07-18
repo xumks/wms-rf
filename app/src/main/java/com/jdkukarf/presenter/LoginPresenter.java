@@ -1,6 +1,5 @@
 package com.jdkukarf.presenter;
 
-import android.app.Activity;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSONObject;
@@ -33,6 +32,10 @@ public class LoginPresenter extends BasePresenter {
      */
     public void onLogin() {
 
+
+//        checkVersion();
+
+
         if (TextUtils.isEmpty(iLoginView.getPhone())) {
             iLoginView.showMsg(R.string.EnterUsername);
             return;
@@ -49,9 +52,6 @@ public class LoginPresenter extends BasePresenter {
         params.put("password", iLoginView.getPassWord());
         params.put("language", Constants.getSystemLanguage());
 
-        if(!TextUtils.isEmpty(ApiServer.AutoUpdateUrl)&&!TextUtils.isEmpty(ApiServer.AutoUpdateVer)) {
-            iLoginView.checkVersion();
-        }
         HttpRequest.postStringLogin(ApiServer.login, params)
                 .subscribe(new BaseObserver<String>(iLoginView) {
 
@@ -103,11 +103,21 @@ public class LoginPresenter extends BasePresenter {
      * 检测更新
      */
     public void checkVersion() {
+        ApiServer.HostUrl="";
+        if(TextUtils.isEmpty(ApiServer.AutoUpdateUrl)||TextUtils.isEmpty(ApiServer.AutoUpdateVer)) {
+            ApiServer.AutoUpdateUrl=Constants.AUTO_UPDATE_URL_WMS;
+            ApiServer.AutoUpdateVer=Constants.AUTO_UPDATE_VER_WMS;
+        }
         HttpRequest.getString(ApiServer.AutoUpdateVer)
                 .subscribe(new NormalObserver<String>(iLoginView) {
                     @Override
                     protected void onSuccees(String result) {
-                        iLoginView.apkDownload(result);
+                        boolean isAutoUpdate = iLoginView.checkAutoUpdate(result);
+                        if(isAutoUpdate){
+                            iLoginView.apkDownload(result);
+                            return;
+                        }
+                        onLogin();
                     }
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {

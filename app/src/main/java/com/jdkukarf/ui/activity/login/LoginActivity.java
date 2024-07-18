@@ -52,7 +52,6 @@ import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
-import cn.pedant.SweetAlert.BuildConfig;
 import cn.pedant.SweetAlert.SweetAlertDialog;
 import io.reactivex.functions.Consumer;
 
@@ -140,7 +139,8 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 .subscribe(new Consumer<Object>() {
                     @Override
                     public void accept(Object o) throws Exception {
-                        loginPresenter.onLogin();
+                        loginPresenter.checkVersion();
+//                        loginPresenter.onLogin();
                     }
                 });
 
@@ -280,9 +280,9 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
         });
     }
 
-    public void checkVersion() {
-        loginPresenter.checkVersion();
-    }
+//    public void checkVersion() {
+//        loginPresenter.checkVersion();
+//    }
 
     public void apkDownload(String data) {
         int loc_Code = Utils.getVersionCode(this);
@@ -339,7 +339,7 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
             Log.e("Version 当前", loc_Code + "-- 线上" + online_code);
             if (loc_Code >= online_code && Objects.equals(applicationId, online_applicationId)) {
 //                Toasty.success(context, "已是最新版本").show();
-                return;
+                return ;
             } else {
                 String finalMust = must;
                 new SweetAlertDialog(this, SweetAlertDialog.NORMAL_TYPE)
@@ -467,6 +467,63 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 // permission denied, boo! Disable the
                 // functionality that depends on this permission.
             }
+        }
+    }
+
+    @Override
+    public boolean checkAutoUpdate(String data) {
+        int loc_Code = Utils.getVersionCode(this);
+        String applicationId = Utils.getApplicationId(this);
+
+        Log.e("getVersionCode", Utils.getVersionCode(this) + "");
+        Log.e("getApplicationId", Utils.getApplicationId(this) + "");
+        try {
+            org.json.JSONObject json = new org.json.JSONObject(data);
+            //线上版本
+            String online_ver = json.get("version").toString();
+            String online_applicationId = json.get("application_id").toString();
+
+            String startDataTimeStr = "";
+            try {
+                startDataTimeStr = json.get("start_dateTime").toString();
+            } catch (JSONException e) {
+                Log.e("更新启动时间", "格式不正确或未配置");
+                startDataTimeStr = "2022-10-15 23:59:59";
+            }
+
+            // 服务器指定更新时间>当前时间，则不更新,配置的格式不正确，则立马生效
+            Date startDataTime;
+            try {
+                startDataTime = Utils.stringToDate(startDataTimeStr, "yyyy-MM-dd HH:mm:ss");
+            } catch (ParseException e) {
+                e.printStackTrace();
+                startDataTime = new Date();
+            }
+
+            Date nowDateTime = new Date();
+            boolean after = startDataTime.after(nowDateTime);
+            if (after) {
+                return false;
+            }
+
+            String[] splitVersion_online = new String[0];
+            if (online_ver.contains("-")) {
+                splitVersion_online = online_ver.split("-");
+            }
+            if (splitVersion_online.length < 2) {
+                Toast.makeText(this, getString(R.string.VersionErrorContactITDepartment), Toast.LENGTH_SHORT).show();
+                return false;
+            }
+            int online_code = Integer.parseInt(splitVersion_online[1]);
+
+            Log.e("Version 当前", loc_Code + "-- 线上" + online_code);
+            if (loc_Code >= online_code && Objects.equals(applicationId, online_applicationId)) {
+//                Toasty.success(context, "已是最新版本").show();
+                return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 
