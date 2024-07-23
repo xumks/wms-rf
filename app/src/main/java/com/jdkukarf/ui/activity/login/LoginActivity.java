@@ -286,15 +286,16 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
 
     public void apkDownload(String data) {
         int loc_Code = Utils.getVersionCode(this);
-        String applicationId = Utils.getApplicationId(this);
+        String versionName = Utils.getVersionName(this);
+        String projectCode = getFirstPartBeforeDash(versionName);
 
         Log.e("getVersionCode", Utils.getVersionCode(this) + "");
-        Log.e("getApplicationId", Utils.getApplicationId(this) + "");
+        Log.e("getVersionName", Utils.getVersionName(this) + "");
         try {
             org.json.JSONObject json = new org.json.JSONObject(data);
             //线上版本
             String online_ver = json.get("version").toString();
-            String online_applicationId = json.get("application_id").toString();
+            String online_project_code = json.get("project_code").toString();
             String must = "0";
             try {
                 must = json.get("must").toString();
@@ -337,7 +338,7 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
             int online_code = Integer.parseInt(splitVersion_online[1]);
 
             Log.e("Version 当前", loc_Code + "-- 线上" + online_code);
-            if (loc_Code >= online_code && Objects.equals(applicationId, online_applicationId)) {
+            if (loc_Code >= online_code && Objects.equals(projectCode, online_project_code)) {
 //                Toasty.success(context, "已是最新版本").show();
                 return ;
             } else {
@@ -473,15 +474,15 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
     @Override
     public boolean checkAutoUpdate(String data) {
         int loc_Code = Utils.getVersionCode(this);
-        String applicationId = Utils.getApplicationId(this);
-
+        String versionName = Utils.getVersionName(this);
+        String projectCode = getFirstPartBeforeDash(versionName);
         Log.e("getVersionCode", Utils.getVersionCode(this) + "");
-        Log.e("getApplicationId", Utils.getApplicationId(this) + "");
+        Log.e("getVersionName", Utils.getVersionName(this) + "");
         try {
             org.json.JSONObject json = new org.json.JSONObject(data);
             //线上版本
             String online_ver = json.get("version").toString();
-            String online_applicationId = json.get("application_id").toString();
+            String online_project_code = json.get("project_code").toString();
 
             String startDataTimeStr = "";
             try {
@@ -517,7 +518,7 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
             int online_code = Integer.parseInt(splitVersion_online[1]);
 
             Log.e("Version 当前", loc_Code + "-- 线上" + online_code);
-            if (loc_Code >= online_code && Objects.equals(applicationId, online_applicationId)) {
+            if (loc_Code >= online_code && Objects.equals(projectCode, online_project_code)) {
 //                Toasty.success(context, "已是最新版本").show();
                 return false;
             }
@@ -526,5 +527,13 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
             return false;
         }
     }
+    private String getFirstPartBeforeDash(String str) {
+        int index = str.indexOf('_');
 
+        if (index != -1) {
+            return str.substring(0, index);
+        } else {
+            return "";
+        }
+    }
 }

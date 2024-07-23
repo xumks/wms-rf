@@ -127,7 +127,7 @@ public class Constants {
     public static final String AUTO_UPDATE_URL_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/WMSJDC.apk";
     public static final String AUTO_UPDATE_VER_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/ver.properties";
     //越南
-    public static final String AUTO_UPDATE_URL_YN_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/yn_wms/WMSJDC.apk";
+    public static final String AUTO_UPDATE_URL_YN_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/yn-wms/WMSJDC.apk";
     public static final String AUTO_UPDATE_VER_YN_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/yn-wms/ver.properties";
     //墨西哥
     public static final String AUTO_UPDATE_URL_MXG_WMS = "https://kuka-jdc-update.oss-cn-hangzhou.aliyuncs.com/mxg-wms/WMSJDC.apk";

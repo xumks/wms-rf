@@ -9,8 +9,11 @@ android {
         minSdkVersion 16
         targetSdkVersion 28
         versionCode 326
-//        versionName "USA1.03.26T_${versionTime()}"
-        versionName "1.03.26T_${versionTime()}"
+//        versionName "ZH.03.26T_${versionTime()}"
+//        versionName "YN.03.26T_${versionTime()}"
+//        versionName "USA_1.03.26T_${versionTime()}"
+//        versionName "MXG.03.26T_${versionTime()}"
+        versionName "MXG_1.03.26T_${versionTime()}"
 
         // Enabling multidex support.
         multiDexEnabled true
