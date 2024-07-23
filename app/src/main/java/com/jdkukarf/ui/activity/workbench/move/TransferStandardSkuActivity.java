@@ -1,9 +1,13 @@
 package com.jdkukarf.ui.activity.workbench.move;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -25,9 +29,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import butterknife.BindView;
+import butterknife.ButterKnife;
 
 /**
  * Author: Jimmy Zhou
@@ -49,9 +55,6 @@ public class TransferStandardSkuActivity extends BaseActivity {
     private GridLayoutManager layoutManager;
     private List<Object> productList = new ArrayList<>();
     private String selectSpinner;
-    String[] arr = {getString(R.string.ProductCode2), getString(R.string.ProductName2), getString(R.string.BatchNumber3), getString(R.string.Location2), getString(R.string.AvailableQuantity)};
-    String[] arr1 = {getString(R.string.ProductCode2), getString(R.string.ProductName2)};
-
     @Override
     protected int initContentView() {
         return R.layout.activity_transfer_standard_sku;
@@ -59,6 +62,9 @@ public class TransferStandardSkuActivity extends BaseActivity {
 
     @Override
     protected void initView() {
+        String[] arr = {getString(R.string.ProductCode2), getString(R.string.ProductName2), getString(R.string.BatchNumber3), getString(R.string.Location2), getString(R.string.AvailableQuantity)};
+        String[] arr1 = {getString(R.string.ProductCode2), getString(R.string.ProductName2)};
+
         setToolBarTitle(getString(R.string.SelectProduct));
 
         if (isBatch()) {
@@ -115,6 +121,7 @@ public class TransferStandardSkuActivity extends BaseActivity {
         skuSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
+                String[] arr = {getString(R.string.ProductCode2), getString(R.string.ProductName2), getString(R.string.BatchNumber3), getString(R.string.Location2), getString(R.string.AvailableQuantity)};
                 selectSpinner = skuSpinner.getSelectedItem().toString();
                 selectSpinner = arr[pos];
             }
