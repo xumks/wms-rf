@@ -52,7 +52,6 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     CleanEditText etAppointNo;
 
     ArrayList<CustomTabEntity> tabs = new ArrayList<>();
-    String[] titles = new String[]{getString(R.string.SearchByPallet), getString(R.string.SearchByOrder), getString(R.string.SearchByLocation)};
 
     private StockSearchPresenter stockSearchPresenter;
 
@@ -64,6 +63,8 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     @Override
     protected void initView() {
         setToolBarTitle(getResources().getString(R.string.stock_search));
+        String[] titles = new String[]{getString(R.string.SearchByPallet), getString(R.string.SearchByOrder), getString(R.string.SearchByLocation)};
+
         segmentTabLayout.setTabData(titles);
         selectTab(segmentTabLayout.getCurrentTab());
     }

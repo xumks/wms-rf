@@ -47,7 +47,6 @@ public class TransferStandardLotNumActivity extends BaseActivity {
     private List<Object> productList = new ArrayList<>();
     private List<Object> showList = new ArrayList<>();
     private String selectSpinner;
-    String[] arr = {getString(R.string.BatchNumber3), getString(R.string.hint_scan_qty)};
 
     @Override
     protected int initContentView() {
@@ -57,6 +56,7 @@ public class TransferStandardLotNumActivity extends BaseActivity {
     @Override
     protected void initView() {
         setToolBarTitle(getString(R.string.SelectBatchNumber));
+        String[] arr = {getString(R.string.BatchNumber3), getString(R.string.hint_scan_qty)};
 
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, R.layout.spinner_text, arr);
         skuSpinner.setAdapter(adapter);
@@ -95,6 +95,8 @@ public class TransferStandardLotNumActivity extends BaseActivity {
         skuSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
+                String[] arr = {getString(R.string.BatchNumber3), getString(R.string.hint_scan_qty)};
+
                 selectSpinner = skuSpinner.getSelectedItem().toString().trim();
                 selectSpinner = arr[pos];
             }
