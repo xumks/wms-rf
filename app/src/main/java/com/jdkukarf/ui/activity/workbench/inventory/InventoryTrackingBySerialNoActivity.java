@@ -58,7 +58,7 @@ public class InventoryTrackingBySerialNoActivity extends BaseActivity implements
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号跟踪");
+        setToolBarTitle(getString(R.string.SerialNumberTracking));
     }
 
     @Override
@@ -73,7 +73,7 @@ public class InventoryTrackingBySerialNoActivity extends BaseActivity implements
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(serialNo.getText().toString().trim())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
                     serialNo.postDelayed(new Runnable() {
@@ -97,7 +97,7 @@ public class InventoryTrackingBySerialNoActivity extends BaseActivity implements
                 if (isQuerySuccess) {
                     inventoryTrackingBySerialNoPresenter.confirmTracking();
                 } else {
-                    showMsg("未查到出库单号数据");
+                    showMsg(R.string.NoOutboundData);
                 }
                 break;
         }

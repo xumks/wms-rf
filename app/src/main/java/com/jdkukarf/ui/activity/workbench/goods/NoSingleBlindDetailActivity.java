@@ -119,7 +119,7 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
 
     @Override
     protected void initView() {
-        setToolBarTitle("无单盲收");
+        setToolBarTitle(getString(R.string.NoSingleBlindActivity));
         adapter = new Adapter_ReceiveGood_Add(this);
         mRecyclerView.setAdapter(adapter);
         GridLayoutManager layoutManager = new GridLayoutManager(this, 1);
@@ -133,10 +133,10 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
         asnHeardResponse = (AsnHeardResponseEntity) getIntent().getSerializableExtra("item");
         tv_receiptNo.setText(asnHeardResponse.getAsnNo());
         if (!TextUtils.isEmpty(getIntent().getStringExtra("shipperName"))) {
-            tv_shipper_hint.setText("货主名称：");
+            tv_shipper_hint.setText(getString(R.string.shipperName));
             tv_shipper.setText(getIntent().getStringExtra("shipperName"));
         } else {
-            tv_shipper_hint.setText("货主编码：");
+            tv_shipper_hint.setText(getString(R.string.shipperCode));
             tv_shipper.setText(asnHeardResponse.getOwnerCode());
         }
     }
@@ -185,7 +185,7 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
                     public void accept(CharSequence charSequence) throws Exception {
                         if (TextUtils.isEmpty(tv_unit.getText().toString().trim()) && !TextUtils.isEmpty(getQtyAsnEa())) {
                             ed_goodsQuantity.setText("");
-                            showMsg("请扫描或选择商品编码！");
+                            showMsg(R.string.ScanOrSelectProductCode);
                             return;
                         }
                         if (!TextUtils.isEmpty(getQtyAsnEa())) {
@@ -198,7 +198,7 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
                                             ed_goodsWeight.setText("" + accept.multiply(containerValue)
                                                     .multiply(new BigDecimal(getSkuWeight())));
                                         } else {
-                                            showMsg("请输入商品重量！");
+                                            showMsg(R.string.PleaseEnterProductWeight);
                                         }
                                         break;
                                     default:
@@ -238,12 +238,12 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
                     @Override
                     public void accept(Object o) throws Exception {
                         if (skuResponse == null) {
-                            showMsg("请先选择商品！");
+                            showMsg(R.string.SelectProductFirst);
                             return;
                         }
                         if ("Y".equals(skuResponse.getIsSerial())) {
                             if (adapter.getData() == null || adapter.getData().size() == 0) {
-                                showMsg("请扫描或输入商品序列号！");
+                                showMsg(R.string.ScanOrEnterProductSerialNumber);
                                 return;
                             }
                         }
@@ -264,16 +264,16 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
     void onClick(View v) {
         if (v.getId() == R.id.btn_commodityCode) {//商品编码选择
             resultCode = Constants.COMMODITY_CODE;
-            selectTitle = "选择商品编码";
+            selectTitle = getString(R.string.SelectProductCode);
         } else if (v.getId() == R.id.btn_location) {//库位选择
             resultCode = Constants.LOCATION_CODE;
-            selectTitle = "选择库位";
+            selectTitle = getString(R.string.SelectLocation);
         } else if (v.getId() == R.id.tv_unit) {
             if (packageConfigsList.size() == 0) {
-                showMsg("获取单位数据异常！");
+                showMsg(R.string.GetUnitDataException);
                 return;
             }
-            showListSelectDialog(packageConfigsList, "单位");
+            showListSelectDialog(packageConfigsList, getString(R.string.Unit));
             return;
         }
         Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, resultCode,
@@ -330,7 +330,7 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
 
     private void setAdapterData() {
         if (TextUtils.isEmpty(getSerialNo())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
         if (cb_serialRemove.isChecked()) {
@@ -343,12 +343,12 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
                     }
                 }
             }
-            showMsg("该序列号未添加到列表！");
+            showMsg(R.string.SerialNumberNotAddedToList);
         } else {
             for (Object item : adapter.getData()) {
                 if (item instanceof SerialDetailEntity) {
                     if (Utils.getSerialNum(getSerialNo()).equals(((SerialDetailEntity) item).getSerialNo())) {
-                        showMsg("该序列号已存在列表！");
+                        showMsg(R.string.SerialNumberExistsInList);
                         return;
                     }
                 }
@@ -385,7 +385,7 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
                 packageConfigsList.add(new ItemEntity(item.getPackageName(), item.getPackageCode(), item.getContainerValue()));
             }
         } else {
-            showMsg("请扫描或选择商品编码！");
+            showMsg(R.string.ScanOrSelectProductCode);
             return;
         }
 
@@ -543,7 +543,7 @@ public class NoSingleBlindDetailActivity extends BaseActivity implements INoSing
     @Override
     public void noSingleBlindSuccessfully() {
         Utils.start_Activity(this, NoSingleBlindActivity.class);
-        showMsg("无单盲收成功！");
+        showMsg(R.string.BlindReceiptSuccess);
     }
 
 }

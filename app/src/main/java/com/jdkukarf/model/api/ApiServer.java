@@ -8,6 +8,8 @@ package com.jdkukarf.model.api;
 public class ApiServer {
 
     public static String HostUrl = "";
+    public static String AutoUpdateUrl="";
+    public static String AutoUpdateVer="";
 
     /**
      * 登录接口

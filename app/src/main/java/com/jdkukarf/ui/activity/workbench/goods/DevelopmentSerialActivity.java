@@ -81,7 +81,7 @@ public class DevelopmentSerialActivity extends BaseActivity implements IDevelopm
 
     @Override
     protected void initView() {
-        setToolBarTitle("研发件序列号收货");
+        setToolBarTitle(getString(R.string.ReceiveRnDSerialNumber));
         comfireGrounding.setEnabled(false);
         adapter = new Adapter_ReceiveGood_Add(this);
         layoutManager = new LinearLayoutManager(this);
@@ -138,7 +138,7 @@ public class DevelopmentSerialActivity extends BaseActivity implements IDevelopm
         switch (v.getId()) {
             case R.id.btn_shipper://货主选择
                 Utils.start_ActivityForResult(this, NoSingleBlindSelectActivity.class, Constants.SHIPPER_CODE,
-                        new BasicNameValuePair("title", "选择货主"));
+                        new BasicNameValuePair("title", getString(R.string.SelectShipper)));
                 break;
             case R.id.add://商品确认
                 serialNo = goods.getText().toString().trim();
@@ -156,18 +156,18 @@ public class DevelopmentSerialActivity extends BaseActivity implements IDevelopm
     private void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getGoods())) {
-            showMsg("请先扫描或输入序列号二维码！");
+            showMsg(R.string.ScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getGoods()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
 
         if (serialMap.get(Utils.getSerialNum(getGoods())) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             playErrorSoundPool();
             return;
         }
@@ -184,7 +184,7 @@ public class DevelopmentSerialActivity extends BaseActivity implements IDevelopm
         QueryProductDevelopmentSerialDetailsEntity queryProductDevelopmentSerialDetailsEntity =
                 JSON.parseObject(queryOwnerSkuDetails, QueryProductDevelopmentSerialDetailsEntity.class);
         if (serialMap.get(queryProductDevelopmentSerialDetailsEntity.getSerialNo()) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             playErrorSoundPool();
             return;
         }

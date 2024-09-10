@@ -39,7 +39,7 @@ public class TransferAllocationActivity extends BaseActivity implements ITransfe
 
     @Override
     protected void initView() {
-        setToolBarTitle("调入分配");
+        setToolBarTitle(getString(R.string.InboundAllocation));
     }
 
     @Override

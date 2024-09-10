@@ -3,6 +3,7 @@ package com.jdkukarf.presenter;
 import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -31,18 +32,21 @@ public class LoginPresenter extends BasePresenter {
      */
     public void onLogin() {
 
+
+//        checkVersion();
+
+
         if (TextUtils.isEmpty(iLoginView.getPhone())) {
-            iLoginView.showMsg("请输入用户名！");
+            iLoginView.showMsg(R.string.EnterUsername);
             return;
         }
 
         if (TextUtils.isEmpty(iLoginView.getPassWord())) {
-            iLoginView.showMsg("请输入密码！");
+            iLoginView.showMsg(R.string.EnterPassword);
             return;
         }
 
         iLoginView.saveHostUrl();
-
         HttpParams params = new HttpParams();
         params.put("username", iLoginView.getPhone());
         params.put("password", iLoginView.getPassWord());
@@ -99,12 +103,21 @@ public class LoginPresenter extends BasePresenter {
      * 检测更新
      */
     public void checkVersion() {
-        ApiServer.HostUrl = "";
-        HttpRequest.getString(verurl)
+        ApiServer.HostUrl="";
+        if(TextUtils.isEmpty(ApiServer.AutoUpdateUrl)||TextUtils.isEmpty(ApiServer.AutoUpdateVer)) {
+            ApiServer.AutoUpdateUrl=Constants.AUTO_UPDATE_URL_WMS;
+            ApiServer.AutoUpdateVer=Constants.AUTO_UPDATE_VER_WMS;
+        }
+        HttpRequest.getString(ApiServer.AutoUpdateVer)
                 .subscribe(new NormalObserver<String>(iLoginView) {
                     @Override
                     protected void onSuccees(String result) {
-                        iLoginView.apkDownload(result);
+                        boolean isAutoUpdate = iLoginView.checkAutoUpdate(result);
+                        if(isAutoUpdate){
+                            iLoginView.apkDownload(result);
+                            return;
+                        }
+                        onLogin();
                     }
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {

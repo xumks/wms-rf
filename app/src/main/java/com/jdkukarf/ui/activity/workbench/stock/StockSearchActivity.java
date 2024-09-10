@@ -52,7 +52,6 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     CleanEditText etAppointNo;
 
     ArrayList<CustomTabEntity> tabs = new ArrayList<>();
-    String[] titles = new String[]{"按托查", "按单查", "按库位查"};
 
     private StockSearchPresenter stockSearchPresenter;
 
@@ -64,6 +63,8 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
     @Override
     protected void initView() {
         setToolBarTitle(getResources().getString(R.string.stock_search));
+        String[] titles = new String[]{getString(R.string.SearchByPallet), getString(R.string.SearchByOrder), getString(R.string.SearchByLocation)};
+
         segmentTabLayout.setTabData(titles);
         selectTab(segmentTabLayout.getCurrentTab());
     }
@@ -114,7 +115,7 @@ public class StockSearchActivity extends BaseActivity implements IStockSearchVie
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-                        showMsg("您扫描的识别托盘有误！");
+                        showMsg(R.string.ScanError);
                         return false;
                     }
                     stockSearchPresenter.query(true);

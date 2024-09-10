@@ -36,7 +36,7 @@ public class LoadingNoPrintActivity extends BaseActivity implements ILoadingNoPr
 
     @Override
     protected void initView() {
-        setToolBarTitle("面单打印");
+        setToolBarTitle(getString(R.string.PrintShippingLabel));
         requestFocus();
     }
 

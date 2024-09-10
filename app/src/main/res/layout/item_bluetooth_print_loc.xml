@@ -31,7 +31,7 @@
             android:layout_gravity="center"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="商品编码"
+            android:text="@string/ProductCode2"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17" />
 
@@ -67,7 +67,7 @@
             android:layout_gravity="center"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="序列号"
+            android:text="@string/SerialNumber2"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17" />
 
@@ -103,7 +103,7 @@
             android:layout_gravity="center"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="库区"
+            android:text="@string/StorageZone"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17" />
 
@@ -139,7 +139,7 @@
             android:layout_gravity="center"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="库位"
+            android:text="@string/Location2"
             android:textColor="@android:color/black"
             android:textSize="@dimen/textsize17" />
 
@@ -177,7 +177,7 @@
         android:layout_height="match_parent"
         android:layout_marginTop="5dp"
         android:background="@android:color/transparent"
-        android:text="用来撑起下面空白区域的"
+        android:text="@string/UsedToSupportBlankSpace"
         android:visibility="invisible"
         android:textColor="@android:color/black"
         android:textSize="@dimen/textsize17" />

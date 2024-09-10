@@ -56,7 +56,7 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
 
     @Override
     protected void initView() {
-        setToolBarTitle("扫描序列号上架");
+        setToolBarTitle(getString(R.string.ScanSerialNumberShelving));
 
         requestFocus();
 
@@ -83,7 +83,7 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
 
@@ -122,11 +122,11 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
             traceId = JSON.parseObject(data).getString("traceId");
         } catch (Exception e) {
             Log.d("序列号上架：", "addAdapterData: " + data + "解析错误");
-            showMsg("解析数据报错，请重试！");
+            showMsg(R.string.ParsingDataErrorPleaseRetry);
             return;
         }
         if (TextUtils.isEmpty(traceId)) {
-            showMsg("未获取到跟踪号");
+            showMsg(R.string.FailedToRetrieveTrackingNumber);
             return;
         }
 
@@ -134,7 +134,7 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
             if (item instanceof String) {
                 String traceIdSaved = ((String) item);
                 if (traceId.equals(traceIdSaved)) {
-                    showMsg("该跟踪号已存在列表！");
+                    showMsg(R.string.TrackingNumberAlreadyExistsInList);
                     playErrorSoundPool();
                     return;
                 }
@@ -188,7 +188,7 @@ public class ShelvesBySerialNoActivity extends BaseActivity implements IShelvesB
     public void showAddConfirmDialog() {
         Utils utils = new Utils();
         utils.setDialogListener(this);
-        utils.showAlertDialog(this, "提示", "是否上架到【非推荐库位】?", "是", "否", R.id.btn_confirm);
+        utils.showAlertDialog(this, getString(R.string.Prompt), getString(R.string.ShelveToNonRecommendedLocation), getString(R.string.Is), getString(R.string.No), R.id.btn_confirm);
     }
 
     @Override

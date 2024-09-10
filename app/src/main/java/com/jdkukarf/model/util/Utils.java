@@ -690,6 +690,24 @@ public class Utils {
         }
     }
 
+    /**
+     * 获取应用名称
+     *
+     * Hyl
+     * @param context
+     * @return
+     */
+    public static String getApplicationId(Context context) {
+        try {
+            PackageManager manager = context.getPackageManager();
+            PackageInfo info = manager.getPackageInfo(context.getPackageName(), 0);
+            return info.packageName;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "";
+        }
+    }
+
     public static void showAlertDialog(Context context, String title, String message, String comfire, String cancle, final int id) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle(title);

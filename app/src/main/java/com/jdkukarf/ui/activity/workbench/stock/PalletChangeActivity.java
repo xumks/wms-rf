@@ -45,7 +45,7 @@ public class PalletChangeActivity extends BaseActivity implements IPalletChangeV
 
     @Override
     protected void initView() {
-        setToolBarTitle("组盘变更");
+        setToolBarTitle(getString(R.string.TrayConfigurationChange));
         setButtons(false);
     }
 

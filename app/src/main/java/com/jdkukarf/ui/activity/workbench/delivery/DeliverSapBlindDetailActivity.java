@@ -71,7 +71,7 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
 
     @Override
     protected void initView() {
-        setToolBarTitle("盲发详情");
+        setToolBarTitle(getString(R.string.BlindShipDetail));
         adapter = new Adapter_ReceiveGood_Add(this);
         mRecyclerView.setAdapter(adapter);
         GridLayoutManager layoutManager = new GridLayoutManager(this, 1);
@@ -116,7 +116,7 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
 //                    adapter.remove(position);
 //                    tv_serialNumber.setText("" + adapter.getData().size());
                 } catch (Exception e) {
-                    showMsg("删除数据异常！");
+                    showMsg(R.string.DataDeletionException);
                 }
             }
         });
@@ -126,9 +126,9 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
                     @Override
                     public void accept(Object o) throws Exception {
                         new SweetAlertDialog(DeliverSapBlindDetailActivity.this, SweetAlertDialog.WARNING_TYPE)
-                                .setTitleText("是否确认发货？")
-                                .setCancelText("取消")
-                                .setConfirmText("确定")
+                                .setTitleText(getString(R.string.ConfirmDelivery))
+                                .setCancelText(getString(R.string.cancel))
+                                .setConfirmText(getString(R.string.confirm))
                                 .showCancelButton(true)
                                 .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                                     @Override
@@ -151,7 +151,7 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
             }
         }, 200);
         if (TextUtils.isEmpty(getSerialNunber())) {
-            showMsg("请扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
@@ -159,13 +159,13 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
             if (serialMap.get(Utils.getSerialNum(getSerialNunber()))!=null) {
                 deliverBlindDetail.RfScanCancelBlindShips(Utils.getSerialNum(getSerialNunber()),"");
             }else{
-                showMsg("该序列号未添加到列表！");
+                showMsg(R.string.SerialNumberNotAddedToList);
                 playErrorSoundPool();
                 return;
             }
         } else {
             if (serialMap.get(Utils.getSerialNum(getSerialNunber())) != null) {
-                showMsg("该序列号已存在列表！");
+                showMsg(R.string.SerialNumberExistsInList);
                 playErrorSoundPool();
                 return;
             }
@@ -193,9 +193,9 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
 
     private void showDialog() {
         new SweetAlertDialog(this, SweetAlertDialog.WARNING_TYPE)
-                .setTitleText("是否退出盲发？")
-                .setCancelText("取消")
-                .setConfirmText("确定")
+                .setTitleText(getString(R.string.ConfirmExitBlindShip))
+                .setCancelText(getString(R.string.cancel))
+                .setConfirmText(getString(R.string.confirm))
                 .showCancelButton(true)
                 .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                     @Override
@@ -253,7 +253,7 @@ public class DeliverSapBlindDetailActivity extends BaseActivity implements IDeli
                 }
             }
         }
-        showMsg("该序列号未添加到列表！");
+        showMsg(R.string.SerialNumberNotAddedToList);
         playErrorSoundPool();
     }
 

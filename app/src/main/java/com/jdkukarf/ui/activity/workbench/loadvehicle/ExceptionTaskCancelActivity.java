@@ -57,7 +57,7 @@ public class ExceptionTaskCancelActivity extends BaseActivity implements IExcept
 
     @Override
     protected void initView() {
-        setToolBarTitle("AGV异常任务取消");
+        setToolBarTitle(getString(R.string.AGVAbnormalTaskCancel));
     }
 
     @Override

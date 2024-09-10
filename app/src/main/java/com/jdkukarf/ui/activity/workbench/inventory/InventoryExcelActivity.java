@@ -78,7 +78,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
     @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR2)
     @Override
     protected void initView() {
-        setToolBarTitle("跟单");
+        setToolBarTitle(getString(R.string.TrackOrder));
         tv_scan_num.setText(String.format(getString(R.string.already_can_num), String.valueOf(printNum)));
         Utils utils = new Utils();
         utils.setDialogListener(this);
@@ -109,7 +109,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (TextUtils.isEmpty(getLocation())) {
                     requestFocusLocation();
-                    showMsg("请扫描或输入库位条码！");
+                    showMsg(R.string.ScanOrInputLocationBarcode);
                     playErrorSoundPool();
                 } else {
                     requestFocusGoods();
@@ -127,13 +127,13 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
                 Log.d("跟单", "扫描初始化时间：" + Constants.currentTime);
 
                 if (TextUtils.isEmpty(getLocation())) {
-                    showMsg("请扫描或输入库位条码！");
+                    showMsg(R.string.ScanOrInputLocationBarcode);
                     playErrorSoundPool();
                 } else if (TextUtils.isEmpty(getGoods())) {
-                    showMsg("请扫描或输入商品条码！");
+                    showMsg(getString(R.string.ScanOrEnterBarcode2));
                     playErrorSoundPool();
                 } else if (map.get(getLocation() + ";" + getGoods()) != null) {
-                    showMsg("该条码在" + getLocation() + "库位已扫描，不能重复扫描！");
+                    showMsg(getString(R.string.BarcodeInLocation_) + getLocation() + getString(R.string.LocationAlreadyScanned));
                     playErrorSoundPool();
                 } else {
                     getInventoryExcelEntity(date);
@@ -160,7 +160,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
             public void onClick(View v) {
                 Utils utils = new Utils();
                 utils.setDialogListener(InventoryExcelActivity.this);
-                utils.showAlertDialog(InventoryExcelActivity.this, "提示", "是否确定退出？", "是", "否", R.id.btn_confirmSerial);
+                utils.showAlertDialog(InventoryExcelActivity.this, getString(R.string.Prompt), getString(R.string.ConfirmExit), getString(R.string.Is), getString(R.string.No), R.id.btn_confirmSerial);
             }
         });
     }
@@ -240,8 +240,8 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
                 Log.i("onPermissionsResult:", "用户拒绝了权限申请");
                 AlertDialog.Builder builder = new AlertDialog.Builder(InventoryExcelActivity.this);
                 builder.setTitle("permission")
-                        .setMessage("点击允许才可以使用我们的app哦")
-                        .setPositiveButton("去允许", new DialogInterface.OnClickListener() {
+                        .setMessage(getString(R.string.ClickAllowToUseOurApp))
+                        .setPositiveButton(getString(R.string.GoToAllow), new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int id) {
                                 if (alertDialog != null && alertDialog.isShowing()) {
@@ -281,7 +281,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         if (data == null) {
             return;
         } else if (map.get(data.getLocation() + ";" + getGoods()) != null) {
-            showMsg("该条码在" + getLocation() + "库位已扫描，不能重复扫描！");
+            showMsg(getString(R.string.BarcodeInLocation_) + getLocation() + getString(R.string.LocationAlreadyScanned));
             playErrorSoundPool();
             return;
         }
@@ -289,7 +289,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         demoBeanList.add(data);
 
 
-        String[] title = {"条码", "库位", "时间"};
+        String[] title = {getString(R.string.Barcode), getString(R.string.Location2), getString(R.string.Time)};
 
         ExcelUtils.saveExcel(InventoryExcelActivity.this, filePath, sheetName, title, demoBeanList);
 
@@ -300,7 +300,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
                 tv_scan_num.setText(String.format(getString(R.string.already_can_num), String.valueOf(printNum)));
                 map.put(getLocation() + ";" + getGoods(), getLocation());
                 if (map.size() > 0) {
-                    showMsg("扫描成功！");
+                    showMsg(R.string.ScanSuccess);
                 }
             }
         });
@@ -310,7 +310,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         if (data == null) {
             return;
         } else if (map.get(data.getLocation() + ";" + getGoods()) != null) {
-            showMsg("该条码在" + getLocation() + "库位已扫描，不能重复扫描！");
+            showMsg(getString(R.string.BarcodeInLocation_) + getLocation() + getString(R.string.LocationAlreadyScanned));
             playErrorSoundPool();
             return;
         }
@@ -330,7 +330,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         if (data == null) {
             return;
         } else if (map.get(data.getLocation() + ";" + getGoods()) != null) {
-            showMsg("该条码在" + getLocation() + "库位已扫描，不能重复扫描！");
+            showMsg(getString(R.string.BarcodeInLocation_)  + getLocation() + getString(R.string.LocationAlreadyScanned));
             playErrorSoundPool();
             return;
         }
@@ -338,7 +338,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         String excelFileName = "/checkgoods.xlsx";
         filePath = filePath + excelFileName;
         String sheetName = "demoSheetName";
-        String[] title = {"条码", "库位", "时间"};
+        String[] title = {getString(R.string.Barcode), getString(R.string.Location2), getString(R.string.Time)};
 
         List<InventoryExcelEntity> demoBeanList = new ArrayList<>();
         demoBeanList.add(data);
@@ -365,7 +365,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         String excelFileName = "/checkgoods.xlsx";
         filePath = filePath + excelFileName;
         String sheetName = "demoSheetName";
-        String[] title = {"条码", "库位", "时间", "新条码"};
+        String[] title = {getString(R.string.Barcode), getString(R.string.Location2), getString(R.string.Time)};
 
         Constants.currentTime = new Date().getTime();
         Log.d("跟单", "存储excel开始时间：" + Constants.currentTime);
@@ -468,7 +468,7 @@ public class InventoryExcelActivity extends BaseActivity implements AlertDialogL
         if ((keyCode == KeyEvent.KEYCODE_BACK)) {
             Utils utils = new Utils();
             utils.setDialogListener(this);
-            utils.showAlertDialog(this, "提示", "是否确定退出？", "是", "否", R.id.btn_confirmSerial);
+            utils.showAlertDialog(this, getString(R.string.Prompt), getString(R.string.ConfirmExit), getString(R.string.Is), getString(R.string.No), R.id.btn_confirmSerial);
             return false;
         }
         return super.onKeyDown(keyCode, event);

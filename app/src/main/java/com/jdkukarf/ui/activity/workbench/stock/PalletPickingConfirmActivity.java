@@ -125,7 +125,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
 
         JSONObject jsonObject = JSON.parseObject(Constants.BIGDATA);
         if (jsonObject == null) {
-            showMsg("获取数据异常");
+            showMsg(R.string.GetDataException);
             finish();
             return;
         }
@@ -177,7 +177,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
                         || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(palletCode.getText().toString().trim())) {
-                        showMsg("请扫描托盘码！");
+                        showMsg(R.string.ScanPalletCodeFirst);
                         return true;
                     } else {
                         palletPickingConfirmPresenter.checkTrayCode();
@@ -193,7 +193,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
                 if ((i == EditorInfo.IME_ACTION_UNSPECIFIED && (keyEvent != null && keyEvent.getKeyCode() == KeyEvent.KEYCODE_ENTER && keyEvent.getAction() == KeyEvent.ACTION_UP))
                         || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(palletCode.getText().toString().trim())) {
-                        showMsg("请扫描托盘码！");
+                        showMsg(R.string.ScanPalletCodeFirst);
                         return true;
                     }
                     time = new Date().getTime();
@@ -211,7 +211,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         switch (v.getId()) {
             case R.id.query://查看（只能看，不能点，所以onActivityResult代码无效）
                 if (serialDetailList == null) {
-                    showMsg("序列号列表为空！");
+                    showMsg(R.string.SerialNumberListIsEmpty);
                     return;
                 }
                 Constants.BIGDATA = JSON.toJSONString(serialDetailList);
@@ -366,7 +366,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
             }
         } catch (Exception e) {
             Log.d(TAG, "操作拣货成功后(RF逻辑失败)：" + getTime());
-            showMsg("数据异常！");
+            showMsg(R.string.DataException);
         }
     }
 
@@ -385,7 +385,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         String currentSerialNumber = getSerialNumber();
 
         if (seriallMap.get(currentSerialNumber) != null) {
-            showMsg("该序列号已扫描过了！");
+            showMsg(R.string.SerialNumberScanned);
             serialNumber.setEnabled(true);
             playErrorSoundPool();
             return;
@@ -423,7 +423,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         }
 
         //商品不存在列表
-        showMsg("该商品不存在拣货集合中！");
+        showMsg(R.string.ProductDoesNotExistInPickingCollection);
         if (serialDetailList.size() != 0) {
             palletPickingConfirmPresenter.getRfSavePickLog(serialDetailList.get(0).getSoNo(), skuCode);
         } else {
@@ -447,7 +447,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         String currentSerialNumber = getSerialNumber();
 
         if (seriallMap.get(currentSerialNumber) != null) {
-            showMsg("该序列号已扫描过了！");
+            showMsg(R.string.SerialNumberScanned);
             serialNumber.setEnabled(true);
             playErrorSoundPool();
             return;
@@ -496,7 +496,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         }
 
         //商品不存在列表
-        showMsg("该商品不存在拣货集合中！");
+        showMsg(R.string.ProductDoesNotExistInPickingCollection);
         if (serialDetailList.size() != 0) {
             palletPickingConfirmPresenter.getRfSavePickLog(serialDetailList.get(0).getSoNo(), skuCode);
         } else {
@@ -515,7 +515,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         i.putExtras(bundle);
         sendBroadcast(i);
         Utils.start_Activity(this, PalletPickingActivity.class);
-        showMsg("码盘拣货成功！");
+        showMsg(R.string.PalletPickingSuccess);
     }
 
     @Override
@@ -588,7 +588,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         TextView tv_type = bluetoothPrintView.findViewById(R.id.tv_type);//型号
         TextView tv_specs = bluetoothPrintView.findViewById(R.id.tv_specs);//规格(父件/子件)
 
-        tv_containerNumber.setText(Html.fromHtml("<strong><font>顾家家居</font></strong>"));
+        tv_containerNumber.setText(Html.fromHtml("<strong><font>"+getString(R.string.GuJiaJiaJu)+"</font></strong>"));
         tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
         tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
         tv_customer_name.setText(rfPrintLabelScanSerialNumberEntity.getCustomerName());
@@ -626,7 +626,7 @@ public class PalletPickingConfirmActivity extends BaseActivity implements IPalle
         TextView tv_specs = bluetoothPrintView.findViewById(R.id.tv_specs);//规格(父件/子件)
         TextView tv_outdate = bluetoothPrintView.findViewById(R.id.tv_outdate);//出库日期
 
-        tv_containerNumber.setText(Html.fromHtml("<strong><font>顾家家居</font></strong>"));
+        tv_containerNumber.setText(Html.fromHtml("<strong><font>"+getString(R.string.GuJiaJiaJu)+"</font></strong>"));
         tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
         tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
         tv_logistics_companies.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getLicensePlateNumber() + "</font></strong>"));

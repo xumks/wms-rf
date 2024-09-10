@@ -93,13 +93,13 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
         }
 
         if ("MISAP".equals(getOrderType())) {
-            setToolBarTitle("SAP完工入库");
+            setToolBarTitle(getString(R.string.blindSapCollection));
         } else if ("MIPI".equals(getOrderType())) {
-            setToolBarTitle("外协完工入库");
+            setToolBarTitle(getString(R.string.OutsourcingCompletionWarehousing));
         } else if ("MIPI_NM_RJ".equals(getOrderType())) {
-            setToolBarTitle("外协采购入库");
+            setToolBarTitle(getString(R.string.OutsourcingProcurementWarehousing));
         } else {
-            setToolBarTitle("SAP序列号调入");
+            setToolBarTitle(getString(R.string.SAPSerialNumberTransfer));
         }
 
 //        setToolBarTitle("MISAP".equals(getOrderType()) ? "SAP完工入库" : "外协完工入库");
@@ -148,7 +148,7 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
         // 获取序列号
         String serialNum = getSerialNumber();
         if (TextUtils.isEmpty(serialNum)) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
@@ -161,14 +161,14 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
         }
 
         if (TextUtils.isEmpty(Utils.getSerialNum(serialNum))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
         for (Object item : adapter.getData()) {
             if (item instanceof SerialDetailEntity) {
                 if (Utils.getSerialNum(serialNum).equals(((SerialDetailEntity) item).getSerialNo())) {
-                    showMsg("该序列号已存在列表！");
+                    showMsg(R.string.SerialNumberExistsInList);
                     playErrorSoundPool();
                     return;
                 }
@@ -181,7 +181,7 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
             if (comfireGrounding.isEnabled()) {
-                showMsg("请先进行上架确认再退出界面！");
+                showMsg(R.string.PerformPutawayConfirmationBeforeExit);
             } else {
                 finish();
             }
@@ -194,7 +194,7 @@ public class SerialSapBlindReceiptDetailActivity extends BaseActivity implements
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
             if (comfireGrounding.isEnabled()) {
-                showMsg("请先进行上架确认再退出界面！");
+                showMsg(R.string.PerformPutawayConfirmationBeforeExit);
             } else {
                 finish();
             }

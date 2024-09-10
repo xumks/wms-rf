@@ -42,7 +42,7 @@ public class ElevatorPortAbnormalActivity extends BaseActivity implements IEleva
 
     @Override
     protected void initView() {
-        setToolBarTitle("提升机口异常");
+        setToolBarTitle(getString(R.string.ElevatorMouthAbnormal));
     }
 
     public void initAdapter() {

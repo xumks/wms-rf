@@ -34,7 +34,7 @@ public class TransferBySerialNoProductListActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号移库商品清单");
+        setToolBarTitle(getString(R.string.SerialNumberTransferList));
 
         adapter_move = new Adapter_Move(R.layout.item_product_list, this, 0);
         mRecyclerView.setAdapter(adapter_move);

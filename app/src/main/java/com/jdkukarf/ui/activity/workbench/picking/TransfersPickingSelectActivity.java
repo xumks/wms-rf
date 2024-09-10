@@ -39,7 +39,7 @@ public class TransfersPickingSelectActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("调拨已拣货清单");
+        setToolBarTitle(getString(R.string.AllocationPickingList));
         adapter = new Adapter_NumberPickingSelectListItem();
         mRecyclerView.setAdapter(adapter);
         layoutManager = new GridLayoutManager(this, 1);
@@ -64,7 +64,7 @@ public class TransfersPickingSelectActivity extends BaseActivity {
         } else {
             mRecyclerView.setVisibility(View.GONE);
             tv_hint.setVisibility(View.VISIBLE);
-            tv_hint.setText("暂无拣货清单");
+            tv_hint.setText(getString(R.string.NoPickingListAvailable));
         }
 
     }

@@ -47,6 +47,7 @@ import org.json.JSONException;
 
 import java.text.ParseException;
 import java.util.Date;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
@@ -78,6 +79,8 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
     String[] permissions = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
     private int REQUEST_PERMISSION_CODE = 1000;
     private AlertDialog alertDialog;
+
+    private static boolean langFlag = false;
 
     @Override
     protected void onStart() {
@@ -116,7 +119,7 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
         }
 
         setLanguage(Utils.getIntValue(LoginActivity.this, Constants.LANGUAGE_CODE));
-        checkVersion();
+//        checkVersion();
     }
 
     @SuppressLint("CheckResult")
@@ -136,7 +139,8 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 .subscribe(new Consumer<Object>() {
                     @Override
                     public void accept(Object o) throws Exception {
-                        loginPresenter.onLogin();
+                        loginPresenter.checkVersion();
+//                        loginPresenter.onLogin();
                     }
                 });
 
@@ -147,8 +151,12 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                     // 设置语言
                     if (position == 0) {
                         Constants.SYSTEM_LANGUAGE = "zh";
-                    } else {
+                    } else if (position == 1) {
                         Constants.SYSTEM_LANGUAGE = "en";
+                    } else if (position == 2) {
+                        Constants.SYSTEM_LANGUAGE = "vi";
+                    } else if (position == 3) {
+                        Constants.SYSTEM_LANGUAGE = "es";
                     }
 
                     AppLanguageUtil.changeAppLanguage(LoginActivity.this, Constants.getSystemLanguage());
@@ -250,22 +258,44 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 if (spinnerLanguage.getAdapter().getCount() > languageSpinnerPos) {
                     //将要选择的pos != 已经选择的pos && 下拉选项个数>将要选择的pos(避免异常)
                     spinnerLanguage.setSelection(languageSpinnerPos);
+
+                    if (!langFlag) {
+                        // 设置语言
+                        if (languageSpinnerPos == 0) {
+                            Constants.SYSTEM_LANGUAGE = "zh";
+                        } else if (languageSpinnerPos == 1) {
+                            Constants.SYSTEM_LANGUAGE = "en";
+                        } else if (languageSpinnerPos == 2) {
+                            Constants.SYSTEM_LANGUAGE = "vi";
+                        }
+
+                        AppLanguageUtil.changeAppLanguage(LoginActivity.this, Constants.getSystemLanguage());
+                        recreate();
+
+                        Utils.putIntValue(LoginActivity.this, Constants.LANGUAGE_CODE, getSpinnerLanguagePos());
+                        langFlag = true;
+                    }
                 }
             }
         });
     }
 
-    private void checkVersion() {
-        loginPresenter.checkVersion();
-    }
+//    public void checkVersion() {
+//        loginPresenter.checkVersion();
+//    }
 
     public void apkDownload(String data) {
         int loc_Code = Utils.getVersionCode(this);
+        String versionName = Utils.getVersionName(this);
+        String projectCode = getFirstPartBeforeDash(versionName);
+
         Log.e("getVersionCode", Utils.getVersionCode(this) + "");
+        Log.e("getVersionName", Utils.getVersionName(this) + "");
         try {
             org.json.JSONObject json = new org.json.JSONObject(data);
             //线上版本
             String online_ver = json.get("version").toString();
+            String online_project_code = json.get("project_code").toString();
             String must = "0";
             try {
                 must = json.get("must").toString();
@@ -288,7 +318,7 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 startDataTime = Utils.stringToDate(startDataTimeStr, "yyyy-MM-dd HH:mm:ss");
             } catch (ParseException e) {
                 e.printStackTrace();
-                startDataTime =  new Date();
+                startDataTime = new Date();
             }
 
             Date nowDateTime = new Date();
@@ -302,21 +332,21 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 splitVersion_online = online_ver.split("-");
             }
             if (splitVersion_online.length < 2) {
-                Toast.makeText(this, "版本错误，请联系IT部门", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.VersionErrorContactITDepartment), Toast.LENGTH_SHORT).show();
                 return;
             }
             int online_code = Integer.parseInt(splitVersion_online[1]);
 
             Log.e("Version 当前", loc_Code + "-- 线上" + online_code);
-            if (loc_Code >= online_code) {
+            if (loc_Code >= online_code && Objects.equals(projectCode, online_project_code)) {
 //                Toasty.success(context, "已是最新版本").show();
-                return;
+                return ;
             } else {
                 String finalMust = must;
                 new SweetAlertDialog(this, SweetAlertDialog.NORMAL_TYPE)
-                        .setTitleText("检测到新版本，请更新程序！")
-                        .setCancelText("取消")
-                        .setConfirmText("立即更新")
+                        .setTitleText(getString(R.string.DetectedNewVersionPleaseUpdate))
+                        .setCancelText(getString(R.string.cancel))
+                        .setConfirmText(getString(R.string.UpdateNow))
                         .showCancelButton(true)
                         .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                             @Override
@@ -359,12 +389,12 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
 
     private void startService() {
         Intent intent = new Intent(LoginActivity.this, UpdateService.class);
-        intent.putExtra("apkUrl", getResources().getString(R.string.apkUrl));
+        intent.putExtra("apkUrl", ApiServer.AutoUpdateUrl);
         startService(intent);
-        Toast.makeText(this, "下载安装中，请等待", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.DownloadingInstallationPleaseWait), Toast.LENGTH_SHORT).show();
 
         progressdialog = new ProgressDialog(this);
-        progressdialog.setTitle("新版本下载");
+        progressdialog.setTitle(getString(R.string.DownloadNewVersion));
         progressdialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
         progressdialog.setProgress(0);
         progressdialog.setCancelable(false); //设置返回键 失效
@@ -421,8 +451,8 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
                 Log.i("onPermissionsResult:", "用户拒绝了权限申请");
                 AlertDialog.Builder builder = new AlertDialog.Builder(LoginActivity.this);
                 builder.setTitle("permission")
-                        .setMessage("点击允许才可以使用我们的app哦")
-                        .setPositiveButton("去允许", new DialogInterface.OnClickListener() {
+                        .setMessage(getString(R.string.ClickAllowToUseOurApp))
+                        .setPositiveButton(getString(R.string.GoToAllow), new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int id) {
                                 if (alertDialog != null && alertDialog.isShowing()) {
@@ -441,4 +471,69 @@ public class LoginActivity extends BaseNoToolBarActivity implements ILoginView {
         }
     }
 
+    @Override
+    public boolean checkAutoUpdate(String data) {
+        int loc_Code = Utils.getVersionCode(this);
+        String versionName = Utils.getVersionName(this);
+        String projectCode = getFirstPartBeforeDash(versionName);
+        Log.e("getVersionCode", Utils.getVersionCode(this) + "");
+        Log.e("getVersionName", Utils.getVersionName(this) + "");
+        try {
+            org.json.JSONObject json = new org.json.JSONObject(data);
+            //线上版本
+            String online_ver = json.get("version").toString();
+            String online_project_code = json.get("project_code").toString();
+
+            String startDataTimeStr = "";
+            try {
+                startDataTimeStr = json.get("start_dateTime").toString();
+            } catch (JSONException e) {
+                Log.e("更新启动时间", "格式不正确或未配置");
+                startDataTimeStr = "2022-10-15 23:59:59";
+            }
+
+            // 服务器指定更新时间>当前时间，则不更新,配置的格式不正确，则立马生效
+            Date startDataTime;
+            try {
+                startDataTime = Utils.stringToDate(startDataTimeStr, "yyyy-MM-dd HH:mm:ss");
+            } catch (ParseException e) {
+                e.printStackTrace();
+                startDataTime = new Date();
+            }
+
+            Date nowDateTime = new Date();
+            boolean after = startDataTime.after(nowDateTime);
+            if (after) {
+                return false;
+            }
+
+            String[] splitVersion_online = new String[0];
+            if (online_ver.contains("-")) {
+                splitVersion_online = online_ver.split("-");
+            }
+            if (splitVersion_online.length < 2) {
+                Toast.makeText(this, getString(R.string.VersionErrorContactITDepartment), Toast.LENGTH_SHORT).show();
+                return false;
+            }
+            int online_code = Integer.parseInt(splitVersion_online[1]);
+
+            Log.e("Version 当前", loc_Code + "-- 线上" + online_code);
+            if (loc_Code >= online_code && Objects.equals(projectCode, online_project_code)) {
+//                Toasty.success(context, "已是最新版本").show();
+                return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    private String getFirstPartBeforeDash(String str) {
+        int index = str.indexOf('_');
+
+        if (index != -1) {
+            return str.substring(0, index);
+        } else {
+            return "";
+        }
+    }
 }

@@ -39,7 +39,7 @@ public class NumberPickingSelectActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号待拣货清单");
+        setToolBarTitle(getString(R.string.SerialNumberPickingList));
 
         adapter = new Adapter_NumberPickingSelectListItem();
         mRecyclerView.setAdapter(adapter);
@@ -71,7 +71,7 @@ public class NumberPickingSelectActivity extends BaseActivity {
         } else {
             mRecyclerView.setVisibility(View.GONE);
             tv_hint.setVisibility(View.VISIBLE);
-            tv_hint.setText("暂无拣货清单");
+            tv_hint.setText(getString(R.string.NoPickingListAvailable));
         }
     }
 

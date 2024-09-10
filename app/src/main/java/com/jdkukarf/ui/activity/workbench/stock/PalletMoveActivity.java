@@ -54,7 +54,7 @@ public class PalletMoveActivity extends BaseActivity implements IPalletMoveView 
 
     @Override
     protected void initView() {
-        setToolBarTitle("托盘移动");
+        setToolBarTitle(getString(R.string.TrayMovement));
         showList(null);
     }
 
@@ -70,7 +70,7 @@ public class PalletMoveActivity extends BaseActivity implements IPalletMoveView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNo())) {
-                        showMsg("您扫描的识别托盘有误！");
+                        showMsg(R.string.ScanError);
                         return false;
                     }
                     etTargetLocation.requestFocus();
@@ -85,7 +85,7 @@ public class PalletMoveActivity extends BaseActivity implements IPalletMoveView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getPalletCode())) {
-                        showMsg("您扫描的托盘码有误！");
+                        showMsg(R.string.FaultyTrayCodeIdentification);
                         return false;
                     }
                     etTargetLocation.requestFocus();
@@ -100,7 +100,7 @@ public class PalletMoveActivity extends BaseActivity implements IPalletMoveView 
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getTargetLocation())) {
-                        showMsg("您扫描的目标库位有误！");
+                        showMsg(R.string.ScannedLocationError);
                         return false;
                     }
                     etTargetLocation.requestFocus();

@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailEntity;
 import com.jdkukarf.model.util.Utils;
@@ -46,13 +47,13 @@ public class MixedBlindSerialPresenter extends BasePresenter {
                         SerialDetailEntity entity = JSON.parseObject(JSON.parseObject(body).getString("serialDetail"),
                                 SerialDetailEntity.class);
                         if (TextUtils.equals("sap",iMixedBlindSerialAddView.getType()) && TextUtils.equals("U9",entity.getSourceSystem())){
-                            iMixedBlindSerialAddView.showMsg("请扫描MES序列号!");
+                            iMixedBlindSerialAddView.showMsg(R.string.PleaseScanTheMESSerialNumber);
                             return;
                         }
                         if (TextUtils.equals("noSap",iMixedBlindSerialAddView.getType())
                                 && TextUtils.equals("MES",entity.getSourceSystem())
                                 && (TextUtils.equals("1010",entity.getOwnerCode()) ||TextUtils.equals("1011",entity.getOwnerCode()) ||TextUtils.equals("1000",entity.getOwnerCode()))){
-                            iMixedBlindSerialAddView.showMsg("请扫描U9序列号!");
+                            iMixedBlindSerialAddView.showMsg(R.string.PleaseScanU9SerialNumber);
                             return;
                         }
                         iMixedBlindSerialAddView.addAdapterData(entity);
@@ -63,7 +64,7 @@ public class MixedBlindSerialPresenter extends BasePresenter {
     public void getRfCreateSerialByAsnNoAndSerialNo() {
 
         if (iMixedBlindSerialAddView.getAdapterData().size() == 0) {
-            iMixedBlindSerialAddView.showMsg("请扫描或输入序列号！");
+            iMixedBlindSerialAddView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
 
@@ -84,7 +85,7 @@ public class MixedBlindSerialPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iMixedBlindSerialAddView.cleanViewSelectTraceId(JSON.parseObject(body).getString("traceId"));
-                        iMixedBlindSerialAddView.showMsg("添加成功！");
+                        iMixedBlindSerialAddView.showMsg(R.string.AddSuccess);
                     }
                 });
     }
@@ -92,7 +93,7 @@ public class MixedBlindSerialPresenter extends BasePresenter {
     public void getRfAddSerialByAsnNoAndSerialNo() {
 
         if (iMixedBlindSerialAddView.getAdapterData().size() == 0) {
-            iMixedBlindSerialAddView.showMsg("请扫描或输入序列号！");
+            iMixedBlindSerialAddView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
 
@@ -111,7 +112,7 @@ public class MixedBlindSerialPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iMixedBlindSerialAddView.showMsg("添加序列号成功！");
+                        iMixedBlindSerialAddView.showMsg(R.string.AddSerialNumberSuccess);
                         iMixedBlindSerialAddView.cleanViewSelectTraceId(null);
                     }
                 });
@@ -120,7 +121,7 @@ public class MixedBlindSerialPresenter extends BasePresenter {
     public void getRfRemoveSerialByAsnNoAndSerialNo() {
 
         if (iMixedBlindSerialAddView.getAdapterData().size() == 0) {
-            iMixedBlindSerialAddView.showMsg("请扫描或输入序列号！");
+            iMixedBlindSerialAddView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
 
@@ -140,7 +141,7 @@ public class MixedBlindSerialPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iMixedBlindSerialAddView.showMsg("删除序列号商品成功！");
+                        iMixedBlindSerialAddView.showMsg(R.string.DeleteSerialNumberProductSuccess);
                         iMixedBlindSerialAddView.cleanViewSelectTraceId(null);
                     }
                 });
@@ -165,7 +166,7 @@ public class MixedBlindSerialPresenter extends BasePresenter {
     public void getWMSRF_RC_QuerytraceIdByAsnNoAndSerialNo() {
 
         if(TextUtils.isEmpty(iMixedBlindSerialAddView.getPallet())){
-            iMixedBlindSerialAddView.showMsg("识别托盘不能为空");
+            iMixedBlindSerialAddView.showMsg(R.string.TrayRecognitionEmpty);
             return;
         }
 

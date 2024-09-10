@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AllocationEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -21,7 +22,7 @@ public class WaveNoAllocationPresenter extends BasePresenter {
 
     public void rfWaveAllocNext() {
         if (TextUtils.isEmpty(iWaveNoAllocationView.getLoadingNo())) {
-            iWaveNoAllocationView.showMsg("请扫描或输入装载号！");
+            iWaveNoAllocationView.showMsg(R.string.ScanOrEnterLoadNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -44,7 +45,7 @@ public class WaveNoAllocationPresenter extends BasePresenter {
 
     public void rfWaveNoAllocConfirm() {
         if (TextUtils.isEmpty(iWaveNoAllocationView.getWaveNo())) {
-            iWaveNoAllocationView.showMsg("请扫描或输入订单波次号！");
+            iWaveNoAllocationView.showMsg(R.string.ScanOrEnterOrderBatchNumber);
             return;
         }
         JSONObject jsonObject = new JSONObject();

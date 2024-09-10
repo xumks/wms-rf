@@ -41,7 +41,7 @@
                     android:drawablePadding="5dp"
                     android:enabled="true"
                     android:gravity="left"
-                    android:hint="请选择调入基地"
+                    android:hint="@string/SelectHomeBase"
                     android:padding="5dp"
                     android:textColor="@color/text_color"
                     android:textSize="18sp" />
@@ -72,7 +72,7 @@
                     android:drawablePadding="5dp"
                     android:enabled="true"
                     android:gravity="left"
-                    android:hint="请选择调入仓库"
+                    android:hint="@string/PleaseSelectTheReceivingWarehouse"
                     android:padding="5dp"
                     android:textColor="@color/text_color"
                     android:textSize="18sp" />

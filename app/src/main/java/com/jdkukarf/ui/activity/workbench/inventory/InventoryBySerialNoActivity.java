@@ -37,7 +37,7 @@ public class InventoryBySerialNoActivity extends BaseActivity implements IInvent
 
     @Override
     protected void initView() {
-        setToolBarTitle("序列号盘点");
+        setToolBarTitle(getString(R.string.SerialNumberInventory));
     }
 
     @Override
@@ -52,7 +52,7 @@ public class InventoryBySerialNoActivity extends BaseActivity implements IInvent
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getCountNo())) {
-                        showMsg("请扫描或输入盘点单号！");
+                        showMsg(R.string.ScanOrInputInventoryNumber);
                         return false;
                     }
                     ed_locCode.requestFocus();

@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.GetToBeCanceledTaskWorkEntity;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -23,7 +24,7 @@ public class ExceptionTaskCancelDetailPresenter extends BasePresenter {
 
     public void getToBeCanceledTaskWork(boolean isPartOperate) {
         if (TextUtils.isEmpty(iExceptionTaskCancelDetailView.getPalletCode()) && TextUtils.isEmpty(iExceptionTaskCancelDetailView.getPrepareGoodsLocation())) {
-            iExceptionTaskCancelDetailView.showMsg("请扫描或输入托盘码或备货库位！");
+            iExceptionTaskCancelDetailView.showMsg(R.string.ScanOrInputTrayCode);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -43,7 +44,7 @@ public class ExceptionTaskCancelDetailPresenter extends BasePresenter {
                         }
 
                         if (isPartOperate) {
-                            iExceptionTaskCancelDetailView.showMsg("操作成功！");
+                            iExceptionTaskCancelDetailView.showMsg(R.string.OperationSuccessful);
                         }
                     }
 
@@ -51,7 +52,7 @@ public class ExceptionTaskCancelDetailPresenter extends BasePresenter {
                     public void onError(Throwable e) {
                         if (isPartOperate) {
                             iExceptionTaskCancelDetailView.close();
-                            iExceptionTaskCancelDetailView.showMsg("操作成功！");
+                            iExceptionTaskCancelDetailView.showMsg(R.string.OperationSuccessful);
                         } else {
                             super.onError(e);
                         }
@@ -61,7 +62,7 @@ public class ExceptionTaskCancelDetailPresenter extends BasePresenter {
                     protected void onCodeError(ResponseBaseBean t) {
                         if (isPartOperate) {
                             iExceptionTaskCancelDetailView.close();
-                            iExceptionTaskCancelDetailView.showMsg("操作成功！");
+                            iExceptionTaskCancelDetailView.showMsg(R.string.OperationSuccessful);
                         } else {
                             super.onCodeError(t);
                         }
@@ -71,7 +72,7 @@ public class ExceptionTaskCancelDetailPresenter extends BasePresenter {
 
     public void cancelTaskWork() {
         if (null == iExceptionTaskCancelDetailView.getList() || iExceptionTaskCancelDetailView.getList().size() == 0) {
-            iExceptionTaskCancelDetailView.showMsg("请选择需要操作的任务！");
+            iExceptionTaskCancelDetailView.showMsg(R.string.SelectTask);
             return;
         }
         List list = new ArrayList();

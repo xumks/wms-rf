@@ -85,7 +85,7 @@ public class SerialSapCompleteInActivity extends BaseActivity implements ISerial
     protected void initData() {
         serialSapCompleteinReceiptDetailPresent = new SerialSapCompleteinReceiptDetailPresent(this);
 
-        setToolBarTitle("完工入库(有单)");
+        setToolBarTitle(getString(R.string.CompletionWithOrder));
     }
 
     @Override
@@ -129,19 +129,19 @@ public class SerialSapCompleteInActivity extends BaseActivity implements ISerial
     private void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
         for (Object item : adapter.getData()) {
             if (item instanceof SerialDetailEntity) {
                 if (Utils.getSerialNum(getSerialNumber()).equals(((SerialDetailEntity) item).getSerialNo())) {
-                    showMsg("该序列号已存在列表！");
+                    showMsg(R.string.SerialNumberExistsInList);
                     playErrorSoundPool();
                     return;
                 }

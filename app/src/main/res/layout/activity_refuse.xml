@@ -134,7 +134,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="原因："
+                    android:text="@string/Reason"
                     android:textColor="@color/text_color_hint"
                     android:textSize="18sp" />
 
@@ -146,7 +146,7 @@
                     android:layout_weight="1"
                     android:gravity="right"
                     android:padding="5dp"
-                    android:text="请选择拒收原因"
+                    android:text="@string/PleaseSelectRejectionReason"
                     android:drawablePadding="5dp"
                     android:drawableRight="@mipmap/icon_bottom"
                     android:textColor="@color/text_color"
@@ -161,7 +161,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="10dp"
             android:background="@drawable/btn_selector_blue"
-            android:text="拒收"
+            android:text="@string/Refuse"
             android:textColor="@android:color/white"
             android:textSize="16sp" />
 

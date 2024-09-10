@@ -6,6 +6,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.CodeMaster;
 import com.jdkukarf.model.entity.EsCompany;
@@ -47,14 +48,14 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                     @Override
                     protected void onSuccees(String body) {
                         if (TextUtils.isEmpty(body)) {
-                            iTransferLoadConfirmView.showMsg("未获取到基地数据");
+                            iTransferLoadConfirmView.showMsg(R.string.FailedToRetrieveBaseData);
                             return;
                         }
 
                         JSONObject bodyJsonObject = JSON.parseObject(body);
                         Boolean isSuccess = bodyJsonObject.getBoolean("isSuccess");
                         if (!isSuccess) {
-                            iTransferLoadConfirmView.showMsg("未获取到基地数据");
+                            iTransferLoadConfirmView.showMsg(R.string.FailedToRetrieveBaseData);
                             return;
                         }
 
@@ -87,7 +88,7 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                     @Override
                     protected void onSuccees(String body) {
                         if (TextUtils.isEmpty(body)) {
-                            iTransferLoadConfirmView.showMsg("未获取到仓库数据");
+                            iTransferLoadConfirmView.showMsg(R.string.FailedToRetrieveWarehouseData);
                             return;
                         }
                         ArrayList<CodeMaster> codeMasterList = JSON.parseObject(body, new TypeReference<ArrayList<CodeMaster>>() {
@@ -192,7 +193,7 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         iTransferLoadConfirmView.requestFocus();
-                        iTransferLoadConfirmView.showMsg("序列号移除成功");
+                        iTransferLoadConfirmView.showMsg(R.string.TheSerialNumberHasBeenSuccessfullyRemoved);
                         iTransferLoadConfirmView.removeAdaptData(position);
 
                         String traceId = data.getTraceId();
@@ -262,7 +263,7 @@ public class TransferLoadConfirmPresenter extends BasePresenter {
                 .subscribe(new BaseObserver<String>(iTransferLoadConfirmView) {
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iTransferLoadConfirmView.showMsg("序列号移除成功");
+                        iTransferLoadConfirmView.showMsg(R.string.TheSerialNumberHasBeenSuccessfullyRemoved);
 
                         iTransferLoadConfirmView.removeSkuAdaptData(data.getTraceId());
                         iTransferLoadConfirmView.removeTrayAdaptData(position);

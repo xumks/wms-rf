@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -42,7 +43,7 @@ public class SerialSapCompleteinReceiptDetailPresent extends BasePresenter {
     //确认接口
     public void comfire() {
         if (iSerialSapCompleteinReceiptDetailView.getAdapterData().size() == 0) {
-            iSerialSapCompleteinReceiptDetailView.showMsg("序列号列表不能为空");
+            iSerialSapCompleteinReceiptDetailView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -53,7 +54,7 @@ public class SerialSapCompleteinReceiptDetailPresent extends BasePresenter {
                     @Override
                     protected void onSucceesBaseBean(String body) {
                         JSONObject jsonObject = JSONObject.parseObject(body);
-                        iSerialSapCompleteinReceiptDetailView.showMsg("收货成功");
+                        iSerialSapCompleteinReceiptDetailView.showMsg(R.string.ReceiveSuccess);
 //                        iSerialSapCompleteinReceiptDetailView.setViewEnabled(false);
                         iSerialSapCompleteinReceiptDetailView.cleanData();
                     }

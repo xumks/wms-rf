@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
@@ -37,7 +38,7 @@ public class UpdateService extends Service {
     private NotificationManager notificationManager;
     private Notification notification;
     String channel_id = "com.jdkukarf";
-    String channel_name = "新版本下载";
+//    String channel_name = getString(R.string.DownloadNewVersion);
     String description = "/KukaAppUpdate/WMSJDC.apk";//新版本路径
 
     @Override
@@ -55,6 +56,7 @@ public class UpdateService extends Service {
         }
         Log.e("apkUrl",apkUrl +"filePath"+filePath);
         apkUrl = intent.getStringExtra("apkUrl");
+//        channel_id = intent.getStringExtra("channel_id");
 
         notifyUser(getString(R.string.update_download_start), getString(R.string.update_download_start), 0);
         startDownload();
@@ -92,6 +94,8 @@ public class UpdateService extends Service {
 
     //Android8.0(API26)以上需要调用下列方法，但低版本由于支持库旧，不支持调用
     private void createNotificationChannel() {
+        String channel_name = getString(R.string.DownloadNewVersion);
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             int importance = NotificationManager.IMPORTANCE_DEFAULT;
             NotificationChannel channel = new NotificationChannel(channel_id, channel_name, importance);

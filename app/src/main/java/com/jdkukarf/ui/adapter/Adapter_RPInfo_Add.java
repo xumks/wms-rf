@@ -97,11 +97,12 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             cetReplenishGoodNum.setEnabled(false);
         }
 
+        Context that = this.mContext;
         cetReplenishGoodNum.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (TextUtils.isEmpty(cetReplenishGoodNum.getText().toString().trim())) {
-                    Utils.showLongToast(mContext.getApplicationContext(), "请输入补货数");
+                    Utils.showLongToast(mContext.getApplicationContext(), that.getString(R.string.EnterReplenishmentQuantity));
                     return true;
                 }
                 return false;
@@ -130,7 +131,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if ("*".equals(tvSourceTrackingNo.getText().toString().trim()) && !cetSourceSinkLocation.getText().toString().trim().equals(item.getFmLoc())) {
-                    Utils.showLongToast(mContext.getApplicationContext(), "输入源库位必须与计划源库位一致！");
+                    Utils.showLongToast(mContext.getApplicationContext(), that.getString(R.string.SourceLocationMustMatchPlanSourceLocation));
                 } else if ("*".equals(tvSourceTrackingNo.getText().toString().trim())) {
                     cetTargetLibrary.requestFocus();
                 } else {
@@ -146,7 +147,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (!TextUtils.isEmpty(cetSourceTrackingNo.getText().toString().trim()) && !cetSourceTrackingNo.getText().toString().trim().equals(item.getFmId())) {
-                    Utils.showLongToast(mContext.getApplicationContext(), "输入源跟踪号必须与计划源跟踪号一致！");
+                    Utils.showLongToast(mContext.getApplicationContext(), that.getString(R.string.SourceTrackingNumberMustMatchPlanTrackingNumber));
                 } else {
                     cetTargetLibrary.requestFocus();
                 }
@@ -160,7 +161,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (!cetTargetLibrary.getText().toString().trim().equals(item.getToLoc())) {
-                    Utils.showLongToast(mContext.getApplicationContext(), "输入目标库位必须与计划目标库位一致！");
+                    Utils.showLongToast(mContext.getApplicationContext(), that.getString(R.string.TargetLocationMustMatchPlanTargetLocation));
                 } else {
                     cetTargetTrackingNo.requestFocus();
                 }
@@ -174,7 +175,7 @@ public class Adapter_RPInfo_Add extends BaseQuickAdapter<Object, BaseViewHolder>
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
                 if (!TextUtils.isEmpty(cetTargetTrackingNo.getText().toString().trim()) && !cetTargetTrackingNo.getText().toString().trim().equals(item.getToId())) {
-                    Utils.showLongToast(mContext.getApplicationContext(), "输入目标跟踪号必须与计划目标跟踪号一致！");
+                    Utils.showLongToast(mContext.getApplicationContext(), that.getString(R.string.TargetTrackingNumberMustMatchPlanTrackingNumber));
                     return true;
                 }
                 return false;

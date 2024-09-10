@@ -1,9 +1,13 @@
 package com.jdkukarf.ui.activity.workbench.move;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -25,9 +29,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import butterknife.BindView;
+import butterknife.ButterKnife;
 
 /**
  * Author: Jimmy Zhou
@@ -49,9 +55,6 @@ public class TransferStandardSkuActivity extends BaseActivity {
     private GridLayoutManager layoutManager;
     private List<Object> productList = new ArrayList<>();
     private String selectSpinner;
-    String[] arr = {"商品编码", "商品名称", "批次号", "库位", "可用数"};
-    String[] arr1 = {"商品编码", "商品名称"};
-
     @Override
     protected int initContentView() {
         return R.layout.activity_transfer_standard_sku;
@@ -59,7 +62,10 @@ public class TransferStandardSkuActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-        setToolBarTitle("选择商品");
+        String[] arr = {getString(R.string.ProductCode2), getString(R.string.ProductName2), getString(R.string.BatchNumber3), getString(R.string.Location2), getString(R.string.AvailableQuantity)};
+        String[] arr1 = {getString(R.string.ProductCode2), getString(R.string.ProductName2)};
+
+        setToolBarTitle(getString(R.string.SelectProduct));
 
         if (isBatch()) {
             ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, R.layout.spinner_text, arr1);
@@ -115,6 +121,7 @@ public class TransferStandardSkuActivity extends BaseActivity {
         skuSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
+                String[] arr = {getString(R.string.ProductCode2), getString(R.string.ProductName2), getString(R.string.BatchNumber3), getString(R.string.Location2), getString(R.string.AvailableQuantity)};
                 selectSpinner = skuSpinner.getSelectedItem().toString();
                 selectSpinner = arr[pos];
             }
@@ -150,7 +157,7 @@ public class TransferStandardSkuActivity extends BaseActivity {
                 adapter_move.setNewData(JSON.parseArray(data, TransferDetailEntity.class));
             }
         } else {
-            if (selectSpinner.equals("商品编码")) {
+            if (selectSpinner.equals(getString(R.string.ProductCode2))) {
                 for (Object item : productList) {
                     if (item instanceof TransferDetailEntity) {
                         if (((TransferDetailEntity) item).getSkuCode().contains(searchText)) {
@@ -162,7 +169,7 @@ public class TransferStandardSkuActivity extends BaseActivity {
                         }
                     }
                 }
-            } else if (selectSpinner.equals("商品名称")) {
+            } else if (selectSpinner.equals(getString(R.string.ProductName2))) {
                 for (Object item : productList) {
                     if (item instanceof TransferDetailEntity) {
                         if (((TransferDetailEntity) item).getSkuName().contains(searchText)) {
@@ -174,7 +181,7 @@ public class TransferStandardSkuActivity extends BaseActivity {
                         }
                     }
                 }
-            } else if (selectSpinner.equals("批次号")) {
+            } else if (selectSpinner.equals(getString(R.string.BatchNumber3))) {
                 for (Object item : productList) {
                     if (item instanceof TransferDetailEntity) {
                         if (((TransferDetailEntity) item).getLotNum().contains(searchText)) {
@@ -182,7 +189,7 @@ public class TransferStandardSkuActivity extends BaseActivity {
                         }
                     }
                 }
-            } else if (selectSpinner.equals("库位")) {
+            } else if (selectSpinner.equals(getString(R.string.Location2))) {
                 for (Object item : productList) {
                     if (item instanceof TransferDetailEntity) {
                         if (((TransferDetailEntity) item).getLocCode().contains(searchText)) {
@@ -190,7 +197,7 @@ public class TransferStandardSkuActivity extends BaseActivity {
                         }
                     }
                 }
-            } else if (selectSpinner.equals("可用数")) {
+            } else if (selectSpinner.equals(getString(R.string.AvailableQuantity))) {
                 for (Object item : productList) {
                     if (item instanceof TransferDetailEntity) {
                         if (((TransferDetailEntity) item).getQtyAvailable().toString().trim().contains(searchText)) {

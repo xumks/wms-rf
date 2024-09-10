@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.util.Utils;
 import com.jdkukarf.model.util.okgohttp.BaseObserver;
@@ -48,20 +49,20 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
                             // 使用SAP完工入库情况
                             if (TextUtils.isEmpty(resultJsonObject.getString("purchaseOrder"))) {
                                 if (!"MISAP".equals(iSerialSapBlindReceiptDetailView.getOrderType())) {
-                                    iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【SAP完工入库】功能收货");
+                                    iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage);
                                     iSerialSapBlindReceiptDetailView.playErrorSoundPool();
                                     return;
                                 }
                             } else {
                                 if (resultJsonObject.getString("facCode").equals(resultJsonObject.getString("ownerCode"))) {
                                     if (!"MIPI_NM_RJ".equals(iSerialSapBlindReceiptDetailView.getOrderType())) {
-                                        iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【外协采购入库】功能收货");
+                                        iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage3);
                                         iSerialSapBlindReceiptDetailView.playErrorSoundPool();
                                         return;
                                     }
                                 } else {
                                     if (!"MIPI".equals(iSerialSapBlindReceiptDetailView.getOrderType())) {
-                                        iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【外协完工入库】功能收货");
+                                        iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage4);
                                         iSerialSapBlindReceiptDetailView.playErrorSoundPool();
                                         return;
                                     }
@@ -70,7 +71,7 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
 
                             iSerialSapBlindReceiptDetailView.addAdapterData(resultJsonObject.getString("ownerCode"), resultJsonObject.getString("ownerName"), serialNum);
                         } else {
-                            iSerialSapBlindReceiptDetailView.showMsg("该序列号应使用【序列号盲收】功能收货");
+                            iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberUsageMessage5);
                             iSerialSapBlindReceiptDetailView.playErrorSoundPool();
                             return;
                         }
@@ -81,7 +82,7 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
     //确认接口
     public void comfire() {
         if (iSerialSapBlindReceiptDetailView.getAdapterData().size() == 0) {
-            iSerialSapBlindReceiptDetailView.showMsg("序列号列表不能为空");
+            iSerialSapBlindReceiptDetailView.showMsg(R.string.SerialNumberListCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();
@@ -96,7 +97,7 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
                         JSONObject jsonObject = JSONObject.parseObject(body);
                         traceId = jsonObject.getString("traceId");                 //源跟踪号
                         iSerialSapBlindReceiptDetailView.setLocation(jsonObject.getString("locCode"));//推荐库位
-                        iSerialSapBlindReceiptDetailView.showMsg("提交成功");
+                        iSerialSapBlindReceiptDetailView.showMsg(R.string.SubmissionSuccessful);
                         iSerialSapBlindReceiptDetailView.setViewEnabled(false);
                     }
 
@@ -112,11 +113,11 @@ public class SerialSapBlindReceiptDetailPresent extends BasePresenter {
     //上架确认
     public void putawayConfirm() {
         if (TextUtils.isEmpty(iSerialSapBlindReceiptDetailView.getGrounding())) {
-            iSerialSapBlindReceiptDetailView.showMsg("上架库位不能为空");
+            iSerialSapBlindReceiptDetailView.showMsg(R.string.ShelfLocationCannotBeEmpty);
             return;
         }
         if (TextUtils.isEmpty(traceId)) {
-            iSerialSapBlindReceiptDetailView.showMsg("源跟踪号不能为空");
+            iSerialSapBlindReceiptDetailView.showMsg(R.string.SourceTrackingNumberCannotBeEmpty);
             return;
         }
         JSONObject jsonObject = new JSONObject();

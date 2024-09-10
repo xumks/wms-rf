@@ -7,6 +7,7 @@ import android.util.Log;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.SerialDetailRequest;
 import com.jdkukarf.model.entity.StockLabelPrintEntity;
@@ -36,8 +37,8 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
     public void getWMSRF_PK_CheckSerialNo() {
         Log.d(TAG, "调用WMSRF_PK_CheckSerialNo接口（调用接口）：" + iPalletPickingConfirmView.getTime());
         String currentSerialNumber = iPalletPickingConfirmView.getSerialNumber();
-        if (TextUtils.isEmpty(currentSerialNumber)) {
-            iPalletPickingConfirmView.showMsg("请扫描或输入序列号！");
+        if(TextUtils.isEmpty(currentSerialNumber)){
+            iPalletPickingConfirmView.showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return;
         }
 
@@ -99,8 +100,8 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        iPalletPickingConfirmView.showMsg("拣货成功！");
-                        Log.d(TAG, "调用WMSRF_PK_ScanSerialNoAutoConfirm接口（成功）：" + iPalletPickingConfirmView.getTime());
+                        iPalletPickingConfirmView.showMsg(R.string.PickSucceeded);
+                        Log.d(TAG,"调用WMSRF_PK_ScanSerialNoAutoConfirm接口（成功）："+iPalletPickingConfirmView.getTime());
                         item.setLocCode(JSON.parseObject(body).getString("locCode"));
                         item.setDef4(JSON.parseObject(body).getString("def4"));
                         item.setDef5(JSON.parseObject(body).getString("def5"));
@@ -149,22 +150,22 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
 
                     @Override
                     protected void onSucceesBaseBean(String body) {
-                        Log.d(TAG, "调用WMSRF_PK_UpdateSoSerial接口（成功）：" + iPalletPickingConfirmView.getTime());
-                        iPalletPickingConfirmView.showMsg("拣货成功！");
+                        Log.d(TAG,"调用WMSRF_PK_UpdateSoSerial接口（成功）："+iPalletPickingConfirmView.getTime());
+                        iPalletPickingConfirmView.showMsg(R.string.PickSucceeded);
                         iPalletPickingConfirmView.setViewData(item);
                         iPalletPickingConfirmView.setCounts(item);
                         iPalletPickingConfirmView.requestFocus();
                         try {
                             iPalletPickingConfirmView.print(JSON.parseObject(body).getString("printObject"));
                         } catch (Exception e) {
-                            Log.e("打印报错", e.getMessage());
+                            Log.e("打印报错",e.getMessage());
                         }
                     }
 
                     @Override
                     protected void onCodeError(ResponseBaseBean t) {
                         super.onCodeError(t);
-                        Log.d(TAG, "调用WMSRF_PK_UpdateSoSerial接口（失败）：" + iPalletPickingConfirmView.getTime());
+                        Log.d(TAG,"调用WMSRF_PK_UpdateSoSerial接口（失败）："+iPalletPickingConfirmView.getTime());
                         iPalletPickingConfirmView.initView();
                         iPalletPickingConfirmView.playErrorSoundPool();
                     }
@@ -172,7 +173,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
                     @Override
                     public void onError(Throwable e) {
                         super.onError(e);
-                        Log.d(TAG, "调用WMSRF_PK_UpdateSoSerial接口（失败）：" + iPalletPickingConfirmView.getTime());
+                        Log.d(TAG,"调用WMSRF_PK_UpdateSoSerial接口（失败）："+iPalletPickingConfirmView.getTime());
                         iPalletPickingConfirmView.initView();
                         iPalletPickingConfirmView.playErrorSoundPool();
                     }
@@ -214,25 +215,25 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
     //确认方法
     public void getWMSRF_PK_SavePick_new(final boolean isConfirm) {
 
-        if (isConfirm && iPalletPickingConfirmView.getSerialDetail() == null) {
-            iPalletPickingConfirmView.showMsg("请选择待拣货物！");
+        if(isConfirm && iPalletPickingConfirmView.getSerialDetail() == null){
+            iPalletPickingConfirmView.showMsg(R.string.SelectItemsToPick);
             return;
         }
 
-        if (isConfirm && TextUtils.isEmpty(iPalletPickingConfirmView.getNumberShort()) &&
-                "N".equals(iPalletPickingConfirmView.getSerialDetail().getIsSerial())) {
-            iPalletPickingConfirmView.showMsg("请输入拣货数！");
+        if(isConfirm && TextUtils.isEmpty(iPalletPickingConfirmView.getNumberShort()) &&
+                "N".equals(iPalletPickingConfirmView.getSerialDetail().getIsSerial())){
+            iPalletPickingConfirmView.showMsg(R.string.EnterPickingQuantity);
             return;
         }
 
         try {
-            if (isConfirm && Double.parseDouble(iPalletPickingConfirmView.getNumberShort()) >
-                    Double.parseDouble(iPalletPickingConfirmView.getSerialDetail().getQtyUnpkEa())) {
-                iPalletPickingConfirmView.showMsg("拣货数量大于商品数量！");
+            if(isConfirm && Double.parseDouble(iPalletPickingConfirmView.getNumberShort()) >
+                    Double.parseDouble(iPalletPickingConfirmView.getSerialDetail().getQtyUnpkEa())){
+                iPalletPickingConfirmView.showMsg(R.string.PickingQuantityExceedsStock);
                 return;
             }
-        } catch (Exception e) {
-            iPalletPickingConfirmView.showMsg("拣货数量输入异常！");
+        }catch (Exception e){
+            iPalletPickingConfirmView.showMsg(R.string.PickingQuantityInputException);
             return;
         }
 
@@ -299,7 +300,7 @@ public class PalletPickingConfirmPresenter extends BasePresenter {
     public void checkTrayCode() {
         String trayCode = iPalletPickingConfirmView.getTrayCode();
         if (TextUtils.isEmpty(trayCode)) {
-            iPalletPickingConfirmView.showMsg("请扫描或输入托盘码！");
+            iPalletPickingConfirmView.showMsg(R.string.ScanOrEnterTrayCode);
             return;
         }
 

@@ -118,7 +118,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
         mRecyclerView.setLayoutManager(layoutManager);
         mRecyclerView.setAdapter(adapter);
 
-        if ("打包".equals(getToolBarTitle())) {
+        if (getString(R.string.packaging).equals(getToolBarTitle())) {
             ll_cartonNo.setVisibility(View.GONE);
             ll_loadingNo.setVisibility(View.VISIBLE);
             ll_packaging.setVisibility(View.VISIBLE);
@@ -136,7 +136,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
             tv_loadingNo.setText(getIntent().getStringExtra("logisticNo"));
             String body = getIntent().getStringExtra("body");
             soNo = JSON.parseObject(body).getString("soNo");
-            if ("打包".equals(getToolBarTitle())) {
+            if (getString(R.string.packaging).equals(getToolBarTitle())) {
                 consigneeCode = JSON.parseObject(body).getString("consigneeCode");
                 setTraceId(getIntent().getStringExtra("traceId"));
                 advAsndetails = JSON.parseArray(JSON.parseObject(body).
@@ -148,11 +148,11 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
                 initBluetoothDevice();
                 isInitBluetooth = false;
                 if (TextUtils.isEmpty(consigneeCode)) {
-                    showMsg("该装载号的客户名称为空，继续操作会影响关箱的标签打印！");
+                    showMsg(R.string.CustomerNameForLoadNumberIsEmptyContinuingOperationWillAffectLabelPrintingOfClosingBox);
                 }
             }
         } catch (Exception e) {
-            showMsg("获取数据异常！");
+            showMsg(R.string.FailedToRetrieveData);
             finish();
         }
     }
@@ -165,10 +165,10 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
             public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
                     if (TextUtils.isEmpty(getSerialNumber())) {
-                        showMsg("请扫描或输入序列号！");
+                        showMsg(R.string.PleaseScanOrEnterSerialNumber);
                         return false;
                     }
-                    if ("打包".equals(getToolBarTitle())) {
+                    if (getString(R.string.packaging).equals(getToolBarTitle())) {
                         setAdapterData();
                     } else {
                         packagingPresent.getRfPackScanSkuCode();
@@ -200,10 +200,10 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
         switch (v.getId()) {
             case R.id.btn_serial://序列号加入
                 if (TextUtils.isEmpty(getSerialNumber())) {
-                    showMsg("请扫描或输入序列号！");
+                    showMsg(R.string.PleaseScanOrEnterSerialNumber);
                     return;
                 }
-                if ("打包".equals(getToolBarTitle())) {
+                if (getString(R.string.packaging).equals(getToolBarTitle())) {
                     setAdapterData();
                 } else {
                     packagingPresent.getRfPackScanSkuCode();
@@ -214,7 +214,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
                 break;
             case R.id.btn_view://查看
                 Utils.start_Activity(this, CaseJoinAndPackagingActivity.class,
-                        Utils.getBasicNameValuePair("title", "打包查看"),
+                        Utils.getBasicNameValuePair("title", getString(R.string.PackageView)),
                         Utils.getBasicNameValuePair("item", JSON.toJSONString(advAsndetails)));
                 break;
         }
@@ -223,17 +223,17 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
     private void setAdapterData() {
         requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getSerialNum(getSerialNumber()))) {
-            showMsg("您输入的序列号有误！");
+            showMsg(R.string.InvalidSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (Utils.getGoodsQuantity(getSerialNumber()) < 1) {
-            showMsg("您输入的序列号数量错误！");
+            showMsg(R.string.QuantityOfSerialNumbersEnteredIsIncorrect);
             playErrorSoundPool();
             return;
         }
@@ -242,7 +242,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
         for (int i = advAsndetails.size() - 1; i >= 0; i--) {
             AdvAsndetailsEntity item = advAsndetails.get(i);
             if (getSerialNumber().equals(item.getQcCode())) {
-                showMsg("该箱号已存在列表！");
+                showMsg(R.string.BoxNumberAlreadyExistsInList);
                 playErrorSoundPool();
                 return;
             }
@@ -271,19 +271,19 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
                     advAsndetails.add(advAsndetails.size(), entity);
                     return;
                 } else {
-                    showMsg("扫描的数量超出商品的数量！");
+                    showMsg(R.string.ScannedQuantityExceedsProductQuantity);
                     playErrorSoundPool();
                     return;
                 }
             }
         }
-        showMsg("您扫描的箱号不存在！");
+        showMsg(R.string.ScannedBoxNumberDoesNotExist);
         playErrorSoundPool();
     }
 
     private void deleteAdapterData(AdvAsndetailsEntity entity, int position) {
         if (entity == null) {
-            showMsg("获取商品异常！");
+            showMsg(R.string.GetProductException);
             return;
         }
         entity.setQcCode("");
@@ -417,7 +417,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
     public void initBluetoothDevice() {
         bluetoothEntity.clear();
         if ((BluetoothAdapter.getDefaultAdapter()) == null) {
-            showMsg("查找不到蓝牙打印机！");
+            showMsg(R.string.BluetoothPrinterNotFound);
             return;
         } else {
             myBluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
@@ -432,9 +432,9 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
         Set<BluetoothDevice> pairedDevices = myBluetoothAdapter.getBondedDevices();
         if (pairedDevices.size() <= 0) {
             new SweetAlertDialog(this, SweetAlertDialog.WARNING_TYPE)
-                    .setTitleText("列表空，是否进入设置配对打印机？")
-                    .setCancelText("取消")
-                    .setConfirmText("确定")
+                    .setTitleText(getString(R.string.EmptyListGoToSettings))
+                    .setCancelText(getString(R.string.cancel))
+                    .setConfirmText(getString(R.string.confirm))
                     .showCancelButton(true)
                     .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                         @Override
@@ -467,7 +467,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
 
     private void showSelectDialog() {
         if (bluetoothEntity.size() != 0) {
-            final ListSelectDialog dialog = new ListSelectDialog(this, "请选择", bluetoothEntity);
+            final ListSelectDialog dialog = new ListSelectDialog(this, getString(R.string.selectPlease), bluetoothEntity);
             dialog.setCanceledOnTouchOutside(false);
             dialog.setItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
                 @Override
@@ -486,9 +486,9 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
     private void print() {
         if (TextUtils.isEmpty(consigneeCode)) {
             new SweetAlertDialog(this, SweetAlertDialog.WARNING_TYPE)
-                    .setTitleText("客户名称为空，请问是否继续打印？")
-                    .setCancelText("取消")
-                    .setConfirmText("确定")
+                    .setTitleText(getString(R.string.CustomerNameIsEmptyWouldYouLikeToContinuePrinting))
+                    .setCancelText(getString(R.string.cancel))
+                    .setConfirmText(getString(R.string.confirm))
                     .showCancelButton(true)
                     .setConfirmClickListener(new SweetAlertDialog.OnSweetClickListener() {
                         @Override
@@ -510,7 +510,7 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    showMsg("连接失败！请重新连接蓝牙打印机");
+                    showMsg(R.string.FailedToConnect);
                 }
             });
             selectedBDAddress = null;
@@ -533,8 +533,8 @@ public class PackagingActivity extends BaseActivity implements IPackagingView {
         tv_qrCode.setTypeface(Typeface.defaultFromStyle(Typeface.BOLD));
 
         tv_customerName.setText(consigneeCode);
-        tv_loading.setText("装载号：" + tv_loadingNo.getText().toString().trim());
-        tv_qrCode.setText("\n箱号：" + getTraceId());
+        tv_loading.setText(getString(R.string.transferLoadNo) + tv_loadingNo.getText().toString().trim());
+        tv_qrCode.setText(getString(R.string.BoxNumber) + getTraceId());
         img_qrCode.setImageBitmap(QRUtils.getInstance().createQRCode(getTraceId()));
         //将view转成Bitmap进行打印
         Bitmap bmp = Utils.view2BitmapRotate90(bluetoothPrintView);

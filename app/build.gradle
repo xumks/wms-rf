@@ -7,8 +7,12 @@ android {
         applicationId "com.jdkukarf"
         minSdkVersion 16
         targetSdkVersion 28
-        versionCode 321
-        versionName "1.03.21T_${versionTime()}"
+        versionCode 326
+//        versionName "ZH.03.26T_${versionTime()}"
+//        versionName "YN.03.26T_${versionTime()}"
+//        versionName "USA_1.03.26T_${versionTime()}"
+//        versionName "MXG.03.26T_${versionTime()}"
+        versionName "ZH_1.03.26T_${versionTime()}"
 
         // Enabling multidex support.
         multiDexEnabled true
@@ -21,7 +25,7 @@ android {
         }
         vectorDrawables.useSupportLibrary = true
 
-//        resConfigs('zh-rCN')
+        resConfigs('zh-rCN','en-rUS','vi-rVN','es-rMX')
     }
     lintOptions {
         checkReleaseBuilds false

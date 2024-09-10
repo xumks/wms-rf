@@ -37,16 +37,16 @@ public class Adapter_Inventory extends BaseQuickAdapter<Object, BaseViewHolder> 
             // 状态
             switch (((TaskContSerialDetailEntity) item).getCountResult()) {
                 case "PROFIT":
-                    helper.setText(R.id.countResult, "盘盈");
+                    helper.setText(R.id.countResult, this.mContext.getString(R.string.profit));
                     break;
                 case "MATCH":
-                    helper.setText(R.id.countResult, "匹配");
+                    helper.setText(R.id.countResult, this.mContext.getString(R.string.Match));
                     break;
                 case "LOSS":
-                    helper.setText(R.id.countResult, "盘亏");
+                    helper.setText(R.id.countResult, this.mContext.getString(R.string.InventoryShortage));
                     break;
                 case "LOCERROR":
-                    helper.setText(R.id.countResult, "库位有误");
+                    helper.setText(R.id.countResult, this.mContext.getString(R.string.IncorrectLocation));
                     break;
             }
         } else if (item instanceof QueryLocInvEntity) {
@@ -60,9 +60,9 @@ public class Adapter_Inventory extends BaseQuickAdapter<Object, BaseViewHolder> 
             if (TextUtils.isEmpty(isFixedPickingLocation)) {
                 isFixedPickingLocation = "";
             } else if (TextUtils.equals("Y", isFixedPickingLocation)) {
-                isFixedPickingLocation = "是";
+                isFixedPickingLocation = this.mContext.getString(R.string.Is);
             } else if (TextUtils.equals("N", isFixedPickingLocation)) {
-                isFixedPickingLocation = "否";
+                isFixedPickingLocation = this.mContext.getString(R.string.No);
             }
             helper.setText(R.id.item_isFixedPickingLocation, isFixedPickingLocation);
 

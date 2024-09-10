@@ -5,6 +5,7 @@ import android.view.View;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.jdkukarf.R;
 import com.jdkukarf.global.Constants;
 import com.jdkukarf.model.api.ApiServer;
 import com.jdkukarf.model.entity.AsnHeardResponseEntity;
@@ -66,7 +67,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (asnHeardResponse.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -102,19 +103,21 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
     public void getWMSRF_RC_QuerySupplier() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("ownerCode", iNoSingleBlindSelectView.getReceiptNo());
-        switch (iNoSingleBlindSelectView.getActivityTitle()) {
-            case "选择货主":
-                jsonObject.put("role", "OWNER");
-                jsonObject.put("isSubsupplier", "N");
-                break;
-            case "选择供应商":
-                jsonObject.put("isSubsupplier", "Y");
-                break;
-            case "选择承运商":
-                jsonObject.put("role", "CARRIER");
-                jsonObject.put("isSubsupplier", "N");
-                break;
+
+        if (iNoSingleBlindSelectView.getMsg(R.string.SelectShipper).equals(iNoSingleBlindSelectView.getActivityTitle())) {
+            jsonObject.put("role", "OWNER");
+            jsonObject.put("isSubsupplier", "N");
         }
+
+        if (iNoSingleBlindSelectView.getMsg(R.string.SelectSupplier).equals(iNoSingleBlindSelectView.getActivityTitle())) {
+            jsonObject.put("isSubsupplier", "Y");
+        }
+        if (iNoSingleBlindSelectView.getMsg(R.string.SelectCarrier).equals(iNoSingleBlindSelectView.getActivityTitle())) {
+            jsonObject.put("role", "CARRIER");
+            jsonObject.put("isSubsupplier", "N");
+        }
+
+
 
 
         HttpRequest.postString(ApiServer.WMSRF_RC_QuerySupplier, jsonObject)
@@ -131,7 +134,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (ownerDetailResponse.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -178,7 +181,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (skuInfo.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -234,7 +237,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (iNoSingleBlindSelectView.getPageindex() - 1 == totalPages) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -286,7 +289,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (locCodeModelResponse.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -315,8 +318,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
     public void getWMSRF_RC_QuerySelectBox() {
 
         JSONObject jsonObject = new JSONObject();
-        switch (iNoSingleBlindSelectView.getActivityTitle()) {
-            case "选择经手部门":
+            if(iNoSingleBlindSelectView.getMsg(R.string.SelectDepartment).equals(iNoSingleBlindSelectView.getActivityTitle())){
                 jsonObject.put("type", "SYS_WM_ASNDEPARTMENT");
                 if (!TextUtils.isEmpty(iNoSingleBlindSelectView.getAsnType())) {
                     jsonObject.put("orderType", iNoSingleBlindSelectView.getAsnType());
@@ -324,8 +326,9 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                 if (!TextUtils.isEmpty(iNoSingleBlindSelectView.getOrderType())) {
                     jsonObject.put("orderType", iNoSingleBlindSelectView.getOrderType());
                 }
-                break;
-            case "选择单据类型":
+            }
+
+            if (iNoSingleBlindSelectView.getMsg(R.string.SelectDocumentType).equals(iNoSingleBlindSelectView.getActivityTitle())){
                 jsonObject.put("type", "SYS_WM_ASNDEF8");
                 if ("AI".equals(iNoSingleBlindSelectView.getAsnType())) {
                     jsonObject.put("asnType", "DR");
@@ -340,11 +343,14 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                     jsonObject.put("asnType", "ZF");
                     jsonObject.put("orderType", iNoSingleBlindSelectView.getOrderType());
                 }
-                break;
-            case "选择项目":
+            }
+
+            if (iNoSingleBlindSelectView.getMsg(R.string.SelectProject).equals(iNoSingleBlindSelectView.getActivityTitle())){
                 jsonObject.put("type", "SYS_WM_ASNDEF7");
-                break;
-        }
+            }
+
+
+
 
         HttpRequest.postString(ApiServer.WMSRF_RC_QuerySelectBox, jsonObject)
                 .subscribe(new BaseObserver<String>(iNoSingleBlindSelectView) {
@@ -360,7 +366,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfSeleteDetail.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -405,7 +411,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfAsnDetail.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -451,7 +457,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (traceIds.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -496,7 +502,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfU9Id.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -542,7 +548,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfU9WhCode.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -586,7 +592,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (rfCostCenterEntitys.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);
@@ -632,7 +638,7 @@ public class NoSingleBlindSelectPresenter extends BasePresenter {
                         } else if (getQcQualityControlTreeParentIdEntitys.size() == 0) {
                             iNoSingleBlindSelectView.setAdapterEnableLoadMore(false);
                             iNoSingleBlindSelectView.setSRLEnabled(true);
-                            iNoSingleBlindSelectView.showMsg("已经没有数据了");
+                            iNoSingleBlindSelectView.showMsg(R.string.DataNotFound);
                             return;
                         } else {
                             iNoSingleBlindSelectView.setSRLVisibility(View.VISIBLE);

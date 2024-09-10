@@ -74,7 +74,7 @@ public class TransferStandardBatchActivity extends BaseActivity implements ITran
 
     @Override
     protected void initView() {
-        setToolBarTitle("标准批量移库");
+        setToolBarTitle(getString(R.string.StandardBatchTransfer));
 
         adapter_move = new Adapter_Move(R.layout.item_blind_select, this, 0);
         mRecyclerView.setAdapter(adapter_move);
@@ -209,17 +209,17 @@ public class TransferStandardBatchActivity extends BaseActivity implements ITran
 
     public void scanQrCodeRequest() {
         if (TextUtils.isEmpty(Utils.getProductCode(getSkuName()))) {
-            showMsg("您输入的序列号中没有商品编码！");
+            showMsg(R.string.NoProductCodeInEnteredSerialNumber);
             return;
         }
         ed_toQtyUom.setText(String.valueOf(Utils.getGoodsQuantity(getSkuName())).replace(".0", ""));
         SkuDetailResponseEntity skuDetailResponseEntity = skuDetailResponse.get(Utils.getProductCode(getSkuName()));
         if (skuDetailResponseEntity != null) {
             if (skuDetailResponseEntity.getQty() <= 0) {
-                showMsg("该商品已扫描完毕！");
+                showMsg(R.string.ItemFullyScanned);
                 return;
             } else if (skuDetailResponseEntity.getQty() < Utils.getGoodsQuantity(getSkuName())) {
-                showMsg("最多只能移动" + skuDetailResponseEntity.getQty() + "件");
+                showMsg(getString(R.string.CanOnlyMoveUpTo) + skuDetailResponseEntity.getQty() + R.string.Piece);
                 return;
             } else {
                 skuDetail = skuDetailResponseEntity;
@@ -276,14 +276,14 @@ public class TransferStandardBatchActivity extends BaseActivity implements ITran
             double toQtyUom = Double.parseDouble(getToQtyUom());
             SkuDetailResponseEntity skuDetailResponseEntity;
             if (toQtyUom <= 0) {
-                showMsg("请输入大于0的数量！");
+                showMsg(R.string.EnterQuantityGreaterThanZero);
                 return;
             }
             if (skuDetail == null) {
-                showMsg("请扫描或输入商品！");
+                showMsg(R.string.ScanOrInputProduct);
                 return;
             } else if (skuDetail.getQty() == 0) {
-                showMsg("该商品已扫描完毕！");
+                showMsg(R.string.ItemFullyScanned);
                 return;
             } else if (skuDetail.getQty() > 0 && skuDetail.getQty() >= toQtyUom) {
                 skuDetail.setQty(skuDetail.getQty() - toQtyUom);
@@ -296,13 +296,13 @@ public class TransferStandardBatchActivity extends BaseActivity implements ITran
                 ed_toQtyUom.setText("");
                 ed_skuName.requestFocus();
             } else {
-                showMsg("最多只能移动" + skuDetail.getQty() + "件！");
+                showMsg(getString(R.string.CanOnlyMoveUpTo) + skuDetail.getQty() + getString(R.string.Piece));
                 return;
             }
             moveToPosition(adapter_move.getData().size() - 1);
             ed_fmLoc.setEnabled(false);
         } catch (Exception e) {
-            showMsg("请先输入数量！");
+            showMsg(R.string.EnterQuantityFirst);
         }
     }
 }

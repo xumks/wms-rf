@@ -150,7 +150,7 @@ public class PutGoodsTaskActivity extends BaseActivity implements IPutGoodsTaskV
 
     @Override
     protected void initView() {
-        setToolBarTitle("装车任务");
+        setToolBarTitle(getString(R.string.LoadingTask));
 
         palletCode = getIntent().getStringExtra("palletCode");
         loadPort = getIntent().getStringExtra("loadPort");
@@ -182,7 +182,7 @@ public class PutGoodsTaskActivity extends BaseActivity implements IPutGoodsTaskV
 //            public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
 //                if (i == EditorInfo.IME_ACTION_UNSPECIFIED || i == EditorInfo.IME_ACTION_DONE) {
 //                    if (TextUtils.isEmpty(getPalletCode())) {
-//                        showMsg("您扫描的预约单号有误！");
+//                        showMsg(R.string.InvalidBookingNumber);
 //                        return false;
 //                    }
 //                    putGoodsTaskPresenter.cancelTask("", true, false);
@@ -292,7 +292,7 @@ public class PutGoodsTaskActivity extends BaseActivity implements IPutGoodsTaskV
         if (itemPutGoodsGoEntities == null || itemPutGoodsGoEntities.size() == 0) {
             mRecyclerView.setVisibility(View.GONE);
             tv_hint.setVisibility(View.VISIBLE);
-            tv_hint.setText("暂无箱号数据");
+            tv_hint.setText(getString(R.string.NoBoxDataAvailable));
         } else {
             adapter.setNewData(new ArrayList<Object>(itemPutGoodsGoEntities));
             adapter.notifyDataSetChanged();

@@ -77,7 +77,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
     @Override
     protected void initView() {
-        setToolBarTitle("非序列号盲收");
+        setToolBarTitle(getString(R.string.NonSerialBlindReceipt));
         comfireGrounding.setEnabled(false);
         adapter = new Adapter_ReceiveGood_Add(this);
         layoutManager = new LinearLayoutManager(this);
@@ -177,19 +177,21 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
     private void setAdapterData() {
 //        requestFocus();
         if (TextUtils.isEmpty(getSerialNumber())) {
-            showMsg("请先扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             playErrorSoundPool();
             return;
         }
         if (TextUtils.isEmpty(Utils.getWorkCode(getSerialNumber()))) {
-            showMsg("您输入的序列号中没有工单号！");
+            showMsg(R.string.NoWorkOrderInSerial);
             playErrorSoundPool();
             return;
         }
 
+        Double qty = Utils.getGoodsQuantity(getSerialNumber());//计算汇总
+
         //工单号、流水单号一样的情况
         if (transitionNumMap.get(Utils.getWorkCode(getSerialNumber()) + Utils.getTransitionNum(getSerialNumber())) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             return;
         }
         // 如果仓库级配置是否校验收货数量为空,查询接口获取配置
@@ -209,7 +211,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
                     // 收货数可编辑
                     enableReceiveQty();
                 } else {
-                    Double qty = Double.valueOf(receiveQty);
+                     qty = Double.valueOf(receiveQty);
 
                     if (qtyMap.get(Utils.getWorkCode(getSerialNumber())) != null) {
                         qty = qty + qtyMap.get(Utils.getWorkCode(getSerialNumber()));
@@ -218,7 +220,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
                     noSerialBlindReceiptPresent.getRfQuerySkuByOwnerSku(qty);
                 }
             } else {
-                Double qty = Utils.getGoodsQuantity(getSerialNumber());//计算汇总
+                 qty = Utils.getGoodsQuantity(getSerialNumber());//计算汇总
                 // 如果条码中没有获取到商品数量,则默认为1
                 if (qty == 0) {
                     qty = 1D;
@@ -278,7 +280,7 @@ public class NoSerialBlindReceiptActivity extends BaseActivity implements INoSer
 
         //工单号、流水单号一样的情况
         if (transitionNumMap.get(queryOwnerSkuDetailsEntity.getWorkNo() + Utils.getTransitionNum(getSerialNumber())) != null) {
-            showMsg("该序列号已存在列表！");
+            showMsg(R.string.SerialNumberExistsInList);
             return;
         }
 

@@ -69,7 +69,7 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
 
     @Override
     protected void initView() {
-        setToolBarTitle("调入分配");
+        setToolBarTitle(getString(R.string.InboundAllocation));
 
         logisticNo = getIntent().getStringExtra("logisticNo");
         tv_loadingNo.setText(logisticNo);
@@ -120,7 +120,7 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
     @Override
     public JSONObject getDataRequest() {
         if (TextUtils.isEmpty(getSerialNo())){
-            showMsg("请扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return null;
         }
         JSONObject params = new JSONObject();
@@ -216,7 +216,7 @@ public class TransferAllocationDetailActivity extends BaseActivity implements IT
     @Override
     public JSONObject getConfirmRequest() {
         if (data == null){
-            showMsg("请扫描或输入序列号！");
+            showMsg(R.string.PleaseScanOrEnterSerialNumber);
             return null;
         }
 
