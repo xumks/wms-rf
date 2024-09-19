@@ -210,7 +210,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
                 rfPrintLabelScanSerialNumberEntity.getCategoryName().toUpperCase().indexOf("LAZBOY") >= 0) {
             tv_containerNumber.setText(Html.fromHtml("<strong><font>乐至宝</font></strong>"));
         } else {
-            tv_containerNumber.setText(Html.fromHtml("<strong><font>"+getString(R.string.GuJiaJiaJu)+"</font></strong>"));
+            tv_containerNumber.setText(Html.fromHtml("<strong><font></font></strong>"));
         }
         tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
         tv_address.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getConsigneeAddress() + "</font></strong>"));
@@ -261,7 +261,7 @@ public class LoadingNoPrintDetailActivity extends BaseActivity implements ILoadi
         TextView tv_type = bluetoothPrintView.findViewById(R.id.tv_type);//型号
         TextView tv_specs = bluetoothPrintView.findViewById(R.id.tv_specs);//规格(父件/子件)
 
-        tv_containerNumber.setText(Html.fromHtml("<strong><font>"+getString(R.string.GuJiaJiaJu)+"</font></strong>"));
+        tv_containerNumber.setText(Html.fromHtml("<strong><font></font></strong>"));
         tv_qrCode.setText(Html.fromHtml("<strong><font>" + getLogisticNo() + "</font></strong>"));
         tv_address.setText(rfPrintLabelScanSerialNumberEntity.getConsigneeAddress());
         tv_customer_name.setText(Html.fromHtml("<strong><font>" + rfPrintLabelScanSerialNumberEntity.getCustomerName()+ "</font></strong>"));
