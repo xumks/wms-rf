@@ -35,7 +35,36 @@
             android:textColorHint="@color/text_color_hint" />
 
     </LinearLayout>
+    <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginTop="5dp"
+    android:orientation="horizontal">
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="@string/loadingPort"
+        android:textColor="@color/text_color_hint"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/tv_loadingPort"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/ed_select_line"
+        android:drawableRight="@mipmap/icon_bottom"
+        android:drawablePadding="5dp"
+        android:enabled="true"
+        android:gravity="right"
+        android:padding="5dp"
+        android:text="@string/SelectLoadingDock"
+        android:textColor="@color/text_color"
+        android:textSize="18sp" />
+     </LinearLayout>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
