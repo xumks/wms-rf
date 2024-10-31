@@ -37,6 +37,9 @@ public class FirstPackActivity extends BaseActivity implements IFirstPackView {
     Button btn_packaging;
     @BindView(R.id.btn_cancel)
     Button btn_cancel;
+
+    @BindView(R.id.tv_loadingPort)
+    Button tv_loadingPort;
     private FirstPackPresenter firstPackPresenter;
     private String body;
     private String logisticNo;
@@ -122,6 +125,13 @@ public class FirstPackActivity extends BaseActivity implements IFirstPackView {
     public String getLogisticNo() {
         return ed_loadingNo.getText().toString().trim();
     }
+
+
+    @Override
+    public String  getTvLoadingPort() {
+        return tv_loadingPort.getText().toString().trim();
+    }
+
 
     @Override
     public String getBody() {

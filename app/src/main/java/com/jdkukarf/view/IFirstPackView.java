@@ -8,6 +8,8 @@ public interface IFirstPackView extends IBaseNetView {
 
     String getLogisticNo();
 
+    String getTvLoadingPort(); //获取装车口
+
     String getBody();
 
     void setEditTextEnable(boolean b);

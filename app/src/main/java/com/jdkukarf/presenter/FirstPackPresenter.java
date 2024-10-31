@@ -69,6 +69,11 @@ public class FirstPackPresenter extends BasePresenter {
             return;
         }
 
+        if (TextUtils.isEmpty(iFirstPackView.getTvLoadingPort())) {
+            iFirstPackView.showMsg(R.string.SelectLoadingDock);
+            return;
+        }
+
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("logisticNo", iFirstPackView.getLogisticNo());//装载号
 
